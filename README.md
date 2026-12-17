@@ -4,7 +4,7 @@ Las funciones reales y sus gráficas: dominio y rango, transformaciones, composi
 
 **Ver en línea:** https://aaramirez.github.io/mate-funciones/
 
-Este repositorio solo tiene el sitio generado. El curso está en preparación: la tabla de contenido ya está publicada para revisión.
+Este repositorio solo tiene el sitio generado. Curso completo: 12 capítulos con laboratorios interactivos, diagramas, ejercicios resueltos y prácticas.
 
 | # | Capítulo |
 |---|---|

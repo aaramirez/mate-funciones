@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exponencial y logaritmo · Funciones · Funciones</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Las funciones reales y sus gráficas: dominio y rango, transformaciones, composición e inversa, polinomios, funciones racionales, exponencial y logaritmo, trigonométricas y sus inversas, ecuaciones resueltas con gráficas y modelos a partir de datos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="exponencial-y-logaritmo">
+<header class="topbar"><a class="brand" href="index.html"><b>Funciones</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 12</span><h1>Exponencial y logaritmo</h1><p class="lede">Hasta ahora la variable estaba en la base: x al cuadrado, x a la un tercio. Aquí pasa al exponente, y la función hace algo que ninguna de las anteriores hacía: multiplica en lugar de sumar. Eso describe poblaciones, desintegraciones y capitales, y su inversa, el logaritmo, convierte productos en sumas, curvas en rectas y números enormes en números cómodos: decibeles, pH, magnitud de un sismo, la regla de cálculo.</p><p class="descargas"><a href="08-exponencial-y-logaritmo.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>De potencias racionales a exponentes reales</h2><div class="prose"><p>Una cuenta duplica su saldo cada año. A los 0 años hay 1, al año 2 y a los 2 años 4: el saldo es <span class="math">2^t</span>. ¿Cuánto hay a los seis meses? Si el saldo se duplicó en el año, dos medios años deben multiplicar por 2, y el factor de medio año ha de ser el número que, multiplicado por sí mismo, da 2: <span class="math">2^{1/2}=\sqrt2</span>. El <a href="05-potencias-y-raices.html">capítulo 5</a> ya hizo ese paso con las raíces. Falta el último: ¿qué significa <span class="math">2^{\sqrt2}</span>, si <span class="math">\sqrt2</span> no es una fracción?</p></div><figure class="fig fig-capas" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 800 356" style="min-width:640px" role="img" aria-label="Cuatro filas apiladas, de arriba abajo, con flechas que bajan de una a la siguiente. Naturales: 2 a la 3 es 2 por 2 por 2, igual a 8, multiplicar la base n veces. Enteros: 2 a la 0 es 1 y 2 a la menos 2 es 1 cuarto, para que la ley de la suma de exponentes siga valiendo. Racionales: 2 a la un medio es raíz de 2 y 2 a la tres medios es 2 raíz de 2, cerca de 2,83; raíz q-ésima y luego potencia p. Reales: 2 a la raíz de 2 es cerca de 2,6651, el supremo de las potencias 2 a la r con r racional menor o igual que x.">
+<defs><marker id="m08-d1-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-tra">CUATRO ESCALONES: CADA UNO AMPLÍA AL ANTERIOR SIN ROMPER LAS LEYES</text>
+<rect x="20" y="44" width="760" height="58" rx="10" class="caja"/>
+<rect x="32" y="55" width="120" height="36" rx="8" class="c-red"/>
+<text x="92" y="78" class="t t-b" text-anchor="middle">Naturales</text>
+<text x="172" y="78" class="t t-mono">2<tspan dy="-5" font-size="0.75em">3</tspan><tspan dy="5"> = 2 · 2 · 2 = 8</tspan></text>
+<text x="520" y="78" class="t t-s t-m">multiplicar la base n veces</text>
+<path d="M92 102 L92 113" class="ln" marker-end="url(#m08-d1-mut)"/>
+<rect x="20" y="114" width="760" height="58" rx="10" class="caja"/>
+<rect x="32" y="125" width="120" height="36" rx="8" class="c-tra"/>
+<text x="92" y="148" class="t t-b" text-anchor="middle">Enteros</text>
+<text x="172" y="148" class="t t-mono">2<tspan dy="-5" font-size="0.75em">0</tspan><tspan dy="5"> = 1     2</tspan><tspan dy="-5" font-size="0.75em">-2</tspan><tspan dy="5"> = 1/4</tspan></text>
+<text x="520" y="148" class="t t-s t-m">para que 2<tspan dy="-5" font-size="0.75em">n+m</tspan><tspan dy="5"> = 2</tspan><tspan dy="-5" font-size="0.75em">n</tspan><tspan dy="5"> · 2</tspan><tspan dy="-5" font-size="0.75em">m</tspan><tspan dy="5"> siga valiendo</tspan></text>
+<path d="M92 172 L92 183" class="ln" marker-end="url(#m08-d1-mut)"/>
+<rect x="20" y="184" width="760" height="58" rx="10" class="caja"/>
+<rect x="32" y="195" width="120" height="36" rx="8" class="c-enl"/>
+<text x="92" y="218" class="t t-b" text-anchor="middle">Racionales</text>
+<text x="172" y="218" class="t t-mono">2<tspan dy="-5" font-size="0.75em">1/2</tspan><tspan dy="5"> = √2     2</tspan><tspan dy="-5" font-size="0.75em">3/2</tspan><tspan dy="5"> = 2√2 ≈ 2,83</tspan></text>
+<text x="520" y="218" class="t t-s t-m">raíz q-ésima y luego potencia p (capítulo 5)</text>
+<path d="M92 242 L92 253" class="ln" marker-end="url(#m08-d1-mut)"/>
+<rect x="20" y="254" width="760" height="58" rx="10" class="caja"/>
+<rect x="32" y="265" width="120" height="36" rx="8" class="c-apl"/>
+<text x="92" y="288" class="t t-b" text-anchor="middle">Reales</text>
+<text x="172" y="288" class="t t-mono">2<tspan dy="-5" font-size="0.75em">√2</tspan><tspan dy="5"> ≈ 2,6651</tspan></text>
+<text x="520" y="288" class="t t-s t-m">supremo de los 2<tspan dy="-5" font-size="0.75em">r</tspan><tspan dy="5">, con r racional y r ≤ x</tspan></text>
+<text x="400" y="342" class="t t-s t-m" text-anchor="middle">Cada fila usa la definición de la anterior; la última necesita el axioma del supremo.</text>
+</svg></div><figcaption><b>Cuatro escalones de exponentes.</b> Cada fila amplía a la anterior sin romper las leyes de los exponentes: naturales (<span class="math">2^3=8</span>), enteros (<span class="math">2^0=1</span>, <span class="math">2^{-2}=1/4</span>), racionales (<span class="math">2^{1/2}=\sqrt2</span>) y reales (<span class="math">2^{\sqrt2}\approx2{,}6651</span>), definidos con el supremo.</figcaption></figure><div class="prose"><p>Conviene fijar la diferencia con lo anterior. En <span class="math">x^2</span> la variable está en la base y el exponente es fijo: es una <b>potencia</b>, la del <a href="05-potencias-y-raices.html">capítulo 5</a>. En <span class="math">2^x</span> la base es fija y la variable está en el exponente: es una <b>exponencial</b>. Parecen primas, pero se comportan distinto: <span class="math">x^2</span> crece cada vez más despacio en comparación con <span class="math">2^x</span>, y <span class="math">2^x</span> nunca se anula ni cambia de signo.</p><p>Para una base <span class="math">b&gt;0</span>, la potencia <span class="math">b^{p/q}=\bigl(\sqrt[q]{b}\bigr)^p</span> (con <span class="math">p/q</span> irreducible) no tiene problemas de signo, porque <span class="math">b</span> es positivo. Cumple las leyes <span class="math">b^{r+s}=b^rb^s</span> y <span class="math">(b^r)^s=b^{rs}</span>, y si <span class="math">b&gt;1</span> es creciente en el exponente: si <span class="math">r&lt;s</span>, entonces <span class="math">b^{s-r}=\bigl(\sqrt[n]{b}\bigr)^m&gt;1</span>, porque una raíz de un número mayor que 1 es mayor que 1 (<a class="ref" href="05-potencias-y-raices.html#c05-creciente">Proposición 5.7</a>).</p><p>Se pide <span class="math">b&gt;0</span> por la misma razón que el <a href="05-potencias-y-raices.html">capítulo 5</a> tuvo que fijar una convención con <span class="math">x&lt;0</span>: con base negativa, <span class="math">(-8)^{1/3}</span> existe pero <span class="math">(-8)^{1/2}</span> no, y un exponente real cualquiera (<span class="math">(-8)^{\sqrt2}</span>) no tendría ningún valor sensato. Con <span class="math">b&gt;0</span> todo exponente real funciona.</p><p>La idea para un exponente irracional es la de una regla con marcas muy finas: <span class="math">2^{\sqrt2}</span> debe quedar <b>entre</b> <span class="math">2^{1{,}41}</span> y <span class="math">2^{1{,}42}</span>, entre <span class="math">2^{1{,}414}</span> y <span class="math">2^{1{,}415}</span>, y así sin parar. Si esas cotas se juntan, solo cabe un número entre ellas. Es también lo que hace una calculadora: nunca maneja el irracional exacto, sino un racional tan cercano como le alcanzan las cifras. Que se junten lo garantiza un cálculo corto.</p></div><div class="enunciado enunciado-lema" id="c08-brecha"><p class="enunciado-t"><b>Lema 8.1</b> <span class="nombre">(la raíz de b se pega a 1)</span></p><p>Si <span class="math">b&gt;1</span> y <span class="math">n</span> es un natural, entonces <span class="math">b^{1/n}-1\le\dfrac{b-1}{n}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-brecha">Lema 8.1</a></summary><p>Sea <span class="math">d=b^{1/n}-1&gt;0</span>. Como <span class="math">(1+d)^n\ge1+nd</span> (el <b>binomio de Newton</b>, <i>binomial theorem</i>, con todos los términos positivos), <span class="math">b\ge1+nd</span>, de donde <span class="math">d\le(b-1)/n</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-proposicion" id="c08-encierro"><p class="enunciado-t"><b>Proposición 8.2</b> <span class="nombre">(los racionales encierran el valor)</span></p><p>Sea <span class="math">b&gt;1</span> y <span class="math">r\le s</span> racionales con <span class="math">s-r\le1/n</span>. Entonces <span class="math">b^s-b^r\le b^r\,\dfrac{b-1}{n}</span>. Así, las cotas <span class="math">b^r</span> y <span class="math">b^s</span> se acercan tanto como se quiera si <span class="math">r</span> y <span class="math">s</span> se acercan.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-encierro">Proposición 8.2</a></summary><p><span class="math">b^s-b^r=b^r\bigl(b^{s-r}-1\bigr)\le b^r\bigl(b^{1/n}-1\bigr)\le b^r\,\dfrac{b-1}{n}</span>: primero la monotonía y luego el lema. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-definicion" id="c08-pot-real"><p class="enunciado-t"><b>Definición 8.3</b> <span class="nombre">(potencia de exponente real)</span></p><p>Sea <span class="math">b&gt;1</span> y <span class="math">x</span> real. Se define <span class="math">b^x=\sup\{\,b^r : r\in\mathbb{Q},\ r\le x\,\}</span>. Para <span class="math">0&lt;b&lt;1</span>, <span class="math">b^x=\bigl(1/b\bigr)^{-x}</span>, y <span class="math">1^x=1</span>.</p></div><div class="prose"><p>El supremo existe por el <b>axioma del supremo</b> (<i>least upper bound property</i>) del <a href="https://aaramirez.github.io/mate-numeros/07-supremo.html" target="_blank" rel="noopener">capítulo 7 de Sistemas numéricos</a>: el conjunto no es vacío y cualquier <span class="math">b^s</span> con <span class="math">s\ge x</span> racional es una cota superior. La proposición añade que <span class="math">b^x</span> también es el ínfimo de los <span class="math">b^s</span> con <span class="math">s\ge x</span>: las cotas de los dos lados se juntan. Por ejemplo, <span class="math">2^{1{,}41}\approx2{,}6574</span> y <span class="math">2^{1{,}42}\approx2{,}6759</span> ya encierran a <span class="math">2^{\sqrt2}\approx2{,}6651</span>.</p></div><figure class="fig fig-esquema" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 800 366" style="min-width:680px" role="img" aria-label="Tabla de cinco filas, una por cada cifra decimal de raíz de 2. Cada fila da dos exponentes racionales que encierran a raíz de 2, las potencias de 2 en cada uno y una barra sobre un eje de valores de 2,6 a 2,85. Con una cifra, de 1,4 a 1,5, las potencias van de 2,63902 a 2,82843; con dos cifras de 2,65737 a 2,67586; con tres de 2,66475 a 2,66660; con cuatro de 2,66512 a 2,66530 y con cinco de 2,66514 a 2,66516. Una línea vertical de puntos marca el valor de 2 a la raíz de 2, cerca de 2,66514, y las barras se encogen hacia ella.">
+<text x="20" y="26" class="t t-xs t-b k-tra">EL CERCO SOBRE 2<tspan dy="-5" font-size="0.75em">√2</tspan><tspan dy="5">: CADA CIFRA ESTRECHA EL INTERVALO</tspan></text>
+<text x="30" y="58" class="t t-s t-m" text-anchor="middle">cifras</text>
+<text x="70" y="58" class="t t-s t-m">exponentes</text>
+<text x="318" y="58" class="t t-s t-m" text-anchor="end">2<tspan dy="-5" font-size="0.75em">r</tspan></text>
+<text x="420" y="58" class="t t-s t-m" text-anchor="end">2<tspan dy="-5" font-size="0.75em">s</tspan></text>
+<text x="520" y="58" class="t t-s t-m">dónde cae 2<tspan dy="-5" font-size="0.75em">x</tspan><tspan dy="5"> (eje de valores)</tspan></text>
+
+<text x="30" y="94" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="70" y="94" class="t t-s t-mono">1,4 ≤ √2 ≤ 1,5</text>
+<text x="318" y="94" class="t t-s t-mono k-tra" text-anchor="end">2,63902</text>
+<text x="420" y="94" class="t t-s t-mono k-apl" text-anchor="end">2,82843</text>
+<rect x="560.6" y="84" width="197.0" height="12" rx="3" style="fill:var(--c-apl);fill-opacity:.8"/>
+<rect x="14" y="114" width="772" height="36" rx="8" class="caja apagado" style="stroke:none"/>
+<text x="30" y="138" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="70" y="138" class="t t-s t-mono">1,41 ≤ √2 ≤ 1,42</text>
+<text x="318" y="138" class="t t-s t-mono k-tra" text-anchor="end">2,65737</text>
+<text x="420" y="138" class="t t-s t-mono k-apl" text-anchor="end">2,67586</text>
+<rect x="579.7" y="128" width="19.2" height="12" rx="3" style="fill:var(--c-apl);fill-opacity:.8"/>
+
+<text x="30" y="182" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="70" y="182" class="t t-s t-mono">1,414 ≤ √2 ≤ 1,415</text>
+<text x="318" y="182" class="t t-s t-mono k-tra" text-anchor="end">2,66475</text>
+<text x="420" y="182" class="t t-s t-mono k-apl" text-anchor="end">2,66660</text>
+<rect x="586.8" y="172" width="3.0" height="12" rx="3" style="fill:var(--c-apl);fill-opacity:.8"/>
+<rect x="14" y="202" width="772" height="36" rx="8" class="caja apagado" style="stroke:none"/>
+<text x="30" y="226" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="70" y="226" class="t t-s t-mono">1,4142 ≤ √2 ≤ 1,4143</text>
+<text x="318" y="226" class="t t-s t-mono k-tra" text-anchor="end">2,66512</text>
+<text x="420" y="226" class="t t-s t-mono k-apl" text-anchor="end">2,66530</text>
+<rect x="586.3" y="216" width="3.0" height="12" rx="3" style="fill:var(--c-apl);fill-opacity:.8"/>
+
+<text x="30" y="270" class="t t-b t-mono" text-anchor="middle">5</text>
+<text x="70" y="270" class="t t-s t-mono">1,41421 ≤ √2 ≤ 1,41422</text>
+<text x="318" y="270" class="t t-s t-mono k-tra" text-anchor="end">2,66514</text>
+<text x="420" y="270" class="t t-s t-mono k-apl" text-anchor="end">2,66516</text>
+<rect x="586.3" y="260" width="3.0" height="12" rx="3" style="fill:var(--c-apl);fill-opacity:.8"/>
+<path d="M520 288 L780 288" class="ln"/>
+<path d="M520.0 285 L520.0 291" class="ln"/>
+<text x="520.0" y="304" class="t t-s t-mono t-m" text-anchor="middle">2,60</text>
+<path d="M572.0 285 L572.0 291" class="ln"/>
+<text x="572.0" y="304" class="t t-s t-mono t-m" text-anchor="middle">2,65</text>
+<path d="M624.0 285 L624.0 291" class="ln"/>
+<text x="624.0" y="304" class="t t-s t-mono t-m" text-anchor="middle">2,70</text>
+<path d="M676.0 285 L676.0 291" class="ln"/>
+<text x="676.0" y="304" class="t t-s t-mono t-m" text-anchor="middle">2,75</text>
+<path d="M728.0 285 L728.0 291" class="ln"/>
+<text x="728.0" y="304" class="t t-s t-mono t-m" text-anchor="middle">2,80</text>
+<path d="M780.0 285 L780.0 291" class="ln"/>
+<text x="780.0" y="304" class="t t-s t-mono t-m" text-anchor="middle">2,85</text>
+<path d="M587.7 66 L587.7 288" class="ln" style="stroke:var(--warm);stroke-width:1.5;stroke-dasharray:3 3"/>
+<text x="593.7" y="72" class="t t-s t-mono k-warm">2<tspan dy="-5" font-size="0.75em">√2</tspan><tspan dy="5"> ≈ 2,66514</tspan></text>
+<text x="20" y="352" class="t t-s t-m">El ancho de la barra se divide entre 10 en cada fila: con 5 cifras ya no se distingue de la línea.</text>
+</svg></div><figcaption><b>El cerco sobre <span class="math">2^{\sqrt2}</span>.</b> Con cada cifra más de <span class="math">\sqrt2</span>, el intervalo de exponentes racionales <span class="math">[r,s]</span> se hace diez veces más corto y el de potencias <span class="math">[2^r,2^s]</span> se encoge en la misma proporción. La línea de puntos es <span class="math">2^{\sqrt2}</span>.</figcaption></figure><div class="enunciado enunciado-teorema" id="c08-leyes"><p class="enunciado-t"><b>Teorema 8.4</b> <span class="nombre">(leyes de los exponentes reales)</span></p><p>Para <span class="math">b,c&gt;0</span> y <span class="math">x,y</span> reales: <span class="math">b^{x+y}=b^xb^y</span>, <span class="math">(b^x)^y=b^{xy}</span>, <span class="math">(bc)^x=b^xc^x</span>; y si <span class="math">b&gt;1</span> y <span class="math">x&lt;y</span>, entonces <span class="math">b^x&lt;b^y</span>.</p><p>Aquí se demuestran la primera ley y la monotonía estricta. Las otras dos leyes siguen el mismo esquema (aproximar por racionales y usar la <a class="ref" href="#c08-encierro">Proposición 8.2</a>) y se omiten.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-leyes">Teorema 8.4</a></summary><p>Se toma <span class="math">b&gt;1</span>; para <span class="math">0&lt;b&lt;1</span> se usa <span class="math">b^x=(1/b)^{-x}</span>, y <span class="math">b=1</span> es trivial. Para <span class="math">x</span> racional, <span class="math">\sup\{b^r:r\le x\}</span> es <span class="math">b^x</span> por la monotonía de los racionales, de modo que la definición no contradice la de los capítulos anteriores.</p><p><i>Monotonía.</i> Sea <span class="math">x&lt;y</span>. Entre dos reales hay racionales: se toman <span class="math">r&lt;r'</span> con <span class="math">x&lt;r&lt;r'&lt;y</span>. Todo racional <span class="math">q\le x</span> cumple <span class="math">q\le r</span>, así que <span class="math">b^q\le b^r</span> y por tanto <span class="math">b^x\le b^r</span>. Por la monotonía estricta de los racionales, <span class="math">b^r&lt;b^{r'}</span>. Y como <span class="math">r'\le y</span>, <span class="math">b^{r'}</span> es uno de los números cuyo supremo es <span class="math">b^y</span>, de modo que <span class="math">b^{r'}\le b^y</span>. Juntas, <span class="math">b^x\le b^r&lt;b^{r'}\le b^y</span>. (Con un solo racional entre <span class="math">x</span> e <span class="math">y</span> solo saldría <span class="math">b^x\le b^r\le b^y</span>, sin la desigualdad estricta.)</p><p><i>Suma de exponentes.</i> Se llama <span class="math">T=\{\,r+s : r,s\in\mathbb{Q},\ r\le x,\ s\le y\,\}</span>. El producto de los supremos de dos conjuntos de positivos acotados es el supremo de los productos, y <span class="math">b^rb^s=b^{r+s}</span> para racionales, así que</p><div class="math-display">b^xb^y=\sup\{\,b^t : t\in T\,\}.</div><p>Falta ver que ese supremo es <span class="math">b^{x+y}</span>. Como todo <span class="math">t\in T</span> es un racional <span class="math">\le x+y</span>, el supremo es <span class="math">\le b^{x+y}</span>. Para la otra desigualdad basta probar que cada <span class="math">b^t</span> con <span class="math">t</span> racional, <span class="math">t\le x+y</span>, es <span class="math">\le\sup\{b^u:u\in T\}</span>. Dado un natural <span class="math">n</span>, sean <span class="math">r_n=\lfloor2nx\rfloor/2n</span> y <span class="math">s_n=\lfloor2ny\rfloor/2n</span>: son racionales con <span class="math">r_n\le x&lt;r_n+\frac1{2n}</span> y <span class="math">s_n\le y&lt;s_n+\frac1{2n}</span>, y <span class="math">u_n=r_n+s_n\in T</span> cumple <span class="math">u_n\le x+y&lt;u_n+\frac1n</span>. Si <span class="math">t\le u_n</span>, entonces <span class="math">b^t\le b^{u_n}</span>. Si no, <span class="math">u_n&lt;t\le x+y&lt;u_n+\frac1n</span> y la <a class="ref" href="#c08-encierro">Proposición 8.2</a> da <span class="math">b^t\le b^{u_n}+b^{u_n}\dfrac{b-1}{n}\le\sup b^T+\dfrac{b^N(b-1)}{n}</span>, donde <span class="math">N</span> es un entero con <span class="math">x+y&lt;N</span> (así <span class="math">b^{u_n}\le b^N</span>). En los dos casos <span class="math">b^t\le\sup b^T+b^N(b-1)/n</span> para todo <span class="math">n</span>, y al crecer <span class="math">n</span> queda <span class="math">b^t\le\sup b^T</span>. Luego <span class="math">b^{x+y}=\sup\{b^t:t\le x+y\}\le\sup b^T=b^xb^y</span>, y con la otra desigualdad, <span class="math">b^{x+y}=b^xb^y</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c08-ej-ordenar"><p class="enunciado-t"><b>Ejemplo 8.5</b> <span class="nombre">(ordenar potencias sin calcularlas)</span></p><p>¿Qué es mayor, <span class="math">2^{\sqrt2}</span> o <span class="math">2^{1{,}5}</span>? Como <span class="math">2&gt;1</span> la exponencial crece, y <span class="math">\sqrt2\approx1{,}414&lt;1{,}5</span>, así que <span class="math">2^{\sqrt2}&lt;2^{1{,}5}</span>: es la comparación de los exponentes, sin calcular ninguna de las dos. (Los valores, <span class="math">2{,}665</span> y <span class="math">2{,}828</span>, lo confirman.)</p></div><div class="lab" id="08-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>De 2^(p/q) a 2^x: elige un x irracional y mira los exponentes racionales cada vez más cercanos encerrar el valor</h3></div><p class="hint">Elige la base (<span class="math">2</span>, <span class="math">3</span> o <span class="math">10</span>) y un número irracional <span class="math">x</span> (<span class="math">\sqrt2</span>, <span class="math">\sqrt3</span>, <span class="math">\pi</span>, <span class="math">e</span>, <span class="math">\varphi</span> o <span class="math">\sqrt[3]{2}</span>), y sube el número de cifras decimales <span class="math">n</span>. Los racionales <span class="math">r=p/10^n</span> y <span class="math">s=r+10^{-n}</span> encierran a <span class="math">x</span>, y la gráfica es la curva <span class="math">b^x</span> entre ellos, ampliada para llenar el cuadro: las dos esquinas verdes son <span class="math">b^r</span> y <span class="math">b^s</span>, y el punto naranja es <span class="math">b^x</span>. La lectura da <span class="math">p/q</span> reducido, las cotas y su ancho.</p><div class="opciones">
+  <label>Base b
+    <select id="c8c-b"><option value="2" selected>2</option><option value="3">3</option><option value="10">10</option></select></label>
+  <label>El exponente irracional x
+    <select id="c8c-x">
+      <option value="r2" selected>√2 = 1,41421356…</option>
+      <option value="r3">√3 = 1,73205080…</option>
+      <option value="pi">π = 3,14159265…</option>
+      <option value="e">e = 2,71828182…</option>
+      <option value="fi">φ = 1,61803398…</option>
+      <option value="c2">∛2 = 1,25992104…</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Cifras decimales n <output id="c8c-n-o"></output>
+    <input id="c8c-n" type="range" min="0" max="7" step="1" value="0"></label>
+</div>
+<div class="btns"><button type="button" id="c8c-go">Acercar paso a paso</button><button type="button" id="c8c-rs">Volver a n = 0</button></div>
+<canvas id="c8c-cv" role="img" aria-label="Cuadro ampliado de la curva b elevado a x entre dos exponentes racionales r y s consecutivos con n cifras decimales: la curva azul va de la esquina inferior izquierda, b a la r, a la superior derecha, b a la s, ambas en verde; un punto naranja sobre la curva marca b elevado al exponente irracional x, siempre dentro del cuadro. Al subir n el cuadro se amplía y la curva se vuelve casi una recta"></canvas>
+<p class="hint">Sube n con el deslizador (o con «Acercar»). Cada cifra más reduce 10 veces el intervalo [r, s] del exponente, y el cuadro se amplía para que siga llenando la pantalla: el punto naranja nunca sale de él.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>la curva b^x entre r y s</span><span><i style="background:var(--good)"></i>las cotas racionales (r; b^r) y (s; b^s)</span><span><i style="background:var(--warm)"></i>el punto (x; b^x)</span></div>
+<div class="readout texto" id="c8c-out" aria-live="polite"></div></div></section>
+<section><h2>La exponencial: crecimiento y decaimiento</h2><div class="prose"><p>Una hoja de papel de <span class="math">0{,}1</span> mm doblada por la mitad 42 veces tendría, en teoría, un grosor de <span class="math">0{,}1\cdot2^{42}</span> mm, unos <span class="math">440\,000</span> km: más que la distancia a la Luna. Doblar es multiplicar por 2, y multiplicar repetidamente crece de un modo que sumar nunca alcanza.</p></div><div class="enunciado enunciado-definicion" id="c08-exp"><p class="enunciado-t"><b>Definición 8.6</b> <span class="nombre">(función exponencial)</span></p><p>La <b>función exponencial de base <span class="math">b</span></b> (<i>exponential function</i>) es <span class="math">f(x)=b^x</span>, con <span class="math">b&gt;0</span> y <span class="math">b\ne1</span> (<span class="math">b=1</span> daría la constante <span class="math">1</span>). El número <span class="math">b</span> es la <b>base</b>.</p></div><div class="enunciado enunciado-proposicion" id="c08-exp-forma"><p class="enunciado-t"><b>Proposición 8.7</b> <span class="nombre">(la forma de la exponencial)</span></p><p>Sea <span class="math">f(x)=b^x</span>. Entonces: <b>(a)</b> <span class="math">\operatorname{dom}f=\mathbb{R}</span> y su rango es <span class="math">(0,\infty)</span>; <b>(b)</b> <span class="math">f(0)=1</span> y <span class="math">f(1)=b</span>; <b>(c)</b> si <span class="math">b&gt;1</span>, <span class="math">f</span> es estrictamente creciente, y si <span class="math">0&lt;b&lt;1</span>, estrictamente decreciente; <b>(d)</b> <span class="math">f(x+h)/f(x)=b^h</span> para todo <span class="math">x</span>: la razón entre dos valores separados por <span class="math">h</span> no depende de <span class="math">x</span>; <b>(e)</b> la gráfica de <span class="math">(1/b)^x</span> es la de <span class="math">b^x</span> reflejada en el eje vertical.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-exp-forma">Proposición 8.7</a></summary><p>(a) <span class="math">b^x\ge b^r&gt;0</span> para algún racional <span class="math">r\le x</span>. Con <span class="math">b&gt;1</span>, la desigualdad de Bernoulli del lema <a class="ref" href="#c08-brecha">Lema 8.1</a> da <span class="math">b^n\ge1+n(b-1)</span>, así que <span class="math">b^n\to\infty</span> y <span class="math">b^{-n}\to0</span>: la función toma valores tan grandes y tan cercanos a <span class="math">0</span> como se quiera. Que no haya huecos en <span class="math">(0,\infty)</span> lo garantiza el teorema del valor intermedio de <a href="https://aaramirez.github.io/mate-calculo/temario.html" target="_blank" rel="noopener">Cálculo en una variable</a>, que se aplica porque la <a class="ref" href="#c08-encierro">Proposición 8.2</a> muestra que <span class="math">b^x</span> varía poco cuando <span class="math">x</span> varía poco. (b) <span class="math">b^0=1</span> y <span class="math">b^1=b</span>. (c) es la <a class="ref" href="#c08-leyes">Teorema 8.4</a>, y para <span class="math">b&lt;1</span> se usa <span class="math">b^x=1/(1/b)^x</span>. (d) es <span class="math">b^{x+h}=b^xb^h</span>. (e) <span class="math">(1/b)^x=b^{-x}</span>, que es <span class="math">f(-x)</span>: la reflexión del <a href="03-transformaciones-de-graficas.html">capítulo 3</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La propiedad (d) es la huella de la exponencial: <b>cada paso de longitud <span class="math">h</span> multiplica por el mismo número</b>. Una recta suma lo mismo en cada paso; una exponencial multiplica por lo mismo. Si <span class="math">b&gt;1</span> es crecimiento, y si <span class="math">0&lt;b&lt;1</span>, decaimiento. Con <span class="math">b=2</span>, el tiempo para duplicar es 1 paso; con <span class="math">b=1/2</span> el valor se reduce a la mitad en cada paso.</p></div><figure class="fig fig-comparacion" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 800 350" style="min-width:680px" role="img" aria-label="A la izquierda, un plano con las curvas 2 a la x en azul, e a la x en verde y 10 a la x en rosa, todas crecientes, y un medio a la x en morado, decreciente. Las cuatro pasan por el punto 0 coma 1 marcado en naranja y se pegan al eje horizontal por un lado; 10 a la x sube más rápido y 2 a la x más despacio. A la derecha, tres recuadros: con base mayor que 1 la función es estrictamente creciente, sube sin cota a la derecha y se pega al eje x a la izquierda; con base entre 0 y 1 es estrictamente decreciente, y todo al revés; en ambos casos el dominio es R, el rango es el intervalo abierto de 0 a infinito y la curva pasa por 0 coma 1.">
+<text x="20" y="26" class="t t-xs t-b k-tra">LA FAMILIA b<tspan dy="-5" font-size="0.75em">x</tspan><tspan dy="5">: EL MISMO PUNTO (0, 1), DISTINTA RAPIDEZ</tspan></text>
+<path d="M40 286.0 L440 286.0" class="ln" style="stroke-width:1.1"/>
+<path d="M240.0 46 L240.0 316" class="ln" style="stroke-width:1.1"/>
+<path d="M40.0 283.0 L40.0 289.0" class="ln"/>
+<text x="40.0" y="301.0" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<path d="M106.7 283.0 L106.7 289.0" class="ln"/>
+<text x="106.7" y="301.0" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M173.3 283.0 L173.3 289.0" class="ln"/>
+<text x="173.3" y="301.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M240.0 283.0 L240.0 289.0" class="ln"/>
+<text x="240.0" y="301.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M306.7 283.0 L306.7 289.0" class="ln"/>
+<text x="306.7" y="301.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M373.3 283.0 L373.3 289.0" class="ln"/>
+<text x="373.3" y="301.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M440.0 283.0 L440.0 289.0" class="ln"/>
+<text x="440.0" y="301.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M237.0 226.0 L243.0 226.0" class="ln"/>
+<text x="233.0" y="230.0" class="t t-s t-mono t-m" text-anchor="end">2</text>
+<path d="M237.0 166.0 L243.0 166.0" class="ln"/>
+<text x="233.0" y="170.0" class="t t-s t-mono t-m" text-anchor="end">4</text>
+<path d="M237.0 106.0 L243.0 106.0" class="ln"/>
+<text x="233.0" y="110.0" class="t t-s t-mono t-m" text-anchor="end">6</text>
+<path d="M237.0 46.0 L243.0 46.0" class="ln"/>
+<text x="233.0" y="50.0" class="t t-s t-mono t-m" text-anchor="end">8</text>
+<path d="M40.0 282.2 L41.0 282.2 L42.0 282.2 L43.0 282.1 L44.0 282.1 L45.0 282.0 L46.0 282.0 L47.0 282.0 L48.0 281.9 L49.0 281.9 L50.0 281.8 L51.0 281.8 L52.0 281.8 L53.0 281.7 L54.0 281.7 L55.0 281.6 L56.0 281.6 L57.0 281.5 L58.0 281.5 L59.0 281.4 L60.0 281.4 L61.0 281.3 L62.0 281.3 L63.0 281.2 L64.0 281.2 L65.0 281.1 L66.0 281.1 L67.0 281.0 L68.0 281.0 L69.0 280.9 L70.0 280.9 L71.0 280.8 L72.0 280.8 L73.0 280.7 L74.0 280.7 L75.0 280.6 L76.0 280.5 L77.0 280.5 L78.0 280.4 L79.0 280.4 L80.0 280.3 L81.0 280.3 L82.0 280.2 L83.0 280.1 L84.0 280.1 L85.0 280.0 L86.0 280.0 L87.0 279.9 L88.0 279.8 L89.0 279.8 L90.0 279.7 L91.0 279.6 L92.0 279.6 L93.0 279.5 L94.0 279.4 L95.0 279.4 L96.0 279.3 L97.0 279.2 L98.0 279.1 L99.0 279.1 L100.0 279.0 L101.0 278.9 L102.0 278.9 L103.0 278.8 L104.0 278.7 L105.0 278.6 L106.0 278.6 L107.0 278.5 L108.0 278.4 L109.0 278.3 L110.0 278.2 L111.0 278.2 L112.0 278.1 L113.0 278.0 L114.0 277.9 L115.0 277.8 L116.0 277.7 L117.0 277.6 L118.0 277.6 L119.0 277.5 L120.0 277.4 L121.0 277.3 L122.0 277.2 L123.0 277.1 L124.0 277.0 L125.0 276.9 L126.0 276.8 L127.0 276.7 L128.0 276.6 L129.0 276.5 L130.0 276.4 L131.0 276.3 L132.0 276.2 L133.0 276.1 L134.0 276.0 L135.0 275.9 L136.0 275.8 L137.0 275.7 L138.0 275.6 L139.0 275.5 L140.0 275.4 L141.0 275.3 L142.0 275.2 L143.0 275.1 L144.0 274.9 L145.0 274.8 L146.0 274.7 L147.0 274.6 L148.0 274.5 L149.0 274.4 L150.0 274.2 L151.0 274.1 L152.0 274.0 L153.0 273.9 L154.0 273.7 L155.0 273.6 L156.0 273.5 L157.0 273.3 L158.0 273.2 L159.0 273.1 L160.0 272.9 L161.0 272.8 L162.0 272.7 L163.0 272.5 L164.0 272.4 L165.0 272.2 L166.0 272.1 L167.0 272.0 L168.0 271.8 L169.0 271.7 L170.0 271.5 L171.0 271.4 L172.0 271.2 L173.0 271.1 L174.0 270.9 L175.0 270.7 L176.0 270.6 L177.0 270.4 L178.0 270.3 L179.0 270.1 L180.0 269.9 L181.0 269.8 L182.0 269.6 L183.0 269.4 L184.0 269.2 L185.0 269.1 L186.0 268.9 L187.0 268.7 L188.0 268.5 L189.0 268.3 L190.0 268.2 L191.0 268.0 L192.0 267.8 L193.0 267.6 L194.0 267.4 L195.0 267.2 L196.0 267.0 L197.0 266.8 L198.0 266.6 L199.0 266.4 L200.0 266.2 L201.0 266.0 L202.0 265.8 L203.0 265.6 L204.0 265.4 L205.0 265.2 L206.0 264.9 L207.0 264.7 L208.0 264.5 L209.0 264.3 L210.0 264.0 L211.0 263.8 L212.0 263.6 L213.0 263.3 L214.0 263.1 L215.0 262.9 L216.0 262.6 L217.0 262.4 L218.0 262.1 L219.0 261.9 L220.0 261.6 L221.0 261.4 L222.0 261.1 L223.0 260.9 L224.0 260.6 L225.0 260.3 L226.0 260.1 L227.0 259.8 L228.0 259.5 L229.0 259.2 L230.0 259.0 L231.0 258.7 L232.0 258.4 L233.0 258.1 L234.0 257.8 L235.0 257.5 L236.0 257.2 L237.0 256.9 L238.0 256.6 L239.0 256.3 L240.0 256.0 L241.0 255.7 L242.0 255.4 L243.0 255.0 L244.0 254.7 L245.0 254.4 L246.0 254.1 L247.0 253.7 L248.0 253.4 L249.0 253.1 L250.0 252.7 L251.0 252.4 L252.0 252.0 L253.0 251.7 L254.0 251.3 L255.0 250.9 L256.0 250.6 L257.0 250.2 L258.0 249.8 L259.0 249.4 L260.0 249.1 L261.0 248.7 L262.0 248.3 L263.0 247.9 L264.0 247.5 L265.0 247.1 L266.0 246.7 L267.0 246.3 L268.0 245.9 L269.0 245.4 L270.0 245.0 L271.0 244.6 L272.0 244.2 L273.0 243.7 L274.0 243.3 L275.0 242.8 L276.0 242.4 L277.0 241.9 L278.0 241.5 L279.0 241.0 L280.0 240.5 L281.0 240.1 L282.0 239.6 L283.0 239.1 L284.0 238.6 L285.0 238.1 L286.0 237.6 L287.0 237.1 L288.0 236.6 L289.0 236.1 L290.0 235.5 L291.0 235.0 L292.0 234.5 L293.0 233.9 L294.0 233.4 L295.0 232.9 L296.0 232.3 L297.0 231.7 L298.0 231.2 L299.0 230.6 L300.0 230.0 L301.0 229.4 L302.0 228.8 L303.0 228.2 L304.0 227.6 L305.0 227.0 L306.0 226.4 L307.0 225.8 L308.0 225.2 L309.0 224.5 L310.0 223.9 L311.0 223.2 L312.0 222.6 L313.0 221.9 L314.0 221.2 L315.0 220.6 L316.0 219.9 L317.0 219.2 L318.0 218.5 L319.0 217.8 L320.0 217.1 L321.0 216.4 L322.0 215.6 L323.0 214.9 L324.0 214.2 L325.0 213.4 L326.0 212.6 L327.0 211.9 L328.0 211.1 L329.0 210.3 L330.0 209.5 L331.0 208.7 L332.0 207.9 L333.0 207.1 L334.0 206.3 L335.0 205.4 L336.0 204.6 L337.0 203.8 L338.0 202.9 L339.0 202.0 L340.0 201.1 L341.0 200.3 L342.0 199.4 L343.0 198.5 L344.0 197.5 L345.0 196.6 L346.0 195.7 L347.0 194.7 L348.0 193.8 L349.0 192.8 L350.0 191.8 L351.0 190.9 L352.0 189.9 L353.0 188.9 L354.0 187.9 L355.0 186.8 L356.0 185.8 L357.0 184.7 L358.0 183.7 L359.0 182.6 L360.0 181.5 L361.0 180.4 L362.0 179.3 L363.0 178.2 L364.0 177.1 L365.0 176.0 L366.0 174.8 L367.0 173.6 L368.0 172.5 L369.0 171.3 L370.0 170.1 L371.0 168.9 L372.0 167.7 L373.0 166.4 L374.0 165.2 L375.0 163.9 L376.0 162.6 L377.0 161.3 L378.0 160.0 L379.0 158.7 L380.0 157.4 L381.0 156.0 L382.0 154.7 L383.0 153.3 L384.0 151.9 L385.0 150.5 L386.0 149.1 L387.0 147.7 L388.0 146.2 L389.0 144.8 L390.0 143.3 L391.0 141.8 L392.0 140.3 L393.0 138.8 L394.0 137.2 L395.0 135.7 L396.0 134.1 L397.0 132.5 L398.0 130.9 L399.0 129.3 L400.0 127.7 L401.0 126.0 L402.0 124.3 L403.0 122.6 L404.0 120.9 L405.0 119.2 L406.0 117.5 L407.0 115.7 L408.0 113.9 L409.0 112.1 L410.0 110.3 L411.0 108.5 L412.0 106.6 L413.0 104.7 L414.0 102.8 L415.0 100.9 L416.0 99.0 L417.0 97.0 L418.0 95.1 L419.0 93.1 L420.0 91.1 L421.0 89.0 L422.0 87.0 L423.0 84.9 L424.0 82.8 L425.0 80.7 L426.0 78.5 L427.0 76.3 L428.0 74.2 L429.0 71.9 L430.0 69.7 L431.0 67.4 L432.0 65.2 L433.0 62.8 L434.0 60.5 L435.0 58.2 L436.0 55.8 L437.0 53.4 L438.0 50.9 L439.0 48.5 L440.0 46.0" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M40.0 284.5 L41.0 284.5 L42.0 284.5 L43.0 284.4 L44.0 284.4 L45.0 284.4 L46.0 284.4 L47.0 284.3 L48.0 284.3 L49.0 284.3 L50.0 284.3 L51.0 284.2 L52.0 284.2 L53.0 284.2 L54.0 284.2 L55.0 284.1 L56.0 284.1 L57.0 284.1 L58.0 284.0 L59.0 284.0 L60.0 284.0 L61.0 284.0 L62.0 283.9 L63.0 283.9 L64.0 283.9 L65.0 283.8 L66.0 283.8 L67.0 283.8 L68.0 283.7 L69.0 283.7 L70.0 283.7 L71.0 283.6 L72.0 283.6 L73.0 283.5 L74.0 283.5 L75.0 283.5 L76.0 283.4 L77.0 283.4 L78.0 283.4 L79.0 283.3 L80.0 283.3 L81.0 283.2 L82.0 283.2 L83.0 283.2 L84.0 283.1 L85.0 283.1 L86.0 283.0 L87.0 283.0 L88.0 282.9 L89.0 282.9 L90.0 282.8 L91.0 282.8 L92.0 282.7 L93.0 282.7 L94.0 282.6 L95.0 282.6 L96.0 282.5 L97.0 282.5 L98.0 282.4 L99.0 282.4 L100.0 282.3 L101.0 282.3 L102.0 282.2 L103.0 282.2 L104.0 282.1 L105.0 282.0 L106.0 282.0 L107.0 281.9 L108.0 281.9 L109.0 281.8 L110.0 281.7 L111.0 281.7 L112.0 281.6 L113.0 281.5 L114.0 281.5 L115.0 281.4 L116.0 281.3 L117.0 281.3 L118.0 281.2 L119.0 281.1 L120.0 281.0 L121.0 281.0 L122.0 280.9 L123.0 280.8 L124.0 280.7 L125.0 280.7 L126.0 280.6 L127.0 280.5 L128.0 280.4 L129.0 280.3 L130.0 280.2 L131.0 280.2 L132.0 280.1 L133.0 280.0 L134.0 279.9 L135.0 279.8 L136.0 279.7 L137.0 279.6 L138.0 279.5 L139.0 279.4 L140.0 279.3 L141.0 279.2 L142.0 279.1 L143.0 279.0 L144.0 278.9 L145.0 278.8 L146.0 278.7 L147.0 278.6 L148.0 278.5 L149.0 278.3 L150.0 278.2 L151.0 278.1 L152.0 278.0 L153.0 277.9 L154.0 277.7 L155.0 277.6 L156.0 277.5 L157.0 277.4 L158.0 277.2 L159.0 277.1 L160.0 277.0 L161.0 276.8 L162.0 276.7 L163.0 276.5 L164.0 276.4 L165.0 276.3 L166.0 276.1 L167.0 276.0 L168.0 275.8 L169.0 275.7 L170.0 275.5 L171.0 275.3 L172.0 275.2 L173.0 275.0 L174.0 274.9 L175.0 274.7 L176.0 274.5 L177.0 274.3 L178.0 274.2 L179.0 274.0 L180.0 273.8 L181.0 273.6 L182.0 273.4 L183.0 273.2 L184.0 273.0 L185.0 272.9 L186.0 272.7 L187.0 272.5 L188.0 272.2 L189.0 272.0 L190.0 271.8 L191.0 271.6 L192.0 271.4 L193.0 271.2 L194.0 271.0 L195.0 270.7 L196.0 270.5 L197.0 270.3 L198.0 270.0 L199.0 269.8 L200.0 269.5 L201.0 269.3 L202.0 269.0 L203.0 268.8 L204.0 268.5 L205.0 268.3 L206.0 268.0 L207.0 267.7 L208.0 267.4 L209.0 267.2 L210.0 266.9 L211.0 266.6 L212.0 266.3 L213.0 266.0 L214.0 265.7 L215.0 265.4 L216.0 265.1 L217.0 264.8 L218.0 264.4 L219.0 264.1 L220.0 263.8 L221.0 263.4 L222.0 263.1 L223.0 262.8 L224.0 262.4 L225.0 262.0 L226.0 261.7 L227.0 261.3 L228.0 260.9 L229.0 260.6 L230.0 260.2 L231.0 259.8 L232.0 259.4 L233.0 259.0 L234.0 258.6 L235.0 258.2 L236.0 257.7 L237.0 257.3 L238.0 256.9 L239.0 256.4 L240.0 256.0 L241.0 255.5 L242.0 255.1 L243.0 254.6 L244.0 254.1 L245.0 253.7 L246.0 253.2 L247.0 252.7 L248.0 252.2 L249.0 251.7 L250.0 251.1 L251.0 250.6 L252.0 250.1 L253.0 249.5 L254.0 249.0 L255.0 248.4 L256.0 247.9 L257.0 247.3 L258.0 246.7 L259.0 246.1 L260.0 245.5 L261.0 244.9 L262.0 244.3 L263.0 243.6 L264.0 243.0 L265.0 242.4 L266.0 241.7 L267.0 241.0 L268.0 240.3 L269.0 239.7 L270.0 239.0 L271.0 238.2 L272.0 237.5 L273.0 236.8 L274.0 236.0 L275.0 235.3 L276.0 234.5 L277.0 233.7 L278.0 233.0 L279.0 232.2 L280.0 231.3 L281.0 230.5 L282.0 229.7 L283.0 228.8 L284.0 228.0 L285.0 227.1 L286.0 226.2 L287.0 225.3 L288.0 224.4 L289.0 223.4 L290.0 222.5 L291.0 221.5 L292.0 220.6 L293.0 219.6 L294.0 218.6 L295.0 217.5 L296.0 216.5 L297.0 215.5 L298.0 214.4 L299.0 213.3 L300.0 212.2 L301.0 211.1 L302.0 210.0 L303.0 208.8 L304.0 207.6 L305.0 206.5 L306.0 205.3 L307.0 204.0 L308.0 202.8 L309.0 201.5 L310.0 200.3 L311.0 199.0 L312.0 197.7 L313.0 196.3 L314.0 195.0 L315.0 193.6 L316.0 192.2 L317.0 190.8 L318.0 189.3 L319.0 187.9 L320.0 186.4 L321.0 184.9 L322.0 183.4 L323.0 181.8 L324.0 180.2 L325.0 178.6 L326.0 177.0 L327.0 175.4 L328.0 173.7 L329.0 172.0 L330.0 170.3 L331.0 168.5 L332.0 166.8 L333.0 165.0 L334.0 163.1 L335.0 161.3 L336.0 159.4 L337.0 157.5 L338.0 155.5 L339.0 153.6 L340.0 151.5 L341.0 149.5 L342.0 147.5 L343.0 145.4 L344.0 143.2 L345.0 141.1 L346.0 138.9 L347.0 136.7 L348.0 134.4 L349.0 132.1 L350.0 129.8 L351.0 127.4 L352.0 125.0 L353.0 122.6 L354.0 120.1 L355.0 117.6 L356.0 115.1 L357.0 112.5 L358.0 109.9 L359.0 107.2 L360.0 104.5 L361.0 101.8 L362.0 99.0 L363.0 96.2 L364.0 93.3 L365.0 90.4 L366.0 87.4 L367.0 84.4 L368.0 81.4 L369.0 78.3 L370.0 75.1 L371.0 72.0 L372.0 68.7 L373.0 65.4 L374.0 62.1 L375.0 58.7 L376.0 55.3 L377.0 51.8 L378.0 48.3 L378.6 46.0" class="ln" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<path d="M40.0 286.0 L41.0 286.0 L42.0 286.0 L43.0 286.0 L44.0 286.0 L45.0 286.0 L46.0 286.0 L47.0 286.0 L48.0 286.0 L49.0 286.0 L50.0 286.0 L51.0 286.0 L52.0 286.0 L53.0 286.0 L54.0 286.0 L55.0 285.9 L56.0 285.9 L57.0 285.9 L58.0 285.9 L59.0 285.9 L60.0 285.9 L61.0 285.9 L62.0 285.9 L63.0 285.9 L64.0 285.9 L65.0 285.9 L66.0 285.9 L67.0 285.9 L68.0 285.9 L69.0 285.9 L70.0 285.9 L71.0 285.9 L72.0 285.9 L73.0 285.9 L74.0 285.9 L75.0 285.9 L76.0 285.9 L77.0 285.9 L78.0 285.9 L79.0 285.9 L80.0 285.9 L81.0 285.9 L82.0 285.9 L83.0 285.9 L84.0 285.9 L85.0 285.9 L86.0 285.9 L87.0 285.8 L88.0 285.8 L89.0 285.8 L90.0 285.8 L91.0 285.8 L92.0 285.8 L93.0 285.8 L94.0 285.8 L95.0 285.8 L96.0 285.8 L97.0 285.8 L98.0 285.8 L99.0 285.8 L100.0 285.8 L101.0 285.8 L102.0 285.7 L103.0 285.7 L104.0 285.7 L105.0 285.7 L106.0 285.7 L107.0 285.7 L108.0 285.7 L109.0 285.7 L110.0 285.7 L111.0 285.7 L112.0 285.6 L113.0 285.6 L114.0 285.6 L115.0 285.6 L116.0 285.6 L117.0 285.6 L118.0 285.6 L119.0 285.5 L120.0 285.5 L121.0 285.5 L122.0 285.5 L123.0 285.5 L124.0 285.5 L125.0 285.4 L126.0 285.4 L127.0 285.4 L128.0 285.4 L129.0 285.4 L130.0 285.3 L131.0 285.3 L132.0 285.3 L133.0 285.3 L134.0 285.2 L135.0 285.2 L136.0 285.2 L137.0 285.1 L138.0 285.1 L139.0 285.1 L140.0 285.1 L141.0 285.0 L142.0 285.0 L143.0 284.9 L144.0 284.9 L145.0 284.9 L146.0 284.8 L147.0 284.8 L148.0 284.7 L149.0 284.7 L150.0 284.7 L151.0 284.6 L152.0 284.6 L153.0 284.5 L154.0 284.5 L155.0 284.4 L156.0 284.4 L157.0 284.3 L158.0 284.2 L159.0 284.2 L160.0 284.1 L161.0 284.0 L162.0 284.0 L163.0 283.9 L164.0 283.8 L165.0 283.8 L166.0 283.7 L167.0 283.6 L168.0 283.5 L169.0 283.4 L170.0 283.3 L171.0 283.2 L172.0 283.1 L173.0 283.0 L174.0 282.9 L175.0 282.8 L176.0 282.7 L177.0 282.6 L178.0 282.5 L179.0 282.4 L180.0 282.2 L181.0 282.1 L182.0 282.0 L183.0 281.8 L184.0 281.7 L185.0 281.5 L186.0 281.4 L187.0 281.2 L188.0 281.0 L189.0 280.8 L190.0 280.7 L191.0 280.5 L192.0 280.3 L193.0 280.1 L194.0 279.9 L195.0 279.7 L196.0 279.4 L197.0 279.2 L198.0 279.0 L199.0 278.7 L200.0 278.5 L201.0 278.2 L202.0 277.9 L203.0 277.6 L204.0 277.3 L205.0 277.0 L206.0 276.7 L207.0 276.4 L208.0 276.1 L209.0 275.7 L210.0 275.4 L211.0 275.0 L212.0 274.6 L213.0 274.2 L214.0 273.8 L215.0 273.3 L216.0 272.9 L217.0 272.4 L218.0 272.0 L219.0 271.5 L220.0 271.0 L221.0 270.4 L222.0 269.9 L223.0 269.3 L224.0 268.7 L225.0 268.1 L226.0 267.5 L227.0 266.9 L228.0 266.2 L229.0 265.5 L230.0 264.8 L231.0 264.0 L232.0 263.2 L233.0 262.4 L234.0 261.6 L235.0 260.8 L236.0 259.9 L237.0 259.0 L238.0 258.0 L239.0 257.0 L240.0 256.0 L241.0 254.9 L242.0 253.9 L243.0 252.7 L244.0 251.6 L245.0 250.3 L246.0 249.1 L247.0 247.8 L248.0 246.5 L249.0 245.1 L250.0 243.6 L251.0 242.1 L252.0 240.6 L253.0 239.0 L254.0 237.3 L255.0 235.6 L256.0 233.9 L257.0 232.0 L258.0 230.1 L259.0 228.2 L260.0 226.1 L261.0 224.0 L262.0 221.9 L263.0 219.6 L264.0 217.3 L265.0 214.9 L266.0 212.4 L267.0 209.8 L268.0 207.1 L269.0 204.3 L270.0 201.4 L271.0 198.5 L272.0 195.4 L273.0 192.2 L274.0 188.9 L275.0 185.5 L276.0 182.0 L277.0 178.3 L278.0 174.5 L279.0 170.6 L280.0 166.6 L281.0 162.4 L282.0 158.0 L283.0 153.5 L284.0 148.9 L285.0 144.1 L286.0 139.1 L287.0 133.9 L288.0 128.6 L289.0 123.0 L290.0 117.3 L291.0 111.4 L292.0 105.2 L293.0 98.9 L294.0 92.3 L295.0 85.5 L296.0 78.5 L297.0 71.2 L298.0 63.6 L299.0 55.8 L300.0 47.7 L300.2 46.0" class="ln" style="stroke:var(--c-apl);stroke-width:2.6;fill:none"/>
+<path d="M40.0 46.0 L41.0 48.5 L42.0 50.9 L43.0 53.4 L44.0 55.8 L45.0 58.2 L46.0 60.5 L47.0 62.8 L48.0 65.2 L49.0 67.4 L50.0 69.7 L51.0 71.9 L52.0 74.2 L53.0 76.3 L54.0 78.5 L55.0 80.7 L56.0 82.8 L57.0 84.9 L58.0 87.0 L59.0 89.0 L60.0 91.1 L61.0 93.1 L62.0 95.1 L63.0 97.0 L64.0 99.0 L65.0 100.9 L66.0 102.8 L67.0 104.7 L68.0 106.6 L69.0 108.5 L70.0 110.3 L71.0 112.1 L72.0 113.9 L73.0 115.7 L74.0 117.5 L75.0 119.2 L76.0 120.9 L77.0 122.6 L78.0 124.3 L79.0 126.0 L80.0 127.7 L81.0 129.3 L82.0 130.9 L83.0 132.5 L84.0 134.1 L85.0 135.7 L86.0 137.2 L87.0 138.8 L88.0 140.3 L89.0 141.8 L90.0 143.3 L91.0 144.8 L92.0 146.2 L93.0 147.7 L94.0 149.1 L95.0 150.5 L96.0 151.9 L97.0 153.3 L98.0 154.7 L99.0 156.0 L100.0 157.4 L101.0 158.7 L102.0 160.0 L103.0 161.3 L104.0 162.6 L105.0 163.9 L106.0 165.2 L107.0 166.4 L108.0 167.7 L109.0 168.9 L110.0 170.1 L111.0 171.3 L112.0 172.5 L113.0 173.6 L114.0 174.8 L115.0 176.0 L116.0 177.1 L117.0 178.2 L118.0 179.3 L119.0 180.4 L120.0 181.5 L121.0 182.6 L122.0 183.7 L123.0 184.7 L124.0 185.8 L125.0 186.8 L126.0 187.9 L127.0 188.9 L128.0 189.9 L129.0 190.9 L130.0 191.8 L131.0 192.8 L132.0 193.8 L133.0 194.7 L134.0 195.7 L135.0 196.6 L136.0 197.5 L137.0 198.5 L138.0 199.4 L139.0 200.3 L140.0 201.1 L141.0 202.0 L142.0 202.9 L143.0 203.8 L144.0 204.6 L145.0 205.4 L146.0 206.3 L147.0 207.1 L148.0 207.9 L149.0 208.7 L150.0 209.5 L151.0 210.3 L152.0 211.1 L153.0 211.9 L154.0 212.6 L155.0 213.4 L156.0 214.2 L157.0 214.9 L158.0 215.6 L159.0 216.4 L160.0 217.1 L161.0 217.8 L162.0 218.5 L163.0 219.2 L164.0 219.9 L165.0 220.6 L166.0 221.2 L167.0 221.9 L168.0 222.6 L169.0 223.2 L170.0 223.9 L171.0 224.5 L172.0 225.2 L173.0 225.8 L174.0 226.4 L175.0 227.0 L176.0 227.6 L177.0 228.2 L178.0 228.8 L179.0 229.4 L180.0 230.0 L181.0 230.6 L182.0 231.2 L183.0 231.7 L184.0 232.3 L185.0 232.9 L186.0 233.4 L187.0 233.9 L188.0 234.5 L189.0 235.0 L190.0 235.5 L191.0 236.1 L192.0 236.6 L193.0 237.1 L194.0 237.6 L195.0 238.1 L196.0 238.6 L197.0 239.1 L198.0 239.6 L199.0 240.1 L200.0 240.5 L201.0 241.0 L202.0 241.5 L203.0 241.9 L204.0 242.4 L205.0 242.8 L206.0 243.3 L207.0 243.7 L208.0 244.2 L209.0 244.6 L210.0 245.0 L211.0 245.4 L212.0 245.9 L213.0 246.3 L214.0 246.7 L215.0 247.1 L216.0 247.5 L217.0 247.9 L218.0 248.3 L219.0 248.7 L220.0 249.1 L221.0 249.4 L222.0 249.8 L223.0 250.2 L224.0 250.6 L225.0 250.9 L226.0 251.3 L227.0 251.7 L228.0 252.0 L229.0 252.4 L230.0 252.7 L231.0 253.1 L232.0 253.4 L233.0 253.7 L234.0 254.1 L235.0 254.4 L236.0 254.7 L237.0 255.0 L238.0 255.4 L239.0 255.7 L240.0 256.0 L241.0 256.3 L242.0 256.6 L243.0 256.9 L244.0 257.2 L245.0 257.5 L246.0 257.8 L247.0 258.1 L248.0 258.4 L249.0 258.7 L250.0 259.0 L251.0 259.2 L252.0 259.5 L253.0 259.8 L254.0 260.1 L255.0 260.3 L256.0 260.6 L257.0 260.9 L258.0 261.1 L259.0 261.4 L260.0 261.6 L261.0 261.9 L262.0 262.1 L263.0 262.4 L264.0 262.6 L265.0 262.9 L266.0 263.1 L267.0 263.3 L268.0 263.6 L269.0 263.8 L270.0 264.0 L271.0 264.3 L272.0 264.5 L273.0 264.7 L274.0 264.9 L275.0 265.2 L276.0 265.4 L277.0 265.6 L278.0 265.8 L279.0 266.0 L280.0 266.2 L281.0 266.4 L282.0 266.6 L283.0 266.8 L284.0 267.0 L285.0 267.2 L286.0 267.4 L287.0 267.6 L288.0 267.8 L289.0 268.0 L290.0 268.2 L291.0 268.3 L292.0 268.5 L293.0 268.7 L294.0 268.9 L295.0 269.1 L296.0 269.2 L297.0 269.4 L298.0 269.6 L299.0 269.8 L300.0 269.9 L301.0 270.1 L302.0 270.3 L303.0 270.4 L304.0 270.6 L305.0 270.7 L306.0 270.9 L307.0 271.1 L308.0 271.2 L309.0 271.4 L310.0 271.5 L311.0 271.7 L312.0 271.8 L313.0 272.0 L314.0 272.1 L315.0 272.2 L316.0 272.4 L317.0 272.5 L318.0 272.7 L319.0 272.8 L320.0 272.9 L321.0 273.1 L322.0 273.2 L323.0 273.3 L324.0 273.5 L325.0 273.6 L326.0 273.7 L327.0 273.9 L328.0 274.0 L329.0 274.1 L330.0 274.2 L331.0 274.4 L332.0 274.5 L333.0 274.6 L334.0 274.7 L335.0 274.8 L336.0 274.9 L337.0 275.1 L338.0 275.2 L339.0 275.3 L340.0 275.4 L341.0 275.5 L342.0 275.6 L343.0 275.7 L344.0 275.8 L345.0 275.9 L346.0 276.0 L347.0 276.1 L348.0 276.2 L349.0 276.3 L350.0 276.4 L351.0 276.5 L352.0 276.6 L353.0 276.7 L354.0 276.8 L355.0 276.9 L356.0 277.0 L357.0 277.1 L358.0 277.2 L359.0 277.3 L360.0 277.4 L361.0 277.5 L362.0 277.6 L363.0 277.6 L364.0 277.7 L365.0 277.8 L366.0 277.9 L367.0 278.0 L368.0 278.1 L369.0 278.2 L370.0 278.2 L371.0 278.3 L372.0 278.4 L373.0 278.5 L374.0 278.6 L375.0 278.6 L376.0 278.7 L377.0 278.8 L378.0 278.9 L379.0 278.9 L380.0 279.0 L381.0 279.1 L382.0 279.1 L383.0 279.2 L384.0 279.3 L385.0 279.4 L386.0 279.4 L387.0 279.5 L388.0 279.6 L389.0 279.6 L390.0 279.7 L391.0 279.8 L392.0 279.8 L393.0 279.9 L394.0 280.0 L395.0 280.0 L396.0 280.1 L397.0 280.1 L398.0 280.2 L399.0 280.3 L400.0 280.3 L401.0 280.4 L402.0 280.4 L403.0 280.5 L404.0 280.5 L405.0 280.6 L406.0 280.7 L407.0 280.7 L408.0 280.8 L409.0 280.8 L410.0 280.9 L411.0 280.9 L412.0 281.0 L413.0 281.0 L414.0 281.1 L415.0 281.1 L416.0 281.2 L417.0 281.2 L418.0 281.3 L419.0 281.3 L420.0 281.4 L421.0 281.4 L422.0 281.5 L423.0 281.5 L424.0 281.6 L425.0 281.6 L426.0 281.7 L427.0 281.7 L428.0 281.8 L429.0 281.8 L430.0 281.8 L431.0 281.9 L432.0 281.9 L433.0 282.0 L434.0 282.0 L435.0 282.0 L436.0 282.1 L437.0 282.1 L438.0 282.2 L439.0 282.2 L440.0 282.2" class="ln" style="stroke:var(--c-tra);stroke-width:2.6;fill:none"/>
+<circle cx="240.0" cy="256.0" r="5.5" style="fill:var(--warm)"/>
+<text x="304.7" y="61.0" class="t t-s t-b k-apl">10<tspan dy="-5" font-size="0.75em">x</tspan></text>
+<text x="378.7" y="58.0" class="t t-s t-b" style="fill:var(--good)">e<tspan dy="-5" font-size="0.75em">x</tspan></text>
+<text x="404.7" y="133.0" class="t t-s t-b k-red" style="fill:var(--accent)">2<tspan dy="-5" font-size="0.75em">x</tspan></text>
+<text x="149.3" y="169.0" class="t t-s t-b k-tra">(1/2)<tspan dy="-5" font-size="0.75em">x</tspan></text>
+<text x="436.0" y="316.0" class="t t-s t-m" text-anchor="end">x</text>
+<rect x="480" y="46" width="300" height="108" rx="10" class="c-red"/>
+<text x="630" y="70" class="t t-b" text-anchor="middle">b &gt; 1: crecimiento</text>
+<text x="498" y="94" class="t t-s">estrictamente creciente</text>
+<text x="498" y="114" class="t t-s">sube sin cota hacia la derecha</text>
+<text x="498" y="134" class="t t-s">se pega al eje x hacia la izquierda</text>
+<rect x="480" y="166" width="300" height="108" rx="10" class="c-tra"/>
+<text x="630" y="190" class="t t-b" text-anchor="middle">0 &lt; b &lt; 1: decaimiento</text>
+<text x="498" y="214" class="t t-s">estrictamente decreciente</text>
+<text x="498" y="234" class="t t-s">sube sin cota hacia la izquierda</text>
+<text x="498" y="254" class="t t-s">se pega al eje x hacia la derecha</text>
+<rect x="480" y="286" width="300" height="48" rx="10" class="caja"/>
+<text x="630" y="307" class="t t-s t-mono" text-anchor="middle">En ambos casos: dominio ℝ,</text>
+<text x="630" y="324" class="t t-s t-mono" text-anchor="middle">rango (0, ∞), pasa por (0, 1)</text>
+</svg></div><figcaption><b>Las familias <span class="math">b^x</span>.</b> A la izquierda, <span class="math">2^x</span>, <span class="math">e^x</span> y <span class="math">10^x</span> (crecientes) y <span class="math">(1/2)^x</span> (decreciente) en la misma ventana. Todas pasan por <span class="math">(0,1)</span> y se pegan al eje horizontal por un lado; cuanto mayor es <span class="math">b&gt;1</span>, más rápido suben. A la derecha, el resumen de los dos casos.</figcaption></figure><figure class="fig fig-comparacion" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 800 356" style="min-width:680px" role="img" aria-label="Dos gráficos de barras con siete pasos, del 0 al 6. A la izquierda, azul, una sucesión que suma 2 en cada paso: 1, 3, 5, 7, 9, 11, 13, con barras que crecen de forma pareja. A la derecha, rosa, una sucesión que se multiplica por 2 en cada paso: 1, 2, 4, 8, 16, 32, 64, con barras que crecen cada vez más rápido y la última es la mitad de la primera repetida muchas veces. Debajo de cada par de barras vecinas, la etiqueta más 2 o por 2.">
+<text x="20" y="26" class="t t-xs t-b k-tra">SUMAR FRENTE A MULTIPLICAR: LO QUE HACE CADA PASO</text>
+<text x="210" y="52" class="t t-b" text-anchor="middle">Suma 2 en cada paso</text>
+<path d="M34 252 L390 252" class="ln"/>
+<rect x="43" y="239.7" width="34" height="12.3" rx="3" style="fill:var(--accent);fill-opacity:.85"/>
+<text x="60" y="233.7" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="60" y="268" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="84.5" y="288" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--accent)">+2</text>
+<rect x="92" y="215.1" width="34" height="36.9" rx="3" style="fill:var(--accent);fill-opacity:.85"/>
+<text x="109" y="209.1" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="109" y="268" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<text x="133.5" y="288" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--accent)">+2</text>
+<rect x="141" y="190.5" width="34" height="61.5" rx="3" style="fill:var(--accent);fill-opacity:.85"/>
+<text x="158" y="184.5" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="158" y="268" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<text x="182.5" y="288" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--accent)">+2</text>
+<rect x="190" y="165.8" width="34" height="86.2" rx="3" style="fill:var(--accent);fill-opacity:.85"/>
+<text x="207" y="159.8" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="207" y="268" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<text x="231.5" y="288" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--accent)">+2</text>
+<rect x="239" y="141.2" width="34" height="110.8" rx="3" style="fill:var(--accent);fill-opacity:.85"/>
+<text x="256" y="135.2" class="t t-s t-mono" text-anchor="middle">9</text>
+<text x="256" y="268" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<text x="280.5" y="288" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--accent)">+2</text>
+<rect x="288" y="116.6" width="34" height="135.4" rx="3" style="fill:var(--accent);fill-opacity:.85"/>
+<text x="305" y="110.6" class="t t-s t-mono" text-anchor="middle">11</text>
+<text x="305" y="268" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<text x="329.5" y="288" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--accent)">+2</text>
+<rect x="337" y="92.0" width="34" height="160.0" rx="3" style="fill:var(--accent);fill-opacity:.85"/>
+<text x="354" y="86.0" class="t t-s t-mono" text-anchor="middle">13</text>
+<text x="354" y="268" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<text x="210" y="308" class="t t-s t-m" text-anchor="middle">paso x</text>
+<text x="610" y="52" class="t t-b" text-anchor="middle">Multiplica por 2 en cada paso</text>
+<path d="M434 252 L790 252" class="ln"/>
+<rect x="443" y="249.5" width="34" height="2.5" rx="3" style="fill:var(--c-apl);fill-opacity:.85"/>
+<text x="460" y="243.5" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="460" y="268" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="484.5" y="288" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--c-apl)">×2</text>
+<rect x="492" y="247.0" width="34" height="5.0" rx="3" style="fill:var(--c-apl);fill-opacity:.85"/>
+<text x="509" y="241.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="509" y="268" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<text x="533.5" y="288" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--c-apl)">×2</text>
+<rect x="541" y="242.0" width="34" height="10.0" rx="3" style="fill:var(--c-apl);fill-opacity:.85"/>
+<text x="558" y="236.0" class="t t-s t-mono" text-anchor="middle">4</text>
+<text x="558" y="268" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<text x="582.5" y="288" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--c-apl)">×2</text>
+<rect x="590" y="232.0" width="34" height="20.0" rx="3" style="fill:var(--c-apl);fill-opacity:.85"/>
+<text x="607" y="226.0" class="t t-s t-mono" text-anchor="middle">8</text>
+<text x="607" y="268" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<text x="631.5" y="288" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--c-apl)">×2</text>
+<rect x="639" y="212.0" width="34" height="40.0" rx="3" style="fill:var(--c-apl);fill-opacity:.85"/>
+<text x="656" y="206.0" class="t t-s t-mono" text-anchor="middle">16</text>
+<text x="656" y="268" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<text x="680.5" y="288" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--c-apl)">×2</text>
+<rect x="688" y="172.0" width="34" height="80.0" rx="3" style="fill:var(--c-apl);fill-opacity:.85"/>
+<text x="705" y="166.0" class="t t-s t-mono" text-anchor="middle">32</text>
+<text x="705" y="268" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<text x="729.5" y="288" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--c-apl)">×2</text>
+<rect x="737" y="92.0" width="34" height="160.0" rx="3" style="fill:var(--c-apl);fill-opacity:.85"/>
+<text x="754" y="86.0" class="t t-s t-mono" text-anchor="middle">64</text>
+<text x="754" y="268" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<text x="610" y="308" class="t t-s t-m" text-anchor="middle">paso x</text>
+<text x="400" y="342" class="t t-s t-m" text-anchor="middle">Una recta suma lo mismo en cada paso; una exponencial multiplica por lo mismo.</text>
+</svg></div><figcaption><b>Sumar frente a multiplicar.</b> A la izquierda, una sucesión que gana <span class="math">2</span> en cada paso: <span class="math">1,3,5,7,\dots</span> A la derecha, una que se multiplica por <span class="math">2</span> en cada paso: <span class="math">1,2,4,8,\dots</span> Las barras de la derecha dejan de caber enseguida.</figcaption></figure><div class="prose"><p>Las transformaciones del <a href="03-transformaciones-de-graficas.html">capítulo 3</a> valen igual aquí, con un detalle propio de la exponencial: <span class="math">2^{x-c}=2^{-c}\cdot2^x</span>, así que <b>trasladar en horizontal es lo mismo que estirar en vertical</b>. Y la asíntota sube o baja con la traslación vertical: la gráfica de <span class="math">3\cdot2^{x-1}-2</span> es la de <span class="math">2^x</span> corrida una unidad a la derecha, estirada tres veces y bajada dos, y su asíntota es <span class="math">y=-2</span> en lugar del eje.</p><p>En la práctica, <span class="math">b</span> suele escribirse como <span class="math">1+r</span>: un crecimiento del 5 % por paso es <span class="math">b=1{,}05</span>, y una pérdida del 20 % por paso es <span class="math">b=0{,}8</span>. Con dos datos se encuentra la exponencial entera.</p></div><div class="enunciado enunciado-ejemplo" id="c08-ej-dos-datos"><p class="enunciado-t"><b>Ejemplo 8.8</b> <span class="nombre">(de dos datos a la función)</span></p><p>Una cantidad vale <span class="math">6</span> en <span class="math">x=1</span> y <span class="math">24</span> en <span class="math">x=3</span>, y crece de forma exponencial, <span class="math">y=C\,b^x</span>. Dividir las dos condiciones elimina <span class="math">C</span>: <span class="math">\dfrac{C\,b^3}{C\,b}=b^2=\dfrac{24}{6}=4</span>, así que <span class="math">b=2</span> (la base es positiva). Entonces <span class="math">C=6/2=3</span> y la función es <span class="math">y=3\cdot2^x</span>: se duplica en cada paso.</p></div><div class="prose"><p>Por eso una exponencial con <span class="math">b&gt;1</span> termina superando a cualquier potencia <span class="math">x^k</span>: en <span class="math">x=10</span>, <span class="math">2^x=1024</span> apenas supera a <span class="math">x^3=1000</span>, pero en <span class="math">x=20</span> es <span class="math">2^x&gt;10^6</span> mientras <span class="math">x^3=8000</span>.</p></div><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La base de la exponencial: mueve la base entre 0 y 5 y mira crecer, aplanarse o decaer la curva y su inversa reflejada</h3></div><p class="hint">Mueve la base <span class="math">b</span> con el deslizador, o arrastra el punto naranja <span class="math">(1,b)</span> hacia arriba y abajo. Con <span class="math">b&gt;1</span> la curva sube; con <span class="math">b&lt;1</span> baja; con <span class="math">b=1</span> es la recta <span class="math">y=1</span> y se marca. La curva rosa es el reflejo de <span class="math">b^x</span> en la recta <span class="math">y=x</span>, que es <span class="math">\log_b x</span> (la sección siguiente). La lectura da el tiempo de duplicación o la vida media. El menor valor de <span class="math">b</span> es <span class="math">0{,}1</span>, porque <span class="math">b&gt;0</span>.</p><div class="ctls">
+  <label class="ctl">Base b <output id="c8a-b-o"></output>
+    <input id="c8a-b" type="range" min="0.1" max="5" step="0.05" value="2"></label>
+</div>
+<div class="opciones"><label><span><input type="checkbox" id="c8a-inv" checked> mostrar la inversa log_b x, el reflejo en y = x</span></label></div>
+<canvas id="c8a-cv" role="img" aria-label="Plano con la curva b elevado a x en azul, la recta y igual a x en guiones y, en rosa, la curva logaritmo en base b de x, que es el reflejo de la primera en esa recta. Un punto naranja en x igual a 1 marca la altura b y se arrastra hacia arriba o abajo para cambiar la base; su reflejo, en verde, está en x igual a b, y igual a 1"></canvas>
+<p class="hint">Arrastra el punto naranja (1; b) hacia arriba o abajo, o usa el deslizador. Con b mayor que 1 la curva sube; con b menor que 1, baja; con b = 1 se aplana en la recta y = 1.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>b^x</span><span><i style="background:var(--c-apl)"></i>log_b x (su inversa)</span><span><i style="background:var(--muted)"></i>la recta y = x</span><span><i style="background:var(--warm)"></i>el punto (1; b)</span><span><i style="background:var(--good)"></i>su reflejo (b; 1)</span></div>
+<div class="readout texto" id="c8a-out" aria-live="polite"></div></div></section>
+<section><h2>El logaritmo como inversa y sus propiedades</h2><div class="prose"><p>Si <span class="math">2^x</span> responde «¿en cuánto queda el 1 si lo duplico <span class="math">x</span> veces?», el logaritmo hace la pregunta contraria: ¿<b>cuántas veces</b> hay que duplicar para llegar a 8? Tres.</p></div><div class="enunciado enunciado-definicion" id="c08-log"><p class="enunciado-t"><b>Definición 8.9</b> <span class="nombre">(logaritmo)</span></p><p>Sea <span class="math">b&gt;0</span>, <span class="math">b\ne1</span>. El <b>logaritmo en base <span class="math">b</span></b> (<i>logarithm</i>) de <span class="math">x&gt;0</span> es el único número <span class="math">y</span> tal que <span class="math">b^y=x</span>, y se escribe <span class="math">y=\log_bx</span>. Es la <b>inversa</b> de <span class="math">b^x</span>:</p><div class="math-display">\log_b\bigl(b^x\bigr)=x\ \text{ para todo } x,\qquad b^{\log_bx}=x\ \text{ para } x&gt;0.</div></div><div class="prose"><p>Esto es la <a class="ref" href="04-composicion-e-inversa.html#c04-inversa">Definición 4.10</a> aplicada a una función estrictamente monótona (<a class="ref" href="04-composicion-e-inversa.html#c04-monotona-inyectiva">Teorema 4.9</a>), así que existe. Su dominio es el rango de <span class="math">b^x</span>, o sea <span class="math">(0,\infty)</span>, y su rango es <span class="math">\mathbb{R}</span>. Por el <a class="ref" href="04-composicion-e-inversa.html#c04-reflejo">Teorema 4.14</a>, su gráfica es la de <span class="math">b^x</span> reflejada en <span class="math">y=x</span>: el eje horizontal, asíntota de la exponencial, pasa a ser la recta vertical <span class="math">x=0</span>, que el logaritmo nunca toca. Se cumple <span class="math">\log_b1=0</span> y <span class="math">\log_bb=1</span>; con <span class="math">b&gt;1</span>, <span class="math">\log_bx</span> es negativo para <span class="math">0&lt;x&lt;1</span> y crece, lentamente, sin cota. Y por el <a class="ref" href="04-composicion-e-inversa.html#c04-cor-inversa-monotona">Corolario 4.15</a>, conserva el sentido de <span class="math">b^x</span>.</p></div><figure class="fig fig-esquema" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 800 398" style="min-width:680px" role="img" aria-label="A la izquierda, un plano con la recta y igual a x en guiones, la curva 2 a la x en azul, que pasa por 0 coma 1, 1 coma 2 y 3 coma 8, y la curva logaritmo en base 2 de x en rosa, que pasa por 1 coma 0, 2 coma 1 y 8 coma 3. Los puntos naranjas son pares que se reflejan en la recta: 3 coma 8 y 8 coma 3 están unidos por una flecha punteada perpendicular a la recta. A la derecha, tres recuadros: 2 a la x tiene dominio R, rango de 0 a infinito y por asíntota el eje x; el logaritmo tiene dominio de 0 a infinito, rango R y por asíntota el eje y; se deshacen entre sí, y el dominio de uno es el rango del otro.">
+<defs><marker id="m08-d5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-tra">EXPONENCIAL Y LOGARITMO SON REFLEJOS EN y = x</text>
+<path d="M50 322.2 L390 322.2" class="ln" style="stroke-width:1.1"/>
+<path d="M111.8 44 L111.8 384" class="ln" style="stroke-width:1.1"/>
+<path d="M50.0 319.2 L50.0 325.2" class="ln"/>
+<text x="50.0" y="337.2" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M173.6 319.2 L173.6 325.2" class="ln"/>
+<text x="173.6" y="337.2" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M235.5 319.2 L235.5 325.2" class="ln"/>
+<text x="235.5" y="337.2" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M297.3 319.2 L297.3 325.2" class="ln"/>
+<text x="297.3" y="337.2" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<path d="M359.1 319.2 L359.1 325.2" class="ln"/>
+<text x="359.1" y="337.2" class="t t-s t-mono t-m" text-anchor="middle">8</text>
+<path d="M108.8 384.0 L114.8 384.0" class="ln"/>
+<text x="104.8" y="388.0" class="t t-s t-mono t-m" text-anchor="end">−2</text>
+<path d="M108.8 260.4 L114.8 260.4" class="ln"/>
+<text x="104.8" y="264.4" class="t t-s t-mono t-m" text-anchor="end">2</text>
+<path d="M108.8 198.5 L114.8 198.5" class="ln"/>
+<text x="104.8" y="202.5" class="t t-s t-mono t-m" text-anchor="end">4</text>
+<path d="M108.8 136.7 L114.8 136.7" class="ln"/>
+<text x="104.8" y="140.7" class="t t-s t-mono t-m" text-anchor="end">6</text>
+<path d="M108.8 74.9 L114.8 74.9" class="ln"/>
+<text x="104.8" y="78.9" class="t t-s t-mono t-m" text-anchor="end">8</text>
+<path d="M50.0 384.0 L390.0 44.0" class="ln" style="stroke:var(--muted);stroke-width:1.3;stroke-dasharray:4 4;fill:none"/>
+<text x="386.0" y="58.0" class="t t-s t-mono t-m" text-anchor="end">y = x</text>
+<path d="M50.0 314.5 L50.4 314.4 L50.8 314.3 L51.2 314.2 L51.6 314.2 L52.0 314.1 L52.4 314.0 L52.8 314.0 L53.2 313.9 L53.6 313.8 L54.0 313.7 L54.4 313.6 L54.8 313.6 L55.2 313.5 L55.6 313.4 L56.0 313.3 L56.4 313.3 L56.8 313.2 L57.2 313.1 L57.6 313.0 L58.0 312.9 L58.4 312.8 L58.8 312.8 L59.2 312.7 L59.6 312.6 L60.0 312.5 L60.4 312.4 L60.8 312.3 L61.3 312.2 L61.7 312.1 L62.1 312.1 L62.5 312.0 L62.9 311.9 L63.3 311.8 L63.7 311.7 L64.1 311.6 L64.5 311.5 L64.9 311.4 L65.3 311.3 L65.7 311.2 L66.1 311.1 L66.5 311.0 L66.9 310.9 L67.3 310.8 L67.7 310.7 L68.1 310.6 L68.5 310.5 L68.9 310.4 L69.3 310.3 L69.7 310.2 L70.1 310.1 L70.5 309.9 L70.9 309.8 L71.3 309.7 L71.7 309.6 L72.1 309.5 L72.5 309.4 L72.9 309.3 L73.3 309.2 L73.7 309.0 L74.1 308.9 L74.5 308.8 L74.9 308.7 L75.3 308.5 L75.7 308.4 L76.1 308.3 L76.5 308.2 L76.9 308.0 L77.3 307.9 L77.7 307.8 L78.1 307.7 L78.5 307.5 L78.9 307.4 L79.3 307.3 L79.7 307.1 L80.1 307.0 L80.5 306.9 L80.9 306.7 L81.3 306.6 L81.7 306.4 L82.1 306.3 L82.5 306.1 L82.9 306.0 L83.4 305.9 L83.8 305.7 L84.2 305.6 L84.6 305.4 L85.0 305.3 L85.4 305.1 L85.8 305.0 L86.2 304.8 L86.6 304.6 L87.0 304.5 L87.4 304.3 L87.8 304.2 L88.2 304.0 L88.6 303.8 L89.0 303.7 L89.4 303.5 L89.8 303.3 L90.2 303.2 L90.6 303.0 L91.0 302.8 L91.4 302.6 L91.8 302.5 L92.2 302.3 L92.6 302.1 L93.0 301.9 L93.4 301.7 L93.8 301.5 L94.2 301.4 L94.6 301.2 L95.0 301.0 L95.4 300.8 L95.8 300.6 L96.2 300.4 L96.6 300.2 L97.0 300.0 L97.4 299.8 L97.8 299.6 L98.2 299.4 L98.6 299.2 L99.0 299.0 L99.4 298.8 L99.8 298.6 L100.2 298.3 L100.6 298.1 L101.0 297.9 L101.4 297.7 L101.8 297.5 L102.2 297.2 L102.6 297.0 L103.0 296.8 L103.4 296.6 L103.8 296.3 L104.2 296.1 L104.6 295.9 L105.0 295.6 L105.5 295.4 L105.9 295.1 L106.3 294.9 L106.7 294.7 L107.1 294.4 L107.5 294.2 L107.9 293.9 L108.3 293.6 L108.7 293.4 L109.1 293.1 L109.5 292.9 L109.9 292.6 L110.3 292.3 L110.7 292.1 L111.1 291.8 L111.5 291.5 L111.9 291.2 L112.3 290.9 L112.7 290.7 L113.1 290.4 L113.5 290.1 L113.9 289.8 L114.3 289.5 L114.7 289.2 L115.1 288.9 L115.5 288.6 L115.9 288.3 L116.3 288.0 L116.7 287.7 L117.1 287.4 L117.5 287.1 L117.9 286.8 L118.3 286.4 L118.7 286.1 L119.1 285.8 L119.5 285.4 L119.9 285.1 L120.3 284.8 L120.7 284.4 L121.1 284.1 L121.5 283.8 L121.9 283.4 L122.3 283.1 L122.7 282.7 L123.1 282.3 L123.5 282.0 L123.9 281.6 L124.3 281.3 L124.7 280.9 L125.1 280.5 L125.5 280.1 L125.9 279.8 L126.3 279.4 L126.7 279.0 L127.1 278.6 L127.6 278.2 L128.0 277.8 L128.4 277.4 L128.8 277.0 L129.2 276.6 L129.6 276.2 L130.0 275.8 L130.4 275.3 L130.8 274.9 L131.2 274.5 L131.6 274.0 L132.0 273.6 L132.4 273.2 L132.8 272.7 L133.2 272.3 L133.6 271.8 L134.0 271.4 L134.4 270.9 L134.8 270.5 L135.2 270.0 L135.6 269.5 L136.0 269.0 L136.4 268.6 L136.8 268.1 L137.2 267.6 L137.6 267.1 L138.0 266.6 L138.4 266.1 L138.8 265.6 L139.2 265.1 L139.6 264.5 L140.0 264.0 L140.4 263.5 L140.8 263.0 L141.2 262.4 L141.6 261.9 L142.0 261.3 L142.4 260.8 L142.8 260.2 L143.2 259.7 L143.6 259.1 L144.0 258.5 L144.4 258.0 L144.8 257.4 L145.2 256.8 L145.6 256.2 L146.0 255.6 L146.4 255.0 L146.8 254.4 L147.2 253.8 L147.6 253.2 L148.0 252.5 L148.4 251.9 L148.8 251.3 L149.2 250.6 L149.7 250.0 L150.1 249.3 L150.5 248.7 L150.9 248.0 L151.3 247.3 L151.7 246.7 L152.1 246.0 L152.5 245.3 L152.9 244.6 L153.3 243.9 L153.7 243.2 L154.1 242.5 L154.5 241.7 L154.9 241.0 L155.3 240.3 L155.7 239.5 L156.1 238.8 L156.5 238.0 L156.9 237.3 L157.3 236.5 L157.7 235.7 L158.1 234.9 L158.5 234.1 L158.9 233.4 L159.3 232.5 L159.7 231.7 L160.1 230.9 L160.5 230.1 L160.9 229.3 L161.3 228.4 L161.7 227.6 L162.1 226.7 L162.5 225.8 L162.9 225.0 L163.3 224.1 L163.7 223.2 L164.1 222.3 L164.5 221.4 L164.9 220.5 L165.3 219.6 L165.7 218.6 L166.1 217.7 L166.5 216.8 L166.9 215.8 L167.3 214.8 L167.7 213.9 L168.1 212.9 L168.5 211.9 L168.9 210.9 L169.3 209.9 L169.7 208.9 L170.1 207.9 L170.5 206.8 L170.9 205.8 L171.3 204.7 L171.8 203.7 L172.2 202.6 L172.6 201.5 L173.0 200.4 L173.4 199.3 L173.8 198.2 L174.2 197.1 L174.6 195.9 L175.0 194.8 L175.4 193.7 L175.8 192.5 L176.2 191.3 L176.6 190.1 L177.0 188.9 L177.4 187.7 L177.8 186.5 L178.2 185.3 L178.6 184.0 L179.0 182.8 L179.4 181.5 L179.8 180.3 L180.2 179.0 L180.6 177.7 L181.0 176.4 L181.4 175.1 L181.8 173.7 L182.2 172.4 L182.6 171.0 L183.0 169.7 L183.4 168.3 L183.8 166.9 L184.2 165.5 L184.6 164.1 L185.0 162.6 L185.4 161.2 L185.8 159.7 L186.2 158.2 L186.6 156.8 L187.0 155.3 L187.4 153.8 L187.8 152.2 L188.2 150.7 L188.6 149.1 L189.0 147.6 L189.4 146.0 L189.8 144.4 L190.2 142.8 L190.6 141.2 L191.0 139.5 L191.4 137.9 L191.8 136.2 L192.2 134.5 L192.6 132.8 L193.0 131.1 L193.4 129.4 L193.9 127.6 L194.3 125.9 L194.7 124.1 L195.1 122.3 L195.5 120.5 L195.9 118.7 L196.3 116.8 L196.7 115.0 L197.1 113.1 L197.5 111.2 L197.9 109.3 L198.3 107.4 L198.7 105.4 L199.1 103.5 L199.5 101.5 L199.9 99.5 L200.3 97.5 L200.7 95.4 L201.1 93.4 L201.5 91.3 L201.9 89.2 L202.3 87.1 L202.7 85.0 L203.1 82.8 L203.5 80.7 L203.9 78.5 L204.3 76.3 L204.7 74.1 L205.1 71.8 L205.5 69.5 L205.9 67.3 L206.3 64.9 L206.7 62.6 L207.1 60.3 L207.5 57.9 L207.9 55.5 L208.3 53.1 L208.7 50.7 L209.1 48.2 L209.5 45.7 L209.8 44.0" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M119.5 384.0 L119.8 382.4 L120.2 380.6 L120.5 378.7 L120.9 377.0 L121.2 375.3 L121.6 373.7 L121.9 372.1 L122.3 370.6 L122.6 369.1 L122.9 367.7 L123.3 366.4 L123.6 365.0 L124.0 363.7 L124.3 362.5 L124.7 361.3 L125.0 360.1 L125.4 358.9 L125.7 357.8 L126.1 356.7 L126.4 355.6 L126.8 354.6 L127.1 353.5 L127.5 352.5 L127.8 351.5 L128.2 350.6 L128.5 349.7 L128.9 348.7 L129.2 347.8 L129.6 346.9 L129.9 346.1 L130.3 345.2 L130.6 344.4 L130.9 343.6 L131.3 342.8 L131.6 342.0 L132.0 341.2 L132.3 340.5 L132.7 339.7 L133.0 339.0 L133.4 338.2 L133.7 337.5 L134.1 336.8 L134.4 336.1 L134.8 335.5 L135.1 334.8 L135.5 334.1 L135.8 333.5 L136.2 332.8 L136.5 332.2 L136.9 331.6 L137.2 331.0 L137.6 330.4 L137.9 329.8 L138.2 329.2 L138.6 328.6 L138.9 328.0 L139.3 327.4 L139.6 326.9 L140.0 326.3 L140.3 325.8 L140.7 325.2 L141.0 324.7 L141.4 324.2 L141.7 323.7 L142.1 323.1 L142.4 322.6 L142.8 322.1 L143.1 321.6 L143.5 321.1 L143.8 320.6 L144.2 320.2 L144.5 319.7 L144.9 319.2 L145.2 318.7 L145.6 318.3 L145.9 317.8 L146.2 317.4 L146.6 316.9 L146.9 316.5 L147.3 316.0 L147.6 315.6 L148.0 315.2 L148.3 314.8 L148.7 314.3 L149.0 313.9 L149.4 313.5 L149.7 313.1 L150.1 312.7 L150.4 312.3 L150.8 311.9 L151.1 311.5 L151.5 311.1 L151.8 310.7 L152.2 310.3 L152.5 309.9 L152.9 309.5 L153.2 309.2 L153.5 308.8 L153.9 308.4 L154.2 308.1 L154.6 307.7 L154.9 307.3 L155.3 307.0 L155.6 306.6 L156.0 306.3 L156.3 305.9 L156.7 305.6 L157.0 305.2 L157.4 304.9 L157.7 304.5 L158.1 304.2 L158.4 303.9 L158.8 303.5 L159.1 303.2 L159.5 302.9 L159.8 302.6 L160.2 302.2 L160.5 301.9 L160.9 301.6 L161.2 301.3 L161.5 301.0 L161.9 300.7 L162.2 300.4 L162.6 300.1 L162.9 299.7 L163.3 299.4 L163.6 299.1 L164.0 298.8 L164.3 298.6 L164.7 298.3 L165.0 298.0 L165.4 297.7 L165.7 297.4 L166.1 297.1 L166.4 296.8 L166.8 296.5 L167.1 296.2 L167.5 296.0 L167.8 295.7 L168.2 295.4 L168.5 295.1 L168.8 294.9 L169.2 294.6 L169.5 294.3 L169.9 294.1 L170.2 293.8 L170.6 293.5 L170.9 293.3 L171.3 293.0 L171.6 292.7 L172.0 292.5 L172.3 292.2 L172.7 292.0 L173.0 291.7 L173.4 291.5 L173.7 291.2 L174.1 291.0 L174.4 290.7 L174.8 290.5 L175.1 290.2 L175.5 290.0 L175.8 289.7 L176.2 289.5 L176.5 289.3 L176.8 289.0 L177.2 288.8 L177.5 288.5 L177.9 288.3 L178.2 288.1 L178.6 287.8 L178.9 287.6 L179.3 287.4 L179.6 287.1 L180.0 286.9 L180.3 286.7 L180.7 286.5 L181.0 286.2 L181.4 286.0 L181.7 285.8 L182.1 285.6 L182.4 285.4 L182.8 285.1 L183.1 284.9 L183.5 284.7 L183.8 284.5 L184.1 284.3 L184.5 284.1 L184.8 283.8 L185.2 283.6 L185.5 283.4 L185.9 283.2 L186.2 283.0 L186.6 282.8 L186.9 282.6 L187.3 282.4 L187.6 282.2 L188.0 282.0 L188.3 281.8 L188.7 281.6 L189.0 281.4 L189.4 281.2 L189.7 281.0 L190.1 280.8 L190.4 280.6 L190.8 280.4 L191.1 280.2 L191.4 280.0 L191.8 279.8 L192.1 279.6 L192.5 279.4 L192.8 279.2 L193.2 279.0 L193.5 278.8 L193.9 278.6 L194.2 278.5 L194.6 278.3 L194.9 278.1 L195.3 277.9 L195.6 277.7 L196.0 277.5 L196.3 277.3 L196.7 277.2 L197.0 277.0 L197.4 276.8 L197.7 276.6 L198.1 276.4 L198.4 276.2 L198.8 276.1 L199.1 275.9 L199.4 275.7 L199.8 275.5 L200.1 275.4 L200.5 275.2 L200.8 275.0 L201.2 274.8 L201.5 274.7 L201.9 274.5 L202.2 274.3 L202.6 274.1 L202.9 274.0 L203.3 273.8 L203.6 273.6 L204.0 273.5 L204.3 273.3 L204.7 273.1 L205.0 273.0 L205.4 272.8 L205.7 272.6 L206.1 272.5 L206.4 272.3 L206.7 272.1 L207.1 272.0 L207.4 271.8 L207.8 271.7 L208.1 271.5 L208.5 271.3 L208.8 271.2 L209.2 271.0 L209.5 270.9 L209.9 270.7 L210.2 270.5 L210.6 270.4 L210.9 270.2 L211.3 270.1 L211.6 269.9 L212.0 269.8 L212.3 269.6 L212.7 269.5 L213.0 269.3 L213.4 269.1 L213.7 269.0 L214.1 268.8 L214.4 268.7 L214.7 268.5 L215.1 268.4 L215.4 268.2 L215.8 268.1 L216.1 267.9 L216.5 267.8 L216.8 267.6 L217.2 267.5 L217.5 267.3 L217.9 267.2 L218.2 267.1 L218.6 266.9 L218.9 266.8 L219.3 266.6 L219.6 266.5 L220.0 266.3 L220.3 266.2 L220.7 266.0 L221.0 265.9 L221.4 265.8 L221.7 265.6 L222.0 265.5 L222.4 265.3 L222.7 265.2 L223.1 265.1 L223.4 264.9 L223.8 264.8 L224.1 264.6 L224.5 264.5 L224.8 264.4 L225.2 264.2 L225.5 264.1 L225.9 264.0 L226.2 263.8 L226.6 263.7 L226.9 263.6 L227.3 263.4 L227.6 263.3 L228.0 263.2 L228.3 263.0 L228.7 262.9 L229.0 262.8 L229.4 262.6 L229.7 262.5 L230.0 262.4 L230.4 262.2 L230.7 262.1 L231.1 262.0 L231.4 261.8 L231.8 261.7 L232.1 261.6 L232.5 261.4 L232.8 261.3 L233.2 261.2 L233.5 261.1 L233.9 260.9 L234.2 260.8 L234.6 260.7 L234.9 260.6 L235.3 260.4 L235.6 260.3 L236.0 260.2 L236.3 260.1 L236.7 259.9 L237.0 259.8 L237.3 259.7 L237.7 259.6 L238.0 259.4 L238.4 259.3 L238.7 259.2 L239.1 259.1 L239.4 259.0 L239.8 258.8 L240.1 258.7 L240.5 258.6 L240.8 258.5 L241.2 258.3 L241.5 258.2 L241.9 258.1 L242.2 258.0 L242.6 257.9 L242.9 257.8 L243.3 257.6 L243.6 257.5 L244.0 257.4 L244.3 257.3 L244.7 257.2 L245.0 257.0 L245.3 256.9 L245.7 256.8 L246.0 256.7 L246.4 256.6 L246.7 256.5 L247.1 256.4 L247.4 256.2 L247.8 256.1 L248.1 256.0 L248.5 255.9 L248.8 255.8 L249.2 255.7 L249.5 255.6 L249.9 255.4 L250.2 255.3 L250.6 255.2 L250.9 255.1 L251.3 255.0 L251.6 254.9 L252.0 254.8 L252.3 254.7 L252.6 254.6 L253.0 254.4 L253.3 254.3 L253.7 254.2 L254.0 254.1 L254.4 254.0 L254.7 253.9 L255.1 253.8 L255.4 253.7 L255.8 253.6 L256.1 253.5 L256.5 253.4 L256.8 253.3 L257.2 253.1 L257.5 253.0 L257.9 252.9 L258.2 252.8 L258.6 252.7 L258.9 252.6 L259.3 252.5 L259.6 252.4 L260.0 252.3 L260.3 252.2 L260.6 252.1 L261.0 252.0 L261.3 251.9 L261.7 251.8 L262.0 251.7 L262.4 251.6 L262.7 251.5 L263.1 251.4 L263.4 251.3 L263.8 251.2 L264.1 251.1 L264.5 251.0 L264.8 250.9 L265.2 250.8 L265.5 250.7 L265.9 250.6 L266.2 250.5 L266.6 250.4 L266.9 250.3 L267.3 250.2 L267.6 250.1 L267.9 250.0 L268.3 249.9 L268.6 249.8 L269.0 249.7 L269.3 249.6 L269.7 249.5 L270.0 249.4 L270.4 249.3 L270.7 249.2 L271.1 249.1 L271.4 249.0 L271.8 248.9 L272.1 248.8 L272.5 248.7 L272.8 248.6 L273.2 248.5 L273.5 248.4 L273.9 248.3 L274.2 248.2 L274.6 248.1 L274.9 248.0 L275.3 247.9 L275.6 247.8 L275.9 247.7 L276.3 247.6 L276.6 247.5 L277.0 247.4 L277.3 247.4 L277.7 247.3 L278.0 247.2 L278.4 247.1 L278.7 247.0 L279.1 246.9 L279.4 246.8 L279.8 246.7 L280.1 246.6 L280.5 246.5 L280.8 246.4 L281.2 246.3 L281.5 246.2 L281.9 246.2 L282.2 246.1 L282.6 246.0 L282.9 245.9 L283.2 245.8 L283.6 245.7 L283.9 245.6 L284.3 245.5 L284.6 245.4 L285.0 245.3 L285.3 245.2 L285.7 245.2 L286.0 245.1 L286.4 245.0 L286.7 244.9 L287.1 244.8 L287.4 244.7 L287.8 244.6 L288.1 244.5 L288.5 244.5 L288.8 244.4 L289.2 244.3 L289.5 244.2 L289.9 244.1 L290.2 244.0 L290.6 243.9 L290.9 243.8 L291.2 243.8 L291.6 243.7 L291.9 243.6 L292.3 243.5 L292.6 243.4 L293.0 243.3 L293.3 243.2 L293.7 243.2 L294.0 243.1 L294.4 243.0 L294.7 242.9 L295.1 242.8 L295.4 242.7 L295.8 242.6 L296.1 242.6 L296.5 242.5 L296.8 242.4 L297.2 242.3 L297.5 242.2 L297.9 242.1 L298.2 242.1 L298.5 242.0 L298.9 241.9 L299.2 241.8 L299.6 241.7 L299.9 241.6 L300.3 241.6 L300.6 241.5 L301.0 241.4 L301.3 241.3 L301.7 241.2 L302.0 241.2 L302.4 241.1 L302.7 241.0 L303.1 240.9 L303.4 240.8 L303.8 240.7 L304.1 240.7 L304.5 240.6 L304.8 240.5 L305.2 240.4 L305.5 240.3 L305.9 240.3 L306.2 240.2 L306.5 240.1 L306.9 240.0 L307.2 239.9 L307.6 239.9 L307.9 239.8 L308.3 239.7 L308.6 239.6 L309.0 239.6 L309.3 239.5 L309.7 239.4 L310.0 239.3 L310.4 239.2 L310.7 239.2 L311.1 239.1 L311.4 239.0 L311.8 238.9 L312.1 238.9 L312.5 238.8 L312.8 238.7 L313.2 238.6 L313.5 238.5 L313.8 238.5 L314.2 238.4 L314.5 238.3 L314.9 238.2 L315.2 238.2 L315.6 238.1 L315.9 238.0 L316.3 237.9 L316.6 237.9 L317.0 237.8 L317.3 237.7 L317.7 237.6 L318.0 237.6 L318.4 237.5 L318.7 237.4 L319.1 237.3 L319.4 237.3 L319.8 237.2 L320.1 237.1 L320.5 237.0 L320.8 237.0 L321.2 236.9 L321.5 236.8 L321.8 236.7 L322.2 236.7 L322.5 236.6 L322.9 236.5 L323.2 236.4 L323.6 236.4 L323.9 236.3 L324.3 236.2 L324.6 236.1 L325.0 236.1 L325.3 236.0 L325.7 235.9 L326.0 235.9 L326.4 235.8 L326.7 235.7 L327.1 235.6 L327.4 235.6 L327.8 235.5 L328.1 235.4 L328.5 235.4 L328.8 235.3 L329.1 235.2 L329.5 235.1 L329.8 235.1 L330.2 235.0 L330.5 234.9 L330.9 234.9 L331.2 234.8 L331.6 234.7 L331.9 234.6 L332.3 234.6 L332.6 234.5 L333.0 234.4 L333.3 234.4 L333.7 234.3 L334.0 234.2 L334.4 234.2 L334.7 234.1 L335.1 234.0 L335.4 233.9 L335.8 233.9 L336.1 233.8 L336.5 233.7 L336.8 233.7 L337.1 233.6 L337.5 233.5 L337.8 233.5 L338.2 233.4 L338.5 233.3 L338.9 233.3 L339.2 233.2 L339.6 233.1 L339.9 233.1 L340.3 233.0 L340.6 232.9 L341.0 232.8 L341.3 232.8 L341.7 232.7 L342.0 232.6 L342.4 232.6 L342.7 232.5 L343.1 232.4 L343.4 232.4 L343.8 232.3 L344.1 232.2 L344.4 232.2 L344.8 232.1 L345.1 232.0 L345.5 232.0 L345.8 231.9 L346.2 231.8 L346.5 231.8 L346.9 231.7 L347.2 231.6 L347.6 231.6 L347.9 231.5 L348.3 231.4 L348.6 231.4 L349.0 231.3 L349.3 231.3 L349.7 231.2 L350.0 231.1 L350.4 231.1 L350.7 231.0 L351.1 230.9 L351.4 230.9 L351.8 230.8 L352.1 230.7 L352.4 230.7 L352.8 230.6 L353.1 230.5 L353.5 230.5 L353.8 230.4 L354.2 230.3 L354.5 230.3 L354.9 230.2 L355.2 230.2 L355.6 230.1 L355.9 230.0 L356.3 230.0 L356.6 229.9 L357.0 229.8 L357.3 229.8 L357.7 229.7 L358.0 229.7 L358.4 229.6 L358.7 229.5 L359.1 229.5 L359.4 229.4 L359.7 229.3 L360.1 229.3 L360.4 229.2 L360.8 229.1 L361.1 229.1 L361.5 229.0 L361.8 229.0 L362.2 228.9 L362.5 228.8 L362.9 228.8 L363.2 228.7 L363.6 228.7 L363.9 228.6 L364.3 228.5 L364.6 228.5 L365.0 228.4 L365.3 228.3 L365.7 228.3 L366.0 228.2 L366.4 228.2 L366.7 228.1 L367.1 228.0 L367.4 228.0 L367.7 227.9 L368.1 227.9 L368.4 227.8 L368.8 227.7 L369.1 227.7 L369.5 227.6 L369.8 227.6 L370.2 227.5 L370.5 227.4 L370.9 227.4 L371.2 227.3 L371.6 227.3 L371.9 227.2 L372.3 227.1 L372.6 227.1 L373.0 227.0 L373.3 227.0 L373.7 226.9 L374.0 226.8 L374.4 226.8 L374.7 226.7 L375.0 226.7 L375.4 226.6 L375.7 226.5 L376.1 226.5 L376.4 226.4 L376.8 226.4 L377.1 226.3 L377.5 226.3 L377.8 226.2 L378.2 226.1 L378.5 226.1 L378.9 226.0 L379.2 226.0 L379.6 225.9 L379.9 225.8 L380.3 225.8 L380.6 225.7 L381.0 225.7 L381.3 225.6 L381.7 225.6 L382.0 225.5 L382.4 225.4 L382.7 225.4 L383.0 225.3 L383.4 225.3 L383.7 225.2 L384.1 225.2 L384.4 225.1 L384.8 225.0 L385.1 225.0 L385.5 224.9 L385.8 224.9 L386.2 224.8 L386.5 224.8 L386.9 224.7 L387.2 224.7 L387.6 224.6 L387.9 224.5 L388.3 224.5 L388.6 224.4 L389.0 224.4 L389.3 224.3 L389.7 224.3 L390.0 224.2" class="ln" style="stroke:var(--c-apl);stroke-width:2.6;fill:none"/>
+<text x="186.0" y="87.3" class="t t-s t-b" style="fill:var(--accent)">2<tspan dy="-5" font-size="0.75em">x</tspan></text>
+<text x="213.8" y="305.2" class="t t-s t-b k-apl">log<tspan dy="4" font-size="0.75em">2</tspan><tspan dy="-4"> x</tspan></text>
+<circle cx="204.5" cy="74.9" r="5" style="fill:var(--warm)"/>
+<circle cx="359.1" cy="229.5" r="5" style="fill:var(--warm)"/>
+<circle cx="142.7" cy="260.4" r="5" style="fill:var(--warm)"/>
+<circle cx="173.6" cy="291.3" r="5" style="fill:var(--warm)"/>
+<circle cx="111.8" cy="291.3" r="5" style="fill:var(--warm)"/>
+<circle cx="142.7" cy="322.2" r="5" style="fill:var(--warm)"/>
+<path d="M204.5 74.9 L359.1 229.5" class="ln" style="stroke:var(--warm);stroke-width:1.3;stroke-dasharray:3 3" marker-end="url(#m08-d5-warm)"/>
+<text x="212.5" y="68.9" class="t t-s t-mono">(3, 8)</text>
+<text x="363.1" y="249.5" class="t t-s t-mono" text-anchor="end">(8, 3)</text>
+<text x="103.8" y="283.3" class="t t-s t-mono" text-anchor="end">(0, 1)</text>
+<text x="142.7" y="353.2" class="t t-s t-mono" text-anchor="middle">(1, 0)</text>
+<rect x="430" y="44" width="350" height="96" rx="10" class="c-red"/>
+<text x="448" y="68" class="t t-b t-mono k-red" style="fill:var(--accent)">2<tspan dy="-5" font-size="0.75em">x</tspan></text>
+<text x="448" y="92" class="t t-s t-mono">dominio ℝ, rango (0, ∞)</text>
+<text x="448" y="112" class="t t-s t-mono">asíntota: el eje x (y = 0)</text>
+<rect x="430" y="152" width="350" height="96" rx="10" class="c-apl"/>
+<text x="448" y="176" class="t t-b t-mono k-apl">log<tspan dy="4" font-size="0.75em">2</tspan><tspan dy="-4"> x</tspan></text>
+<text x="448" y="200" class="t t-s t-mono">dominio (0, ∞), rango ℝ</text>
+<text x="448" y="220" class="t t-s t-mono">asíntota: el eje y (x = 0)</text>
+<rect x="430" y="260" width="350" height="124" rx="10" class="caja"/>
+<text x="448" y="284" class="t t-b">Se deshacen entre sí</text>
+<text x="448" y="308" class="t t-s t-mono">log<tspan dy="4" font-size="0.75em">2</tspan><tspan dy="-4">(2</tspan><tspan dy="-5" font-size="0.75em">x</tspan><tspan dy="5">) = x    para todo x</tspan></text>
+<text x="448" y="328" class="t t-s t-mono">2<tspan dy="-5" font-size="0.75em">log₂ x</tspan><tspan dy="5"> = x    para x &gt; 0</tspan></text>
+<text x="448" y="354" class="t t-s t-m">El dominio de uno es el rango del otro.</text>
+<text x="448" y="372" class="t t-s t-m">Reflejo: (a, b) pasa a (b, a).</text>
+</svg></div><figcaption><b>Exponencial y logaritmo, reflejos.</b> La curva <span class="math">2^x</span> (azul) y la curva <span class="math">\log_2x</span> (rosa) son simétricas respecto de <span class="math">y=x</span>: <span class="math">(3,8)</span> pasa a <span class="math">(8,3)</span>. A la derecha, dominio y rango se intercambian.</figcaption></figure><div class="enunciado enunciado-teorema" id="c08-log-prop"><p class="enunciado-t"><b>Teorema 8.10</b> <span class="nombre">(propiedades del logaritmo)</span></p><p>Para <span class="math">x,y&gt;0</span> y <span class="math">r</span> real: <span class="math">\log_b(xy)=\log_bx+\log_by</span>, <span class="math">\ \log_b(x/y)=\log_bx-\log_by</span>, <span class="math">\ \log_b\bigl(x^r\bigr)=r\log_bx</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-log-prop">Teorema 8.10</a></summary><p>Sean <span class="math">u=\log_bx</span> y <span class="math">v=\log_by</span>, o sea <span class="math">x=b^u</span> e <span class="math">y=b^v</span>. Entonces <span class="math">xy=b^{u+v}</span>, <span class="math">x/y=b^{u-v}</span> y <span class="math">x^r=b^{ur}</span> por las leyes de los exponentes; el logaritmo de cada uno es el exponente. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="08-diagrama-6"><div class="lienzo"><svg viewBox="0 0 800 332" style="min-width:680px" role="img" aria-label="Dos caminos para calcular 8 por 16. El camino directo, arriba, es una flecha de puntos que multiplica y llega a 128. El camino de abajo: el 8 pasa por logaritmo en base 2 y da 3; el 16 pasa por logaritmo en base 2 y da 4; los dos resultados se suman, 3 más 4 igual a 7; y la potencia 2 a la 7 vale 128, el mismo resultado. Debajo, la regla: el logaritmo de un producto es la suma de los logaritmos.">
+<defs><marker id="m08-d6-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-tra">UN PRODUCTO SE CONVIERTE EN SUMA: 8 × 16 CON LOGARITMOS BASE 2</text>
+<text x="20" y="68" class="t t-b t-mono k-tra">8 × 16</text>
+<path d="M96 64 L720 64 L720 102" class="ln ln-d" marker-end="url(#m08-d6-mut)"/>
+<text x="400" y="54" class="t t-s t-m" text-anchor="middle">camino directo: multiplicar</text>
+<circle cx="720" cy="134" r="32" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.8"/>
+<text x="720" y="140" class="t t-b t-mono" text-anchor="middle">128</text>
+<circle cx="52" cy="170" r="28" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="52" y="175" class="t t-b t-mono" text-anchor="middle">8</text>
+<path d="M82 170 L124 170" class="ln" marker-end="url(#m08-d6-mut)"/>
+<rect x="126" y="148" width="104" height="44" rx="10" class="c-apl"/>
+<text x="178" y="167" class="t t-b t-mono" text-anchor="middle">log<tspan dy="4" font-size="0.75em">2</tspan></text>
+<text x="178" y="183" class="t t-xs" text-anchor="middle">¿cuántos ×2?</text>
+<path d="M232 170 L268 170" class="ln" marker-end="url(#m08-d6-mut)"/>
+<circle cx="296" cy="170" r="24" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="296" y="175" class="t t-b t-mono" text-anchor="middle">3</text>
+<circle cx="52" cy="250" r="28" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="52" y="255" class="t t-b t-mono" text-anchor="middle">16</text>
+<path d="M82 250 L124 250" class="ln" marker-end="url(#m08-d6-mut)"/>
+<rect x="126" y="228" width="104" height="44" rx="10" class="c-apl"/>
+<text x="178" y="247" class="t t-b t-mono" text-anchor="middle">log<tspan dy="4" font-size="0.75em">2</tspan></text>
+<text x="178" y="263" class="t t-xs" text-anchor="middle">¿cuántos ×2?</text>
+<path d="M232 250 L268 250" class="ln" marker-end="url(#m08-d6-mut)"/>
+<circle cx="296" cy="250" r="24" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="296" y="255" class="t t-b t-mono" text-anchor="middle">4</text>
+<path d="M318 180 L376 202" class="ln" marker-end="url(#m08-d6-mut)"/>
+<path d="M318 240 L376 218" class="ln" marker-end="url(#m08-d6-mut)"/>
+<rect x="378" y="188" width="130" height="44" rx="10" class="c-enl"/>
+<text x="443" y="207" class="t t-b" text-anchor="middle">sumar</text>
+<text x="443" y="224" class="t t-s t-mono" text-anchor="middle">3 + 4 = 7</text>
+<path d="M510 210 L548 210" class="ln" marker-end="url(#m08-d6-mut)"/>
+<rect x="550" y="188" width="104" height="44" rx="10" class="c-red"/>
+<text x="602" y="207" class="t t-b" text-anchor="middle">elevar 2</text>
+<text x="602" y="224" class="t t-s t-mono" text-anchor="middle">2<tspan dy="-5" font-size="0.75em">7</tspan><tspan dy="5"> = 128</tspan></text>
+<path d="M656 204 L696 156" class="ln" marker-end="url(#m08-d6-mut)"/>
+<text x="400" y="296" class="t t-mono k-enl" text-anchor="middle">log<tspan dy="4" font-size="0.75em">b</tspan><tspan dy="-4">(x · y) = log</tspan><tspan dy="4" font-size="0.75em">b</tspan><tspan dy="-4"> x + log</tspan><tspan dy="4" font-size="0.75em">b</tspan><tspan dy="-4"> y</tspan></text>
+<text x="400" y="318" class="t t-s t-m" text-anchor="middle">Un logaritmo es una máquina que traduce multiplicaciones en sumas, y su inversa traduce de vuelta.</text>
+</svg></div><figcaption><b>Dos caminos para <span class="math">8\times16</span>.</b> Arriba, multiplicar de frente. Abajo, con logaritmo base 2: <span class="math">\log_28=3</span> y <span class="math">\log_216=4</span> se <b>suman</b> y <span class="math">2^7=128</span> devuelve el producto. El logaritmo cambió un producto por una suma.</figcaption></figure><div class="prose"><p>Con ellas, <span class="math">\log_2\bigl(8\cdot16\bigr)=3+4=7</span> y <span class="math">\log_{10}0{,}001=-3</span>. También permiten <b>desarmar</b> una expresión: <span class="math">\log_2\dfrac{8x^3}{y}=3+3\log_2x-\log_2y</span>. Y explican que el logaritmo crece muy despacio: <span class="math">\log_2x</span> llega a <span class="math">20</span> solo cuando <span class="math">x</span> pasa del millón. Como <span class="math">b^x</span> es inyectiva (<a href="04-composicion-e-inversa.html">capítulo 4</a>), <span class="math">b^u=b^v</span> implica <span class="math">u=v</span>: <span class="math">4^x=8</span> se escribe <span class="math">2^{2x}=2^3</span> y da <span class="math">x=3/2</span>. Cuando las bases no se pueden igualar, se toma logaritmo: <span class="math">2\cdot5^x=40</span> da <span class="math">5^x=20</span> y <span class="math">x=\dfrac{\ln20}{\ln5}\approx1{,}861</span>.</p><p>Una trampa: no hay regla para la suma, <span class="math">\log_b(x+y)\ne\log_bx+\log_by</span>. Y las propiedades piden <span class="math">x,y&gt;0</span>: <span class="math">\ln\bigl(x^2\bigr)=2\ln\lvert x\rvert</span>, no <span class="math">2\ln x</span>, que ni siquiera existe para <span class="math">x&lt;0</span>. Como en el <a href="04-composicion-e-inversa.html">capítulo 4</a>, el dominio se mira antes de simplificar. Esta propiedad construyó la <b>regla de cálculo</b> (<i>slide rule</i>), la herramienta de ingenieros hasta los años setenta: marcas separadas por <span class="math">\log x</span>, de modo que juntar dos longitudes multiplica.</p></div><div class="lab" id="08-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La regla de cálculo: dos reglas en escala logarítmica; alinéalas y multiplica sumando longitudes</h3></div><p class="hint">La regla de arriba (naranja) y la de abajo (azul) llevan marcas en escala logarítmica: la distancia desde el 1 hasta <span class="math">x</span> es <span class="math">\log_{10}x</span>. Desliza la regla de abajo con el deslizador de <span class="math">a</span> (o arrastrándola) para poner su 1 bajo <span class="math">a</span> y mueve el cursor naranja hasta un <span class="math">y</span> de la regla de abajo: arriba, en la misma vertical, está <span class="math">a\cdot y</span>. La lectura suma las dos longitudes, <span class="math">\log_{10}a+\log_{10}y</span>, y las compara con <span class="math">\log_{10}(ay)</span>.</p><div class="ctls">
+  <label class="ctl">Regla de abajo: pon su 1 bajo a = <output id="c8d-a-o"></output>
+    <input id="c8d-a" type="range" min="1" max="10" step="0.1" value="2"></label>
+  <label class="ctl">Cursor sobre y = <output id="c8d-y-o"></output>
+    <input id="c8d-y" type="range" min="1" max="10" step="0.1" value="3"></label>
+</div>
+<div class="btns"><button type="button" data-a="2" data-y="3">2 × 3</button><button type="button" data-a="1.5" data-y="4">1,5 × 4</button><button type="button" data-a="4" data-y="5">4 × 5 (pasa de 10)</button><button type="button" data-a="3.1" data-y="2.7">3,1 × 2,7</button></div>
+<canvas id="c8d-cv" role="img" aria-label="Dos reglas con marcas en escala logarítmica. La de arriba, rosa, fija, va de 1 a 100 en dos décadas. La de abajo, azul, de 1 a 10, se desliza a lo largo de la primera. Una línea vertical naranja, el cursor, atraviesa las dos: lo que marca la regla de abajo en y se lee arriba como a por y, con un punto verde. Debajo, dos barras suman las longitudes del logaritmo de a y del logaritmo de y"></canvas>
+<p class="hint">Arrastra la regla de abajo para deslizarla y la de arriba para mover el cursor, o usa los deslizadores. La distancia entre dos marcas es el logaritmo de su cociente.</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>regla fija: 1 a 100</span><span><i style="background:var(--accent)"></i>regla deslizante: 1 a 10</span><span><i style="background:var(--warm)"></i>el cursor, en y</span><span><i style="background:var(--good)"></i>la lectura de a · y</span></div>
+<div class="readout texto" id="c8d-out" aria-live="polite"></div></div></section>
+<section><h2>Logaritmo natural y decimal; cambio de base</h2><div class="prose"><p>Dos bases dominan. La base <span class="math">10</span> da el <b>logaritmo decimal</b> (<i>common logarithm</i>), que cuenta ceros: <span class="math">\log_{10}1000=3</span>. La base <span class="math">e\approx2{,}71828</span> da el <b>logaritmo natural</b> (<i>natural logarithm</i>), <span class="math">\ln x=\log_ex</span>. En Python, <code>math.log</code> es el natural, <code>math.log10</code> el decimal y <code>math.log2</code> el de base 2. Las calculadoras no son uniformes: la tecla <code>log</code> suele ser el decimal. En este curso, siempre <span class="math">\ln</span> y <span class="math">\log_{10}</span>, sin <span class="math">\log</span> a secas.</p><p>El logaritmo en base 2 cuenta <b>bits</b>: el número de cifras binarias de un entero <span class="math">n\ge1</span> es <span class="math">\lfloor\log_2n\rfloor+1</span> (con <span class="math">\lfloor\cdot\rfloor</span> de la <a href="05-potencias-y-raices.html">parte entera</a>), así que <span class="math">1000</span> cabe en <span class="math">10</span> bits y <span class="math">10^6</span> en <span class="math">20</span> (porque <span class="math">2^{20}=1\,048\,576</span>). Con la base 10, <span class="math">\lfloor\log_{10}n\rfloor+1</span> es el número de cifras decimales. En los dos casos, el logaritmo es una forma de preguntar «¿de qué orden de magnitud es este número?».</p><p>¿Hacen falta todas las bases? Basta una, porque todas se parecen.</p></div><div class="enunciado enunciado-teorema" id="c08-cambio-base"><p class="enunciado-t"><b>Teorema 8.11</b> <span class="nombre">(cambio de base)</span></p><p>Sean <span class="math">a,b&gt;0</span> distintos de 1 y <span class="math">x&gt;0</span>. Entonces <span class="math">\log_bx=\dfrac{\log_ax}{\log_ab}</span>. En particular, <span class="math">\log_bx=\dfrac{\ln x}{\ln b}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-cambio-base">Teorema 8.11</a></summary><p>Sea <span class="math">y=\log_bx</span>, es decir <span class="math">b^y=x</span>. Se toma <span class="math">\log_a</span> de los dos lados: <span class="math">y\log_ab=\log_ax</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La consecuencia visual: <span class="math">\log_bx=\dfrac1{\ln b}\,\ln x</span> es una dilatación <b>vertical</b> de <span class="math">\ln x</span>, la de la familia <span class="math">a\cdot f(x)</span> del <a href="03-transformaciones-de-graficas.html">capítulo 3</a>, con factor <span class="math">1/\ln b</span>. Así, <span class="math">\log_2x=1{,}4427\,\ln x</span> y <span class="math">\log_{10}x=0{,}4343\,\ln x</span>: las tres curvas tienen la misma forma. Sirve para calcular: <span class="math">\log_21000=\dfrac{\ln1000}{\ln2}\approx\dfrac{6{,}9078}{0{,}6931}\approx9{,}966</span> (y <span class="math">2^{10}=1024</span> confirma que va bien), y para despejar exponentes: <span class="math">3^x=7</span> da <span class="math">x=\dfrac{\ln7}{\ln3}\approx1{,}7712</span>.</p></div><div class="lab" id="08-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cambio de base: mira log₂ x, ln x y log₁₀ x en la misma ventana y estira una hasta calzar con otra</h3></div><p class="hint">Elige la curva que vas a estirar y la que quieres alcanzar. Con el deslizador <span class="math">k</span> (o arrastrando el punto naranja hacia arriba y abajo) la curva azul es <span class="math">k</span> veces la elegida; la rosa es la meta, y las punteadas son las tres originales. Cuando coinciden, la lectura marca el valor de <span class="math">k</span> que sirvió y lo compara con <span class="math">\ln b/\ln a</span>.</p><div class="opciones">
+  <label>Curva que se estira
+    <select id="c8e-b"><option value="2">log₂ x</option><option value="e" selected>ln x</option><option value="10">log₁₀ x</option></select></label>
+  <label>Curva que se quiere alcanzar
+    <select id="c8e-a"><option value="2">log₂ x</option><option value="e">ln x</option><option value="10" selected>log₁₀ x</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Factor de estirado k <output id="c8e-k-o"></output>
+    <input id="c8e-k" type="range" min="0.1" max="4" step="0.005" value="1"></label>
+</div>
+<div class="btns"><button type="button" id="c8e-ex">Poner el k exacto</button><button type="button" id="c8e-un">k = 1</button></div>
+<canvas id="c8e-cv" role="img" aria-label="Plano con las gráficas de logaritmo en base 2, logaritmo natural y logaritmo decimal de x, entre x igual a 0 y 10, todas con la misma forma. Las tres originales van punteadas en gris. Una de ellas, estirada en vertical por el factor k, se dibuja en azul; otra, la meta, en rosa. Un punto naranja en x igual a 4 sobre la azul se arrastra hacia arriba o abajo para cambiar k"></canvas>
+<p class="hint">Arrastra el punto naranja (en x = 4) hacia arriba o abajo para estirar la curva azul, o usa el deslizador. Cuando la azul tapa a la rosa, el factor k es el cambio de base.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>k veces la curva elegida</span><span><i style="background:var(--c-apl)"></i>la curva meta</span><span><i style="background:var(--muted)"></i>las tres originales</span><span><i style="background:var(--warm)"></i>el punto en x = 4</span></div>
+<div class="readout texto" id="c8e-out" aria-live="polite"></div></div></section>
+<section><h2>El número e en una primera mirada</h2><div class="prose"><p>¿Por qué <span class="math">e</span> y no otro número? Hay dos caminos para verlo. El primero viene de un banco: un capital de 1 gana el 100 % anual. Si el interés se paga una vez al año, queda <span class="math">2</span>; dos veces (50 % cada semestre), <span class="math">\bigl(1+\tfrac12\bigr)^2=2{,}25</span>; cada mes, <span class="math">\bigl(1+\tfrac1{12}\bigr)^{12}\approx2{,}6130</span>; cada día, <span class="math">\approx2{,}7146</span>; y con un millón de pagos al año, <span class="math">\approx2{,}71828</span>. Pagar más seguido ayuda cada vez menos: la sucesión <span class="math">\bigl(1+\tfrac1n\bigr)^n</span> se estabiliza en un número, <span class="math">e=2{,}718281828\ldots</span>, irracional. Que de verdad converge, y por qué a un número, se demuestra en <a href="https://aaramirez.github.io/mate-calculo/temario.html" target="_blank" rel="noopener">Cálculo en una variable</a>; el interés compuesto, con todas sus fórmulas, está en <a href="https://aaramirez.github.io/mate-matematica-financiera/temario.html" target="_blank" rel="noopener">Matemática financiera</a>.</p></div><figure class="fig fig-esquema" id="08-diagrama-7"><div class="lienzo"><svg viewBox="0 0 800 346" style="min-width:680px" role="img" aria-label="A la izquierda, seis puntos rosados que muestran el valor de uno más uno sobre n, elevado a n, para n igual a 1, 2, 4, 12, 365 y un millón: 2, 2,25, 2,4414, 2,6130, 2,7146 y 2,71828. Suben y se acercan a una línea verde de puntos, el número e, cerca de 2,71828. A la derecha, barras con la pendiente con que cada base sale del punto 0 coma 1, medida con un paso de 0,001: 0,6934 para la base 2, que es casi ln 2; 1,0992 para la base 3; 2,3052 para la base 10; y 1,0005 para la base e, casi exactamente 1. Una marca naranja en cada barra señala la pendiente 1.">
+<text x="20" y="26" class="t t-xs t-b k-tra">DOS PISTAS HACIA e</text>
+<text x="30" y="50" class="t t-s t-b">capital 1 al 100 % anual, pagado n veces: (1 + 1/n)<tspan dy="-5" font-size="0.75em">n</tspan></text>
+<path d="M60 62 L60 262 L430 262" class="ln"/>
+<path d="M57 239.8 L63 239.8" class="ln"/>
+<text x="52" y="243.8" class="t t-s t-mono t-m" text-anchor="end">2,0</text>
+<path d="M57 195.3 L63 195.3" class="ln"/>
+<text x="52" y="199.3" class="t t-s t-mono t-m" text-anchor="end">2,2</text>
+<path d="M57 150.9 L63 150.9" class="ln"/>
+<text x="52" y="154.9" class="t t-s t-mono t-m" text-anchor="end">2,4</text>
+<path d="M57 106.4 L63 106.4" class="ln"/>
+<text x="52" y="110.4" class="t t-s t-mono t-m" text-anchor="end">2,6</text>
+<path d="M57 62.0 L63 62.0" class="ln"/>
+<text x="52" y="66.0" class="t t-s t-mono t-m" text-anchor="end">2,8</text>
+<path d="M60 80.2 L430 80.2" class="ln" style="stroke:var(--good);stroke-width:1.5;stroke-dasharray:4 4"/>
+<text x="66" y="74.2" class="t t-s t-mono" style="fill:var(--good)">e ≈ 2,71828</text>
+<circle cx="92" cy="239.8" r="5.5" style="fill:var(--c-apl)"/>
+<text x="92" y="227.8" class="t t-s t-mono" text-anchor="middle">2,0000</text>
+<text x="92" y="278" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<circle cx="154" cy="184.2" r="5.5" style="fill:var(--c-apl)"/>
+<text x="154" y="172.2" class="t t-s t-mono" text-anchor="middle">2,2500</text>
+<text x="154" y="278" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<circle cx="216" cy="141.7" r="5.5" style="fill:var(--c-apl)"/>
+<text x="216" y="129.7" class="t t-s t-mono" text-anchor="middle">2,4414</text>
+<text x="216" y="278" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<circle cx="278" cy="103.5" r="5.5" style="fill:var(--c-apl)"/>
+<text x="278" y="91.5" class="t t-s t-mono" text-anchor="middle">2,6130</text>
+<text x="278" y="278" class="t t-s t-mono t-m" text-anchor="middle">12</text>
+<circle cx="340" cy="81.0" r="5.5" style="fill:var(--c-apl)"/>
+<text x="340" y="99.0" class="t t-s t-mono" text-anchor="middle">2,7146</text>
+<text x="340" y="278" class="t t-s t-mono t-m" text-anchor="middle">365</text>
+<circle cx="402" cy="80.2" r="5.5" style="fill:var(--c-apl)"/>
+<text x="402" y="98.2" class="t t-s t-mono" text-anchor="middle">2,71828</text>
+<text x="402" y="278" class="t t-s t-mono t-m" text-anchor="middle">10<tspan dy="-5" font-size="0.75em">6</tspan></text>
+<text x="245" y="296" class="t t-s t-m" text-anchor="middle">pagos por año, n</text>
+<text x="470" y="50" class="t t-s t-b">pendiente con que b<tspan dy="-5" font-size="0.75em">x</tspan><tspan dy="5"> sale de (0, 1), con paso 0,001</tspan></text>
+<text x="470" y="102" class="t t-s t-mono t-b">b = 2</text>
+<rect x="540" y="88" width="48.5" height="20" rx="3" style="fill:var(--accent);fill-opacity:.85"/>
+<text x="780" y="103" class="t t-s t-mono" text-anchor="end">0,6934</text>
+<path d="M610 85 L610 111" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<text x="540" y="124" class="t t-xs t-mono t-m">ln 2 = 0,6931</text>
+<text x="470" y="154" class="t t-s t-mono t-b">b = 3</text>
+<rect x="540" y="140" width="76.9" height="20" rx="3" style="fill:var(--accent);fill-opacity:.85"/>
+<text x="780" y="155" class="t t-s t-mono" text-anchor="end">1,0992</text>
+<path d="M610 137 L610 163" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<text x="540" y="176" class="t t-xs t-mono t-m">ln 3 = 1,0986</text>
+<text x="470" y="206" class="t t-s t-mono t-b">b = 10</text>
+<rect x="540" y="192" width="161.4" height="20" rx="3" style="fill:var(--accent);fill-opacity:.85"/>
+<text x="780" y="207" class="t t-s t-mono" text-anchor="end">2,3052</text>
+<path d="M610 189 L610 215" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<text x="540" y="228" class="t t-xs t-mono t-m">ln 10 = 2,3026</text>
+<text x="470" y="258" class="t t-s t-mono t-b">b = e</text>
+<rect x="540" y="244" width="70.0" height="20" rx="3" style="fill:var(--good);fill-opacity:.85"/>
+<text x="780" y="259" class="t t-s t-mono" text-anchor="end">1,0005</text>
+<path d="M610 241 L610 267" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<text x="540" y="280" class="t t-xs t-mono t-m">ln e = 1</text>
+<text x="470" y="296" class="t t-xs k-warm">la marca naranja de cada barra es la pendiente 1</text>
+<text x="400" y="332" class="t t-s t-m" text-anchor="middle">e es la base cuya curva sale de (0, 1) con pendiente 1; en general la pendiente de b<tspan dy="-5" font-size="0.75em">x</tspan><tspan dy="5"> ahí es ln b.</tspan></text>
+</svg></div><figcaption><b>Dos pistas hacia <span class="math">e</span>.</b> A la izquierda, <span class="math">\bigl(1+\tfrac1n\bigr)^n</span> sube y se acerca a <span class="math">e</span> (línea de puntos). A la derecha, la pendiente con que cada base sale del punto <span class="math">(0,1)</span>, medida con un paso de <span class="math">0{,}001</span>: para <span class="math">e</span> es casi exactamente 1.</figcaption></figure><div class="prose"><p>El segundo camino es geométrico: cada <span class="math">b^x</span> pasa por <span class="math">(0,1)</span> pero sube con distinta inclinación. Midiendo la pendiente entre <span class="math">x=0</span> y <span class="math">x=0{,}001</span> se obtiene <span class="math">0{,}693</span> para <span class="math">b=2</span>, <span class="math">1{,}099</span> para <span class="math">b=3</span> y <span class="math">2{,}305</span> para <span class="math">b=10</span>; con <span class="math">b=e</span> sale <span class="math">1{,}0005</span>, que es 1 salvo el error del paso. <b><span class="math">e</span> es la base cuya curva sale de <span class="math">(0,1)</span> con pendiente 1</b>, y esa es la razón de que en el cálculo todo sea más simple con ella. Los números <span class="math">0{,}693</span>, <span class="math">1{,}099</span> y <span class="math">2{,}305</span> son <span class="math">\ln2</span>, <span class="math">\ln3</span> y <span class="math">\ln10</span>: no es casualidad, como muestra lo siguiente.</p></div><div class="enunciado enunciado-proposicion" id="c08-base-e"><p class="enunciado-t"><b>Proposición 8.12</b> <span class="nombre">(toda exponencial es una e^(kx))</span></p><p>Para <span class="math">b&gt;0</span>, <span class="math">b^x=e^{x\ln b}</span>. Es decir, <span class="math">b^x=e^{kx}</span> con <span class="math">k=\ln b</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-base-e">Proposición 8.12</a></summary><p>Como <span class="math">b=e^{\ln b}</span>, <span class="math">b^x=\bigl(e^{\ln b}\bigr)^x=e^{x\ln b}</span> por la <a class="ref" href="#c08-leyes">Teorema 8.4</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para tener a mano: <span class="math">e^{-1}\approx0{,}368</span>, <span class="math">e^{0{,}5}\approx1{,}649</span>, <span class="math">e\approx2{,}718</span> y <span class="math">e^2\approx7{,}389</span>; la tecla <span class="math">e^x</span> de una calculadora y <code>math.exp</code> en Python calculan esta función, y <span class="math">\ln</span> la deshace. La combinación <span class="math">e^{rt}</span> describe un crecimiento a tasa <span class="math">r</span> <b>continua</b>, sin saltos de pago.</p><p>Con ella, el signo de <span class="math">k</span> decide: <span class="math">k&gt;0</span> es crecimiento, <span class="math">k&lt;0</span> decaimiento. Por ejemplo, <span class="math">2^x=e^{0{,}693x}</span> y <span class="math">(1/2)^x=e^{-0{,}693x}</span>. Se puede trabajar siempre con <span class="math">e</span> y cambiar de base solo al final.</p></div></section>
+<section><h2>Escalas logarítmicas y semilogarítmicas</h2><div class="prose"><p>En una escala lineal, pasos iguales son <b>diferencias</b> iguales. En una <b>escala logarítmica</b> (<i>logarithmic scale</i>) los pasos iguales son <b>razones</b> iguales: del 1 al 10 hay la misma distancia que del 10 al 100. Así caben en una regla datos que van de lo diminuto a lo enorme. Por eso hay tres escalas logarítmicas que usamos sin pensarlo: el <b>decibelio</b> (sonido), el <b>pH</b> (acidez) y la <b>magnitud</b> de un sismo, donde cada unidad equivale a unas 32 veces más energía.</p></div><figure class="fig fig-comparacion" id="08-diagrama-8"><div class="lienzo"><svg viewBox="0 0 800 348" style="min-width:680px" role="img" aria-label="Dos reglas con los mismos cinco números: 1, 10, 100, 1000 y 10000. En la escala lineal, de 0 a 10000, los puntos 1, 10 y 100 se amontonan junto al cero y solo 1000 y 10000 se distinguen. En la escala logarítmica los cinco puntos quedan a la misma distancia, y cada paso multiplica por 10. Debajo, tres recuadros con usos: decibelios, nivel igual a 10 por logaritmo decimal de I sobre I cero, y cada 10 decibelios multiplican por 10 la intensidad; pH, menos el logaritmo decimal de la concentración de iones de hidrógeno, y bajar una unidad multiplica por 10 la concentración; y magnitud de un sismo, donde cada unidad más equivale a unas 32 veces más energía.">
+<text x="20" y="26" class="t t-xs t-b k-tra">LOS MISMOS CINCO NÚMEROS EN DOS REGLAS: 1, 10, 100, 1000 Y 10000</text>
+<text x="20" y="56" class="t t-s t-b">Escala lineal: pasos iguales son diferencias iguales</text>
+<path d="M60 90 L740 90" class="ln"/>
+<circle cx="60.1" cy="90" r="5" style="fill:var(--c-apl)"/>
+<circle cx="60.7" cy="90" r="5" style="fill:var(--c-apl)"/>
+<circle cx="66.8" cy="90" r="5" style="fill:var(--c-apl)"/>
+<circle cx="128.0" cy="90" r="5" style="fill:var(--c-apl)"/>
+<circle cx="740.0" cy="90" r="5" style="fill:var(--c-apl)"/>
+<text x="60" y="72" class="t t-s t-mono k-apl">1, 10 y 100: amontonados</text>
+<text x="128.0" y="116" class="t t-s t-mono" text-anchor="middle">1000</text>
+<text x="740" y="116" class="t t-s t-mono" text-anchor="middle">10000</text>
+<text x="60" y="116" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="20" y="150" class="t t-s t-b">Escala logarítmica: pasos iguales son razones iguales (cada paso, ×10)</text>
+<path d="M60 184 L740 184" class="ln"/>
+<circle cx="60.0" cy="184" r="5" style="fill:var(--accent)"/>
+<text x="60.0" y="210" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="145.0" y="174" class="t t-xs t-mono t-m" text-anchor="middle">×10</text>
+<circle cx="230.0" cy="184" r="5" style="fill:var(--accent)"/>
+<text x="230.0" y="210" class="t t-s t-mono" text-anchor="middle">10</text>
+<text x="315.0" y="174" class="t t-xs t-mono t-m" text-anchor="middle">×10</text>
+<circle cx="400.0" cy="184" r="5" style="fill:var(--accent)"/>
+<text x="400.0" y="210" class="t t-s t-mono" text-anchor="middle">100</text>
+<text x="485.0" y="174" class="t t-xs t-mono t-m" text-anchor="middle">×10</text>
+<circle cx="570.0" cy="184" r="5" style="fill:var(--accent)"/>
+<text x="570.0" y="210" class="t t-s t-mono" text-anchor="middle">1000</text>
+<text x="655.0" y="174" class="t t-xs t-mono t-m" text-anchor="middle">×10</text>
+<circle cx="740.0" cy="184" r="5" style="fill:var(--accent)"/>
+<text x="740.0" y="210" class="t t-s t-mono" text-anchor="middle">10000</text>
+<rect x="20" y="236" width="240" height="96" rx="10" class="c-red"/>
+<text x="140" y="260" class="t t-b" text-anchor="middle">Decibelios</text>
+<text x="140" y="286" class="t t-s t-mono" text-anchor="middle">L = 10 log<tspan dy="4" font-size="0.75em">10</tspan><tspan dy="-4">(I / I</tspan><tspan dy="4" font-size="0.75em">0</tspan><tspan dy="-4">)</tspan></text>
+<text x="140" y="312" class="t t-s t-m" text-anchor="middle">+10 dB: ×10 la intensidad</text>
+<rect x="280" y="236" width="240" height="96" rx="10" class="c-enl"/>
+<text x="400" y="260" class="t t-b" text-anchor="middle">pH</text>
+<text x="400" y="286" class="t t-s t-mono" text-anchor="middle">pH = −log<tspan dy="4" font-size="0.75em">10</tspan><tspan dy="-4">[H</tspan><tspan dy="-5" font-size="0.75em">+</tspan><tspan dy="5">]</tspan></text>
+<text x="400" y="312" class="t t-s t-m" text-anchor="middle">−1 de pH: ×10 los iones H<tspan dy="-5" font-size="0.75em">+</tspan></text>
+<rect x="540" y="236" width="240" height="96" rx="10" class="c-tra"/>
+<text x="660" y="260" class="t t-b" text-anchor="middle">Magnitud de un sismo</text>
+<text x="660" y="286" class="t t-s t-mono" text-anchor="middle">energía ∝ 10<tspan dy="-5" font-size="0.75em">1,5 M</tspan></text>
+<text x="660" y="312" class="t t-s t-m" text-anchor="middle">+1 de magnitud: ≈ ×32 de energía</text>
+</svg></div><figcaption><b>Los mismos cinco números, en dos reglas.</b> Arriba, escala lineal: <span class="math">1</span>, <span class="math">10</span> y <span class="math">100</span> se amontonan junto al <span class="math">0</span>. Abajo, escala logarítmica: los cinco quedan a la misma distancia. Debajo, tres usos: decibeles, pH y magnitud.</figcaption></figure><div class="prose"><p>Un gráfico <b>semilogarítmico</b> (<i>semilog plot</i>) deja el eje <span class="math">x</span> lineal y pone el <span class="math">y</span> en escala logarítmica. Es la herramienta para reconocer una exponencial.</p></div><div class="enunciado enunciado-proposicion" id="c08-semilog"><p class="enunciado-t"><b>Proposición 8.13</b> <span class="nombre">(la exponencial es una recta en semilog)</span></p><p>Si <span class="math">y=C\,b^x</span> con <span class="math">C&gt;0</span>, entonces <span class="math">\log_{10}y=\log_{10}C+x\log_{10}b</span>: en escala semilogarítmica es una <b>recta</b> de pendiente <span class="math">\log_{10}b</span> y ordenada <span class="math">\log_{10}C</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-semilog">Proposición 8.13</a></summary><p>Se toma <span class="math">\log_{10}</span> de los dos lados y se aplican las propiedades del <a class="ref" href="#c08-log-prop">Teorema 8.10</a>: <span class="math">\log_{10}(C\,b^x)=\log_{10}C+x\log_{10}b</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c08-ej-leer-semilog"><p class="enunciado-t"><b>Ejemplo 8.14</b> <span class="nombre">(leer una gráfica semilog)</span></p><p>En un gráfico semilog, una recta pasa por <span class="math">(0;\,100)</span> y por <span class="math">(10;\,1000)</span>. En 10 pasos el valor se multiplicó por 10, es decir, la pendiente es <span class="math">\log_{10}(1000/100)/10=0{,}1</span>. Entonces <span class="math">b=10^{0{,}1}\approx1{,}259</span>: crece cerca del <span class="math">26\,\%</span> por paso, y el modelo es <span class="math">y=100\cdot10^{0{,}1x}</span>.</p></div><div class="prose"><p>Cuando lo que se vuelve recta es el gráfico con <b>los dos</b> ejes logarítmicos (<i>log-log</i>), el fenómeno es una potencia, <span class="math">y=Cx^k</span>, y la pendiente es <span class="math">k</span>. La semilog es para exponenciales; la log-log, para potencias.</p><p>Una escala logarítmica tiene una limitación: <b>no tiene cero ni negativos</b>, porque <span class="math">\log_bx</span> no existe para <span class="math">x\le0</span>. Un dato que puede valer <span class="math">0</span> no se puede graficar en semilog, y el cero se quedaría infinitamente lejos del 1.</p><p>Así se lee un fenómeno: si los puntos de un gráfico semilog caen sobre una recta, es exponencial, y de la recta salen <span class="math">C</span> y <span class="math">b</span>; si se curvan hacia arriba, crece más rápido que una exponencial, y hacia abajo, más lento (un polinomio, por ejemplo).</p></div><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Semilog: un mismo conjunto de datos en escala lineal y en escala semilogarítmica, donde lo exponencial se vuelve recta</h3></div><p class="hint">Elige un tipo de datos (exponencial creciente, exponencial decreciente, cuadrática o recta) y el ruido. A la izquierda están los puntos en escala lineal y a la derecha los mismos en semilog (cada línea de la cuadrícula multiplica por 10). Activa «Ajustar» para trazar la recta de <b>mínimos cuadrados</b> (<i>least squares</i>) de <span class="math">\log_{10}y</span> contra <span class="math">x</span>: la lectura da <span class="math">C</span> y <span class="math">b</span> del modelo <span class="math">C\,b^x</span> y qué tan bien calza (<span class="math">R^2</span>).</p><style>
+[id="08-lab-2"] .c8b-par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+[id="08-lab-2"] .c8b-par>div{min-width:0}
+[id="08-lab-2"] .c8b-par h4{margin:0 0 4px;font:600 .85rem var(--f-display);color:var(--muted)}
+@media (max-width:640px){[id="08-lab-2"] .c8b-par{grid-template-columns:1fr}}
+</style>
+<div class="opciones">
+  <label>Tipo de datos
+    <select id="c8b-t">
+      <option value="ec" selected>exponencial creciente: 3 · 1,35^x</option>
+      <option value="ed">exponencial decreciente: 800 · 0,75^x</option>
+      <option value="cu">cuadrática: 2 + 0,5 x²</option>
+      <option value="re">recta: 5 + 10 x</option>
+    </select></label>
+  <label><span><input type="checkbox" id="c8b-aj" checked> Ajustar: recta de mínimos cuadrados de log₁₀ y contra x</span></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Ruido en los datos <output id="c8b-r-o"></output>
+    <input id="c8b-r" type="range" min="0" max="30" step="1" value="8"></label>
+</div>
+<div class="btns"><button type="button" id="c8b-otro">Otros datos (cambia la semilla)</button></div>
+<div class="c8b-par">
+  <div><h4>Escala lineal</h4><canvas id="c8b-cl" role="img" aria-label="Los puntos de datos en escala lineal, con x de 0 a 20 en el eje horizontal y el valor y en el vertical, y la curva del modelo exponencial ajustado en azul"></canvas></div>
+  <div><h4>Escala semilogarítmica (y en potencias de 10)</h4><canvas id="c8b-cs" role="img" aria-label="Los mismos puntos con el eje vertical en escala logarítmica, una línea de cuadrícula por cada potencia de 10, y la recta ajustada en azul: si los datos son exponenciales los puntos caen sobre una recta"></canvas></div>
+</div>
+<p class="hint">Cambia el tipo de datos y mira qué forma toman a la izquierda y a la derecha. Solo lo exponencial se vuelve recta a la derecha; la cuadrática y la recta se curvan.</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>los datos</span><span><i style="background:var(--accent)"></i>el modelo C · b^x ajustado</span></div>
+<div class="readout texto" id="c8b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Con Matplotlib: 2ˣ, eˣ y 10ˣ en escala semilogarítmica</h3></div><p>Vas a graficar las tres exponenciales con escala lineal y con <code>semilogy</code>, y a medir la pendiente de cada recta. Necesitas Python 3.10 o más reciente. Las prácticas de Python del curso usan una misma carpeta, <code>funciones</code>: si ya la tienes, solo activa su entorno e instala lo que falta.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy matplotlib</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy matplotlib</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>semilog.py</code> dentro de <code>funciones</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""2^x, e^x y 10^x en escala lineal y semilogarítmica.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python semilog.py   (guarda semilog.png)</span>
+<span class="ln">"""</span>
+<span class="ln">import matplotlib</span>
+<span class="ln">matplotlib.use("Agg")  # guarda un archivo, sin abrir ventana</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">import numpy as np</span>
+<span class="ln"></span>
+<span class="ln">x = np.linspace(0, 10, 101)</span>
+<span class="ln">bases = {"2^x": 2.0, "e^x": np.e, "10^x": 10.0}</span>
+<span class="ln"></span>
+<span class="ln">fig, (izq, der) = plt.subplots(1, 2, figsize=(10, 4))</span>
+<span class="ln">for nombre, b in bases.items():</span>
+<span class="ln">    y = b**x</span>
+<span class="ln">    izq.plot(x, y, label=nombre)</span>
+<span class="ln">    der.semilogy(x, y, label=nombre)</span>
+<span class="ln">    pendiente = np.polyfit(x, np.log10(y), 1)[0]</span>
+<span class="ln">    print(f"{nombre}: pendiente en semilog = {pendiente:.5f}   log10(base) = {np.log10(b):.5f}")</span>
+<span class="ln"></span>
+<span class="ln">izq.set_ylim(0, 1000)</span>
+<span class="ln">izq.set_title("escala lineal (cortada en 1000)")</span>
+<span class="ln">der.set_title("escala semilogarítmica")</span>
+<span class="ln">for eje in (izq, der):</span>
+<span class="ln">    eje.set_xlabel("x")</span>
+<span class="ln">    eje.legend()</span>
+<span class="ln">    eje.grid(True)</span>
+<span class="ln">fig.tight_layout()</span>
+<span class="ln">fig.savefig("semilog.png", dpi=120)</span>
+<span class="ln">print("listo: semilog.png")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 30 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo y abre <code>semilog.png</code>:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python semilog.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 semilog.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">2^x: pendiente en semilog = 0.30103   log10(base) = 0.30103</span>
+<span class="ln">e^x: pendiente en semilog = 0.43429   log10(base) = 0.43429</span>
+<span class="ln">10^x: pendiente en semilog = 1.00000   log10(base) = 1.00000</span>
+<span class="ln">listo: semilog.png</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> en el panel lineal, <span class="math">10^x</span> se sale del cuadro casi enseguida y <span class="math">2^x</span> parece pegada al eje; en el semilog las tres son rectas, cada una con su pendiente, y la pendiente impresa coincide con <span class="math">\log_{10}b</span>: <span class="math">0{,}301</span> para <span class="math">2^x</span>, <span class="math">0{,}434</span> para <span class="math">e^x</span> y <span class="math">1</span> para <span class="math">10^x</span> (proposición <a class="ref" href="#c08-semilog">Proposición 8.13</a>). Una base mayor se ve como una recta más inclinada.</p></div></section>
+<section><h2>Modelos: poblaciones, radiactividad, decibeles y pH</h2><div class="prose"><p>Con la exponencial y su inversa se resuelven preguntas de las dos direcciones: «¿cuánto habrá dentro de <span class="math">t</span>?» (evaluar <span class="math">b^x</span>) y «¿cuándo se llegará a tal cantidad?» (usar el logaritmo). El modelo común es <span class="math">N(t)=N_0\,b^{t/T}</span>, donde <span class="math">N_0</span> es la cantidad inicial y <span class="math">T</span> el tiempo que tarda en multiplicarse por <span class="math">b</span>. Con <span class="math">b=2</span> es el <b>tiempo de duplicación</b> (<i>doubling time</i>); con <span class="math">b=1/2</span>, la <b>vida media</b> (<i>half-life</i>).</p></div><div class="enunciado enunciado-ejemplo" id="c08-ej-bacterias"><p class="enunciado-t"><b>Ejemplo 8.15</b> <span class="nombre">(una población que se duplica)</span></p><p>Un cultivo de bacterias se duplica cada 20 minutos. En 3 horas hay <span class="math">9</span> duplicaciones: <span class="math">2^9=512</span> veces más. ¿Cuándo llega a <span class="math">1000</span> veces la población inicial? <span class="math">2^{t/20}=1000</span> da <span class="math">t=20\log_21000=20\cdot\dfrac{\ln1000}{\ln2}\approx199</span> minutos, unas <span class="math">3{,}3</span> horas.</p></div><div class="enunciado enunciado-ejemplo" id="c08-ej-c14"><p class="enunciado-t"><b>Ejemplo 8.16</b> <span class="nombre">(carbono 14)</span></p><p>El carbono 14 tiene vida media <span class="math">T=5730</span> años. Tras <span class="math">10\,000</span> años queda la fracción <span class="math">\bigl(\tfrac12\bigr)^{10000/5730}\approx0{,}30</span>: cerca del 30 %. Para que quede solo el 10 %: <span class="math">\bigl(\tfrac12\bigr)^{t/5730}=0{,}1</span> da <span class="math">t=5730\log_210\approx19\,000</span> años. Así se fechan restos orgánicos antiguos.</p></div><figure class="fig fig-esquema" id="08-diagrama-9"><div class="lienzo"><svg viewBox="0 0 800 306" style="min-width:680px" role="img" aria-label="A la izquierda, la curva N de t igual a N cero por un medio elevado a t sobre T, que baja desde N cero. En los tiempos T, 2T, 3T y 4T, puntos verdes marcan las alturas N cero sobre 2, sobre 4, sobre 8 y sobre 16, unidas con líneas de puntos a los dos ejes. A la derecha, un recuadro con el carbono 14, de vida media 5730 años: a los 5730 años queda la mitad, a los 11460 un cuarto, a los 10000 años cerca del 30 por ciento y a unos 19000 años el 10 por ciento; el tiempo para llegar a N es T por el logaritmo en base 2 de N cero sobre N.">
+<text x="20" y="26" class="t t-xs t-b k-tra">LA VIDA MEDIA: CADA T LA CANTIDAD SE REDUCE A LA MITAD</text>
+<path d="M80 276.0 L460 276.0" class="ln" style="stroke-width:1.1"/>
+<path d="M80 46 L80 276" class="ln" style="stroke-width:1.1"/>
+<path d="M77 57.0 L83 57.0" class="ln"/>
+<text x="73" y="61.0" class="t t-s t-mono t-m" text-anchor="end">N<tspan dy="4" font-size="0.75em">0</tspan></text>
+<path d="M77 166.5 L83 166.5" class="ln"/>
+<text x="73" y="170.5" class="t t-s t-mono t-m" text-anchor="end">N<tspan dy="4" font-size="0.75em">0</tspan><tspan dy="-4">/2</tspan></text>
+<path d="M77 221.2 L83 221.2" class="ln"/>
+<text x="73" y="225.2" class="t t-s t-mono t-m" text-anchor="end">N<tspan dy="4" font-size="0.75em">0</tspan><tspan dy="-4">/4</tspan></text>
+<path d="M77 248.6 L83 248.6" class="ln"/>
+<text x="73" y="252.6" class="t t-s t-mono t-m" text-anchor="end">N<tspan dy="4" font-size="0.75em">0</tspan><tspan dy="-4">/8</tspan></text>
+<path d="M77 262.3 L83 262.3" class="ln"/>
+<text x="73" y="266.3" class="t t-s t-mono t-m" text-anchor="end">N<tspan dy="4" font-size="0.75em">0</tspan><tspan dy="-4">/16</tspan></text>
+<path d="M80.0 273.0 L80.0 279.0" class="ln"/>
+<text x="80.0" y="293.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M156.0 273.0 L156.0 279.0" class="ln"/>
+<text x="156.0" y="293.0" class="t t-s t-mono t-m" text-anchor="middle">T</text>
+<path d="M232.0 273.0 L232.0 279.0" class="ln"/>
+<text x="232.0" y="293.0" class="t t-s t-mono t-m" text-anchor="middle">2T</text>
+<path d="M308.0 273.0 L308.0 279.0" class="ln"/>
+<text x="308.0" y="293.0" class="t t-s t-mono t-m" text-anchor="middle">3T</text>
+<path d="M384.0 273.0 L384.0 279.0" class="ln"/>
+<text x="384.0" y="293.0" class="t t-s t-mono t-m" text-anchor="middle">4T</text>
+<path d="M460.0 273.0 L460.0 279.0" class="ln"/>
+<text x="460.0" y="293.0" class="t t-s t-mono t-m" text-anchor="middle">5T</text>
+<path d="M80 166.5 L156.0 166.5 L156.0 276.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3"/>
+<path d="M80 221.2 L232.0 221.2 L232.0 276.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3"/>
+<path d="M80 248.6 L308.0 248.6 L308.0 276.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3"/>
+<path d="M80 262.3 L384.0 262.3 L384.0 276.0" class="ln" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3"/>
+<path d="M80.0 57.0 L81.0 58.8 L81.9 60.7 L82.8 62.6 L83.8 64.4 L84.8 66.2 L85.7 68.0 L86.7 69.8 L87.6 71.6 L88.5 73.4 L89.5 75.1 L90.5 76.9 L91.4 78.6 L92.3 80.3 L93.3 82.0 L94.2 83.6 L95.2 85.3 L96.2 87.0 L97.1 88.6 L98.0 90.2 L99.0 91.8 L100.0 93.4 L100.9 95.0 L101.8 96.5 L102.8 98.1 L103.8 99.6 L104.7 101.1 L105.7 102.6 L106.6 104.1 L107.5 105.6 L108.5 107.1 L109.5 108.5 L110.4 110.0 L111.3 111.4 L112.3 112.8 L113.2 114.3 L114.2 115.6 L115.2 117.0 L116.1 118.4 L117.1 119.8 L118.0 121.1 L118.9 122.4 L119.9 123.8 L120.8 125.1 L121.8 126.4 L122.8 127.7 L123.7 129.0 L124.7 130.2 L125.6 131.5 L126.6 132.7 L127.5 134.0 L128.4 135.2 L129.4 136.4 L130.3 137.6 L131.3 138.8 L132.2 140.0 L133.2 141.2 L134.2 142.3 L135.1 143.5 L136.1 144.6 L137.0 145.8 L137.9 146.9 L138.9 148.0 L139.8 149.1 L140.8 150.2 L141.8 151.3 L142.7 152.4 L143.7 153.4 L144.6 154.5 L145.6 155.5 L146.5 156.6 L147.4 157.6 L148.4 158.6 L149.3 159.6 L150.3 160.6 L151.2 161.6 L152.2 162.6 L153.2 163.6 L154.1 164.6 L155.1 165.5 L156.0 166.5 L156.9 167.4 L157.9 168.4 L158.9 169.3 L159.8 170.2 L160.8 171.1 L161.7 172.0 L162.6 172.9 L163.6 173.8 L164.6 174.7 L165.5 175.6 L166.4 176.4 L167.4 177.3 L168.4 178.1 L169.3 179.0 L170.2 179.8 L171.2 180.7 L172.1 181.5 L173.1 182.3 L174.1 183.1 L175.0 183.9 L175.9 184.7 L176.9 185.5 L177.9 186.3 L178.8 187.0 L179.8 187.8 L180.7 188.6 L181.6 189.3 L182.6 190.1 L183.6 190.8 L184.5 191.5 L185.4 192.3 L186.4 193.0 L187.4 193.7 L188.3 194.4 L189.2 195.1 L190.2 195.8 L191.1 196.5 L192.1 197.2 L193.1 197.9 L194.0 198.6 L194.9 199.2 L195.9 199.9 L196.8 200.5 L197.8 201.2 L198.8 201.8 L199.7 202.5 L200.7 203.1 L201.6 203.7 L202.6 204.4 L203.5 205.0 L204.4 205.6 L205.4 206.2 L206.4 206.8 L207.3 207.4 L208.2 208.0 L209.2 208.6 L210.1 209.2 L211.1 209.7 L212.1 210.3 L213.0 210.9 L213.9 211.4 L214.9 212.0 L215.9 212.5 L216.8 213.1 L217.8 213.6 L218.7 214.2 L219.7 214.7 L220.6 215.2 L221.6 215.8 L222.5 216.3 L223.4 216.8 L224.4 217.3 L225.3 217.8 L226.3 218.3 L227.2 218.8 L228.2 219.3 L229.1 219.8 L230.1 220.3 L231.1 220.8 L232.0 221.2 L233.0 221.7 L233.9 222.2 L234.9 222.6 L235.8 223.1 L236.8 223.6 L237.7 224.0 L238.7 224.5 L239.6 224.9 L240.5 225.3 L241.5 225.8 L242.5 226.2 L243.4 226.6 L244.3 227.1 L245.3 227.5 L246.2 227.9 L247.2 228.3 L248.2 228.7 L249.1 229.1 L250.0 229.6 L251.0 230.0 L252.0 230.3 L252.9 230.7 L253.8 231.1 L254.8 231.5 L255.8 231.9 L256.7 232.3 L257.6 232.7 L258.6 233.0 L259.5 233.4 L260.5 233.8 L261.5 234.1 L262.4 234.5 L263.4 234.9 L264.3 235.2 L265.2 235.6 L266.2 235.9 L267.1 236.3 L268.1 236.6 L269.0 236.9 L270.0 237.3 L271.0 237.6 L271.9 237.9 L272.9 238.3 L273.8 238.6 L274.8 238.9 L275.7 239.2 L276.6 239.6 L277.6 239.9 L278.5 240.2 L279.5 240.5 L280.5 240.8 L281.4 241.1 L282.4 241.4 L283.3 241.7 L284.2 242.0 L285.2 242.3 L286.1 242.6 L287.1 242.9 L288.0 243.2 L289.0 243.4 L289.9 243.7 L290.9 244.0 L291.9 244.3 L292.8 244.5 L293.8 244.8 L294.7 245.1 L295.6 245.4 L296.6 245.6 L297.6 245.9 L298.5 246.1 L299.5 246.4 L300.4 246.7 L301.4 246.9 L302.3 247.2 L303.2 247.4 L304.2 247.7 L305.1 247.9 L306.1 248.1 L307.0 248.4 L308.0 248.6 L309.0 248.9 L309.9 249.1 L310.9 249.3 L311.8 249.6 L312.8 249.8 L313.7 250.0 L314.6 250.2 L315.6 250.5 L316.5 250.7 L317.5 250.9 L318.5 251.1 L319.4 251.3 L320.4 251.5 L321.3 251.7 L322.2 252.0 L323.2 252.2 L324.1 252.4 L325.1 252.6 L326.0 252.8 L327.0 253.0 L328.0 253.2 L328.9 253.4 L329.9 253.6 L330.8 253.8 L331.8 254.0 L332.7 254.1 L333.6 254.3 L334.6 254.5 L335.5 254.7 L336.5 254.9 L337.4 255.1 L338.4 255.2 L339.4 255.4 L340.3 255.6 L341.2 255.8 L342.2 256.0 L343.1 256.1 L344.1 256.3 L345.1 256.5 L346.0 256.6 L346.9 256.8 L347.9 257.0 L348.9 257.1 L349.8 257.3 L350.8 257.5 L351.7 257.6 L352.7 257.8 L353.6 257.9 L354.5 258.1 L355.5 258.2 L356.4 258.4 L357.4 258.6 L358.4 258.7 L359.3 258.9 L360.2 259.0 L361.2 259.1 L362.1 259.3 L363.1 259.4 L364.0 259.6 L365.0 259.7 L366.0 259.9 L366.9 260.0 L367.9 260.1 L368.8 260.3 L369.8 260.4 L370.7 260.5 L371.6 260.7 L372.6 260.8 L373.6 260.9 L374.5 261.1 L375.5 261.2 L376.4 261.3 L377.3 261.5 L378.3 261.6 L379.2 261.7 L380.2 261.8 L381.1 261.9 L382.1 262.1 L383.1 262.2 L384.0 262.3 L384.9 262.4 L385.9 262.5 L386.8 262.7 L387.8 262.8 L388.8 262.9 L389.7 263.0 L390.7 263.1 L391.6 263.2 L392.6 263.3 L393.5 263.4 L394.4 263.6 L395.4 263.7 L396.3 263.8 L397.3 263.9 L398.2 264.0 L399.2 264.1 L400.2 264.2 L401.1 264.3 L402.0 264.4 L403.0 264.5 L403.9 264.6 L404.9 264.7 L405.8 264.8 L406.8 264.9 L407.8 265.0 L408.7 265.1 L409.7 265.2 L410.6 265.3 L411.5 265.4 L412.5 265.4 L413.5 265.5 L414.4 265.6 L415.3 265.7 L416.3 265.8 L417.2 265.9 L418.2 266.0 L419.2 266.1 L420.1 266.2 L421.1 266.2 L422.0 266.3 L423.0 266.4 L423.9 266.5 L424.8 266.6 L425.8 266.6 L426.8 266.7 L427.7 266.8 L428.7 266.9 L429.6 267.0 L430.6 267.0 L431.5 267.1 L432.4 267.2 L433.4 267.3 L434.3 267.4 L435.3 267.4 L436.2 267.5 L437.2 267.6 L438.2 267.6 L439.1 267.7 L440.1 267.8 L441.0 267.9 L441.9 267.9 L442.9 268.0 L443.8 268.1 L444.8 268.1 L445.8 268.2 L446.7 268.3 L447.7 268.3 L448.6 268.4 L449.5 268.5 L450.5 268.5 L451.4 268.6 L452.4 268.7 L453.3 268.7 L454.3 268.8 L455.2 268.9 L456.2 268.9 L457.2 269.0 L458.1 269.0 L459.0 269.1 L460.0 269.2" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="80.0" cy="57.0" r="5" style="fill:var(--good)"/>
+<circle cx="156.0" cy="166.5" r="5" style="fill:var(--good)"/>
+<circle cx="232.0" cy="221.2" r="5" style="fill:var(--good)"/>
+<circle cx="308.0" cy="248.6" r="5" style="fill:var(--good)"/>
+<circle cx="384.0" cy="262.3" r="5" style="fill:var(--good)"/>
+<text x="254.8" y="111.7" class="t t-s t-mono k-red" style="fill:var(--accent)">N(t) = N<tspan dy="4" font-size="0.75em">0</tspan><tspan dy="-4"> · (1/2)</tspan><tspan dy="-5" font-size="0.75em">t/T</tspan></text>
+<text x="460.0" y="314.0" class="t t-s t-m" text-anchor="end">tiempo t</text>
+<rect x="500" y="46" width="280" height="228" rx="10" class="caja"/>
+<text x="640" y="70" class="t t-b" text-anchor="middle">Carbono 14: T = 5730 años</text>
+<text x="518" y="104" class="t t-s t-mono">5730 años: la mitad (50 %)</text>
+<text x="518" y="134" class="t t-s t-mono">11460 años: un cuarto (25 %)</text>
+<text x="518" y="164" class="t t-s t-mono">10000 años: (1/2)<tspan dy="-5" font-size="0.75em">10000/5730</tspan><tspan dy="5"> ≈ 30 %</tspan></text>
+<text x="518" y="194" class="t t-s t-mono">≈ 19000 años: queda el 10 %</text>
+<text x="518" y="232" class="t t-s t-mono k-enl">t = T · log<tspan dy="4" font-size="0.75em">2</tspan><tspan dy="-4">(N</tspan><tspan dy="4" font-size="0.75em">0</tspan><tspan dy="-4">/N)</tspan></text>
+<text x="518" y="252" class="t t-s t-m">da el tiempo para llegar a N.</text>
+</svg></div><figcaption><b>La vida media.</b> Cada intervalo de longitud <span class="math">T</span> reduce la cantidad a la mitad: <span class="math">N_0</span>, <span class="math">N_0/2</span>, <span class="math">N_0/4</span>, <span class="math">N_0/8</span>… A la derecha, los tiempos del carbono 14.</figcaption></figure><div class="prose"><p><b>Decibelios</b> (<i>decibels</i>, dB). El nivel de un sonido es <span class="math">L=10\log_{10}(I/I_0)</span> dB, con <span class="math">I_0</span> la intensidad mínima audible. Duplicar la intensidad suma <span class="math">10\log_{10}2\approx3</span> dB, y multiplicarla por 10 suma 10 dB: por eso una conversación (unos 60 dB) tiene un millón de veces la intensidad del umbral. <b>pH.</b> Es <span class="math">\mathrm{pH}=-\log_{10}[\mathrm{H^+}]</span>, con la concentración en mol/L: bajar una unidad de pH multiplica por 10 la concentración de iones de hidrógeno, y de pH 6 a pH 3 es mil veces más. Con 100 altavoces idénticos, la intensidad se multiplica por <span class="math">100</span>, y el nivel sube <span class="math">20</span> dB, no <span class="math">100</span>: la escala logarítmica comprime. En ambos casos, escribir la escala con un logaritmo hace comparables cosas que difieren en millones de veces.</p><p>El mismo modelo se escribe con <span class="math">e</span>: como <span class="math">b^{t/T}=e^{(\ln b/T)\,t}</span>, resulta <span class="math">N(t)=N_0\,e^{kt}</span> con <span class="math">k=\ln2/T</span> para duplicar y <span class="math">k=-\ln2/T</span> para decaer. En el carbono 14, <span class="math">k=-\ln2/5730\approx-1{,}21\cdot10^{-4}</span> por año: la <b>constante de decaimiento</b> (<i>decay constant</i>). Las dos formas son la misma función; <span class="math">e^{kt}</span> es la que usan las ecuaciones diferenciales de otros cursos.</p></div><div class="enunciado enunciado-ejemplo" id="c08-ej-cafe"><p class="enunciado-t"><b>Ejemplo 8.17</b> <span class="nombre">(un café que se enfría)</span></p><p>La <b>ley de enfriamiento de Newton</b> (<i>Newton's law of cooling</i>) dice que la <b>diferencia</b> entre la temperatura del café y la del cuarto decae de forma exponencial. Un café a $90\,°$C en un cuarto a $20\,°$C tiene diferencia <span class="math">70</span>; si esa diferencia se reduce a la mitad cada 10 minutos, <span class="math">D(t)=70\cdot2^{-t/10}</span>. A los 30 minutos, <span class="math">D=70/8=8{,}75</span> y el café está a unos $28{,}75\,°$C. Para llegar a $30\,°$C (diferencia <span class="math">10</span>): <span class="math">2^{t/10}=7</span> da <span class="math">t=10\log_27\approx28</span> minutos. El modelo es exponencial, pero <b>de la diferencia</b>, no de la temperatura.</p></div><div class="prose"><p><b>La regla del 70</b> (<i>rule of 70</i>). Si algo crece un <span class="math">r\,\%</span> por paso, ¿cuántos pasos tarda en duplicarse? <span class="math">T=\dfrac{\ln2}{\ln(1+r/100)}\approx\dfrac{70}{r}</span>, porque <span class="math">\ln2\approx0{,}69</span> y <span class="math">\ln(1+u)\approx u</span> para <span class="math">u</span> pequeño. Con <span class="math">r=7</span>: <span class="math">T\approx10</span> pasos (el valor exacto es <span class="math">10{,}24</span>). Sirve para estimar de cabeza, y vale tanto para una población como para una cuenta.</p><p>La advertencia que acompaña a todo modelo: ninguna exponencial dura para siempre. Una población se topa con el alimento y el espacio, y la exponencial solo describe bien el tramo inicial; el resto de la historia necesita otras funciones. Los datos son los que dicen cuándo el modelo deja de servir: en un gráfico semilog, el tramo recto es exponencial y donde se curva, ya no.</p></div><div class="lab" id="08-lab-6"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Vida media con dados: simula 1000 átomos con semilla, cada uno con probabilidad de decaer por paso, repite y compara el conteo con N₀·(1/2)^(t/T)</h3></div><p class="hint">Cada átomo, en cada paso, decae con probabilidad <span class="math">p</span>. La simulación usa un generador pseudoaleatorio con semilla escrito en el propio laboratorio, así que la misma semilla da siempre la misma historia. La curva azul es <span class="math">N_0(1/2)^{t/T}</span> con <span class="math">T=\ln2/(-\ln(1-p))</span>, y los puntos rosas son el conteo simulado. «Repetir» añade otra corrida con la semilla siguiente; con más átomos, las corridas se pegan más a la curva. La casilla de semilog dibuja el eje <span class="math">y</span> en escala logarítmica.</p><div class="opciones">
+  <label>Átomos al principio, N₀
+    <select id="c8f-n"><option value="100">100</option><option value="1000" selected>1000</option><option value="10000">10000</option></select></label>
+  <label>Semilla (número entero)
+    <input id="c8f-s" type="number" min="0" max="999999" step="1" value="2024"></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Probabilidad de decaer por paso, p <output id="c8f-p-o"></output>
+    <input id="c8f-p" type="range" min="1" max="30" step="1" value="10"></label>
+  <label class="ctl">Tiempo t (en pasos) <output id="c8f-t-o"></output>
+    <input id="c8f-t" type="range" min="0" max="60" step="1" value="7"></label>
+</div>
+<div class="btns"><button type="button" id="c8f-rep">Repetir con la semilla siguiente</button><button type="button" id="c8f-nue">Empezar de nuevo</button></div>
+<div class="opciones"><label><span><input type="checkbox" id="c8f-sl"> eje vertical en escala logarítmica (semilog)</span></label></div>
+<canvas id="c8f-cv" role="img" aria-label="Conteo de átomos que quedan en cada paso, en una simulación con semilla: puntos rosados para cada corrida, y en azul la curva del modelo N cero por un medio elevado a t sobre T. Una línea vertical naranja marca el tiempo t que se elige con el deslizador o arrastrando. En escala semilogarítmica el modelo es una recta"></canvas>
+<p class="hint">Arrastra la línea naranja para mover t. Cada pulsación de «Repetir» agrega otra corrida con la semilla siguiente: con pocos átomos las corridas se dispersan; con muchos se pegan a la curva.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>modelo N₀ · (1/2)^(t/T)</span><span><i style="background:var(--c-apl)"></i>conteo simulado (la primera corrida, fuerte)</span><span><i style="background:var(--warm)"></i>el tiempo t</span></div>
+<div class="readout texto" id="c8f-out" aria-live="polite"></div></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c08-ejr-1"><p class="enunciado-t"><b>Ejercicio 8.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula sin calculadora: <span class="math">8^{2/3}</span>, <span class="math">16^{-3/4}</span> y <span class="math">2^{1/2}\cdot2^{3/2}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Primero la raíz, después el exponente entero. Para el producto, suma exponentes.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">8^{2/3}=(\sqrt[3]{8})^2=4</span>. <span class="math">16^{-3/4}=1/(\sqrt[4]{16})^3=1/8</span>. <span class="math">2^{1/2}\cdot2^{3/2}=2^2=4</span>.</p></details><div class="ejercicio" id="c08-ejr-2"><p class="enunciado-t"><b>Ejercicio 8.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Halla <span class="math">\log_232</span>, <span class="math">\log_3\tfrac19</span>, <span class="math">\log_{10}0{,}01</span> y <span class="math">\ln e^5</span>.</p></div><details class="pista"><summary>Pista</summary><p>Pregunta en cada caso a qué exponente hay que elevar la base.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">5</span>, <span class="math">-2</span>, <span class="math">-2</span> y <span class="math">5</span>.</p></details><div class="ejercicio" id="c08-ejr-3"><p class="enunciado-t"><b>Ejercicio 8.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Si <span class="math">\log_{10}2\approx0{,}30</span> y <span class="math">\log_{10}3\approx0{,}48</span>, calcula <span class="math">\log_{10}6</span>, <span class="math">\log_{10}1{,}5</span>, <span class="math">\log_{10}8</span> y <span class="math">\log_{10}18</span>.</p></div><details class="pista"><summary>Pista</summary><p>Descompón cada número en factores 2 y 3 y usa la <a class="ref" href="#c08-log-prop">Teorema 8.10</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\log_{10}6=0{,}30+0{,}48=0{,}78</span>. <span class="math">\log_{10}1{,}5=\log_{10}3-\log_{10}2=0{,}18</span>. <span class="math">\log_{10}8=3\cdot0{,}30=0{,}90</span>. <span class="math">\log_{10}18=0{,}30+2\cdot0{,}48=1{,}26</span>.</p></details><div class="ejercicio" id="c08-ejr-4"><p class="enunciado-t"><b>Ejercicio 8.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Resuelve <span class="math">3^{2x-1}=7</span> y da el resultado aproximado.</p></div><details class="pista"><summary>Pista</summary><p>Toma <span class="math">\ln</span> de los dos lados y despeja <span class="math">2x-1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(2x-1)\ln3=\ln7</span>, así que <span class="math">x=\dfrac12\Bigl(1+\dfrac{\ln7}{\ln3}\Bigr)\approx\dfrac{1+1{,}7712}2\approx1{,}386</span>.</p></details><div class="ejercicio" id="c08-ejr-5"><p class="enunciado-t"><b>Ejercicio 8.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Resuelve <span class="math">\log_2x+\log_2(x-2)=3</span> y revisa cada solución en la ecuación original.</p></div><details class="pista"><summary>Pista</summary><p>Junta los logaritmos en uno y obtén una cuadrática; después mira el dominio.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\log_2\bigl(x(x-2)\bigr)=3</span> da <span class="math">x^2-2x=8</span>, es decir <span class="math">x=4</span> o <span class="math">x=-2</span>. Pero la ecuación original exige <span class="math">x&gt;2</span>, y <span class="math">-2</span> no la cumple: la única solución es <span class="math">x=4</span> (<span class="math">\log_24+\log_22=2+1=3</span>).</p></details><div class="ejercicio" id="c08-ejr-6"><p class="enunciado-t"><b>Ejercicio 8.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Halla el dominio y el rango de <span class="math">f(x)=\ln(x-3)+2</span>, su inversa, y el dominio y el rango de la inversa.</p></div><details class="pista"><summary>Pista</summary><p>Despeja <span class="math">x</span> de <span class="math">y=\ln(x-3)+2</span> y recuerda que el dominio de la inversa es el rango de <span class="math">f</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\operatorname{dom}f=(3,\infty)</span> y su rango es <span class="math">\mathbb{R}</span>. De <span class="math">y-2=\ln(x-3)</span> sale <span class="math">x=3+e^{y-2}</span>, así que <span class="math">f^{-1}(x)=3+e^{x-2}</span>, con dominio <span class="math">\mathbb{R}</span> y rango <span class="math">(3,\infty)</span>.</p></details><div class="ejercicio" id="c08-ejr-7"><p class="enunciado-t"><b>Ejercicio 8.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un cultivo pasa de <span class="math">500</span> a <span class="math">4000</span> bacterias en 6 horas, con crecimiento exponencial. Halla el tiempo de duplicación y cuándo llegará a <span class="math">10^6</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">4000/500=8=2^3</span>: ¿cuántas duplicaciones hubo?</p></details><details class="solucion"><summary>Solución</summary><p>Hubo 3 duplicaciones en 6 h, así que <span class="math">T=2</span> h y <span class="math">N(t)=500\cdot2^{t/2}</span>. <span class="math">500\cdot2^{t/2}=10^6</span> da <span class="math">2^{t/2}=2000</span> y <span class="math">t=2\log_22000=2\ln2000/\ln2\approx21{,}9</span> horas.</p></details><div class="ejercicio" id="c08-ejr-8"><p class="enunciado-t"><b>Ejercicio 8.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">\log_ba\cdot\log_ab=1</span> y que <span class="math">\log_{b^k}x=\dfrac1k\log_bx</span> para <span class="math">k\ne0</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa el <a class="ref" href="#c08-cambio-base">Teorema 8.11</a> con una base común, por ejemplo <span class="math">\ln</span>, y <span class="math">\ln(b^k)=k\ln b</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\log_ba\cdot\log_ab=\dfrac{\ln a}{\ln b}\cdot\dfrac{\ln b}{\ln a}=1</span>. Y <span class="math">\log_{b^k}x=\dfrac{\ln x}{\ln(b^k)}=\dfrac{\ln x}{k\ln b}=\dfrac1k\log_bx</span>.</p></details><div class="ejercicio" id="c08-ejr-9"><p class="enunciado-t"><b>Ejercicio 8.9</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un sonido sube de 50 dB a 80 dB. ¿Cuántas veces aumenta su intensidad? Y si el pH de una solución baja de 7 a 4,5, ¿cuántas veces aumenta la concentración de iones de hidrógeno?</p></div><details class="pista"><summary>Pista</summary><p>Una diferencia <span class="math">\Delta</span> en dB es <span class="math">10\log_{10}</span> de la razón de intensidades; una diferencia de pH es <span class="math">-\log_{10}</span> de la razón de concentraciones.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">80-50=30=10\log_{10}(I_2/I_1)</span> da <span class="math">I_2/I_1=10^3=1000</span>. Para el pH, <span class="math">-\log_{10}(c_2/c_1)=4{,}5-7=-2{,}5</span>, así que <span class="math">c_2/c_1=10^{2{,}5}\approx316</span> veces.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi despeje</h3></div><div class="code-copia"><pre><code>Voy a resolver ecuaciones con exponentes y logaritmos y te mostraré mis pasos. No me des la respuesta: busca dónde apliqué mal una propiedad (por ejemplo, $\log(x+y)$) o dónde olvidé revisar el dominio, y dime qué ecuación original no cumple una solución falsa. Empieza con $\log_3x+\log_3(x-8)=2$.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Escalas en la vida real</h3></div><div class="code-copia"><pre><code>Dame tres magnitudes que se miden en escala logarítmica fuera de este capítulo. Para cada una, pídeme que calcule cuántas veces es más grande una medida que otra con una diferencia dada en la escala, y corrige mis cuentas paso a paso.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>El logaritmo convierte productos en sumas y curvas exponenciales en rectas. La exponencial <span class="math">b^x</span> multiplica por <span class="math">b</span> en cada paso; su inversa, <span class="math">\log_bx</span>, cuenta cuántos pasos hicieron falta. Con el supremo se define <span class="math">b^x</span> para cualquier real, con <span class="math">e</span> toda exponencial es <span class="math">e^{kx}</span>, y el cambio de base muestra que todos los logaritmos son el mismo estirado en vertical. Una escala logarítmica da a razones iguales la misma distancia, y en un gráfico semilog los datos exponenciales caen sobre una recta.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué <span class="math">2^{\sqrt2}</span> tiene sentido?</summary><p>Porque es el supremo de las potencias <span class="math">2^r</span> con <span class="math">r</span> racional, <span class="math">r\le\sqrt2</span>, y esos valores encierran un solo número.</p></details><details><summary>¿Cuál es el dominio y el rango de <span class="math">\log_bx</span>?</summary><p>Dominio <span class="math">(0,\infty)</span> y rango <span class="math">\mathbb{R}</span>.</p></details><details><summary>¿Es cierto que <span class="math">\ln(x^2)=2\ln x</span> para todo <span class="math">x</span>?</summary><p>No: vale <span class="math">2\ln\lvert x\rvert</span>, y <span class="math">\ln x</span> no existe para <span class="math">x\le0</span>.</p></details><details><summary>¿Cuánto vale <span class="math">\log_28+\log_24</span>?</summary><p><span class="math">3+2=5=\log_232</span>.</p></details><details><summary>¿Cómo se ve una función <span class="math">C\,b^x</span> en un gráfico semilog?</summary><p>Como una recta de pendiente <span class="math">\log_{10}b</span>.</p></details><details><summary>Si un sonido sube 20 dB, ¿cuántas veces aumenta su intensidad?</summary><p><span class="math">100</span> veces: cada 10 dB multiplican por 10.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo calcula una computadora <span class="math">2^x</span> y <span class="math">\ln x</span> si solo sabe sumar y multiplicar?<small>Pista: busca «CORDIC algorithm» y «how are exp and log computed».</small></li><li>¿Para qué existen <code>math.log1p</code> y <code>math.expm1</code> en Python?<small>Pista: busca «log1p expm1 numerical precision».</small></li><li>¿Por qué el decibelio usa <span class="math">10\log_{10}</span> para la potencia y <span class="math">20\log_{10}</span> para la amplitud?<small>Pista: busca «decibel power versus amplitude 20 log».</small></li><li>¿Qué dice la ley de Benford y qué tiene que ver con los logaritmos?<small>Pista: busca «Benford's law logarithmic distribution first digit».</small></li><li>¿Cómo inventó John Napier los logaritmos y por qué las tablas dominaron el cálculo durante siglos?<small>Pista: busca «Napier logarithms 1614 history».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://tutorial.math.lamar.edu/Classes/Alg/ExpFunctions.aspx" target="_blank" rel="noopener">Exponential functions <small>definición, propiedades y gráficas de <span class="math">b^x</span> y <span class="math">e^x</span>, en inglés</small></a><a class="vid" href="https://tutorial.math.lamar.edu/Classes/Alg/LogFunctions.aspx" target="_blank" rel="noopener">Logarithm functions <small>gráfica, propiedades y ecuaciones, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/E_(mathematical_constant)" target="_blank" rel="noopener">E (mathematical constant) <small>historia, definiciones y propiedades de <span class="math">e</span>, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Logarithmic_scale" target="_blank" rel="noopener">Logarithmic scale <small>usos de las escalas logarítmicas en ciencia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Slide_rule" target="_blank" rel="noopener">Slide rule <small>cómo funcionaba la regla de cálculo, en inglés</small></a><a class="vid" href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.semilogy.html" target="_blank" rel="noopener">matplotlib.pyplot.semilogy <small>la función de la práctica, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const V={r2:['√2',Math.SQRT2],r3:['√3',Math.sqrt(3)],pi:['π',Math.PI],e:['e',Math.E],fi:['φ',(1+Math.sqrt(5))/2],c2:['∛2',Math.cbrt(2)]};
+  const sup=s=>s.replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+  const dec=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  const miles=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202F');
+  const exp10=v=>{const e=Math.floor(Math.log10(v));const m=v/Math.pow(10,e);if(e===0)return dec(v,2);return dec(m,2)+' · 10'+sup(String(e));};
+  const st=()=>{
+    const b=+$('#c8c-b').value,x=V[$('#c8c-x').value][1],n=+$('#c8c-n').value,P=Math.pow(10,n);
+    const p=Math.floor(x*P),r=p/P,s=(p+1)/P;
+    return {b,x,n,P,p,r,s,br:Math.pow(b,r),bs:Math.pow(b,s),bx:Math.pow(b,x)};
+  };
+  const nada=()=>'';
+  const dibujar=canvasWidget($('#c8c-cv'),w=>w<520?.9:.5,(ctx,w,h)=>{
+    if(!$('#c8c-n'))return;
+    const S=st(),D=S.bs-S.br,u=1/S.P;
+    const F=frame(ctx,w,h,{x0:-.3,x1:1.3,y0:-.3,y1:1.3,sx:1,sy:1,etiqueta:nada});
+    const g=t=>(Math.pow(S.b,S.r+t*u)-S.br)/D;
+    // franja entre las cotas
+    ctx.fillStyle=Lab.hexRgb?'rgba('+Lab.hexRgb(tok('--good')).join(',')+',.10)':'rgba(22,132,90,.10)';
+    ctx.fillRect(F.X(0),F.Y(1),F.X(1)-F.X(0),F.Y(0)-F.Y(1));
+    curve(ctx,F,g,tok('--accent'),2.8);
+    const t0=(S.x-S.r)/u,y0=g(t0);
+    ctx.save();ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.2;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(F.X(0),F.Y(y0));ctx.lineTo(F.X(t0),F.Y(y0));ctx.lineTo(F.X(t0),F.Y(0));ctx.stroke();ctx.restore();
+    dot(ctx,F.X(0),F.Y(0),tok('--good'),6);dot(ctx,F.X(1),F.Y(1),tok('--good'),6);
+    dot(ctx,F.X(t0),F.Y(y0),tok('--warm'),7);
+    ctx.font='13px '+tok('--f-mono');ctx.fillStyle=tok('--ink');
+    ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText('r',F.X(0),F.Y(-.3)+4);ctx.fillText('s',F.X(1),F.Y(-.3)+4);
+    ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText('b^r',F.p.l-5,F.Y(0));ctx.fillText('b^s',F.p.l-5,F.Y(1));
+    ctx.textAlign='left';ctx.fillStyle=tok('--warm');ctx.fillText('x',F.X(t0)+6,F.Y(0)-10);
+  });
+  function leer(){
+    const S=st(),nom=V[$('#c8c-x').value][0],dd=Math.min(12,S.n+4);
+    $('#c8c-n-o').textContent=S.n;
+    const g=gcd(S.p,S.P),q=S.P/g,pp=S.p/g,gs=gcd(S.p+1,S.P),qs=S.P/gs,ps=(S.p+1)/gs;
+    const sa=dec(S.br,dd),sb=dec(S.bs,dd);let ip=0;while(ip<sa.length&&sa[ip]===sb[ip])ip++;const pref=sa.slice(0,ip).replace(/,$/,'');
+    let t='<span class="big">'+S.b+'^x con x = '+nom+' ≈ '+dec(S.x,8)+'</span>';
+    t+='<span>Con n = '+S.n+(S.n===1?' cifra':' cifras')+': r = '+dec(S.r,S.n)+(q>1?' = '+miles(pp)+'/'+miles(q):'')+'  y  s = '+dec(S.s,S.n)+(qs>1?' = '+miles(ps)+'/'+miles(qs):'')+'</span>';
+    t+='<span>b^r = '+dec(S.br,dd)+'   ≤   b^x = '+dec(S.bx,dd)+'   ≤   b^s = '+dec(S.bs,dd)+'</span>';
+    t+='<span>Ancho del cerco b^s − b^r = '+exp10(S.bs-S.br)+(S.n>0?'  (≈ la décima parte del anterior)':'')+'</span>';
+    if(S.n===0)t+='<span>Con n = 0 los exponentes son enteros: '+S.b+'^r y '+S.b+'^s son potencias de siempre, y el cerco todavía es muy ancho.</span>';
+    else t+='<span>'+S.b+'^r no es un misterio: '+(q>1?'es la raíz '+miles(q)+'-ésima de '+S.b+', elevada a '+miles(pp):'es la potencia entera '+S.b+'^'+miles(pp))+'. '+(pref?'Las dos cotas ya coinciden en «'+pref+'…»: esas cifras ya son seguras.':'Las dos cotas aún no coinciden en ninguna cifra.')+'</span>';
+    $('#c8c-out').innerHTML=t;dibujar();
+  }
+  let timer=null;
+  const parar=()=>{if(timer){clearInterval(timer);timer=null;$('#c8c-go').textContent='Acercar paso a paso';}};
+  $('#c8c-go').addEventListener('click',()=>{
+    if(timer){parar();return;}
+    if(+$('#c8c-n').value>=7)$('#c8c-n').value=0;
+    $('#c8c-go').textContent='Detener';leer();
+    timer=setInterval(()=>{const n=+$('#c8c-n').value;if(n>=7){parar();return;}$('#c8c-n').value=n+1;leer();},1100);
+  });
+  $('#c8c-rs').addEventListener('click',()=>{parar();$('#c8c-n').value=0;leer();});
+  ['#c8c-n','#c8c-b','#c8c-x'].forEach(i=>$(i).addEventListener('input',()=>{if(i==='#c8c-n')parar();leer();}));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot,label}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const dec=(v,d)=>(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace('.',',').replace('-','−');
+  const B=()=>Math.round(+$('#c8a-b').value*100)/100;
+  let Fr=null;
+  const dibujar=canvasWidget($('#c8a-cv'),w=>w<520?.9:.7,(ctx,w,h)=>{
+    const b=B(),uno=Math.abs(b-1)<1e-9;
+    const F=frame(ctx,w,h,{x0:-3,x1:7,sx:1,sy:1,equal:true,cy:2,etiqueta:coma});Fr=F;
+    curve(ctx,F,x=>x,tok('--muted'),1.5,[4,4]);
+    if($('#c8a-inv').checked&&!uno)curve(ctx,F,x=>x>0?Math.log(x)/Math.log(b):NaN,tok('--c-apl'),2.5);
+    curve(ctx,F,x=>Math.pow(b,x),tok('--accent'),2.8);
+    if($('#c8a-inv').checked&&!uno){
+      F.clip();ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.2;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(F.X(1),F.Y(b));ctx.lineTo(F.X(b),F.Y(1));ctx.stroke();ctx.setLineDash([]);ctx.restore();
+      dot(ctx,F.X(b),F.Y(1),tok('--good'),5);
+    }
+    dot(ctx,F.X(1),F.Y(b),tok('--warm'),7);
+    label(ctx,'(1; '+dec(b,2)+')',F.X(1)+11,F.Y(b)-10,tok('--warm'));
+  });
+  function leer(){
+    const b=B(),uno=Math.abs(b-1)<1e-9;
+    $('#c8a-b-o').textContent=dec(b,2);
+    let s;
+    if(uno){
+      s='<span class="big">b = 1: la función es la constante y = 1</span><span class="warn">No es una exponencial: no crece ni decae y no tiene inversa (todo x da 1). Por eso se pide b distinto de 1.</span>';
+    }else if(b>1){
+      const T2=Math.log(2)/Math.log(b);
+      s='<span class="big">b = '+dec(b,2)+' &gt; 1: crecimiento, estrictamente creciente</span>'+
+        '<span>Cada paso de 1 en x multiplica por '+dec(b,2)+'. Tiempo de duplicación: '+dec(T2,3)+' pasos (b^'+dec(T2,3)+' = 2).</span>';
+    }else{
+      const T2=Math.log(2)/-Math.log(b);
+      s='<span class="big">b = '+dec(b,2)+' &lt; 1: decaimiento, estrictamente decreciente</span>'+
+        '<span>Cada paso de 1 en x multiplica por '+dec(b,2)+'. Vida media: '+dec(T2,3)+' pasos (b^'+dec(T2,3)+' = 1/2).</span>';
+    }
+    if(!uno){
+      s+='<span>Valores: b^(−1) = '+dec(1/b,3)+' · b^0 = 1 · b^1 = '+dec(b,2)+' · b^2 = '+dec(b*b,3)+'</span>';
+      s+='<span>Siempre: dominio de b^x = ℝ, rango (0, ∞), pasa por (0; 1). La inversa log_b x: dominio (0, ∞), rango ℝ, pasa por (1; 0) y por ('+dec(b,2)+'; 1).</span>';
+    }
+    $('#c8a-out').innerHTML=s;dibujar();
+  }
+  $('#c8a-b').addEventListener('input',leer);$('#c8a-inv').addEventListener('change',leer);
+  let arr=false;const cv=$('#c8a-cv');cv.style.touchAction='none';
+  const mover=ev=>{if(!Fr)return;const r=cv.getBoundingClientRect();let y=Fr.IY(ev.clientY-r.top);y=Math.max(0.1,Math.min(5,Math.round(y*20)/20));$('#c8a-b').value=y;leer();};
+  cv.addEventListener('pointerdown',ev=>{arr=true;cv.setPointerCapture(ev.pointerId);mover(ev);});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  cv.addEventListener('pointerup',()=>{arr=false;});cv.addEventListener('pointercancel',()=>{arr=false;});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const dec=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const lg=Math.log10;
+  const A=()=>+$('#c8d-a').value,Y=()=>+$('#c8d-y').value;
+  const g={pl:18,pr:18,y1:34,hh:50,y2:100};
+  let W=0,Wt=0;
+  const X=l=>g.pl+l/2*W;           // l = log10 del valor; la regla fija cubre 0 a 2
+  function reglaMarcas(ctx,ndec,top,col,desplL){
+    // marcas de una regla que cubre ndec décadas desde el 1: la posición del valor v en la década k es desplL + k + log10(v)
+    ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=1.2;ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';
+    const poca=W<500;
+    for(let k=0;k<ndec;k++){
+      for(let m10=10;m10<=99;m10++){
+        const v=m10/10,x=X(desplL+k+lg(v));
+        const len=m10%10===0?15:(m10%5===0?10:(v<2?6:(m10%2===0&&v<4?4:0)));
+        if(!len)continue;
+        ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+len);ctx.stroke();
+        if(m10%10===0&&!(k===ndec-1&&v===9)&&(!poca||[1,2,3,5].includes(v)))ctx.fillText(String(Math.round(v*Math.pow(10,k))),x,top+17);
+      }
+    }
+    const xf=X(desplL+ndec);
+    ctx.beginPath();ctx.moveTo(xf,top);ctx.lineTo(xf,top+15);ctx.stroke();
+    ctx.textAlign='right';ctx.fillText(String(Math.pow(10,ndec)),xf-2,top+17);
+  }
+  const dibujar=canvasWidget($('#c8d-cv'),w=>Math.max(230,w*.3)/w,(ctx,w,h)=>{
+    W=w-g.pl-g.pr;
+    const a=A(),y=Y(),la=lg(a),ly=lg(y);
+    const naranja=tok('--c-apl'),azul=tok('--accent'),nar=tok('--warm'),ver=tok('--good'),tin=tok('--ink');
+    ctx.clearRect(0,0,w,h);
+    // regla fija (arriba)
+    ctx.fillStyle=tok('--card');ctx.strokeStyle=naranja;ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.rect(X(0),g.y1,X(2)-X(0),g.hh);ctx.fill();ctx.stroke();
+    reglaMarcas(ctx,2,g.y1,naranja,0);
+    // regla deslizante (abajo): empieza en log a y cubre una década
+    ctx.fillStyle=tok('--card');ctx.strokeStyle=azul;ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.rect(X(la),g.y2,X(la+1)-X(la),g.hh);ctx.fill();ctx.stroke();
+    reglaMarcas(ctx,1,g.y2,azul,la);
+    // cursor
+    const xc=X(la+ly);
+    ctx.strokeStyle=nar;ctx.lineWidth=2;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(xc,g.y1-8);ctx.lineTo(xc,g.y2+g.hh+8);ctx.stroke();
+    // lectura de a·y arriba
+    ctx.fillStyle=ver;ctx.beginPath();ctx.arc(xc,g.y1+g.hh,6,0,7);ctx.fill();
+    ctx.font='600 13px '+tok('--f-mono');ctx.textAlign=xc>w-90?'right':'left';ctx.textBaseline='bottom';
+    ctx.fillText('a·y = '+dec(a*y,2),xc+(xc>w-90?-8:8),g.y1-4);
+    // barras de longitudes
+    const yb=g.y2+g.hh+30;
+    ctx.fillStyle=azul;ctx.fillRect(X(0),yb,X(la)-X(0),14);
+    ctx.fillStyle=naranja;ctx.fillRect(X(la),yb,X(la+ly)-X(la),14);
+    ctx.font='12px '+tok('--f-mono');ctx.textBaseline='top';ctx.textAlign='left';ctx.fillStyle=tin;
+    ctx.fillText('log a',X(0),yb+17);ctx.textAlign='left';ctx.fillText('log y',X(la),yb+17);
+    ctx.textAlign='right';ctx.fillText('log a + log y = log(ay)',X(la+ly)+(X(la+ly)<w*.55?200:0),yb+17);
+  });
+  function leer(){
+    const a=A(),y=Y(),p=a*y;
+    $('#c8d-a-o').textContent=dec(a,1);$('#c8d-y-o').textContent=dec(y,1);
+    let s='<span class="big">'+dec(a,1)+' × '+dec(y,1)+' = '+dec(p,2)+'</span>';
+    s+='<span>Longitudes en la regla (en décadas): log₁₀ a + log₁₀ y = '+dec(lg(a),3)+' + '+dec(lg(y),3)+' = '+dec(lg(a)+lg(y),3)+'</span>';
+    s+='<span>Y log₁₀('+dec(p,2)+') = '+dec(lg(p),3)+': la longitud total coincide con el logaritmo del producto.</span>';
+    s+='<span>'+(p>=10?'El producto pasa de 10: se lee en la segunda década de la regla de arriba.':'El producto queda en la primera década de la regla de arriba.')+'</span>';
+    $('#c8d-out').innerHTML=s;dibujar();
+  }
+  ['#c8d-a','#c8d-y'].forEach(i=>$(i).addEventListener('input',leer));
+  document.querySelectorAll('.btns button[data-a]').forEach(b=>b.addEventListener('click',()=>{$('#c8d-a').value=b.dataset.a;$('#c8d-y').value=b.dataset.y;leer();}));
+  // arrastrar: la regla de abajo la desliza; la de arriba mueve el cursor
+  const cv=$('#c8d-cv');cv.style.touchAction='none';let modo=null,x0=0,la0=0;
+  const rd=v=>Math.round(v*10)/10;
+  cv.addEventListener('pointerdown',ev=>{const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;modo=py>g.y2-14?'b':'a';x0=px;la0=lg(A());cv.setPointerCapture(ev.pointerId);if(modo==='a')mov(px);});
+  const mov=px=>{
+    if(modo==='b'){const l=Math.max(0,Math.min(1,la0+(px-x0)/W*2));$('#c8d-a').value=Math.min(10,Math.max(1,rd(Math.pow(10,l))));}
+    else{const l=(px-g.pl)/W*2-lg(A());$('#c8d-y').value=Math.min(10,Math.max(1,rd(Math.pow(10,Math.max(0,Math.min(1,l))))));}
+    leer();};
+  cv.addEventListener('pointermove',ev=>{if(modo){const r=cv.getBoundingClientRect();mov(ev.clientX-r.left);}});
+  cv.addEventListener('pointerup',()=>{modo=null;});cv.addEventListener('pointercancel',()=>{modo=null;});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const dec=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const base=s=>s==='e'?Math.E:+s;
+  const nom=s=>s==='e'?'ln x':'log'+(s==='2'?'₂':'₁₀')+' x';
+  const lg=(b,x)=>x>0?Math.log(x)/Math.log(b):NaN;
+  const K=()=>+$('#c8e-k').value,Bs=()=>base($('#c8e-b').value),As=()=>base($('#c8e-a').value);
+  const exacto=()=>Math.log(Bs())/Math.log(As());   // k log_b x = log_a x  si  k = ln b / ln a
+  let Fr=null;
+  const dibujar=canvasWidget($('#c8e-cv'),w=>w<520?.9:.5,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:0,x1:10,y0:-3.5,y1:4.2,sx:2,sy:1,etiqueta:coma});Fr=F;
+    [2,Math.E,10].forEach(b=>curve(ctx,F,x=>lg(b,x),tok('--muted'),1.4,[6,5]));
+    curve(ctx,F,x=>lg(As(),x),tok('--c-apl'),2.6);
+    curve(ctx,F,x=>K()*lg(Bs(),x),tok('--accent'),2.6);
+    const y=K()*lg(Bs(),4);
+    if(y>=F.y0&&y<=F.y1)dot(ctx,F.X(4),F.Y(y),tok('--warm'),7);
+  });
+  function leer(){
+    const k=K(),ke=exacto();
+    $('#c8e-k-o').textContent=dec(k,3);
+    let max=0;for(let x=0.5;x<=10;x+=0.1)max=Math.max(max,Math.abs(k*lg(Bs(),x)-lg(As(),x)));
+    let s='<span class="big">k · '+nom($('#c8e-b').value)+' frente a '+nom($('#c8e-a').value)+', con k = '+dec(k,3)+'</span>';
+    s+='<span>Para que coincidan hace falta k = ln b / ln a = '+dec(Math.log(Bs()),4)+' / '+dec(Math.log(As()),4)+' = '+dec(ke,4)+'.</span>';
+    s+=Math.abs(k-ke)<0.006?'<span class="ok">Calzan: la azul tapa a la rosa (la mayor diferencia entre 0,5 y 10 es '+dec(max,3)+').</span>'
+      :'<span class="warn">Todavía no calzan: la mayor diferencia vertical entre 0,5 y 10 es '+dec(max,3)+'. Te falta '+dec(ke-k,3)+' de k.</span>';
+    s+='<span>Cada logaritmo es el natural dividido entre ln de su base: log₂ x = '+dec(1/Math.log(2),4)+' · ln x y log₁₀ x = '+dec(1/Math.log(10),4)+' · ln x. Es una dilatación vertical, como las del capítulo 3.</span>';
+    $('#c8e-out').innerHTML=s;dibujar();
+  }
+  $('#c8e-k').addEventListener('input',leer);
+  ['#c8e-b','#c8e-a'].forEach(i=>$(i).addEventListener('change',()=>{$('#c8e-k').value=1;leer();}));
+  $('#c8e-ex').addEventListener('click',()=>{const k=Math.max(0.1,Math.min(4,exacto()));$('#c8e-k').value=k;leer();});
+  $('#c8e-un').addEventListener('click',()=>{$('#c8e-k').value=1;leer();});
+  let arr=false;const cv=$('#c8e-cv');cv.style.touchAction='none';
+  const mover=ev=>{if(!Fr)return;const r=cv.getBoundingClientRect(),y=Fr.IY(ev.clientY-r.top),d=lg(Bs(),4);
+    if(Math.abs(d)<1e-9)return;let k=y/d;k=Math.max(0.1,Math.min(4,Math.round(k*200)/200));$('#c8e-k').value=k;leer();};
+  cv.addEventListener('pointerdown',ev=>{arr=true;cv.setPointerCapture(ev.pointerId);mover(ev);});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  cv.addEventListener('pointerup',()=>{arr=false;});cv.addEventListener('pointercancel',()=>{arr=false;});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const dec=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const MOD={ec:x=>3*Math.pow(1.35,x),ed:x=>800*Math.pow(.75,x),cu:x=>2+.5*x*x,re:x=>5+10*x};
+  const NOM={ec:'exponencial creciente',ed:'exponencial decreciente',cu:'cuadrática',re:'recta'};
+  let semilla=7,dat=null,aj=null;
+  function datos(){
+    const t=$('#c8b-t').value,r=+$('#c8b-r').value/100,rng=mulberry32(semilla*101+t.charCodeAt(0));
+    const xs=[],ys=[];
+    for(let x=0;x<=20;x++){const u=rng()*2-1;xs.push(x);ys.push(Math.max(0.05,MOD[t](x)*(1+r*u)));}
+    dat={xs,ys,t};
+    // mínimos cuadrados de log10 y contra x
+    const n=xs.length,ly=ys.map(Math.log10),mx=xs.reduce((a,b)=>a+b)/n,my=ly.reduce((a,b)=>a+b)/n;
+    let sxy=0,sxx=0,syy=0;for(let i=0;i<n;i++){sxy+=(xs[i]-mx)*(ly[i]-my);sxx+=(xs[i]-mx)**2;syy+=(ly[i]-my)**2;}
+    const m=sxy/sxx,q=my-m*mx;
+    let sr=0;for(let i=0;i<n;i++)sr+=(ly[i]-(q+m*xs[i]))**2;
+    aj={m,q,C:Math.pow(10,q),b:Math.pow(10,m),R2:syy>0?1-sr/syy:1};
+  }
+  const pot=k=>k>=4?'10'+String(k).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]):coma(Math.pow(10,k));
+  const maxY=()=>Math.max(...dat.ys),minY=()=>Math.min(...dat.ys);
+  function lineal(ctx,w,h){
+    if(!dat)return;
+    const top=Math.max(1,maxY()*1.1),paso=(()=>{const raw=top/5,mm=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/mm;return (n<1.5?1:n<3?2:n<7?5:10)*mm;})();
+    const F=frame(ctx,w,h,{x0:0,x1:20,y0:0,y1:Math.ceil(top/paso)*paso,sx:5,sy:paso,etiqueta:coma});
+    if($('#c8b-aj').checked)curve(ctx,F,x=>aj.C*Math.pow(aj.b,x),tok('--accent'),2.5);
+    dat.xs.forEach((x,i)=>dot(ctx,F.X(x),F.Y(dat.ys[i]),tok('--c-apl'),3.6));
+  }
+  function semilog(ctx,w,h){
+    if(!dat)return;
+    const lo=Math.floor(Math.log10(minY())),hi=Math.max(lo+1,Math.ceil(Math.log10(maxY())));
+    const F=frame(ctx,w,h,{x0:0,x1:20,y0:lo,y1:hi,sx:5,sy:1,etiqueta:()=>''});
+    // líneas menores en 2·10^k … 9·10^k: se ven apretarse hacia cada potencia de 10
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=.8;
+    for(let k=lo;k<hi;k++)for(let m=2;m<=9;m++){const yy=F.Y(k+Math.log10(m));ctx.beginPath();ctx.moveTo(F.p.l,yy);ctx.lineTo(F.p.l+F.pw,yy);ctx.stroke();}
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let x=0;x<=20;x+=5)ctx.fillText(String(x),F.X(x),F.p.t+F.ph+5);
+    ctx.textAlign='right';ctx.textBaseline='middle';
+    for(let k=lo;k<=hi;k++)ctx.fillText(pot(k),F.p.l-5,F.Y(k));
+    if($('#c8b-aj').checked)curve(ctx,F,x=>aj.q+aj.m*x,tok('--accent'),2.5);
+    dat.xs.forEach((x,i)=>dot(ctx,F.X(x),F.Y(Math.log10(dat.ys[i])),tok('--c-apl'),3.6));
+  }
+  const rl=canvasWidget($('#c8b-cl'),.82,lineal),rs=canvasWidget($('#c8b-cs'),.82,semilog);
+  function leer(){
+    datos();
+    $('#c8b-r-o').textContent=$('#c8b-r').value+' %';
+    const t=dat.t;let s='<span class="big">Datos: '+NOM[t]+', ruido '+$('#c8b-r').value+' %</span>';
+    if($('#c8b-aj').checked){
+      const ok=aj.R2>=0.985;
+      s+='<span>Recta en semilog: log₁₀ y ≈ '+dec(Math.log10(aj.C),3)+' '+(aj.m<0?'−':'+')+' '+dec(Math.abs(aj.m),4)+' · x, con R² = '+dec(aj.R2,4)+'.</span>';
+      s+='<span>Modelo: y ≈ C · b^x con C = '+dec(aj.C,2)+' y b = '+dec(aj.b,3)+' (la pendiente es log₁₀ b = '+dec(aj.m,4)+').</span>';
+      s+=ok?'<span class="ok">Los puntos caen casi sobre una recta en semilog: es exponencial.'+(aj.b>1?' Cada paso de x multiplica y por '+dec(aj.b,3)+'; se duplica cada '+dec(Math.log(2)/Math.log(aj.b),2)+' pasos.':' Cada paso multiplica y por '+dec(aj.b,3)+'; se reduce a la mitad cada '+dec(Math.log(2)/-Math.log(aj.b),2)+' pasos.')+'</span>'
+        :'<span class="warn">En semilog los puntos se curvan (R² = '+dec(aj.R2,3)+'): no son exponenciales, y el modelo C · b^x ajusta mal.</span>';
+    }else s+='<span>Activa «Ajustar» para trazar la recta de mínimos cuadrados.</span>';
+    s+='<span>Cuadrícula semilog: cada línea gruesa multiplica por 10; las finas son 2, 3, …, 9 veces la potencia anterior.</span>';
+    $('#c8b-out').innerHTML=s;rl();rs();
+  }
+  ['#c8b-t','#c8b-r','#c8b-aj'].forEach(i=>$(i).addEventListener('input',leer));
+  $('#c8b-otro').addEventListener('click',()=>{semilla++;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const dec=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const pot=k=>k>=4?'10'+String(k).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]):coma(Math.pow(10,k));
+  const ent=v=>String(Math.round(v));
+  // generador pseudoaleatorio con semilla (mulberry32): la misma semilla repite la misma historia
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const N0=()=>+$('#c8f-n').value,P=()=>+$('#c8f-p').value/100,S0=()=>Math.max(0,Math.floor(+$('#c8f-s').value)||0);
+  const Th=()=>Math.log(2)/-Math.log(1-P());
+  const TMAX=()=>Math.min(400,Math.max(12,Math.ceil(5*Th())));
+  let runs=[],Fr=null;
+  function simular(semilla){
+    const rng=mulberry32(semilla),p=P();let vivos=N0();const c=[vivos];
+    for(let t=1;t<=TMAX();t++){let d=0;for(let i=0;i<vivos;i++)if(rng()<p)d++;vivos-=d;c.push(vivos);}
+    return {semilla,c};
+  }
+  function reiniciar(){runs=[simular(S0())];ajustarT();}
+  function ajustarT(){const tm=TMAX(),el=$('#c8f-t');el.max=tm;if(+el.value>tm)el.value=tm;}
+  const modelo=t=>N0()*Math.pow(.5,t/Th());
+  const dibujar=canvasWidget($('#c8f-cv'),w=>w<520?.85:.5,(ctx,w,h)=>{
+    if(!runs.length)return;
+    const tm=TMAX(),n0=N0(),sl=$('#c8f-sl').checked;
+    const ly=v=>sl?(v>0?Math.log10(v):NaN):v;
+    let F;
+    if(sl){
+      const hi=Math.log10(n0)+0.1,kmax=Math.floor(hi);
+      F=frame(ctx,w,h,{x0:0,x1:tm,y0:0,y1:hi,sx:tm>100?50:(tm>40?10:5),sy:1,etiqueta:()=>''});
+      ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+      const sx=tm>100?50:(tm>40?10:5);for(let x=0;x<=tm;x+=sx)ctx.fillText(String(x),F.X(x),F.p.t+F.ph+5);
+      ctx.textAlign='right';ctx.textBaseline='middle';for(let k=0;k<=kmax;k++)ctx.fillText(pot(k),F.p.l-5,F.Y(k));
+    }else{
+      F=frame(ctx,w,h,{x0:0,x1:tm,y0:0,y1:n0*1.05,sx:tm>100?50:(tm>40?10:5),sy:n0>=10000?2500:(n0>=1000?250:25),etiqueta:coma});
+    }
+    Fr=F;
+    // corridas: la primera fuerte, las demás tenues
+    runs.forEach((r,i)=>{
+      ctx.save();F.clip();ctx.strokeStyle=tok('--c-apl');ctx.globalAlpha=i===0?1:.45;ctx.lineWidth=i===0?2:1.3;ctx.beginPath();let pen=false;
+      r.c.forEach((v,t)=>{const y=ly(v);if(!isFinite(y)){pen=false;return;}pen?ctx.lineTo(F.X(t),F.Y(y)):ctx.moveTo(F.X(t),F.Y(y));pen=true;});
+      ctx.stroke();ctx.restore();
+    });
+    if(runs.length&&tm<=100){runs[0].c.forEach((v,t)=>{const y=ly(v);if(isFinite(y))dot(ctx,F.X(t),F.Y(y),tok('--c-apl'),3);});}
+    curve(ctx,F,t=>ly(modelo(t)),tok('--accent'),2.8);
+    const t=+$('#c8f-t').value;
+    ctx.save();F.clip();ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.8;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(F.X(t),F.Y(F.y0));ctx.lineTo(F.X(t),F.Y(F.y1));ctx.stroke();ctx.restore();
+    const ys=ly(runs[0].c[t]);if(isFinite(ys))dot(ctx,F.X(t),F.Y(ys),tok('--warm'),6);
+  });
+  function leer(){
+    const p=P(),T=Th(),t=+$('#c8f-t').value,n0=N0();
+    $('#c8f-p-o').textContent=ent(p*100)+' %';$('#c8f-t-o').textContent=t;
+    const m=modelo(t),sim=runs[0].c[t];
+    let s='<span class="big">T = ln 2 / (−ln(1 − p)) = '+dec(T,2)+' pasos: la vida media, según el modelo</span>';
+    s+='<span>En t = '+t+': modelo N₀·(1/2)^(t/T) = '+dec(m,1)+' · conteo simulado (semilla '+runs[0].semilla+') = '+sim+' · diferencia '+dec(sim-m,1)+' ('+dec((sim-m)/n0*100,1)+' % de N₀)</span>';
+    if(runs.length>1){const med=runs.reduce((a,r)=>a+r.c[t],0)/runs.length;s+='<span>Promedio de las '+runs.length+' corridas en t = '+t+': '+dec(med,1)+' (modelo: '+dec(m,1)+')</span>';}
+    const medios=runs.map(r=>{const i=r.c.findIndex(v=>v<=n0/2);return i<0?'—':i;});
+    s+='<span>Primer paso en que queda la mitad o menos, por corrida: '+medios.join(', ')+' (T = '+dec(T,2)+')</span>';
+    s+='<span>Cada átomo decide por separado, y aun así el conjunto sigue una curva exponencial: '+(n0>=1000?'con '+n0+' átomos la dispersión es pequeña.':'con pocos átomos el azar se nota.')+' Semillas usadas: '+runs.map(r=>r.semilla).join(', ')+'.</span>';
+    $('#c8f-out').innerHTML=s;dibujar();
+  }
+  const todo=()=>{reiniciar();leer();};
+  ['#c8f-n','#c8f-p','#c8f-s'].forEach(i=>$(i).addEventListener('input',todo));
+  $('#c8f-t').addEventListener('input',leer);$('#c8f-sl').addEventListener('change',leer);
+  $('#c8f-nue').addEventListener('click',todo);
+  $('#c8f-rep').addEventListener('click',()=>{if(runs.length>=8)return;runs.push(simular(runs[runs.length-1].semilla+1));leer();});
+  let arr=false;const cv=$('#c8f-cv');cv.style.touchAction='none';
+  const mover=ev=>{if(!Fr)return;const r=cv.getBoundingClientRect();let t=Math.round(Fr.IX(ev.clientX-r.left));t=Math.max(0,Math.min(TMAX(),t));$('#c8f-t').value=t;leer();};
+  cv.addEventListener('pointerdown',ev=>{arr=true;cv.setPointerCapture(ev.pointerId);mover(ev);});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  cv.addEventListener('pointerup',()=>{arr=false;});cv.addEventListener('pointercancel',()=>{arr=false;});
+  todo();
+})();
+</script>
+</body>
+</html>

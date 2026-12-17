@@ -9,3 +9,27 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/mate-funciones/temario.md)
+
+## Parte 1 · El lenguaje de las gráficas
+
+- [01. Plano y gráficas](https://aaramirez.github.io/mate-funciones/01-plano-y-graficas.md)
+- [02. Dominio y fórmulas](https://aaramirez.github.io/mate-funciones/02-dominio-rango-y-formulas.md)
+- [03. Transformaciones](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.md)
+- [04. Composición e inversa](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.md)
+
+## Parte 2 · Las funciones algebraicas
+
+- [05. Potencias y raíces](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.md)
+- [06. Polinomios](https://aaramirez.github.io/mate-funciones/06-polinomios.md)
+- [07. Funciones racionales](https://aaramirez.github.io/mate-funciones/07-funciones-racionales.md)
+
+## Parte 3 · Las funciones trascendentes
+
+- [08. Exponencial y logaritmo](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.md)
+- [09. Trigonométricas](https://aaramirez.github.io/mate-funciones/09-trigonometricas.md)
+- [10. Trigonométricas inversas](https://aaramirez.github.io/mate-funciones/10-trigonometricas-inversas.md)
+
+## Parte 4 · Resolver y modelar con funciones
+
+- [11. Ecuaciones con gráficas](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.md)
+- [12. Modelar](https://aaramirez.github.io/mate-funciones/12-modelar-con-funciones.md)

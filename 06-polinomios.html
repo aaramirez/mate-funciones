@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polinomios · Funciones · Funciones</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Las funciones reales y sus gráficas: dominio y rango, transformaciones, composición e inversa, polinomios, funciones racionales, exponencial y logaritmo, trigonométricas y sus inversas, ecuaciones resueltas con gráficas y modelos a partir de datos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="polinomios">
+<header class="topbar"><a class="brand" href="index.html"><b>Funciones</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 12</span><h1>Funciones polinómicas</h1><p class="lede">Una caja se arma recortando cuadrados de las esquinas de una hoja, y su volumen crece, llega a un máximo y vuelve a cero según el tamaño del corte. Esa curva es un polinomio, la familia de funciones más dócil que existe: se suma, se resta, se multiplica y se evalúa con las cuatro operaciones. Este capítulo enseña a leerla por dentro, con sus raíces y su multiplicidad, y a dibujarla sin calcular casi ningún punto.</p><p class="descargas"><a href="06-polinomios.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Grado y coeficientes</h2><div class="prose"><p>Se tiene una hoja cuadrada de 12 cm de lado. Se recorta un cuadrado de lado <span class="math">x</span> en cada esquina y se doblan los lados: sale una caja de base <span class="math">(12-2x)\times(12-2x)</span> y altura <span class="math">x</span>. Su volumen es</p><div class="math-display" id="eq:c06-caja">V(x)=x\,(12-2x)^2=4x^3-48x^2+144x .\tag{6.1}</div><p>Es una suma de potencias de <span class="math">x</span> con números fijos delante. Si <span class="math">x=0</span> no hay caja, y si <span class="math">x=6</span> la base desaparece: el volumen es cero en los dos extremos y tiene un máximo en el medio. Las funciones construidas así se llaman polinomios.</p></div><div class="enunciado enunciado-definicion" id="c06-polinomio"><p class="enunciado-t"><b>Definición 6.1</b> <span class="nombre">(función polinómica)</span></p><p>Una <b>función polinómica</b> o <b>polinomio</b> (<i>polynomial</i>) es una función <span class="math">p\colon\mathbb{R}\to\mathbb{R}</span> de la forma</p><div class="math-display">p(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,</div><p>con <span class="math">n\in\mathbb{N}</span> y coeficientes reales <span class="math">a_0,\dots,a_n</span>. Si <span class="math">a_n\ne0</span>, el número <span class="math">n</span> es el <b>grado</b> (<i>degree</i>), <span class="math">a_n</span> es el <b>coeficiente principal</b> (<i>leading coefficient</i>) y <span class="math">a_0</span> es el <b>término independiente</b>. El polinomio cero no tiene grado.</p></div><div class="prose"><p>Su dominio es todo <span class="math">\mathbb{R}</span>: solo usa sumas y productos. Ejemplo: <span class="math">V(x)</span> tiene grado 3, coeficiente principal <span class="math">4</span> y término independiente <span class="math">0</span>. Contraejemplos: <span class="math">\sqrt{x}</span> y <span class="math">x^{1/3}</span> (el exponente no es un natural), <span class="math">1/x=x^{-1}</span> (exponente negativo) y <span class="math">2^x</span> (la <span class="math">x</span> está en el exponente). Las potencias <span class="math">x^n</span> con <span class="math">n</span> natural del <a href="05-potencias-y-raices.html">capítulo 5</a> son los ladrillos; un polinomio es una combinación de ellos.</p><p>Los grados bajos tienen nombre: constante (0), lineal (1), cuadrática (2), cúbica (3), cuártica (4). Los capítulos anteriores ya usaron los de grado 1 y 2; este estudia el caso general.</p></div><figure class="fig fig-mapa" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 820 330" style="min-width:700px" role="img" aria-label="Cinco tableros pequeños con un polinomio de cada grado, del 0 al 4. Grado 0: una recta horizontal, sin raíces. Grado 1: una recta inclinada con una raíz y ningún giro. Grado 2: una parábola con hasta dos raíces y un giro. Grado 3: una cúbica con hasta tres raíces y hasta dos giros. Grado 4: una curva en forma de W con hasta cuatro raíces y hasta tres giros. En cada uno se marcan las raíces en verde.">
+<defs><marker id="m06-d1-flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><clipPath id="m06-d1-cp1"><rect x="12" y="40" width="148" height="150"/></clipPath><clipPath id="m06-d1-cp2"><rect x="172" y="40" width="148" height="150"/></clipPath><clipPath id="m06-d1-cp3"><rect x="332" y="40" width="148" height="150"/></clipPath><clipPath id="m06-d1-cp4"><rect x="492" y="40" width="148" height="150"/></clipPath><clipPath id="m06-d1-cp5"><rect x="652" y="40" width="148" height="150"/></clipPath></defs>
+<text x="86.0" y="28.0" class="t t-xs t-b k-apl" text-anchor="middle">GRADO 0</text>
+<rect x="12.0" y="40.0" width="148.0" height="150.0" rx="8" class="caja"/>
+<path d="M12.0 123.3 L160.0 123.3" class="ln"/>
+<path d="M86.0 40.0 L86.0 190.0" class="ln"/>
+<g clip-path="url(#m06-d1-cp1)"><path d="M12.0 73.3 L12.6 73.3 L13.2 73.3 L13.9 73.3 L14.5 73.3 L15.1 73.3 L15.7 73.3 L16.3 73.3 L16.9 73.3 L17.6 73.3 L18.2 73.3 L18.8 73.3 L19.4 73.3 L20.0 73.3 L20.6 73.3 L21.2 73.3 L21.9 73.3 L22.5 73.3 L23.1 73.3 L23.7 73.3 L24.3 73.3 L24.9 73.3 L25.6 73.3 L26.2 73.3 L26.8 73.3 L27.4 73.3 L28.0 73.3 L28.6 73.3 L29.3 73.3 L29.9 73.3 L30.5 73.3 L31.1 73.3 L31.7 73.3 L32.4 73.3 L33.0 73.3 L33.6 73.3 L34.2 73.3 L34.8 73.3 L35.4 73.3 L36.0 73.3 L36.7 73.3 L37.3 73.3 L37.9 73.3 L38.5 73.3 L39.1 73.3 L39.8 73.3 L40.4 73.3 L41.0 73.3 L41.6 73.3 L42.2 73.3 L42.8 73.3 L43.5 73.3 L44.1 73.3 L44.7 73.3 L45.3 73.3 L45.9 73.3 L46.5 73.3 L47.2 73.3 L47.8 73.3 L48.4 73.3 L49.0 73.3 L49.6 73.3 L50.2 73.3 L50.9 73.3 L51.5 73.3 L52.1 73.3 L52.7 73.3 L53.3 73.3 L53.9 73.3 L54.6 73.3 L55.2 73.3 L55.8 73.3 L56.4 73.3 L57.0 73.3 L57.6 73.3 L58.2 73.3 L58.9 73.3 L59.5 73.3 L60.1 73.3 L60.7 73.3 L61.3 73.3 L61.9 73.3 L62.6 73.3 L63.2 73.3 L63.8 73.3 L64.4 73.3 L65.0 73.3 L65.7 73.3 L66.3 73.3 L66.9 73.3 L67.5 73.3 L68.1 73.3 L68.7 73.3 L69.3 73.3 L70.0 73.3 L70.6 73.3 L71.2 73.3 L71.8 73.3 L72.4 73.3 L73.1 73.3 L73.7 73.3 L74.3 73.3 L74.9 73.3 L75.5 73.3 L76.1 73.3 L76.8 73.3 L77.4 73.3 L78.0 73.3 L78.6 73.3 L79.2 73.3 L79.8 73.3 L80.4 73.3 L81.1 73.3 L81.7 73.3 L82.3 73.3 L82.9 73.3 L83.5 73.3 L84.1 73.3 L84.8 73.3 L85.4 73.3 L86.0 73.3 L86.6 73.3 L87.2 73.3 L87.9 73.3 L88.5 73.3 L89.1 73.3 L89.7 73.3 L90.3 73.3 L90.9 73.3 L91.5 73.3 L92.2 73.3 L92.8 73.3 L93.4 73.3 L94.0 73.3 L94.6 73.3 L95.2 73.3 L95.9 73.3 L96.5 73.3 L97.1 73.3 L97.7 73.3 L98.3 73.3 L99.0 73.3 L99.6 73.3 L100.2 73.3 L100.8 73.3 L101.4 73.3 L102.0 73.3 L102.6 73.3 L103.3 73.3 L103.9 73.3 L104.5 73.3 L105.1 73.3 L105.7 73.3 L106.4 73.3 L107.0 73.3 L107.6 73.3 L108.2 73.3 L108.8 73.3 L109.4 73.3 L110.0 73.3 L110.7 73.3 L111.3 73.3 L111.9 73.3 L112.5 73.3 L113.1 73.3 L113.8 73.3 L114.4 73.3 L115.0 73.3 L115.6 73.3 L116.2 73.3 L116.8 73.3 L117.5 73.3 L118.1 73.3 L118.7 73.3 L119.3 73.3 L119.9 73.3 L120.5 73.3 L121.1 73.3 L121.8 73.3 L122.4 73.3 L123.0 73.3 L123.6 73.3 L124.2 73.3 L124.9 73.3 L125.5 73.3 L126.1 73.3 L126.7 73.3 L127.3 73.3 L127.9 73.3 L128.6 73.3 L129.2 73.3 L129.8 73.3 L130.4 73.3 L131.0 73.3 L131.6 73.3 L132.2 73.3 L132.9 73.3 L133.5 73.3 L134.1 73.3 L134.7 73.3 L135.3 73.3 L135.9 73.3 L136.6 73.3 L137.2 73.3 L137.8 73.3 L138.4 73.3 L139.0 73.3 L139.6 73.3 L140.3 73.3 L140.9 73.3 L141.5 73.3 L142.1 73.3 L142.7 73.3 L143.4 73.3 L144.0 73.3 L144.6 73.3 L145.2 73.3 L145.8 73.3 L146.4 73.3 L147.0 73.3 L147.7 73.3 L148.3 73.3 L148.9 73.3 L149.5 73.3 L150.1 73.3 L150.8 73.3 L151.4 73.3 L152.0 73.3 L152.6 73.3 L153.2 73.3 L153.8 73.3 L154.5 73.3 L155.1 73.3 L155.7 73.3 L156.3 73.3 L156.9 73.3 L157.5 73.3 L158.1 73.3 L158.8 73.3 L159.4 73.3 L160.0 73.3 " class="ln" style="stroke:var(--accent);stroke-width:2.8"/></g>
+<text x="86.0" y="214.0" class="t t-s t-mono" text-anchor="middle">p(x) = 3</text>
+<text x="86.0" y="244.0" class="t t-s t-b k-enl" text-anchor="middle">sin raíces</text>
+<text x="86.0" y="262.0" class="t t-s t-m" text-anchor="middle">sin giros</text>
+<text x="246.0" y="28.0" class="t t-xs t-b k-apl" text-anchor="middle">GRADO 1</text>
+<rect x="172.0" y="40.0" width="148.0" height="150.0" rx="8" class="caja"/>
+<path d="M172.0 115.0 L320.0 115.0" class="ln"/>
+<path d="M246.0 40.0 L246.0 190.0" class="ln"/>
+<g clip-path="url(#m06-d1-cp2)"><path d="M172.0 220.0 L172.6 219.2 L173.2 218.5 L173.8 217.8 L174.5 217.0 L175.1 216.2 L175.7 215.5 L176.3 214.8 L176.9 214.0 L177.6 213.2 L178.2 212.5 L178.8 211.8 L179.4 211.0 L180.0 210.2 L180.6 209.5 L181.2 208.8 L181.9 208.0 L182.5 207.2 L183.1 206.5 L183.7 205.8 L184.3 205.0 L184.9 204.2 L185.6 203.5 L186.2 202.8 L186.8 202.0 L187.4 201.2 L188.0 200.5 L188.7 199.8 L189.3 199.0 L189.9 198.3 L190.5 197.5 L191.1 196.8 L191.7 196.0 L192.3 195.2 L193.0 194.5 L193.6 193.8 L194.2 193.0 L194.8 192.3 L195.4 191.5 L196.1 190.8 L196.7 190.0 L197.3 189.2 L197.9 188.5 L198.5 187.8 L199.1 187.0 L199.8 186.2 L200.4 185.5 L201.0 184.8 L201.6 184.0 L202.2 183.2 L202.8 182.5 L203.4 181.8 L204.1 181.0 L204.7 180.2 L205.3 179.5 L205.9 178.8 L206.5 178.0 L207.2 177.2 L207.8 176.5 L208.4 175.8 L209.0 175.0 L209.6 174.2 L210.2 173.5 L210.8 172.8 L211.5 172.0 L212.1 171.2 L212.7 170.5 L213.3 169.8 L213.9 169.0 L214.6 168.2 L215.2 167.5 L215.8 166.8 L216.4 166.0 L217.0 165.2 L217.6 164.5 L218.2 163.8 L218.9 163.0 L219.5 162.2 L220.1 161.5 L220.7 160.8 L221.3 160.0 L221.9 159.2 L222.6 158.5 L223.2 157.8 L223.8 157.0 L224.4 156.2 L225.0 155.5 L225.7 154.8 L226.3 154.0 L226.9 153.2 L227.5 152.5 L228.1 151.8 L228.7 151.0 L229.3 150.2 L230.0 149.5 L230.6 148.8 L231.2 148.0 L231.8 147.2 L232.4 146.5 L233.1 145.8 L233.7 145.0 L234.3 144.2 L234.9 143.5 L235.5 142.8 L236.1 142.0 L236.8 141.2 L237.4 140.5 L238.0 139.8 L238.6 139.0 L239.2 138.2 L239.8 137.5 L240.4 136.8 L241.1 136.0 L241.7 135.2 L242.3 134.5 L242.9 133.8 L243.5 133.0 L244.1 132.2 L244.8 131.5 L245.4 130.8 L246.0 130.0 L246.6 129.2 L247.2 128.5 L247.9 127.8 L248.5 127.0 L249.1 126.2 L249.7 125.5 L250.3 124.8 L250.9 124.0 L251.6 123.2 L252.2 122.5 L252.8 121.8 L253.4 121.0 L254.0 120.2 L254.6 119.5 L255.2 118.8 L255.9 118.0 L256.5 117.2 L257.1 116.5 L257.7 115.8 L258.3 115.0 L258.9 114.2 L259.6 113.5 L260.2 112.8 L260.8 112.0 L261.4 111.2 L262.0 110.5 L262.6 109.8 L263.3 109.0 L263.9 108.2 L264.5 107.5 L265.1 106.8 L265.7 106.0 L266.4 105.2 L267.0 104.5 L267.6 103.8 L268.2 103.0 L268.8 102.2 L269.4 101.5 L270.1 100.8 L270.7 100.0 L271.3 99.2 L271.9 98.5 L272.5 97.8 L273.1 97.0 L273.8 96.2 L274.4 95.5 L275.0 94.8 L275.6 94.0 L276.2 93.3 L276.8 92.5 L277.4 91.7 L278.1 91.0 L278.7 90.2 L279.3 89.5 L279.9 88.8 L280.5 88.0 L281.1 87.2 L281.8 86.5 L282.4 85.8 L283.0 85.0 L283.6 84.2 L284.2 83.5 L284.9 82.8 L285.5 82.0 L286.1 81.2 L286.7 80.5 L287.3 79.8 L287.9 79.0 L288.6 78.2 L289.2 77.5 L289.8 76.8 L290.4 76.0 L291.0 75.2 L291.6 74.5 L292.2 73.8 L292.9 73.0 L293.5 72.2 L294.1 71.5 L294.7 70.8 L295.3 70.0 L295.9 69.2 L296.6 68.5 L297.2 67.8 L297.8 67.0 L298.4 66.2 L299.0 65.5 L299.6 64.8 L300.3 64.0 L300.9 63.3 L301.5 62.5 L302.1 61.7 L302.7 61.0 L303.4 60.2 L304.0 59.5 L304.6 58.8 L305.2 58.0 L305.8 57.2 L306.4 56.5 L307.0 55.8 L307.7 55.0 L308.3 54.2 L308.9 53.5 L309.5 52.7 L310.1 52.0 L310.8 51.2 L311.4 50.5 L312.0 49.8 L312.6 49.0 L313.2 48.3 L313.8 47.5 L314.5 46.7 L315.1 46.0 L315.7 45.2 L316.3 44.5 L316.9 43.8 L317.5 43.0 L318.1 42.3 L318.8 41.5 L319.4 40.8 L320.0 40.0 " class="ln" style="stroke:var(--accent);stroke-width:2.8"/></g>
+<circle cx="258.3" cy="115.0" r="5" style="fill:var(--good)"/>
+<text x="246.0" y="214.0" class="t t-s t-mono" text-anchor="middle">p(x) = 2x − 1</text>
+<text x="246.0" y="244.0" class="t t-s t-b k-enl" text-anchor="middle">1 raíz</text>
+<text x="246.0" y="262.0" class="t t-s t-m" text-anchor="middle">sin giros</text>
+<text x="406.0" y="28.0" class="t t-xs t-b k-apl" text-anchor="middle">GRADO 2</text>
+<rect x="332.0" y="40.0" width="148.0" height="150.0" rx="8" class="caja"/>
+<path d="M332.0 133.8 L480.0 133.8" class="ln"/>
+<path d="M406.0 40.0 L406.0 190.0" class="ln"/>
+<g clip-path="url(#m06-d1-cp3)"><path d="M332.0 2.5 L332.6 5.3 L333.2 8.1 L333.9 10.8 L334.5 13.6 L335.1 16.3 L335.7 19.0 L336.3 21.6 L336.9 24.3 L337.6 26.9 L338.2 29.5 L338.8 32.0 L339.4 34.6 L340.0 37.1 L340.6 39.6 L341.2 42.1 L341.9 44.5 L342.5 46.9 L343.1 49.3 L343.7 51.7 L344.3 54.1 L344.9 56.4 L345.6 58.7 L346.2 61.0 L346.8 63.2 L347.4 65.5 L348.0 67.7 L348.6 69.9 L349.3 72.1 L349.9 74.2 L350.5 76.3 L351.1 78.4 L351.7 80.5 L352.4 82.6 L353.0 84.6 L353.6 86.6 L354.2 88.6 L354.8 90.5 L355.4 92.5 L356.1 94.4 L356.7 96.2 L357.3 98.1 L357.9 100.0 L358.5 101.8 L359.1 103.6 L359.8 105.3 L360.4 107.1 L361.0 108.8 L361.6 110.5 L362.2 112.2 L362.8 113.8 L363.4 115.5 L364.1 117.1 L364.7 118.6 L365.3 120.2 L365.9 121.7 L366.5 123.2 L367.1 124.7 L367.8 126.2 L368.4 127.6 L369.0 129.1 L369.6 130.5 L370.2 131.8 L370.9 133.2 L371.5 134.5 L372.1 135.8 L372.7 137.1 L373.3 138.3 L373.9 139.6 L374.6 140.8 L375.2 142.0 L375.8 143.1 L376.4 144.2 L377.0 145.4 L377.6 146.5 L378.2 147.5 L378.9 148.6 L379.5 149.6 L380.1 150.6 L380.7 151.6 L381.3 152.5 L381.9 153.4 L382.6 154.3 L383.2 155.2 L383.8 156.1 L384.4 156.9 L385.0 157.7 L385.6 158.5 L386.3 159.2 L386.9 160.0 L387.5 160.7 L388.1 161.4 L388.7 162.1 L389.4 162.7 L390.0 163.3 L390.6 163.9 L391.2 164.5 L391.8 165.1 L392.4 165.6 L393.1 166.1 L393.7 166.6 L394.3 167.0 L394.9 167.5 L395.5 167.9 L396.1 168.2 L396.8 168.6 L397.4 169.0 L398.0 169.3 L398.6 169.6 L399.2 169.8 L399.8 170.1 L400.4 170.3 L401.1 170.5 L401.7 170.7 L402.3 170.8 L402.9 171.0 L403.5 171.1 L404.1 171.1 L404.8 171.2 L405.4 171.2 L406.0 171.2 L406.6 171.2 L407.2 171.2 L407.9 171.1 L408.5 171.1 L409.1 171.0 L409.7 170.8 L410.3 170.7 L410.9 170.5 L411.6 170.3 L412.2 170.1 L412.8 169.8 L413.4 169.6 L414.0 169.3 L414.6 169.0 L415.2 168.6 L415.9 168.2 L416.5 167.9 L417.1 167.5 L417.7 167.0 L418.3 166.6 L418.9 166.1 L419.6 165.6 L420.2 165.1 L420.8 164.5 L421.4 163.9 L422.0 163.3 L422.6 162.7 L423.3 162.1 L423.9 161.4 L424.5 160.7 L425.1 160.0 L425.7 159.2 L426.4 158.5 L427.0 157.7 L427.6 156.9 L428.2 156.1 L428.8 155.2 L429.4 154.3 L430.1 153.4 L430.7 152.5 L431.3 151.6 L431.9 150.6 L432.5 149.6 L433.1 148.6 L433.8 147.5 L434.4 146.5 L435.0 145.4 L435.6 144.2 L436.2 143.1 L436.8 142.0 L437.4 140.8 L438.1 139.6 L438.7 138.3 L439.3 137.1 L439.9 135.8 L440.5 134.5 L441.1 133.2 L441.8 131.8 L442.4 130.5 L443.0 129.1 L443.6 127.6 L444.2 126.2 L444.9 124.7 L445.5 123.3 L446.1 121.7 L446.7 120.2 L447.3 118.6 L447.9 117.1 L448.6 115.5 L449.2 113.8 L449.8 112.2 L450.4 110.5 L451.0 108.8 L451.6 107.1 L452.2 105.3 L452.9 103.6 L453.5 101.8 L454.1 100.0 L454.7 98.1 L455.3 96.2 L455.9 94.4 L456.6 92.5 L457.2 90.5 L457.8 88.6 L458.4 86.6 L459.0 84.6 L459.6 82.6 L460.3 80.5 L460.9 78.4 L461.5 76.3 L462.1 74.2 L462.7 72.1 L463.4 69.9 L464.0 67.7 L464.6 65.5 L465.2 63.2 L465.8 61.0 L466.4 58.7 L467.0 56.4 L467.7 54.1 L468.3 51.7 L468.9 49.3 L469.5 46.9 L470.1 44.5 L470.8 42.1 L471.4 39.6 L472.0 37.1 L472.6 34.6 L473.2 32.0 L473.8 29.5 L474.5 26.9 L475.1 24.3 L475.7 21.6 L476.3 19.0 L476.9 16.3 L477.5 13.6 L478.1 10.8 L478.8 8.1 L479.4 5.3 L480.0 2.5 " class="ln" style="stroke:var(--accent);stroke-width:2.8"/></g>
+<circle cx="371.1" cy="133.8" r="5" style="fill:var(--good)"/>
+<circle cx="440.9" cy="133.8" r="5" style="fill:var(--good)"/>
+<text x="406.0" y="214.0" class="t t-s t-mono" text-anchor="middle">p(x) = x² − 2</text>
+<text x="406.0" y="244.0" class="t t-s t-b k-enl" text-anchor="middle">hasta 2 raíces</text>
+<text x="406.0" y="262.0" class="t t-s t-m" text-anchor="middle">1 giro</text>
+<text x="566.0" y="28.0" class="t t-xs t-b k-apl" text-anchor="middle">GRADO 3</text>
+<rect x="492.0" y="40.0" width="148.0" height="150.0" rx="8" class="caja"/>
+<path d="M492.0 115.0 L640.0 115.0" class="ln"/>
+<path d="M566.0 40.0 L566.0 190.0" class="ln"/>
+<g clip-path="url(#m06-d1-cp4)"><path d="M492.0 239.2 L492.6 233.9 L493.2 228.7 L493.9 223.6 L494.5 218.6 L495.1 213.8 L495.7 209.0 L496.3 204.3 L496.9 199.7 L497.6 195.3 L498.2 190.9 L498.8 186.6 L499.4 182.5 L500.0 178.4 L500.6 174.4 L501.2 170.5 L501.9 166.7 L502.5 163.0 L503.1 159.4 L503.7 155.9 L504.3 152.5 L504.9 149.2 L505.6 145.9 L506.2 142.8 L506.8 139.7 L507.4 136.7 L508.0 133.8 L508.6 131.0 L509.3 128.3 L509.9 125.7 L510.5 123.1 L511.1 120.6 L511.7 118.2 L512.4 115.9 L513.0 113.7 L513.6 111.5 L514.2 109.4 L514.8 107.4 L515.4 105.5 L516.0 103.6 L516.7 101.8 L517.3 100.1 L517.9 98.4 L518.5 96.9 L519.1 95.3 L519.8 93.9 L520.4 92.5 L521.0 91.2 L521.6 90.0 L522.2 88.8 L522.8 87.7 L523.5 86.7 L524.1 85.7 L524.7 84.7 L525.3 83.9 L525.9 83.1 L526.5 82.3 L527.1 81.6 L527.8 81.0 L528.4 80.4 L529.0 79.9 L529.6 79.4 L530.2 79.0 L530.9 78.7 L531.5 78.3 L532.1 78.1 L532.7 77.9 L533.3 77.7 L533.9 77.6 L534.5 77.5 L535.2 77.5 L535.8 77.5 L536.4 77.6 L537.0 77.7 L537.6 77.9 L538.2 78.0 L538.9 78.3 L539.5 78.6 L540.1 78.9 L540.7 79.2 L541.3 79.6 L542.0 80.0 L542.6 80.5 L543.2 81.0 L543.8 81.5 L544.4 82.1 L545.0 82.6 L545.6 83.3 L546.3 83.9 L546.9 84.6 L547.5 85.3 L548.1 86.0 L548.7 86.8 L549.4 87.6 L550.0 88.4 L550.6 89.2 L551.2 90.1 L551.8 91.0 L552.4 91.8 L553.0 92.8 L553.7 93.7 L554.3 94.7 L554.9 95.6 L555.5 96.6 L556.1 97.6 L556.8 98.6 L557.4 99.7 L558.0 100.7 L558.6 101.8 L559.2 102.8 L559.8 103.9 L560.5 105.0 L561.1 106.1 L561.7 107.2 L562.3 108.3 L562.9 109.4 L563.5 110.5 L564.1 111.6 L564.8 112.8 L565.4 113.9 L566.0 115.0 L566.6 116.1 L567.2 117.2 L567.9 118.4 L568.5 119.5 L569.1 120.6 L569.7 121.7 L570.3 122.8 L570.9 123.9 L571.5 125.0 L572.2 126.1 L572.8 127.2 L573.4 128.2 L574.0 129.3 L574.6 130.3 L575.2 131.4 L575.9 132.4 L576.5 133.4 L577.1 134.4 L577.7 135.3 L578.3 136.3 L579.0 137.2 L579.6 138.2 L580.2 139.0 L580.8 139.9 L581.4 140.8 L582.0 141.6 L582.6 142.4 L583.3 143.2 L583.9 144.0 L584.5 144.7 L585.1 145.4 L585.7 146.1 L586.4 146.7 L587.0 147.4 L587.6 147.9 L588.2 148.5 L588.8 149.0 L589.4 149.5 L590.0 150.0 L590.7 150.4 L591.3 150.8 L591.9 151.1 L592.5 151.4 L593.1 151.7 L593.8 152.0 L594.4 152.1 L595.0 152.3 L595.6 152.4 L596.2 152.5 L596.8 152.5 L597.5 152.5 L598.1 152.4 L598.7 152.3 L599.3 152.1 L599.9 151.9 L600.5 151.7 L601.1 151.3 L601.8 151.0 L602.4 150.6 L603.0 150.1 L603.6 149.6 L604.2 149.0 L604.9 148.4 L605.5 147.7 L606.1 146.9 L606.7 146.1 L607.3 145.3 L607.9 144.3 L608.5 143.3 L609.2 142.3 L609.8 141.2 L610.4 140.0 L611.0 138.8 L611.6 137.5 L612.2 136.1 L612.9 134.7 L613.5 133.1 L614.1 131.6 L614.7 129.9 L615.3 128.2 L616.0 126.4 L616.6 124.5 L617.2 122.6 L617.8 120.6 L618.4 118.5 L619.0 116.3 L619.6 114.1 L620.3 111.8 L620.9 109.4 L621.5 106.9 L622.1 104.3 L622.7 101.7 L623.4 99.0 L624.0 96.2 L624.6 93.3 L625.2 90.3 L625.8 87.2 L626.4 84.1 L627.0 80.8 L627.7 77.5 L628.3 74.1 L628.9 70.6 L629.5 67.0 L630.1 63.3 L630.8 59.5 L631.4 55.6 L632.0 51.6 L632.6 47.5 L633.2 43.4 L633.8 39.1 L634.5 34.7 L635.1 30.3 L635.7 25.7 L636.3 21.0 L636.9 16.2 L637.5 11.4 L638.1 6.4 L638.8 1.3 L639.4 -3.9 L640.0 -9.2 " class="ln" style="stroke:var(--accent);stroke-width:2.8"/></g>
+<circle cx="512.6" cy="115.0" r="5" style="fill:var(--good)"/>
+<circle cx="566.0" cy="115.0" r="5" style="fill:var(--good)"/>
+<circle cx="619.4" cy="115.0" r="5" style="fill:var(--good)"/>
+<text x="566.0" y="214.0" class="t t-s t-mono" text-anchor="middle">p(x) = x³ − 3x</text>
+<text x="566.0" y="244.0" class="t t-s t-b k-enl" text-anchor="middle">hasta 3 raíces</text>
+<text x="566.0" y="262.0" class="t t-s t-m" text-anchor="middle">hasta 2 giros</text>
+<text x="726.0" y="28.0" class="t t-xs t-b k-apl" text-anchor="middle">GRADO 4</text>
+<rect x="652.0" y="40.0" width="148.0" height="150.0" rx="8" class="caja"/>
+<path d="M652.0 136.4 L800.0 136.4" class="ln"/>
+<path d="M726.0 40.0 L726.0 190.0" class="ln"/>
+<g clip-path="url(#m06-d1-cp5)"><path d="M652.0 -85.3 L652.6 -73.0 L653.2 -61.2 L653.9 -49.7 L654.5 -38.7 L655.1 -28.0 L655.7 -17.8 L656.3 -7.8 L656.9 1.7 L657.5 10.9 L658.2 19.7 L658.8 28.2 L659.4 36.3 L660.0 44.1 L660.6 51.6 L661.2 58.8 L661.9 65.7 L662.5 72.2 L663.1 78.5 L663.7 84.5 L664.3 90.2 L665.0 95.6 L665.6 100.8 L666.2 105.7 L666.8 110.3 L667.4 114.7 L668.0 118.8 L668.6 122.7 L669.3 126.4 L669.9 129.9 L670.5 133.1 L671.1 136.1 L671.7 138.9 L672.4 141.5 L673.0 143.9 L673.6 146.2 L674.2 148.2 L674.8 150.1 L675.4 151.8 L676.0 153.3 L676.7 154.7 L677.3 155.9 L677.9 156.9 L678.5 157.8 L679.1 158.6 L679.8 159.2 L680.4 159.7 L681.0 160.1 L681.6 160.4 L682.2 160.5 L682.8 160.5 L683.5 160.4 L684.1 160.3 L684.7 160.0 L685.3 159.6 L685.9 159.1 L686.5 158.6 L687.1 158.0 L687.8 157.2 L688.4 156.5 L689.0 155.6 L689.6 154.7 L690.2 153.7 L690.9 152.7 L691.5 151.6 L692.1 150.5 L692.7 149.3 L693.3 148.1 L693.9 146.8 L694.5 145.5 L695.2 144.2 L695.8 142.9 L696.4 141.5 L697.0 140.1 L697.6 138.7 L698.2 137.2 L698.9 135.8 L699.5 134.3 L700.1 132.9 L700.7 131.4 L701.3 129.9 L702.0 128.5 L702.6 127.0 L703.2 125.6 L703.8 124.1 L704.4 122.7 L705.0 121.3 L705.6 119.8 L706.3 118.5 L706.9 117.1 L707.5 115.8 L708.1 114.4 L708.7 113.1 L709.4 111.9 L710.0 110.7 L710.6 109.4 L711.2 108.3 L711.8 107.1 L712.4 106.1 L713.0 105.0 L713.7 104.0 L714.3 103.0 L714.9 102.1 L715.5 101.2 L716.1 100.3 L716.8 99.5 L717.4 98.8 L718.0 98.1 L718.6 97.4 L719.2 96.8 L719.8 96.3 L720.5 95.8 L721.1 95.3 L721.7 94.9 L722.3 94.5 L722.9 94.2 L723.5 94.0 L724.1 93.8 L724.8 93.7 L725.4 93.6 L726.0 93.6 L726.6 93.6 L727.2 93.7 L727.9 93.8 L728.5 94.0 L729.1 94.2 L729.7 94.5 L730.3 94.9 L730.9 95.3 L731.5 95.8 L732.2 96.3 L732.8 96.8 L733.4 97.4 L734.0 98.1 L734.6 98.8 L735.2 99.5 L735.9 100.3 L736.5 101.2 L737.1 102.1 L737.7 103.0 L738.3 104.0 L739.0 105.0 L739.6 106.1 L740.2 107.1 L740.8 108.3 L741.4 109.4 L742.0 110.7 L742.6 111.9 L743.3 113.1 L743.9 114.4 L744.5 115.8 L745.1 117.1 L745.7 118.5 L746.4 119.8 L747.0 121.3 L747.6 122.7 L748.2 124.1 L748.8 125.6 L749.4 127.0 L750.0 128.5 L750.7 129.9 L751.3 131.4 L751.9 132.9 L752.5 134.3 L753.1 135.8 L753.8 137.2 L754.4 138.7 L755.0 140.1 L755.6 141.5 L756.2 142.9 L756.8 144.2 L757.5 145.5 L758.1 146.8 L758.7 148.1 L759.3 149.3 L759.9 150.5 L760.5 151.6 L761.1 152.7 L761.8 153.7 L762.4 154.7 L763.0 155.6 L763.6 156.5 L764.2 157.2 L764.9 158.0 L765.5 158.6 L766.1 159.1 L766.7 159.6 L767.3 160.0 L767.9 160.3 L768.5 160.4 L769.2 160.5 L769.8 160.5 L770.4 160.4 L771.0 160.1 L771.6 159.7 L772.2 159.2 L772.9 158.6 L773.5 157.8 L774.1 156.9 L774.7 155.9 L775.3 154.7 L776.0 153.3 L776.6 151.8 L777.2 150.1 L777.8 148.2 L778.4 146.2 L779.0 143.9 L779.6 141.5 L780.3 138.9 L780.9 136.1 L781.5 133.1 L782.1 129.9 L782.7 126.4 L783.4 122.7 L784.0 118.8 L784.6 114.7 L785.2 110.3 L785.8 105.7 L786.4 100.8 L787.0 95.6 L787.7 90.2 L788.3 84.5 L788.9 78.5 L789.5 72.2 L790.1 65.7 L790.8 58.8 L791.4 51.6 L792.0 44.1 L792.6 36.3 L793.2 28.2 L793.8 19.7 L794.5 10.9 L795.1 1.7 L795.7 -7.8 L796.3 -17.8 L796.9 -28.0 L797.5 -38.7 L798.1 -49.7 L798.8 -61.2 L799.4 -73.0 L800.0 -85.3 " class="ln" style="stroke:var(--accent);stroke-width:2.8"/></g>
+<circle cx="671.2" cy="136.4" r="5" style="fill:var(--good)"/>
+<circle cx="698.6" cy="136.4" r="5" style="fill:var(--good)"/>
+<circle cx="753.4" cy="136.4" r="5" style="fill:var(--good)"/>
+<circle cx="780.8" cy="136.4" r="5" style="fill:var(--good)"/>
+<text x="726.0" y="214.0" class="t t-s t-mono" text-anchor="middle">p(x) = (x²−1)(x²−4)</text>
+<text x="726.0" y="244.0" class="t t-s t-b k-enl" text-anchor="middle">hasta 4 raíces</text>
+<text x="726.0" y="262.0" class="t t-s t-m" text-anchor="middle">hasta 3 giros</text>
+<text x="410.0" y="308.0" class="t t-s t-m" text-anchor="middle">Un polinomio de grado n tiene como máximo n raíces y n − 1 giros</text>
+</svg></div><figcaption><b>Un polinomio de cada grado, del 0 al 4.</b> Cinco tableros con la misma ventana de lectura: la recta horizontal <span class="math">p(x)=3</span>, la recta inclinada <span class="math">2x-1</span>, la parábola <span class="math">x^2-2</span>, la cúbica <span class="math">x^3-3x</span> y la cuártica <span class="math">(x^2-1)(x^2-4)</span> con forma de W. Los puntos verdes son las raíces. Debajo de cada una, cuántas raíces y cuántos giros puede tener como máximo: <span class="math">n</span> raíces y <span class="math">n-1</span> giros.</figcaption></figure><div class="enunciado enunciado-proposicion" id="c06-grado"><p class="enunciado-t"><b>Proposición 6.2</b> <span class="nombre">(grado de una suma y de un producto)</span></p><p>Si <span class="math">p</span> y <span class="math">q</span> son polinomios no nulos, <span class="math">\operatorname{gr}(pq)=\operatorname{gr}p+\operatorname{gr}q</span>, y <span class="math">\operatorname{gr}(p+q)\le\max\{\operatorname{gr}p,\operatorname{gr}q\}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-grado">Proposición 6.2</a></summary><p>Si <span class="math">p</span> tiene grado <span class="math">n</span> y coeficiente principal <span class="math">a_n</span>, y <span class="math">q</span> tiene grado <span class="math">m</span> y coeficiente principal <span class="math">b_m</span>, el término de mayor grado de <span class="math">pq</span> sale de multiplicar los dos términos principales: <span class="math">a_nb_mx^{n+m}</span>, y <span class="math">a_nb_m\ne0</span> porque en <span class="math">\mathbb{R}</span> un producto de números no nulos no es nulo. En la suma, ningún término supera el grado máximo; el grado puede bajar si los términos principales se cancelan, como en <span class="math">(x^3+x)+(-x^3+2)=x+2</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Esa cancelación es la que hay que vigilar: <span class="math">(2x-1)^3(x^2+3)-8x^5</span> parece de grado 5 y es de grado 4, porque los términos de <span class="math">x^5</span> se restan entre sí.</p><p>Cada coeficiente tiene un trabajo visible en la gráfica. Con <span class="math">p(x)=ax^3+bx^2+cx+d</span>: <span class="math">d=p(0)</span> es la altura donde la curva corta el eje vertical; <span class="math">c</span> es la pendiente de la recta que mejor la imita cerca del origen; <span class="math">b</span> la incurva (hacia arriba si <span class="math">b&gt;0</span>); y <span class="math">a</span> decide cómo se comporta lejos del origen. El laboratorio siguiente, <i>Coeficiente a coeficiente</i>, deja verlo moviendo uno a la vez.</p></div><div class="lab" id="06-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Coeficiente a coeficiente: mueve a, b, c y d en ax³ + bx² + cx + d y mira qué rasgo de la gráfica controla cada uno</h3></div><p class="hint">Mueve los cuatro deslizadores. La gráfica punteada es la referencia (al principio, <span class="math">x^3-3x+2</span>; puedes fijar otra con el botón). Las casillas dibujan la recta <span class="math">y=cx+d</span> y la parábola <span class="math">y=bx^2+cx+d</span>, que imitan a <span class="math">p</span> cerca del origen. La lectura explica el trabajo de cada coeficiente y, con el <b>discriminante</b> (<i>discriminant</i>) de la cúbica, cuántas raíces reales hay.</p><div class="ctls">
+  <label class="ctl">a (coeficiente de x³) <output id="c6c-a-o"></output><input id="c6c-a" type="range" min="-2" max="2" step="0.1" value="1"></label>
+  <label class="ctl">b (coeficiente de x²) <output id="c6c-b-o"></output><input id="c6c-b" type="range" min="-4" max="4" step="0.1" value="0"></label>
+  <label class="ctl">c (coeficiente de x) <output id="c6c-c-o"></output><input id="c6c-c" type="range" min="-6" max="6" step="0.1" value="-3"></label>
+  <label class="ctl">d (término independiente) <output id="c6c-d-o"></output><input id="c6c-d" type="range" min="-5" max="5" step="0.1" value="2"></label>
+</div>
+<div class="opciones">
+  <label><span><input type="checkbox" id="c6c-rec"> Mostrar la recta y = cx + d</span></label>
+  <label><span><input type="checkbox" id="c6c-par"> Mostrar la parábola y = bx² + cx + d</span></label>
+</div>
+<div class="btns" role="group" aria-label="Acciones">
+  <button type="button" id="c6c-fijar">Fijar la gráfica actual como referencia</button>
+  <button type="button" id="c6c-ini">Volver a x³ − 3x + 2</button>
+</div>
+<canvas id="c6c-cv" role="img" aria-label="Gráfica de a por x al cubo más b por x al cuadrado más c por x más d, junto a una referencia punteada, con el punto de corte con el eje vertical marcado"></canvas>
+<p class="hint">Mueve un deslizador a la vez y compara con la curva punteada de referencia. Con las dos casillas verás qué tan cerca del origen se parece p a una recta y a una parábola.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>p(x)</span><span><i style="background:var(--muted)"></i>referencia</span><span><i style="background:var(--c-apl)"></i>recta o parábola auxiliar</span><span><i style="background:var(--good)"></i>el punto (0, d)</span></div>
+<div class="readout texto" id="c6c-out" aria-live="polite"></div></div></section>
+<section><h2>Raíces y factores: el teorema del factor y del resto</h2><div class="prose"><p>Las raíces son los puntos donde la gráfica toca el eje horizontal, y resolver <span class="math">p(x)=0</span> es buscarlas.</p></div><div class="enunciado enunciado-definicion" id="c06-raiz"><p class="enunciado-t"><b>Definición 6.3</b> <span class="nombre">(raíz)</span></p><p>Un número <span class="math">a</span> es una <b>raíz</b> o <b>cero</b> (<i>root</i>, <i>zero</i>) de <span class="math">p</span> si <span class="math">p(a)=0</span>.</p></div><div class="prose"><p>Si se sabe una raíz, el polinomio se parte en dos. Todo descansa en una identidad conocida: para cada <span class="math">k\ge1</span>,</p><div class="math-display" id="eq:c06-diferencia">x^k-a^k=(x-a)\left(x^{k-1}+ax^{k-2}+\cdots+a^{k-2}x+a^{k-1}\right).\tag{6.2}</div></div><div class="enunciado enunciado-teorema" id="c06-resto"><p class="enunciado-t"><b>Teorema 6.4</b> <span class="nombre">(teorema del resto)</span></p><p>Para todo polinomio <span class="math">p</span> de grado <span class="math">n\ge1</span> y todo número <span class="math">a</span> existe un polinomio <span class="math">q</span> de grado <span class="math">n-1</span> tal que</p><div class="math-display">p(x)=(x-a)\,q(x)+p(a).</div><p>Es decir, el resto de dividir <span class="math">p</span> entre <span class="math">x-a</span> es el valor <span class="math">p(a)</span>.</p></div><div class="prose"><p>La idea de la demostración: <span class="math">p(x)-p(a)</span> es una suma de diferencias <span class="math">a_k(x^k-a^k)</span>, y cada una tiene a <span class="math">x-a</span> como factor.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-resto">Teorema 6.4</a></summary><p><span class="math">p(x)-p(a)=\sum_{k=1}^{n}a_k\,(x^k-a^k)</span>, porque el término constante se cancela. Por la <a class="ref" href="#eq:c06-diferencia">(6.2)</a>, cada sumando es <span class="math">(x-a)</span> por un polinomio de grado <span class="math">k-1</span>. Sacando <span class="math">(x-a)</span> como factor común queda <span class="math">p(x)-p(a)=(x-a)\,q(x)</span>, y <span class="math">q</span> tiene grado <span class="math">n-1</span> con coeficiente principal <span class="math">a_n</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 820 330" style="min-width:680px" role="img" aria-label="Esquema del teorema del resto con p de x igual a x al cubo menos 2 x al cuadrado menos 5 x más 6 y a igual a 2. Camino de arriba: dividir p entre x menos 2 da cociente x al cuadrado menos 5 y resto menos 4. Camino de abajo: evaluar p en 2 da 8 menos 8 menos 10 más 6, que es menos 4. Los dos caminos llegan al mismo número, y debajo está la igualdad p de x igual a x menos 2 por el cociente, más menos 4.">
+<defs><marker id="m06-d2-flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20.0" y="120.0" width="190.0" height="80.0" rx="10" class="caja c-tra"/>
+<text x="115.0" y="150.0" class="t t-s t-b" text-anchor="middle">p(x) = x³ − 2x² − 5x + 6</text>
+<text x="115.0" y="172.0" class="t t-s t-m" text-anchor="middle">y el número a = 2</text>
+<rect x="300.0" y="30.0" width="250.0" height="90.0" rx="10" class="caja c-apl"/>
+<text x="425.0" y="58.0" class="t t-s t-b k-apl" text-anchor="middle">Dividir entre (x − 2)</text>
+<text x="425.0" y="82.0" class="t t-s t-mono" text-anchor="middle">cociente q(x) = x² − 5</text>
+<text x="425.0" y="102.0" class="t t-s t-mono t-b" text-anchor="middle">resto r = −4</text>
+<rect x="300.0" y="190.0" width="250.0" height="90.0" rx="10" class="caja c-enl"/>
+<text x="425.0" y="218.0" class="t t-s t-b k-enl" text-anchor="middle">Evaluar p en a = 2</text>
+<text x="425.0" y="242.0" class="t t-s t-mono" text-anchor="middle">p(2) = 8 − 8 − 10 + 6</text>
+<text x="425.0" y="262.0" class="t t-s t-mono t-b" text-anchor="middle">p(2) = −4</text>
+<path d="M212.0 145.0 L298.0 85.0" class="ln" marker-end="url(#m06-d2-flecha)"/>
+<path d="M212.0 175.0 L298.0 225.0" class="ln" marker-end="url(#m06-d2-flecha)"/>
+<rect x="620.0" y="120.0" width="190.0" height="80.0" rx="10" class="caja c-red"/>
+<text x="715.0" y="150.0" class="t t-s t-b k-red" text-anchor="middle">el mismo número</text>
+<text x="715.0" y="174.0" class="t t-s t-mono" text-anchor="middle">resto = p(a) = −4</text>
+<path d="M552.0 85.0 L618.0 150.0" class="ln" marker-end="url(#m06-d2-flecha)"/>
+<path d="M552.0 225.0 L618.0 170.0" class="ln" marker-end="url(#m06-d2-flecha)"/>
+<text x="410.0" y="312.0" class="t t-mono t-b" text-anchor="middle">p(x) = (x − 2)(x² − 5) + (−4)</text>
+</svg></div><figcaption><b>Dos caminos al mismo número.</b> Con <span class="math">p(x)=x^3-2x^2-5x+6</span> y <span class="math">a=2</span>: por arriba se divide entre <span class="math">x-2</span> y se obtiene cociente <span class="math">x^2-5</span> y resto <span class="math">-4</span>; por abajo se evalúa <span class="math">p(2)=8-8-10+6=-4</span>. Los dos caminos llegan al mismo resultado. Al pie, la igualdad <span class="math">p(x)=(x-2)(x^2-5)+(-4)</span>.</figcaption></figure><div class="enunciado enunciado-teorema" id="c06-factor"><p class="enunciado-t"><b>Teorema 6.5</b> <span class="nombre">(teorema del factor)</span></p><p><span class="math">a</span> es raíz de <span class="math">p</span> si y solo si <span class="math">x-a</span> es un factor de <span class="math">p</span>, es decir, si <span class="math">p(x)=(x-a)q(x)</span> para algún polinomio <span class="math">q</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-factor">Teorema 6.5</a></summary><p>Por el <a class="ref" href="#c06-resto">Teorema 6.4</a>, <span class="math">p(x)=(x-a)q(x)+p(a)</span>. Si <span class="math">p(a)=0</span>, queda <span class="math">p(x)=(x-a)q(x)</span>. Recíprocamente, si <span class="math">p(x)=(x-a)q(x)</span>, al evaluar en <span class="math">a</span> se obtiene <span class="math">p(a)=0\cdot q(a)=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Ejemplo de uso del teorema del resto: el resto de dividir <span class="math">x^{100}-1</span> entre <span class="math">x-1</span> es <span class="math">1^{100}-1=0</span>, sin dividir nada; por eso <span class="math">x-1</span> es factor de <span class="math">x^{n}-1</span> para todo <span class="math">n</span>. Otro: para que <span class="math">x+2</span> divida a <span class="math">x^3+kx^2-x+6</span> hace falta <span class="math">p(-2)=-8+4k+2+6=4k=0</span>, es decir, <span class="math">k=0</span>.</p></div><div class="enunciado enunciado-corolario" id="c06-cota"><p class="enunciado-t"><b>Corolario 6.6</b> <span class="nombre">(un polinomio de grado n tiene a lo sumo n raíces)</span></p><p>Un polinomio no nulo de grado <span class="math">n</span> tiene como máximo <span class="math">n</span> raíces reales distintas.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-cota">Corolario 6.6</a></summary><p>Por inducción en <span class="math">n</span>. Un polinomio de grado 0 es una constante no nula y no tiene raíces. Si <span class="math">p</span> tiene grado <span class="math">n\ge1</span> y no tiene raíces, ya está. Si tiene una, <span class="math">a</span>, el <a class="ref" href="#c06-factor">Teorema 6.5</a> da <span class="math">p(x)=(x-a)q(x)</span> con <span class="math">q</span> de grado <span class="math">n-1</span>. Otra raíz <span class="math">b\ne a</span> de <span class="math">p</span> cumple <span class="math">(b-a)q(b)=0</span> con <span class="math">b-a\ne0</span>, así que <span class="math">q(b)=0</span>: las demás raíces son raíces de <span class="math">q</span>, que por hipótesis son a lo sumo <span class="math">n-1</span>. En total, a lo sumo <span class="math">n</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Una consecuencia útil: si dos polinomios de grado a lo sumo <span class="math">n</span> valen lo mismo en <span class="math">n+1</span> puntos, su diferencia tiene <span class="math">n+1</span> raíces y por eso es el polinomio cero; son iguales coeficiente a coeficiente. Un polinomio queda determinado por su gráfica, y por eso se puede hablar de «sus» coeficientes. Dos puntos fijan una recta; tres, una parábola.</p></div></section>
+<section><h2>División de polinomios y la regla de Ruffini</h2><div class="prose"><p>Dividir <span class="math">17</span> entre <span class="math">5</span> da cociente <span class="math">3</span> y resto <span class="math">2</span>, con <span class="math">17=5\cdot3+2</span> y el resto menor que el divisor. Los polinomios se dividen igual, con «menor» medido por el grado. Esa división es la herramienta con la que el <a href="07-funciones-racionales.html">capítulo 7</a> estudiará qué hace una función racional lejos del origen.</p></div><div class="enunciado enunciado-teorema" id="c06-division"><p class="enunciado-t"><b>Teorema 6.7</b> <span class="nombre">(algoritmo de la división)</span></p><p>Si <span class="math">p</span> y <span class="math">d</span> son polinomios con <span class="math">d\ne0</span>, existen polinomios únicos <span class="math">q</span> (<b>cociente</b>, <i>quotient</i>) y <span class="math">r</span> (<b>resto</b>, <i>remainder</i>) con</p><div class="math-display">p(x)=d(x)\,q(x)+r(x),</div><p>donde <span class="math">r=0</span> o <span class="math">\operatorname{gr}r&lt;\operatorname{gr}d</span>.</p></div><div class="prose"><p>La idea de la demostración: se va quitando el término principal de <span class="math">p</span> con un múltiplo de <span class="math">d</span>, hasta que el grado ya no alcanza.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-division">Teorema 6.7</a></summary><p><i>Existencia</i>, por inducción en <span class="math">\operatorname{gr}p</span>. Si <span class="math">p=0</span> o <span class="math">\operatorname{gr}p&lt;\operatorname{gr}d</span>, sirven <span class="math">q=0</span> y <span class="math">r=p</span>. Si no, sean <span class="math">a_nx^n</span> y <span class="math">b_mx^m</span> los términos principales de <span class="math">p</span> y <span class="math">d</span>, con <span class="math">n\ge m</span>. El polinomio <span class="math">p_1=p-\frac{a_n}{b_m}x^{n-m}d</span> tiene el término <span class="math">x^n</span> cancelado, así que es cero o de grado menor que <span class="math">n</span>. Por hipótesis <span class="math">p_1=dq_1+r</span> con <span class="math">r</span> como se pide, y entonces <span class="math">p=d\left(q_1+\frac{a_n}{b_m}x^{n-m}\right)+r</span>.</p><p><i>Unicidad.</i> Si <span class="math">dq+r=dq'+r'</span>, entonces <span class="math">d\,(q-q')=r'-r</span>. Si <span class="math">q\ne q'</span>, el lado izquierdo tiene grado al menos <span class="math">\operatorname{gr}d</span> por la <a class="ref" href="#c06-grado">Proposición 6.2</a>, y el derecho, menor que <span class="math">\operatorname{gr}d</span>: imposible. Luego <span class="math">q=q'</span> y por tanto <span class="math">r=r'</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La demostración es el algoritmo de la <b>división larga</b> (<i>long division</i>). Se divide <span class="math">2x^3-3x^2+4x-5</span> entre <span class="math">x^2-x+2</span>: se divide el término principal <span class="math">2x^3</span> entre <span class="math">x^2</span> y sale <span class="math">2x</span>; se resta <span class="math">2x\,(x^2-x+2)</span> y queda <span class="math">-x^2+0x-5</span>; se divide <span class="math">-x^2</span> entre <span class="math">x^2</span> y sale <span class="math">-1</span>; se resta <span class="math">-1\cdot(x^2-x+2)</span> y queda <span class="math">-x-3</span>, de grado 1, menor que el del divisor. Se para.</p></div><figure class="fig fig-flujo" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 820 410" style="min-width:700px" role="img" aria-label="División larga de 2x al cubo menos 3x al cuadrado más 4x menos 5 entre x al cuadrado menos x más 2, en cuatro columnas por potencia. Primer paso: 2x al cubo entre x al cuadrado es 2x; se multiplica 2x por el divisor, da 2x al cubo menos 2x al cuadrado más 4x, y al restar queda menos x al cuadrado más 0x menos 5. Segundo paso: menos x al cuadrado entre x al cuadrado es menos 1; se multiplica menos 1 por el divisor, da menos x al cuadrado más x menos 2, y al restar queda menos x menos 3. El cociente es 2x menos 1 y el resto es menos x menos 3, de grado menor que el del divisor.">
+<defs><marker id="m06-d3-flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="30.0" y="40.0" class="t t-xs t-b k-apl">DIVISOR</text>
+<text x="30.0" y="66.0" class="t t-mono t-b">x² − x + 2</text>
+<text x="30.0" y="96.0" class="t t-s t-m">↓ cociente arriba</text>
+<text x="392.0" y="40.0" class="t t-mono t-b k-warm" text-anchor="end">2x</text>
+<text x="452.0" y="40.0" class="t t-mono t-b k-warm" text-anchor="end">− 1</text>
+<text x="210.0" y="40.0" class="t t-s t-m" text-anchor="end">q(x) =</text>
+<path d="M222.0 52.0 L462.0 52.0" class="ln"/>
+<text x="272.0" y="76.0" class="t t-mono t-b" text-anchor="end">2x³</text>
+<text x="332.0" y="76.0" class="t t-mono t-b" text-anchor="end">− 3x²</text>
+<text x="392.0" y="76.0" class="t t-mono t-b" text-anchor="end">+ 4x</text>
+<text x="452.0" y="76.0" class="t t-mono t-b" text-anchor="end">− 5</text>
+<text x="210.0" y="76.0" class="t t-s t-m" text-anchor="end">p(x) =</text>
+<rect x="222.0" y="62.0" width="54.0" height="20.0" rx="5" class="c-apl" style="fill-opacity:.35;stroke:none"/>
+<text x="272.0" y="112.0" class="t t-mono" text-anchor="end">− 2x³</text>
+<text x="332.0" y="112.0" class="t t-mono" text-anchor="end">+ 2x²</text>
+<text x="392.0" y="112.0" class="t t-mono" text-anchor="end">− 4x</text>
+<text x="210.0" y="112.0" class="t t-s t-m" text-anchor="end">− 2x·(x² − x + 2)</text>
+<path d="M222.0 122.0 L462.0 122.0" class="ln"/>
+<text x="332.0" y="146.0" class="t t-mono t-b" text-anchor="end">− x²</text>
+<text x="392.0" y="146.0" class="t t-mono t-b" text-anchor="end">+ 0x</text>
+<text x="452.0" y="146.0" class="t t-mono t-b" text-anchor="end">− 5</text>
+<rect x="282.0" y="132.0" width="54.0" height="20.0" rx="5" class="c-apl" style="fill-opacity:.35;stroke:none"/>
+<text x="332.0" y="182.0" class="t t-mono" text-anchor="end">+ x²</text>
+<text x="392.0" y="182.0" class="t t-mono" text-anchor="end">− x</text>
+<text x="452.0" y="182.0" class="t t-mono" text-anchor="end">+ 2</text>
+<text x="210.0" y="182.0" class="t t-s t-m" text-anchor="end">− (−1)·(x² − x + 2)</text>
+<path d="M282.0 192.0 L462.0 192.0" class="ln"/>
+<text x="392.0" y="216.0" class="t t-mono t-b k-red" text-anchor="end">− x</text>
+<text x="452.0" y="216.0" class="t t-mono t-b k-red" text-anchor="end">− 3</text>
+<text x="210.0" y="216.0" class="t t-s t-m" text-anchor="end">resto r(x) =</text>
+<rect x="520.0" y="30.0" width="285.0" height="75.0" rx="10" class="caja c-apl"/>
+<text x="662.0" y="54.0" class="t t-s t-b k-apl" text-anchor="middle">Paso 1. Divide los términos principales</text>
+<text x="662.0" y="76.0" class="t t-s t-mono" text-anchor="middle">2x³ ÷ x² = 2x</text>
+<text x="662.0" y="94.0" class="t t-s t-m" text-anchor="middle">2x va al cociente</text>
+<rect x="520.0" y="115.0" width="285.0" height="55.0" rx="10" class="caja"/>
+<text x="662.0" y="139.0" class="t t-s t-b" text-anchor="middle">Paso 2. Multiplica por todo el divisor</text>
+<text x="662.0" y="157.0" class="t t-s t-m" text-anchor="middle">y réstalo (cambia los signos)</text>
+<rect x="520.0" y="180.0" width="285.0" height="55.0" rx="10" class="caja c-apl"/>
+<text x="662.0" y="204.0" class="t t-s t-b k-apl" text-anchor="middle">Paso 3. Repite con lo que quedó</text>
+<text x="662.0" y="222.0" class="t t-s t-mono" text-anchor="middle">−x² ÷ x² = −1</text>
+<rect x="520.0" y="245.0" width="285.0" height="55.0" rx="10" class="caja c-red"/>
+<text x="662.0" y="269.0" class="t t-s t-b k-red" text-anchor="middle">Paso 4. Para cuando el resto tenga</text>
+<text x="662.0" y="287.0" class="t t-s t-b k-red" text-anchor="middle">grado menor que el divisor</text>
+<rect x="30.0" y="330.0" width="760.0" height="60.0" rx="10" class="caja"/>
+<text x="410.0" y="356.0" class="t t-mono t-b" text-anchor="middle">(x² − x + 2)(2x − 1) + (−x − 3) = 2x³ − 3x² + 4x − 5</text>
+<text x="410.0" y="378.0" class="t t-s t-m" text-anchor="middle">dividendo = divisor · cociente + resto</text>
+</svg></div><figcaption><b>La división larga, en dos vueltas.</b> Los términos de <span class="math">2x^3-3x^2+4x-5</span> van alineados por potencia. Primera vuelta: <span class="math">2x^3\div x^2=2x</span>, que va al cociente; se resta <span class="math">2x\,(x^2-x+2)</span> y queda <span class="math">-x^2+0x-5</span>. Segunda vuelta: <span class="math">-x^2\div x^2=-1</span>; se resta <span class="math">-1\cdot(x^2-x+2)</span> y queda <span class="math">-x-3</span>. A la derecha, los cuatro pasos nombrados; al pie, la comprobación: divisor por cociente más resto devuelve el dividendo.</figcaption></figure><div class="prose"><p>Cuando el divisor es <span class="math">x-a</span>, todo se simplifica: cada paso del cociente es un número, y no hace falta escribir las <span class="math">x</span>. Es la <b>regla de Ruffini</b> (<i>synthetic division</i>), de Paolo Ruffini, hacia 1804. Se escriben los coeficientes de <span class="math">p</span> y a su izquierda el número <span class="math">a</span>; se baja el primer coeficiente; y cada número de abajo se multiplica por <span class="math">a</span>, se escribe en la columna siguiente y se suma.</p></div><figure class="fig fig-esquema" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 820 350" style="min-width:640px" role="img" aria-label="Tabla de Ruffini para dividir x al cubo menos 2x al cuadrado menos 5x más 6 entre x menos 3. Fila de arriba, los coeficientes 1, menos 2, menos 5 y 6, con a igual a 3 a la izquierda. Se baja el 1; se multiplica por 3 y se suma a menos 2: da 1; se multiplica 1 por 3 y se suma a menos 5: da menos 2; se multiplica menos 2 por 3 y se suma a 6: da 0. La fila de abajo, 1, 1, menos 2, son los coeficientes del cociente x al cuadrado más x menos 2 y el último número, 0, es el resto.">
+<defs><marker id="m06-d4-flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="120.0" y="52.0" class="t t-xs t-b k-apl" text-anchor="end">coeficientes de p</text>
+<text x="120.0" y="112.0" class="t t-xs t-m" text-anchor="end">se multiplica por a</text>
+<text x="120.0" y="164.0" class="t t-xs t-m" text-anchor="end">se suma</text>
+<text x="250.0" y="56.0" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="350.0" y="56.0" class="t t-mono t-b" text-anchor="middle">− 2</text>
+<text x="450.0" y="56.0" class="t t-mono t-b" text-anchor="middle">− 5</text>
+<text x="550.0" y="56.0" class="t t-mono t-b" text-anchor="middle">6</text>
+<text x="160.0" y="112.0" class="t t-mono t-b k-warm" text-anchor="middle">3</text>
+<path d="M190.0 70.0 L190.0 180.0" class="ln"/>
+<path d="M580.0 70.0 L580.0 180.0" class="ln"/>
+<path d="M135.0 74.0 L600.0 74.0" class="ln"/>
+<text x="350.0" y="112.0" class="t t-mono" text-anchor="middle">3</text>
+<text x="450.0" y="112.0" class="t t-mono" text-anchor="middle">3</text>
+<text x="550.0" y="112.0" class="t t-mono" text-anchor="middle">− 6</text>
+<path d="M200.0 128.0 L600.0 128.0" class="ln"/>
+<text x="250.0" y="164.0" class="t t-mono t-b k-apl" text-anchor="middle">1</text>
+<text x="350.0" y="164.0" class="t t-mono t-b k-apl" text-anchor="middle">1</text>
+<text x="450.0" y="164.0" class="t t-mono t-b k-apl" text-anchor="middle">− 2</text>
+<text x="550.0" y="164.0" class="t t-mono t-b k-red" text-anchor="middle">0</text>
+<path d="M264.0 150.0 L334.0 122.0" class="ln" style="stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#m06-d4-flecha)"/>
+<path d="M364.0 150.0 L434.0 122.0" class="ln" style="stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#m06-d4-flecha)"/>
+<path d="M464.0 150.0 L534.0 122.0" class="ln" style="stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#m06-d4-flecha)"/>
+<text x="410.0" y="200.0" class="t t-s t-m" text-anchor="middle">cada flecha: el resultado de abajo se multiplica por 3 y se escribe arriba, a la derecha</text>
+<rect x="40.0" y="228.0" width="370.0" height="44.0" rx="10" class="caja c-apl"/>
+<text x="225.0" y="248.0" class="t t-s t-mono t-b" text-anchor="middle">cociente: 1·x² + 1·x − 2</text>
+<text x="225.0" y="264.0" class="t t-s t-m" text-anchor="middle">un grado menos que p</text>
+<rect x="430.0" y="228.0" width="350.0" height="44.0" rx="10" class="caja c-red"/>
+<text x="605.0" y="248.0" class="t t-s t-mono t-b k-red" text-anchor="middle">resto: 0</text>
+<text x="605.0" y="264.0" class="t t-s t-m" text-anchor="middle">= p(3): 3 es raíz</text>
+<text x="410.0" y="306.0" class="t t-mono t-b" text-anchor="middle">x³ − 2x² − 5x + 6 = (x − 3)(x² + x − 2) = (x − 3)(x + 2)(x − 1)</text>
+<text x="410.0" y="330.0" class="t t-s t-m" text-anchor="middle">Para dividir entre x + 2 se usa a = −2: el signo se invierte</text>
+</svg></div><figcaption><b>Ruffini para <span class="math">x^3-2x^2-5x+6</span> entre <span class="math">x-3</span>.</b> Arriba los coeficientes <span class="math">1,-2,-5,6</span> y, a la izquierda, <span class="math">a=3</span>. Se baja el <span class="math">1</span>; <span class="math">1\cdot3=3</span> se suma a <span class="math">-2</span> y da <span class="math">1</span>; <span class="math">1\cdot3=3</span> se suma a <span class="math">-5</span> y da <span class="math">-2</span>; <span class="math">-2\cdot3=-6</span> se suma a <span class="math">6</span> y da <span class="math">0</span>. La fila de abajo, <span class="math">1,1,-2</span>, son los coeficientes del cociente <span class="math">x^2+x-2</span>, y el último número, <span class="math">0</span>, es el resto.</figcaption></figure><div class="prose"><p>¿Por qué funciona? Porque es la división larga con divisor <span class="math">x-a</span>: cada coeficiente del cociente es el coeficiente de <span class="math">p</span> más <span class="math">a</span> por el coeficiente anterior del cociente. Y como el último número es el resto, es <span class="math">p(a)</span>: Ruffini evalúa el polinomio con una multiplicación y una suma por coeficiente, sin calcular ninguna potencia. En el ejemplo anterior da <span class="math">0</span>: <span class="math">3</span> es raíz y <span class="math">x-3</span> es factor, y el cociente <span class="math">x^2+x-2=(x+2)(x-1)</span> entrega las otras dos raíces. Para dividir entre <span class="math">x+2</span> se usa <span class="math">a=-2</span>: el signo se invierte.</p></div><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Ruffini paso a paso: divide por x − a y mira que el resto es el valor del polinomio en a</h3></div><p class="hint">Elige un polinomio de los botones o arma el tuyo con los deslizadores (hasta grado 4), y elige <span class="math">a</span> (en pasos de <span class="math">0{,}5</span>, con fracciones exactas). El botón «Siguiente paso» llena la tabla de Ruffini casilla por casilla. En la gráfica, el punto naranja es <span class="math">(a,p(a))</span>, que también se arrastra, y el segmento vertical mide el resto: la curva de <span class="math">p(x)</span> menos el resto pasa justo por <span class="math">(a,0)</span>.</p><style>
+[id="06-lab-2"] .c6b-tabla{border-collapse:collapse;font:600 1rem var(--f-mono);margin:0 auto;font-variant-numeric:tabular-nums}
+[id="06-lab-2"] .c6b-tabla td{min-width:52px;height:36px;text-align:center;padding:2px 8px;border:0}
+[id="06-lab-2"] .c6b-tabla tr.c6b-r1 td{border-bottom:2px solid var(--muted)}
+[id="06-lab-2"] .c6b-tabla td.c6b-a{border-right:2px solid var(--muted);color:var(--warm)}
+[id="06-lab-2"] .c6b-tabla td.c6b-nuevo{background:var(--accent-soft);border-radius:6px}
+[id="06-lab-2"] .c6b-tabla td.c6b-q{color:var(--accent)}
+[id="06-lab-2"] .c6b-tabla td.c6b-resto{color:var(--good)}
+[id="06-lab-2"] .c6b-tabla td.c6b-lab{font:500 .72rem var(--f-display);color:var(--muted);text-align:right;border:0}
+[id="06-lab-2"] .c6b-wrap{overflow-x:auto}
+</style>
+<div class="btns" role="group" aria-label="Polinomios de ejemplo">
+  <button type="button" id="c6b-e1" class="primary">x³ − 2x² − 5x + 6</button>
+  <button type="button" id="c6b-e2">2x³ − 3x² − 11x + 6</button>
+  <button type="button" id="c6b-e3">x⁴ − 5x² + 4</button>
+  <button type="button" id="c6b-e4">x³ + 2x² − x + 3</button>
+</div>
+<div class="ctls">
+  <label class="ctl">a (se divide entre x − a) <output id="c6b-a-o"></output><input id="c6b-a" type="range" min="-12" max="12" step="1" value="6"></label>
+  <label class="ctl">x⁴ <output id="c6b-c4-o"></output><input id="c6b-c4" type="range" min="-9" max="9" step="1" value="0"></label>
+  <label class="ctl">x³ <output id="c6b-c3-o"></output><input id="c6b-c3" type="range" min="-9" max="9" step="1" value="1"></label>
+  <label class="ctl">x² <output id="c6b-c2-o"></output><input id="c6b-c2" type="range" min="-9" max="9" step="1" value="-2"></label>
+  <label class="ctl">x <output id="c6b-c1-o"></output><input id="c6b-c1" type="range" min="-9" max="9" step="1" value="-5"></label>
+  <label class="ctl">1 <output id="c6b-c0-o"></output><input id="c6b-c0" type="range" min="-9" max="9" step="1" value="6"></label>
+</div>
+<div class="c6b-wrap"><table class="c6b-tabla" id="c6b-tab" aria-label="Tabla de Ruffini"></table></div>
+<div class="btns" role="group" aria-label="Pasos de la tabla">
+  <button type="button" id="c6b-paso" class="primary">Siguiente paso</button>
+  <button type="button" id="c6b-todo">Mostrar todo</button>
+  <button type="button" id="c6b-reset">Empezar de nuevo</button>
+</div>
+<canvas id="c6b-cv" role="img" aria-label="Gráfica del polinomio p con el punto de abscisa a, el segmento vertical que mide el resto, y la curva de p menos el resto, que pasa por el punto a sobre el eje"></canvas>
+<p class="hint">Arrastra el punto naranja a lo largo de la curva (o mueve a): el segmento vertical mide el resto. Cambia los coeficientes con los deslizadores.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>p(x)</span><span><i style="background:var(--c-apl)"></i>p(x) − resto = (x − a)·q(x)</span><span><i style="background:var(--warm)"></i>el punto (a, p(a))</span></div>
+<div class="readout texto" id="c6b-out" aria-live="polite"></div></div><div class="enunciado enunciado-ejemplo" id="c06-ej-asintota"><p class="enunciado-t"><b>Ejemplo 6.8</b> <span class="nombre">(un adelanto para las asíntotas)</span></p><p>Para escribir <span class="math">\dfrac{x^2+1}{x-1}</span> de otra manera, Ruffini con <span class="math">a=1</span> sobre los coeficientes <span class="math">1,0,1</span> da <span class="math">1,1,2</span>: cociente <span class="math">x+1</span> y resto <span class="math">2</span>. Entonces</p><div class="math-display">\frac{x^2+1}{x-1}=x+1+\frac{2}{x-1}.</div><p>Lejos del origen, la fracción <span class="math">\frac{2}{x-1}</span> se vuelve diminuta y la función se pega a la recta <span class="math">y=x+1</span>. El capítulo 7 llama a esa recta asíntota oblicua.</p></div><div class="prose"><p>Si el divisor no es <b>mónico</b> (<i>monic</i>: su coeficiente principal es <span class="math">1</span>), como <span class="math">2x-1</span>, se divide entre <span class="math">x-\tfrac12</span> y el cociente se divide entre <span class="math">2</span>: de <span class="math">p=(x-\tfrac12)q+r</span> sale <span class="math">p=(2x-1)\tfrac q2+r</span>. El resto no cambia.</p></div></section>
+<section><h2>Raíces racionales y raíces complejas conjugadas</h2><div class="prose"><p>Una cúbica como <span class="math">2x^3-3x^2-11x+6</span> no tiene una fórmula cómoda que se pueda recordar. Pero si sus raíces son fracciones hay muy pocos candidatos, y se prueban uno por uno.</p></div><div class="enunciado enunciado-teorema" id="c06-racionales"><p class="enunciado-t"><b>Teorema 6.9</b> <span class="nombre">(raíces racionales)</span></p><p>Sea <span class="math">p(x)=a_nx^n+\cdots+a_0</span> con coeficientes <b>enteros</b>, <span class="math">a_n\ne0</span> y <span class="math">a_0\ne0</span>. Si una fracción irreducible <span class="math">\tfrac uv</span> es raíz de <span class="math">p</span>, entonces <span class="math">u</span> divide a <span class="math">a_0</span> y <span class="math">v</span> divide a <span class="math">a_n</span>.</p></div><div class="prose"><p>La idea de la demostración: al sustituir y quitar denominadores, <span class="math">u</span> aparece como factor de todos los términos menos uno, y ese uno tiene que aguantar la divisibilidad.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-racionales">Teorema 6.9</a></summary><p>Se sustituye <span class="math">x=\tfrac uv</span> y se multiplica por <span class="math">v^n</span>:</p><div class="math-display">a_nu^n+a_{n-1}u^{n-1}v+\cdots+a_1uv^{n-1}+a_0v^n=0 .</div><p>Todos los términos salvo el último tienen a <span class="math">u</span> como factor, así que <span class="math">u</span> divide a <span class="math">a_0v^n</span>. Como <span class="math">u</span> y <span class="math">v</span> no tienen factores comunes, <span class="math">u</span> divide a <span class="math">a_0</span>. Del mismo modo, todos los términos salvo el primero tienen a <span class="math">v</span>, y <span class="math">v</span> divide a <span class="math">a_n</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c06-enteras"><p class="enunciado-t"><b>Corolario 6.10</b> <span class="nombre">(polinomios mónicos)</span></p><p>Si <span class="math">a_n=1</span> y los coeficientes son enteros, toda raíz racional es un entero que divide a <span class="math">a_0</span>.</p></div><div class="prose"><p>Con esto, <span class="math">x^2-2</span> no puede tener una raíz racional: los candidatos <span class="math">\pm1</span> y <span class="math">\pm2</span> dan <span class="math">-1</span> y <span class="math">2</span>. Es otra forma de ver que <span class="math">\sqrt2</span> es irracional, como en el <a href="https://aaramirez.github.io/mate-numeros/05-irracionales.html" target="_blank" rel="noopener">capítulo 5 de Sistemas numéricos</a>.</p></div><div class="enunciado enunciado-ejemplo" id="c06-ej-racionales"><p class="enunciado-t"><b>Ejemplo 6.11</b> <span class="nombre">(todas las raíces de 2x³ − 3x² − 11x + 6)</span></p><p>Los divisores de <span class="math">a_0=6</span> son <span class="math">1,2,3,6</span> y los de <span class="math">a_n=2</span>, <span class="math">1,2</span>. Los candidatos son <span class="math">\pm1,\pm2,\pm3,\pm6,\pm\tfrac12,\pm\tfrac32</span>. Se evalúa en cada uno (con Ruffini o directamente) y solo tres dan cero: <span class="math">3</span>, <span class="math">-2</span> y <span class="math">\tfrac12</span>. Como el grado es 3, no puede haber más. Ruffini con <span class="math">a=3</span> sobre <span class="math">2,-3,-11,6</span> da <span class="math">2,3,-2</span> y resto <span class="math">0</span>, de modo que <span class="math">p(x)=(x-3)(2x^2+3x-2)=(x-3)(x+2)(2x-1)</span>.</p></div><figure class="fig fig-comparacion" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 820 410" style="min-width:700px" role="img" aria-label="Búsqueda de raíces racionales de 2x al cubo menos 3x al cuadrado menos 11x más 6. Los numeradores posibles son los divisores de 6 y los denominadores, los divisores de 2. Doce candidatos en dos filas, positivos arriba y negativos abajo: 1, 2, 3, 6, un medio y tres medios. Se evalúa p en cada uno: dan cero, y por eso son raíces, el 3, el menos 2 y un medio. Los otros nueve dan valores distintos de cero.">
+<defs><marker id="m06-d5-flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20.0" y="14.0" width="380.0" height="54.0" rx="10" class="caja c-apl"/>
+<text x="210.0" y="38.0" class="t t-s t-b k-apl" text-anchor="middle">numerador p: divisores de a₀ = 6</text>
+<text x="210.0" y="56.0" class="t t-s t-mono" text-anchor="middle">1, 2, 3, 6</text>
+<rect x="420.0" y="14.0" width="380.0" height="54.0" rx="10" class="caja c-tra"/>
+<text x="610.0" y="38.0" class="t t-s t-b k-tra" text-anchor="middle">denominador q: divisores de aₙ = 2</text>
+<text x="610.0" y="56.0" class="t t-s t-mono" text-anchor="middle">1, 2</text>
+<text x="20.0" y="106.0" class="t t-xs t-b t-m">positivos</text>
+<rect x="20.0" y="116.0" width="119.0" height="100.0" rx="10" class="caja"/>
+<text x="79.0" y="144.0" class="t t-mono t-b" text-anchor="middle">+1</text>
+<text x="79.0" y="168.0" class="t t-s t-mono" text-anchor="middle">p = −6</text>
+<text x="79.0" y="196.0" class="t t-s t-m" text-anchor="middle">no</text>
+<rect x="151.0" y="116.0" width="119.0" height="100.0" rx="10" class="caja"/>
+<text x="210.0" y="144.0" class="t t-mono t-b" text-anchor="middle">+2</text>
+<text x="210.0" y="168.0" class="t t-s t-mono" text-anchor="middle">p = −12</text>
+<text x="210.0" y="196.0" class="t t-s t-m" text-anchor="middle">no</text>
+<rect x="282.0" y="116.0" width="119.0" height="100.0" rx="10" class="caja c-enl"/>
+<text x="341.0" y="144.0" class="t t-mono t-b" text-anchor="middle">+3</text>
+<text x="341.0" y="168.0" class="t t-s t-mono" text-anchor="middle">p = 0</text>
+<text x="341.0" y="196.0" class="t t-s t-b k-enl" text-anchor="middle">¡raíz!</text>
+<rect x="413.0" y="116.0" width="119.0" height="100.0" rx="10" class="caja"/>
+<text x="472.0" y="144.0" class="t t-mono t-b" text-anchor="middle">+6</text>
+<text x="472.0" y="168.0" class="t t-s t-mono" text-anchor="middle">p = 264</text>
+<text x="472.0" y="196.0" class="t t-s t-m" text-anchor="middle">no</text>
+<rect x="544.0" y="116.0" width="119.0" height="100.0" rx="10" class="caja c-enl"/>
+<text x="603.0" y="144.0" class="t t-mono t-b" text-anchor="middle">+1/2</text>
+<text x="603.0" y="168.0" class="t t-s t-mono" text-anchor="middle">p = 0</text>
+<text x="603.0" y="196.0" class="t t-s t-b k-enl" text-anchor="middle">¡raíz!</text>
+<rect x="675.0" y="116.0" width="119.0" height="100.0" rx="10" class="caja"/>
+<text x="734.0" y="144.0" class="t t-mono t-b" text-anchor="middle">+3/2</text>
+<text x="734.0" y="168.0" class="t t-s t-mono" text-anchor="middle">p = −21/2</text>
+<text x="734.0" y="196.0" class="t t-s t-m" text-anchor="middle">no</text>
+<text x="20.0" y="246.0" class="t t-xs t-b t-m">negativos</text>
+<rect x="20.0" y="256.0" width="119.0" height="100.0" rx="10" class="caja"/>
+<text x="79.0" y="284.0" class="t t-mono t-b" text-anchor="middle">−1</text>
+<text x="79.0" y="308.0" class="t t-s t-mono" text-anchor="middle">p = 12</text>
+<text x="79.0" y="336.0" class="t t-s t-m" text-anchor="middle">no</text>
+<rect x="151.0" y="256.0" width="119.0" height="100.0" rx="10" class="caja c-enl"/>
+<text x="210.0" y="284.0" class="t t-mono t-b" text-anchor="middle">−2</text>
+<text x="210.0" y="308.0" class="t t-s t-mono" text-anchor="middle">p = 0</text>
+<text x="210.0" y="336.0" class="t t-s t-b k-enl" text-anchor="middle">¡raíz!</text>
+<rect x="282.0" y="256.0" width="119.0" height="100.0" rx="10" class="caja"/>
+<text x="341.0" y="284.0" class="t t-mono t-b" text-anchor="middle">−3</text>
+<text x="341.0" y="308.0" class="t t-s t-mono" text-anchor="middle">p = −42</text>
+<text x="341.0" y="336.0" class="t t-s t-m" text-anchor="middle">no</text>
+<rect x="413.0" y="256.0" width="119.0" height="100.0" rx="10" class="caja"/>
+<text x="472.0" y="284.0" class="t t-mono t-b" text-anchor="middle">−6</text>
+<text x="472.0" y="308.0" class="t t-s t-mono" text-anchor="middle">p = −468</text>
+<text x="472.0" y="336.0" class="t t-s t-m" text-anchor="middle">no</text>
+<rect x="544.0" y="256.0" width="119.0" height="100.0" rx="10" class="caja"/>
+<text x="603.0" y="284.0" class="t t-mono t-b" text-anchor="middle">−1/2</text>
+<text x="603.0" y="308.0" class="t t-s t-mono" text-anchor="middle">p = 21/2</text>
+<text x="603.0" y="336.0" class="t t-s t-m" text-anchor="middle">no</text>
+<rect x="675.0" y="256.0" width="119.0" height="100.0" rx="10" class="caja"/>
+<text x="734.0" y="284.0" class="t t-mono t-b" text-anchor="middle">−3/2</text>
+<text x="734.0" y="308.0" class="t t-s t-mono" text-anchor="middle">p = 9</text>
+<text x="734.0" y="336.0" class="t t-s t-m" text-anchor="middle">no</text>
+<text x="410.0" y="398.0" class="t t-s t-m" text-anchor="middle">Quedan tres raíces: 3, −2 y 1/2, y p(x) = (x − 3)(x + 2)(2x − 1)</text>
+</svg></div><figcaption><b>Los doce candidatos y su veredicto.</b> Arriba, los divisores de <span class="math">a_0=6</span> (numeradores) y de <span class="math">a_n=2</span> (denominadores). Debajo, los doce candidatos en dos filas, positivos y negativos, cada uno con el valor de <span class="math">p</span> en él. Solo <span class="math">3</span>, <span class="math">-2</span> y <span class="math">\tfrac12</span> dan cero y están pintados de verde.</figcaption></figure><div class="prose"><p>El teorema no dice que haya raíces racionales: <span class="math">x^3-2</span> tiene los candidatos <span class="math">\pm1,\pm2</span> y ninguno funciona, y sin embargo tiene una raíz real, <span class="math">\sqrt[3]{2}</span>. Para las demás hay que dibujar y acercarse, como en el <a href="11-ecuaciones-con-graficas.html">capítulo 11</a>.</p><p>Falta un caso: <span class="math">x^2+1</span> no tiene raíces reales, y <span class="math">x^2-2x+5</span> tampoco. Los números complejos del <a href="https://aaramirez.github.io/mate-numeros/10-complejos.html" target="_blank" rel="noopener">capítulo 10 de Sistemas numéricos</a> las tienen: <span class="math">x^2-2x+5=0</span> da <span class="math">x=1\pm2i</span>. Y el <b>teorema fundamental del álgebra</b> (<i>fundamental theorem of algebra</i>), del <a href="https://aaramirez.github.io/mate-numeros/11-forma-polar.html" target="_blank" rel="noopener">capítulo 11 de ese curso</a>, dice que todo polinomio no constante tiene al menos una raíz compleja; con el teorema del factor, un polinomio de grado <span class="math">n</span> tiene exactamente <span class="math">n</span> raíces complejas contando multiplicidades. Aquí no se demuestra. Lo que sí se ve con las manos es cómo se reparten.</p></div><div class="enunciado enunciado-proposicion" id="c06-conjugadas"><p class="enunciado-t"><b>Proposición 6.12</b> <span class="nombre">(raíces complejas conjugadas)</span></p><p>Si <span class="math">p</span> tiene coeficientes <b>reales</b> y <span class="math">z\in\mathbb{C}</span> es raíz de <span class="math">p</span>, entonces el conjugado <span class="math">\bar z</span> también lo es.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-conjugadas">Proposición 6.12</a></summary><p>El conjugado respeta sumas y productos: <span class="math">\overline{u+v}=\bar u+\bar v</span> y <span class="math">\overline{uv}=\bar u\,\bar v</span>. Como los <span class="math">a_k</span> son reales, <span class="math">\overline{a_k}=a_k</span>, y entonces <span class="math">\overline{p(z)}=\sum\overline{a_kz^k}=\sum a_k\bar z^k=p(\bar z)</span>. Si <span class="math">p(z)=0</span>, <span class="math">p(\bar z)=\overline{p(z)}=\bar 0=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Las raíces no reales vienen en pares <span class="math">a+bi</span> y <span class="math">a-bi</span>, simétricos respecto del eje real. Los dos factores se juntan en uno real: <span class="math">(x-z)(x-\bar z)=x^2-2a\,x+(a^2+b^2)</span>. Dos consecuencias. Primera: <b>un polinomio real de grado impar tiene al menos una raíz real</b>, porque las raíces no reales se emparejan y el total es impar; por eso toda cúbica cruza el eje. Segunda: todo polinomio real se factoriza en factores lineales y cuadráticos sin raíces reales.</p></div><figure class="fig fig-comparacion" id="06-diagrama-6"><div class="lienzo"><svg viewBox="0 0 820 470" style="min-width:700px" role="img" aria-label="Tres columnas con la parábola x al cuadrado menos 2x más k, bajando de arriba hacia abajo. Primera columna, x al cuadrado menos 2x más 5, con el vértice por encima del eje: no toca el eje, y sus raíces son 1 más 2i y 1 menos 2i, un par conjugado simétrico respecto del eje real en el plano complejo. Segunda columna, x al cuadrado menos 2x más 1, con el vértice sobre el eje: una raíz doble en 1. Tercera columna, x al cuadrado menos 2x menos 3, con el vértice por debajo: dos raíces reales, menos 1 y 3.">
+<defs><marker id="m06-d6-flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><clipPath id="m06-d6-cp1"><rect x="14" y="38" width="248" height="150"/></clipPath><clipPath id="m06-d6-cp2"><rect x="282" y="38" width="248" height="150"/></clipPath><clipPath id="m06-d6-cp3"><rect x="550" y="38" width="248" height="150"/></clipPath></defs>
+<text x="138.0" y="26.0" class="t t-s t-mono t-b" text-anchor="middle">x² − 2x + 5</text>
+<rect x="14.0" y="38.0" width="248.0" height="150.0" rx="8" class="caja"/>
+<path d="M14.0 125.5 L262.0 125.5" class="ln"/>
+<path d="M102.6 38.0 L102.6 188.0" class="ln"/>
+<g clip-path="url(#m06-d6-cp1)"><path d="M14.0 -77.6 L15.0 -75.1 L16.1 -72.6 L17.1 -70.1 L18.1 -67.6 L19.2 -65.1 L20.2 -62.7 L21.2 -60.3 L22.3 -57.9 L23.3 -55.5 L24.3 -53.2 L25.4 -50.8 L26.4 -48.5 L27.4 -46.2 L28.5 -44.0 L29.5 -41.7 L30.5 -39.5 L31.6 -37.3 L32.6 -35.1 L33.6 -33.0 L34.7 -30.8 L35.7 -28.7 L36.7 -26.6 L37.8 -24.6 L38.8 -22.5 L39.8 -20.5 L40.9 -18.5 L41.9 -16.5 L42.9 -14.5 L44.0 -12.6 L45.0 -10.6 L46.0 -8.7 L47.1 -6.8 L48.1 -5.0 L49.1 -3.1 L50.2 -1.3 L51.2 0.5 L52.2 2.2 L53.3 4.0 L54.3 5.7 L55.3 7.4 L56.4 9.1 L57.4 10.8 L58.4 12.5 L59.5 14.1 L60.5 15.7 L61.5 17.3 L62.6 18.8 L63.6 20.4 L64.6 21.9 L65.7 23.4 L66.7 24.9 L67.7 26.3 L68.8 27.8 L69.8 29.2 L70.8 30.6 L71.9 31.9 L72.9 33.3 L73.9 34.6 L75.0 35.9 L76.0 37.2 L77.0 38.5 L78.1 39.7 L79.1 41.0 L80.1 42.2 L81.2 43.3 L82.2 44.5 L83.2 45.6 L84.3 46.7 L85.3 47.8 L86.3 48.9 L87.4 50.0 L88.4 51.0 L89.4 52.0 L90.5 53.0 L91.5 54.0 L92.5 54.9 L93.6 55.8 L94.6 56.7 L95.6 57.6 L96.7 58.5 L97.7 59.3 L98.7 60.1 L99.8 60.9 L100.8 61.7 L101.8 62.5 L102.9 63.2 L103.9 63.9 L104.9 64.6 L106.0 65.3 L107.0 65.9 L108.0 66.6 L109.1 67.2 L110.1 67.7 L111.1 68.3 L112.2 68.9 L113.2 69.4 L114.2 69.9 L115.3 70.4 L116.3 70.8 L117.3 71.2 L118.4 71.7 L119.4 72.1 L120.4 72.4 L121.5 72.8 L122.5 73.1 L123.5 73.4 L124.6 73.7 L125.6 74.0 L126.6 74.2 L127.7 74.4 L128.7 74.6 L129.7 74.8 L130.8 75.0 L131.8 75.1 L132.8 75.2 L133.9 75.3 L134.9 75.4 L135.9 75.5 L137.0 75.5 L138.0 75.5 L139.0 75.5 L140.1 75.5 L141.1 75.4 L142.1 75.3 L143.2 75.2 L144.2 75.1 L145.2 75.0 L146.3 74.8 L147.3 74.6 L148.3 74.4 L149.4 74.2 L150.4 74.0 L151.4 73.7 L152.5 73.4 L153.5 73.1 L154.5 72.8 L155.6 72.4 L156.6 72.1 L157.6 71.7 L158.7 71.2 L159.7 70.8 L160.7 70.4 L161.8 69.9 L162.8 69.4 L163.8 68.9 L164.9 68.3 L165.9 67.7 L166.9 67.2 L168.0 66.6 L169.0 65.9 L170.0 65.3 L171.1 64.6 L172.1 63.9 L173.1 63.2 L174.2 62.5 L175.2 61.7 L176.2 60.9 L177.3 60.1 L178.3 59.3 L179.3 58.5 L180.4 57.6 L181.4 56.7 L182.4 55.8 L183.5 54.9 L184.5 54.0 L185.5 53.0 L186.6 52.0 L187.6 51.0 L188.6 50.0 L189.7 48.9 L190.7 47.8 L191.7 46.7 L192.8 45.6 L193.8 44.5 L194.8 43.3 L195.9 42.2 L196.9 41.0 L197.9 39.7 L199.0 38.5 L200.0 37.2 L201.0 35.9 L202.1 34.6 L203.1 33.3 L204.1 31.9 L205.2 30.6 L206.2 29.2 L207.2 27.8 L208.3 26.3 L209.3 24.9 L210.3 23.4 L211.4 21.9 L212.4 20.4 L213.4 18.8 L214.5 17.3 L215.5 15.7 L216.5 14.1 L217.6 12.5 L218.6 10.8 L219.6 9.1 L220.7 7.4 L221.7 5.7 L222.7 4.0 L223.8 2.2 L224.8 0.5 L225.8 -1.3 L226.9 -3.1 L227.9 -5.0 L228.9 -6.8 L230.0 -8.7 L231.0 -10.6 L232.0 -12.6 L233.1 -14.5 L234.1 -16.5 L235.1 -18.5 L236.2 -20.5 L237.2 -22.5 L238.2 -24.6 L239.3 -26.6 L240.3 -28.7 L241.3 -30.8 L242.4 -33.0 L243.4 -35.1 L244.4 -37.3 L245.5 -39.5 L246.5 -41.7 L247.5 -44.0 L248.6 -46.2 L249.6 -48.5 L250.6 -50.8 L251.7 -53.2 L252.7 -55.5 L253.7 -57.9 L254.8 -60.3 L255.8 -62.7 L256.8 -65.1 L257.9 -67.6 L258.9 -70.1 L259.9 -72.6 L261.0 -75.1 L262.0 -77.6 " class="ln" style="stroke:var(--accent);stroke-width:2.8"/></g>
+<circle cx="138.0" cy="75.5" r="4.5" style="fill:var(--warm)"/>
+<text x="138.0" y="208.0" class="t t-s t-b k-red" text-anchor="middle">Δ &lt; 0</text>
+<text x="138.0" y="226.0" class="t t-s t-m" text-anchor="middle">no toca el eje: dos raíces complejas</text>
+<rect x="38.0" y="246.0" width="200.0" height="190.0" rx="8" class="caja"/>
+<path d="M38.0 346.0 L238.0 346.0" class="ln"/>
+<path d="M98.0 246.0 L98.0 436.0" class="ln"/>
+<text x="232.0" y="340.0" class="t t-xs t-m" text-anchor="end">Re</text>
+<text x="104.0" y="260.0" class="t t-xs t-m">Im</text>
+<path d="M62.0 343.0 L62.0 349.0" class="ln"/>
+<path d="M134.0 343.0 L134.0 349.0" class="ln"/>
+<text x="134.0" y="362.0" class="t t-xs t-mono" text-anchor="middle">1</text>
+<path d="M170.0 343.0 L170.0 349.0" class="ln"/>
+<text x="170.0" y="362.0" class="t t-xs t-mono" text-anchor="middle">2</text>
+<path d="M206.0 343.0 L206.0 349.0" class="ln"/>
+<text x="206.0" y="362.0" class="t t-xs t-mono" text-anchor="middle">3</text>
+<circle cx="134.0" cy="274.0" r="6" style="fill:var(--good)"/>
+<circle cx="134.0" cy="418.0" r="6" style="fill:var(--good)"/>
+<path d="M134.0 282.0 L134.0 410.0" class="ln ln-d"/>
+<text x="143.0" y="278.0" class="t t-s t-mono k-enl">1 + 2i</text>
+<text x="143.0" y="422.0" class="t t-s t-mono k-enl">1 − 2i</text>
+<text x="406.0" y="26.0" class="t t-s t-mono t-b" text-anchor="middle">x² − 2x + 1</text>
+<rect x="282.0" y="38.0" width="248.0" height="150.0" rx="8" class="caja"/>
+<path d="M282.0 125.5 L530.0 125.5" class="ln"/>
+<path d="M370.6 38.0 L370.6 188.0" class="ln"/>
+<g clip-path="url(#m06-d6-cp2)"><path d="M282.0 -27.6 L283.0 -25.1 L284.1 -22.6 L285.1 -20.1 L286.1 -17.6 L287.2 -15.1 L288.2 -12.7 L289.2 -10.3 L290.3 -7.9 L291.3 -5.5 L292.3 -3.2 L293.4 -0.8 L294.4 1.5 L295.4 3.8 L296.5 6.0 L297.5 8.3 L298.5 10.5 L299.6 12.7 L300.6 14.9 L301.6 17.0 L302.7 19.2 L303.7 21.3 L304.7 23.4 L305.8 25.4 L306.8 27.5 L307.8 29.5 L308.9 31.5 L309.9 33.5 L310.9 35.5 L312.0 37.4 L313.0 39.4 L314.0 41.3 L315.1 43.2 L316.1 45.0 L317.1 46.9 L318.2 48.7 L319.2 50.5 L320.2 52.2 L321.3 54.0 L322.3 55.7 L323.3 57.4 L324.4 59.1 L325.4 60.8 L326.4 62.5 L327.5 64.1 L328.5 65.7 L329.5 67.3 L330.6 68.8 L331.6 70.4 L332.6 71.9 L333.7 73.4 L334.7 74.9 L335.7 76.3 L336.8 77.8 L337.8 79.2 L338.8 80.6 L339.9 81.9 L340.9 83.3 L341.9 84.6 L343.0 85.9 L344.0 87.2 L345.0 88.5 L346.1 89.7 L347.1 91.0 L348.1 92.2 L349.2 93.3 L350.2 94.5 L351.2 95.6 L352.3 96.7 L353.3 97.8 L354.3 98.9 L355.4 100.0 L356.4 101.0 L357.4 102.0 L358.5 103.0 L359.5 104.0 L360.5 104.9 L361.6 105.8 L362.6 106.7 L363.6 107.6 L364.7 108.5 L365.7 109.3 L366.7 110.1 L367.8 110.9 L368.8 111.7 L369.8 112.5 L370.9 113.2 L371.9 113.9 L372.9 114.6 L374.0 115.3 L375.0 115.9 L376.0 116.6 L377.1 117.2 L378.1 117.7 L379.1 118.3 L380.2 118.9 L381.2 119.4 L382.2 119.9 L383.3 120.4 L384.3 120.8 L385.3 121.2 L386.4 121.7 L387.4 122.1 L388.4 122.4 L389.5 122.8 L390.5 123.1 L391.5 123.4 L392.6 123.7 L393.6 124.0 L394.6 124.2 L395.7 124.4 L396.7 124.6 L397.7 124.8 L398.8 125.0 L399.8 125.1 L400.8 125.2 L401.9 125.3 L402.9 125.4 L403.9 125.5 L405.0 125.5 L406.0 125.5 L407.0 125.5 L408.1 125.5 L409.1 125.4 L410.1 125.3 L411.2 125.2 L412.2 125.1 L413.2 125.0 L414.3 124.8 L415.3 124.6 L416.3 124.4 L417.4 124.2 L418.4 124.0 L419.4 123.7 L420.5 123.4 L421.5 123.1 L422.5 122.8 L423.6 122.4 L424.6 122.1 L425.6 121.7 L426.7 121.2 L427.7 120.8 L428.7 120.4 L429.8 119.9 L430.8 119.4 L431.8 118.9 L432.9 118.3 L433.9 117.7 L434.9 117.2 L436.0 116.6 L437.0 115.9 L438.0 115.3 L439.1 114.6 L440.1 113.9 L441.1 113.2 L442.2 112.5 L443.2 111.7 L444.2 110.9 L445.3 110.1 L446.3 109.3 L447.3 108.5 L448.4 107.6 L449.4 106.7 L450.4 105.8 L451.5 104.9 L452.5 104.0 L453.5 103.0 L454.6 102.0 L455.6 101.0 L456.6 100.0 L457.7 98.9 L458.7 97.8 L459.7 96.7 L460.8 95.6 L461.8 94.5 L462.8 93.3 L463.9 92.2 L464.9 91.0 L465.9 89.7 L467.0 88.5 L468.0 87.2 L469.0 85.9 L470.1 84.6 L471.1 83.3 L472.1 81.9 L473.2 80.6 L474.2 79.2 L475.2 77.8 L476.3 76.3 L477.3 74.9 L478.3 73.4 L479.4 71.9 L480.4 70.4 L481.4 68.8 L482.5 67.3 L483.5 65.7 L484.5 64.1 L485.6 62.5 L486.6 60.8 L487.6 59.1 L488.7 57.4 L489.7 55.7 L490.7 54.0 L491.8 52.2 L492.8 50.5 L493.8 48.7 L494.9 46.9 L495.9 45.0 L496.9 43.2 L498.0 41.3 L499.0 39.4 L500.0 37.4 L501.1 35.5 L502.1 33.5 L503.1 31.5 L504.2 29.5 L505.2 27.5 L506.2 25.4 L507.3 23.4 L508.3 21.3 L509.3 19.2 L510.4 17.0 L511.4 14.9 L512.4 12.7 L513.5 10.5 L514.5 8.3 L515.5 6.0 L516.6 3.8 L517.6 1.5 L518.6 -0.8 L519.7 -3.2 L520.7 -5.5 L521.7 -7.9 L522.8 -10.3 L523.8 -12.7 L524.8 -15.1 L525.9 -17.6 L526.9 -20.1 L527.9 -22.6 L529.0 -25.1 L530.0 -27.6 " class="ln" style="stroke:var(--accent);stroke-width:2.8"/></g>
+<circle cx="406.0" cy="125.5" r="5.5" style="fill:var(--good)"/>
+<circle cx="406.0" cy="125.5" r="4.5" style="fill:var(--warm)"/>
+<text x="406.0" y="208.0" class="t t-s t-b k-red" text-anchor="middle">Δ = 0</text>
+<text x="406.0" y="226.0" class="t t-s t-m" text-anchor="middle">toca el eje: una raíz doble</text>
+<rect x="306.0" y="246.0" width="200.0" height="190.0" rx="8" class="caja"/>
+<path d="M306.0 346.0 L506.0 346.0" class="ln"/>
+<path d="M366.0 246.0 L366.0 436.0" class="ln"/>
+<text x="500.0" y="340.0" class="t t-xs t-m" text-anchor="end">Re</text>
+<text x="372.0" y="260.0" class="t t-xs t-m">Im</text>
+<path d="M330.0 343.0 L330.0 349.0" class="ln"/>
+<path d="M402.0 343.0 L402.0 349.0" class="ln"/>
+<text x="402.0" y="362.0" class="t t-xs t-mono" text-anchor="middle">1</text>
+<path d="M438.0 343.0 L438.0 349.0" class="ln"/>
+<text x="438.0" y="362.0" class="t t-xs t-mono" text-anchor="middle">2</text>
+<path d="M474.0 343.0 L474.0 349.0" class="ln"/>
+<text x="474.0" y="362.0" class="t t-xs t-mono" text-anchor="middle">3</text>
+<circle cx="402.0" cy="346.0" r="6" style="fill:var(--good)"/>
+<text x="411.0" y="336.0" class="t t-s t-mono k-enl">1 (doble)</text>
+<text x="674.0" y="26.0" class="t t-s t-mono t-b" text-anchor="middle">x² − 2x − 3</text>
+<rect x="550.0" y="38.0" width="248.0" height="150.0" rx="8" class="caja"/>
+<path d="M550.0 125.5 L798.0 125.5" class="ln"/>
+<path d="M638.6 38.0 L638.6 188.0" class="ln"/>
+<g clip-path="url(#m06-d6-cp3)"><path d="M550.0 22.4 L551.0 24.9 L552.1 27.4 L553.1 29.9 L554.1 32.4 L555.2 34.9 L556.2 37.3 L557.2 39.7 L558.3 42.1 L559.3 44.5 L560.3 46.8 L561.4 49.2 L562.4 51.5 L563.4 53.8 L564.5 56.0 L565.5 58.3 L566.5 60.5 L567.6 62.7 L568.6 64.9 L569.6 67.0 L570.7 69.2 L571.7 71.3 L572.7 73.4 L573.8 75.4 L574.8 77.5 L575.8 79.5 L576.9 81.5 L577.9 83.5 L578.9 85.5 L580.0 87.4 L581.0 89.4 L582.0 91.3 L583.1 93.2 L584.1 95.0 L585.1 96.9 L586.2 98.7 L587.2 100.5 L588.2 102.2 L589.3 104.0 L590.3 105.7 L591.3 107.4 L592.4 109.1 L593.4 110.8 L594.4 112.5 L595.5 114.1 L596.5 115.7 L597.5 117.3 L598.6 118.8 L599.6 120.4 L600.6 121.9 L601.7 123.4 L602.7 124.9 L603.7 126.3 L604.8 127.8 L605.8 129.2 L606.8 130.6 L607.9 131.9 L608.9 133.3 L609.9 134.6 L611.0 135.9 L612.0 137.2 L613.0 138.5 L614.1 139.7 L615.1 141.0 L616.1 142.2 L617.2 143.3 L618.2 144.5 L619.2 145.6 L620.3 146.7 L621.3 147.8 L622.3 148.9 L623.4 150.0 L624.4 151.0 L625.4 152.0 L626.5 153.0 L627.5 154.0 L628.5 154.9 L629.6 155.8 L630.6 156.7 L631.6 157.6 L632.7 158.5 L633.7 159.3 L634.7 160.1 L635.8 160.9 L636.8 161.7 L637.8 162.5 L638.9 163.2 L639.9 163.9 L640.9 164.6 L642.0 165.3 L643.0 165.9 L644.0 166.6 L645.1 167.2 L646.1 167.7 L647.1 168.3 L648.2 168.9 L649.2 169.4 L650.2 169.9 L651.3 170.4 L652.3 170.8 L653.3 171.2 L654.4 171.7 L655.4 172.1 L656.4 172.4 L657.5 172.8 L658.5 173.1 L659.5 173.4 L660.6 173.7 L661.6 174.0 L662.6 174.2 L663.7 174.4 L664.7 174.6 L665.7 174.8 L666.8 175.0 L667.8 175.1 L668.8 175.2 L669.9 175.3 L670.9 175.4 L671.9 175.5 L673.0 175.5 L674.0 175.5 L675.0 175.5 L676.1 175.5 L677.1 175.4 L678.1 175.3 L679.2 175.2 L680.2 175.1 L681.2 175.0 L682.3 174.8 L683.3 174.6 L684.3 174.4 L685.4 174.2 L686.4 174.0 L687.4 173.7 L688.5 173.4 L689.5 173.1 L690.5 172.8 L691.6 172.4 L692.6 172.1 L693.6 171.7 L694.7 171.2 L695.7 170.8 L696.7 170.4 L697.8 169.9 L698.8 169.4 L699.8 168.9 L700.9 168.3 L701.9 167.7 L702.9 167.2 L704.0 166.6 L705.0 165.9 L706.0 165.3 L707.1 164.6 L708.1 163.9 L709.1 163.2 L710.2 162.5 L711.2 161.7 L712.2 160.9 L713.3 160.1 L714.3 159.3 L715.3 158.5 L716.4 157.6 L717.4 156.7 L718.4 155.8 L719.5 154.9 L720.5 154.0 L721.5 153.0 L722.6 152.0 L723.6 151.0 L724.6 150.0 L725.7 148.9 L726.7 147.8 L727.7 146.7 L728.8 145.6 L729.8 144.5 L730.8 143.3 L731.9 142.2 L732.9 141.0 L733.9 139.7 L735.0 138.5 L736.0 137.2 L737.0 135.9 L738.1 134.6 L739.1 133.3 L740.1 131.9 L741.2 130.6 L742.2 129.2 L743.2 127.8 L744.3 126.3 L745.3 124.9 L746.3 123.4 L747.4 121.9 L748.4 120.4 L749.4 118.8 L750.5 117.3 L751.5 115.7 L752.5 114.1 L753.6 112.5 L754.6 110.8 L755.6 109.1 L756.7 107.4 L757.7 105.7 L758.7 104.0 L759.8 102.2 L760.8 100.5 L761.8 98.7 L762.9 96.9 L763.9 95.0 L764.9 93.2 L766.0 91.3 L767.0 89.4 L768.0 87.4 L769.1 85.5 L770.1 83.5 L771.1 81.5 L772.2 79.5 L773.2 77.5 L774.2 75.4 L775.3 73.4 L776.3 71.3 L777.3 69.2 L778.4 67.0 L779.4 64.9 L780.4 62.7 L781.5 60.5 L782.5 58.3 L783.5 56.0 L784.6 53.8 L785.6 51.5 L786.6 49.2 L787.7 46.8 L788.7 44.5 L789.7 42.1 L790.8 39.7 L791.8 37.3 L792.8 34.9 L793.9 32.4 L794.9 29.9 L795.9 27.4 L797.0 24.9 L798.0 22.4 " class="ln" style="stroke:var(--accent);stroke-width:2.8"/></g>
+<circle cx="603.1" cy="125.5" r="5.5" style="fill:var(--good)"/>
+<circle cx="744.9" cy="125.5" r="5.5" style="fill:var(--good)"/>
+<circle cx="674.0" cy="175.5" r="4.5" style="fill:var(--warm)"/>
+<text x="674.0" y="208.0" class="t t-s t-b k-red" text-anchor="middle">Δ &gt; 0</text>
+<text x="674.0" y="226.0" class="t t-s t-m" text-anchor="middle">corta el eje: dos raíces reales</text>
+<rect x="574.0" y="246.0" width="200.0" height="190.0" rx="8" class="caja"/>
+<path d="M574.0 346.0 L774.0 346.0" class="ln"/>
+<path d="M634.0 246.0 L634.0 436.0" class="ln"/>
+<text x="768.0" y="340.0" class="t t-xs t-m" text-anchor="end">Re</text>
+<text x="640.0" y="260.0" class="t t-xs t-m">Im</text>
+<path d="M598.0 343.0 L598.0 349.0" class="ln"/>
+<path d="M670.0 343.0 L670.0 349.0" class="ln"/>
+<text x="670.0" y="362.0" class="t t-xs t-mono" text-anchor="middle">1</text>
+<path d="M706.0 343.0 L706.0 349.0" class="ln"/>
+<text x="706.0" y="362.0" class="t t-xs t-mono" text-anchor="middle">2</text>
+<path d="M742.0 343.0 L742.0 349.0" class="ln"/>
+<text x="742.0" y="362.0" class="t t-xs t-mono" text-anchor="middle">3</text>
+<circle cx="598.0" cy="346.0" r="6" style="fill:var(--good)"/>
+<circle cx="742.0" cy="346.0" r="6" style="fill:var(--good)"/>
+<text x="596.0" y="334.0" class="t t-s t-mono k-enl" text-anchor="middle">−1</text>
+<text x="742.0" y="334.0" class="t t-s t-mono k-enl" text-anchor="middle">3</text>
+</svg></div><figcaption><b>La parábola <span class="math">x^2-2x+k</span> con tres valores de <span class="math">k</span>.</b> Tres columnas, de arriba abajo la parábola y el plano complejo con las raíces. Con <span class="math">k=5</span> el vértice queda por encima del eje y las raíces son <span class="math">1+2i</span> y <span class="math">1-2i</span>, simétricas respecto del eje real. Con <span class="math">k=1</span> el vértice toca el eje y hay una raíz doble en <span class="math">1</span>. Con <span class="math">k=-3</span> la parábola corta el eje y las raíces son reales: <span class="math">-1</span> y <span class="math">3</span>. El punto naranja marca el vértice.</figcaption></figure><div class="lab" id="06-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Raíces que se vuelven complejas: baja una parábola hasta que deja de tocar el eje y mira aparecer el par a ± bi en el plano complejo</h3></div><p class="hint">Con la parábola que abre hacia abajo (<span class="math">a=-1</span>), baja el vértice con el deslizador, arrástralo con el dedo o pulsa «Bajar la parábola» para verlo caer solo. Mientras el vértice está sobre el eje, la parábola lo corta y las dos raíces son puntos verdes del eje real que se acercan; cuando el vértice toca el eje, se juntan en una raíz doble; y apenas el vértice pasa por debajo, la parábola deja de tocar el eje y las raíces salen de él, hacia arriba y hacia abajo en el plano complejo, siempre como pareja conjugada. Con <span class="math">a&gt;0</span> ocurre lo contrario al subir el vértice. La lectura comprueba que <span class="math">p(z)=0</span> para el <span class="math">z</span> complejo.</p><div class="ctls">
+  <label class="ctl">Altura del vértice k <output id="c6d-k-o"></output><input id="c6d-k" type="range" min="-4" max="4" step="0.05" value="2.5"></label>
+  <label class="ctl">Posición del vértice h <output id="c6d-h-o"></output><input id="c6d-h" type="range" min="-3" max="3" step="0.25" value="1"></label>
+</div>
+<div class="opciones">
+  <label>Forma de la parábola a
+    <select id="c6d-a"><option value="-1" selected>a = −1 (abre hacia abajo)</option><option value="-2">a = −2 (abre hacia abajo, más cerrada)</option><option value="1">a = 1 (abre hacia arriba)</option><option value="0.5">a = 0,5 (abre hacia arriba, más abierta)</option></select></label>
+</div>
+<div class="btns" role="group" aria-label="Animación">
+  <button type="button" id="c6d-bajar" class="primary">Bajar la parábola</button>
+  <button type="button" id="c6d-parar">Detener</button>
+</div>
+<canvas id="c6d-g" role="img" aria-label="Gráfica de la parábola a por x menos h al cuadrado más k, con su vértice arrastrable y las raíces reales marcadas en el eje horizontal cuando existen"></canvas>
+<canvas id="c6d-pl" role="img" aria-label="Plano complejo con las dos raíces de la parábola: sobre el eje real si son reales, o simétricas respecto de él, como h más y menos b i, si son complejas"></canvas>
+<p class="hint">Arrastra el vértice (punto naranja) en la gráfica de arriba, o usa los deslizadores. Abajo está el mismo polinomio visto en el plano complejo.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>la parábola</span><span><i style="background:var(--warm)"></i>el vértice (h, k)</span><span><i style="background:var(--good)"></i>las raíces</span></div>
+<div class="readout texto" id="c6d-out" aria-live="polite"></div></div></section>
+<section><h2>Multiplicidad: la gráfica cruza o rebota</h2><div class="prose"><p>Si <span class="math">p(x)=(x-1)^2(x+2)</span>, el número <span class="math">1</span> es raíz «dos veces»: el factor <span class="math">x-1</span> aparece repetido. ¿Se nota en la gráfica?</p></div><div class="enunciado enunciado-definicion" id="c06-multiplicidad"><p class="enunciado-t"><b>Definición 6.13</b> <span class="nombre">(multiplicidad)</span></p><p>El número <span class="math">a</span> es una raíz de <b>multiplicidad</b> (<i>multiplicity</i>) <span class="math">m\ge1</span> de <span class="math">p</span> si <span class="math">p(x)=(x-a)^m\,q(x)</span> con <span class="math">q(a)\ne0</span>. Si <span class="math">m=1</span> se dice raíz simple; si <span class="math">m=2</span>, doble.</p></div><div class="prose"><p>Ejemplo: en <span class="math">x^3-3x+2=(x-1)^2(x+2)</span>, la raíz <span class="math">1</span> tiene multiplicidad 2 y la raíz <span class="math">-2</span>, multiplicidad 1. Contraejemplo: <span class="math">x^3-x=x(x-1)(x+1)</span> no tiene raíces dobles. Para hallar la multiplicidad se divide con Ruffini por <span class="math">x-a</span> una y otra vez, hasta que el resto deje de ser cero. Contando multiplicidades, un polinomio de grado <span class="math">n</span> tiene exactamente <span class="math">n</span> raíces complejas; es lo que dice el teorema fundamental del álgebra.</p><p>La gráfica lo delata. Cerca de <span class="math">a</span>, el factor <span class="math">q(x)</span> casi no cambia y conserva su signo, de modo que <span class="math">p(x)</span> se parece a <span class="math">q(a)\,(x-a)^m</span>: una recta si <span class="math">m=1</span>, una parábola si <span class="math">m=2</span>, una cúbica aplanada si <span class="math">m=3</span>. Las potencias impares cambian de signo al pasar por cero y las pares, no.</p></div><div class="enunciado enunciado-proposicion" id="c06-cruza"><p class="enunciado-t"><b>Proposición 6.14</b> <span class="nombre">(cruza o rebota)</span></p><p>Sea <span class="math">a</span> una raíz de multiplicidad <span class="math">m</span> de <span class="math">p</span>. Si <span class="math">m</span> es impar, <span class="math">p</span> cambia de signo en <span class="math">a</span> (la gráfica cruza el eje); si <span class="math">m</span> es par, <span class="math">p</span> conserva su signo (la gráfica toca el eje y rebota).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-cruza">Proposición 6.14</a></summary><p>Se escribe <span class="math">p(x)=(x-a)^m q(x)</span> con <span class="math">q(a)\ne0</span>. Como <span class="math">q</span> tiene finitas raíces, hay un intervalo <span class="math">(a-\delta,a+\delta)</span> donde <span class="math">q</span> no se anula, y como un polinomio no cambia de signo sin pasar por cero (el teorema del valor intermedio, que se usa aquí sin demostrar y que es de <a href="https://aaramirez.github.io/mate-calculo/temario.html" target="_blank" rel="noopener">Cálculo en una variable</a>), <span class="math">q</span> tiene un solo signo en ese intervalo. El factor <span class="math">(x-a)^m</span> cambia de signo al pasar por <span class="math">a</span> si <span class="math">m</span> es impar y no cambia si es par. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="06-diagrama-7"><div class="lienzo"><svg viewBox="0 0 820 360" style="min-width:700px" role="img" aria-label="Tres gráficas con una raíz marcada en x igual a 1. Con multiplicidad 1, la curva cruza el eje con aspecto de recta. Con multiplicidad 2, la curva toca el eje y rebota, con aspecto de parábola. Con multiplicidad 3, la curva cruza el eje aplanándose, con aspecto de cúbica. Debajo, la regla: multiplicidad impar cruza, multiplicidad par rebota.">
+<defs><marker id="m06-d7-flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><clipPath id="m06-d7-cp1"><rect x="14" y="40" width="248" height="170"/></clipPath><clipPath id="m06-d7-cp2"><rect x="282" y="40" width="248" height="170"/></clipPath><clipPath id="m06-d7-cp3"><rect x="550" y="40" width="248" height="170"/></clipPath></defs>
+<text x="138.0" y="28.0" class="t t-xs t-b k-apl" text-anchor="middle">MULTIPLICIDAD 1</text>
+<rect x="14.0" y="40.0" width="248.0" height="170.0" rx="8" class="caja"/>
+<path d="M14.0 125.0 L262.0 125.0" class="ln"/>
+<path d="M116.6 40.0 L116.6 210.0" class="ln"/>
+<g clip-path="url(#m06-d7-cp1)"><path d="M14.0 300.2 L15.0 293.5 L16.1 286.9 L17.1 280.4 L18.1 274.0 L19.2 267.7 L20.2 261.6 L21.2 255.6 L22.3 249.7 L23.3 243.9 L24.3 238.2 L25.4 232.7 L26.4 227.2 L27.4 221.9 L28.5 216.7 L29.5 211.6 L30.5 206.6 L31.6 201.7 L32.6 196.9 L33.6 192.3 L34.7 187.7 L35.7 183.3 L36.7 178.9 L37.8 174.7 L38.8 170.6 L39.8 166.5 L40.9 162.6 L41.9 158.8 L42.9 155.0 L44.0 151.4 L45.0 147.8 L46.0 144.4 L47.1 141.0 L48.1 137.8 L49.1 134.6 L50.2 131.6 L51.2 128.6 L52.2 125.7 L53.3 122.9 L54.3 120.2 L55.3 117.5 L56.4 115.0 L57.4 112.5 L58.4 110.2 L59.5 107.9 L60.5 105.7 L61.5 103.6 L62.6 101.5 L63.6 99.5 L64.6 97.7 L65.7 95.8 L66.7 94.1 L67.7 92.4 L68.8 90.9 L69.8 89.3 L70.8 87.9 L71.9 86.5 L72.9 85.2 L73.9 84.0 L75.0 82.8 L76.0 81.8 L77.0 80.7 L78.1 79.8 L79.1 78.9 L80.1 78.0 L81.2 77.3 L82.2 76.5 L83.2 75.9 L84.3 75.3 L85.3 74.8 L86.3 74.3 L87.4 73.9 L88.4 73.5 L89.4 73.2 L90.5 72.9 L91.5 72.7 L92.5 72.6 L93.6 72.5 L94.6 72.4 L95.6 72.4 L96.7 72.5 L97.7 72.5 L98.7 72.7 L99.8 72.9 L100.8 73.1 L101.8 73.3 L102.9 73.6 L103.9 74.0 L104.9 74.4 L106.0 74.8 L107.0 75.3 L108.0 75.8 L109.1 76.3 L110.1 76.9 L111.1 77.5 L112.2 78.1 L113.2 78.8 L114.2 79.5 L115.3 80.2 L116.3 80.9 L117.3 81.7 L118.4 82.5 L119.4 83.4 L120.4 84.2 L121.5 85.1 L122.5 86.0 L123.5 86.9 L124.6 87.9 L125.6 88.8 L126.6 89.8 L127.7 90.8 L128.7 91.9 L129.7 92.9 L130.8 93.9 L131.8 95.0 L132.8 96.1 L133.9 97.2 L134.9 98.3 L135.9 99.4 L137.0 100.5 L138.0 101.6 L139.0 102.8 L140.1 103.9 L141.1 105.0 L142.1 106.2 L143.2 107.3 L144.2 108.5 L145.2 109.6 L146.3 110.8 L147.3 111.9 L148.3 113.1 L149.4 114.2 L150.4 115.4 L151.4 116.5 L152.5 117.7 L153.5 118.8 L154.5 119.9 L155.6 121.0 L156.6 122.1 L157.6 123.2 L158.7 124.3 L159.7 125.3 L160.7 126.4 L161.8 127.4 L162.8 128.4 L163.8 129.4 L164.9 130.4 L165.9 131.4 L166.9 132.3 L168.0 133.2 L169.0 134.1 L170.0 135.0 L171.1 135.9 L172.1 136.7 L173.1 137.5 L174.2 138.3 L175.2 139.0 L176.2 139.7 L177.3 140.4 L178.3 141.1 L179.3 141.7 L180.4 142.3 L181.4 142.9 L182.4 143.4 L183.5 143.9 L184.5 144.3 L185.5 144.8 L186.6 145.1 L187.6 145.5 L188.6 145.8 L189.7 146.0 L190.7 146.2 L191.7 146.4 L192.8 146.5 L193.8 146.6 L194.8 146.6 L195.9 146.6 L196.9 146.6 L197.9 146.4 L199.0 146.3 L200.0 146.1 L201.0 145.8 L202.1 145.5 L203.1 145.1 L204.1 144.7 L205.2 144.2 L206.2 143.6 L207.2 143.0 L208.3 142.4 L209.3 141.6 L210.3 140.9 L211.4 140.0 L212.4 139.1 L213.4 138.1 L214.5 137.1 L215.5 136.0 L216.5 134.8 L217.6 133.5 L218.6 132.2 L219.6 130.8 L220.7 129.4 L221.7 127.9 L222.7 126.3 L223.8 124.6 L224.8 122.8 L225.8 121.0 L226.9 119.1 L227.9 117.1 L228.9 115.1 L230.0 112.9 L231.0 110.7 L232.0 108.4 L233.1 106.0 L234.1 103.5 L235.1 101.0 L236.2 98.3 L237.2 95.6 L238.2 92.8 L239.3 89.9 L240.3 86.9 L241.3 83.8 L242.4 80.6 L243.4 77.3 L244.4 73.9 L245.5 70.5 L246.5 66.9 L247.5 63.3 L248.6 59.5 L249.6 55.7 L250.6 51.7 L251.7 47.6 L252.7 43.5 L253.7 39.2 L254.8 34.9 L255.8 30.4 L256.8 25.8 L257.9 21.1 L258.9 16.3 L259.9 11.4 L261.0 6.4 L262.0 1.3 " class="ln" style="stroke:var(--accent);stroke-width:2.8"/></g>
+<circle cx="159.4" cy="125.0" r="6" style="fill:var(--good)"/>
+<text x="159.4" y="143.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<circle cx="52.5" cy="125.0" r="5" style="fill:var(--good)"/>
+<circle cx="223.5" cy="125.0" r="5" style="fill:var(--good)"/>
+<text x="138.0" y="232.0" class="t t-s t-mono" text-anchor="middle">p(x) = (x + 1,5)(x − 1)(x − 2,5)</text>
+<text x="138.0" y="256.0" class="t t-s t-b k-enl" text-anchor="middle">cruza</text>
+<text x="138.0" y="274.0" class="t t-s t-m" text-anchor="middle">se ve como una recta</text>
+<text x="406.0" y="28.0" class="t t-xs t-b k-apl" text-anchor="middle">MULTIPLICIDAD 2</text>
+<rect x="282.0" y="40.0" width="248.0" height="170.0" rx="8" class="caja"/>
+<path d="M282.0 125.0 L530.0 125.0" class="ln"/>
+<path d="M384.6 40.0 L384.6 210.0" class="ln"/>
+<g clip-path="url(#m06-d7-cp2)"><path d="M282.0 246.6 L283.0 241.7 L284.1 236.8 L285.1 232.1 L286.1 227.5 L287.2 222.9 L288.2 218.5 L289.2 214.2 L290.3 209.9 L291.3 205.8 L292.3 201.8 L293.4 197.8 L294.4 194.0 L295.4 190.2 L296.5 186.5 L297.5 183.0 L298.5 179.5 L299.6 176.1 L300.6 172.8 L301.6 169.6 L302.7 166.4 L303.7 163.4 L304.7 160.4 L305.8 157.5 L306.8 154.7 L307.8 152.0 L308.9 149.4 L309.9 146.8 L310.9 144.4 L312.0 142.0 L313.0 139.6 L314.0 137.4 L315.1 135.2 L316.1 133.1 L317.1 131.1 L318.2 129.1 L319.2 127.2 L320.2 125.4 L321.3 123.7 L322.3 122.0 L323.3 120.4 L324.4 118.8 L325.4 117.4 L326.4 115.9 L327.5 114.6 L328.5 113.3 L329.5 112.0 L330.6 110.9 L331.6 109.8 L332.6 108.7 L333.7 107.7 L334.7 106.7 L335.7 105.9 L336.8 105.0 L337.8 104.2 L338.8 103.5 L339.9 102.8 L340.9 102.2 L341.9 101.6 L343.0 101.0 L344.0 100.6 L345.0 100.1 L346.1 99.7 L347.1 99.4 L348.1 99.0 L349.2 98.8 L350.2 98.5 L351.2 98.3 L352.3 98.2 L353.3 98.1 L354.3 98.0 L355.4 98.0 L356.4 97.9 L357.4 98.0 L358.5 98.0 L359.5 98.1 L360.5 98.2 L361.6 98.4 L362.6 98.6 L363.6 98.8 L364.7 99.0 L365.7 99.3 L366.7 99.6 L367.8 99.9 L368.8 100.2 L369.8 100.6 L370.9 100.9 L371.9 101.3 L372.9 101.8 L374.0 102.2 L375.0 102.6 L376.0 103.1 L377.1 103.6 L378.1 104.1 L379.1 104.6 L380.2 105.1 L381.2 105.6 L382.2 106.2 L383.3 106.7 L384.3 107.3 L385.3 107.9 L386.4 108.4 L387.4 109.0 L388.4 109.6 L389.5 110.2 L390.5 110.8 L391.5 111.4 L392.6 111.9 L393.6 112.5 L394.6 113.1 L395.7 113.7 L396.7 114.3 L397.7 114.8 L398.8 115.4 L399.8 116.0 L400.8 116.5 L401.9 117.1 L402.9 117.6 L403.9 118.1 L405.0 118.7 L406.0 119.2 L407.0 119.6 L408.1 120.1 L409.1 120.6 L410.1 121.0 L411.2 121.4 L412.2 121.8 L413.2 122.2 L414.3 122.6 L415.3 122.9 L416.3 123.3 L417.4 123.5 L418.4 123.8 L419.4 124.1 L420.5 124.3 L421.5 124.5 L422.5 124.6 L423.6 124.8 L424.6 124.9 L425.6 125.0 L426.7 125.0 L427.7 125.0 L428.7 125.0 L429.8 124.9 L430.8 124.8 L431.8 124.7 L432.9 124.5 L433.9 124.3 L434.9 124.0 L436.0 123.7 L437.0 123.4 L438.0 123.0 L439.1 122.6 L440.1 122.1 L441.1 121.6 L442.2 121.0 L443.2 120.4 L444.2 119.7 L445.3 119.0 L446.3 118.3 L447.3 117.4 L448.4 116.6 L449.4 115.7 L450.4 114.7 L451.5 113.6 L452.5 112.5 L453.5 111.4 L454.6 110.2 L455.6 108.9 L456.6 107.6 L457.7 106.2 L458.7 104.7 L459.7 103.2 L460.8 101.6 L461.8 100.0 L462.8 98.2 L463.9 96.5 L464.9 94.6 L465.9 92.7 L467.0 90.7 L468.0 88.6 L469.0 86.5 L470.1 84.2 L471.1 82.0 L472.1 79.6 L473.2 77.1 L474.2 74.6 L475.2 72.0 L476.3 69.3 L477.3 66.6 L478.3 63.7 L479.4 60.8 L480.4 57.8 L481.4 54.7 L482.5 51.5 L483.5 48.2 L484.5 44.9 L485.6 41.4 L486.6 37.9 L487.6 34.3 L488.7 30.6 L489.7 26.7 L490.7 22.8 L491.8 18.8 L492.8 14.7 L493.8 10.5 L494.9 6.3 L495.9 1.9 L496.9 -2.6 L498.0 -7.2 L499.0 -11.9 L500.0 -16.7 L501.1 -21.6 L502.1 -26.6 L503.1 -31.7 L504.2 -36.9 L505.2 -42.2 L506.2 -47.7 L507.3 -53.2 L508.3 -58.9 L509.3 -64.6 L510.4 -70.5 L511.4 -76.5 L512.4 -82.6 L513.5 -88.8 L514.5 -95.2 L515.5 -101.6 L516.6 -108.2 L517.6 -114.9 L518.6 -121.7 L519.7 -128.6 L520.7 -135.7 L521.7 -142.9 L522.8 -150.2 L523.8 -157.6 L524.8 -165.2 L525.9 -172.8 L526.9 -180.6 L527.9 -188.6 L529.0 -196.7 L530.0 -204.9 " class="ln" style="stroke:var(--accent);stroke-width:2.8"/></g>
+<circle cx="427.4" cy="125.0" r="6" style="fill:var(--good)"/>
+<text x="427.4" y="143.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<circle cx="320.5" cy="125.0" r="5" style="fill:var(--good)"/>
+<text x="406.0" y="232.0" class="t t-s t-mono" text-anchor="middle">p(x) = (x + 1,5)(x − 1)²</text>
+<text x="406.0" y="256.0" class="t t-s t-b k-enl" text-anchor="middle">rebota</text>
+<text x="406.0" y="274.0" class="t t-s t-m" text-anchor="middle">se ve como una parábola</text>
+<text x="674.0" y="28.0" class="t t-xs t-b k-apl" text-anchor="middle">MULTIPLICIDAD 3</text>
+<rect x="550.0" y="40.0" width="248.0" height="170.0" rx="8" class="caja"/>
+<path d="M550.0 125.0 L798.0 125.0" class="ln"/>
+<path d="M652.6 40.0 L652.6 210.0" class="ln"/>
+<g clip-path="url(#m06-d7-cp3)"><path d="M550.0 -100.5 L551.0 -89.8 L552.1 -79.4 L553.1 -69.4 L554.1 -59.6 L555.2 -50.1 L556.2 -41.0 L557.2 -32.1 L558.3 -23.5 L559.3 -15.2 L560.3 -7.2 L561.4 0.5 L562.4 8.0 L563.4 15.3 L564.5 22.2 L565.5 29.0 L566.5 35.5 L567.6 41.7 L568.6 47.7 L569.6 53.5 L570.7 59.1 L571.7 64.4 L572.7 69.6 L573.8 74.5 L574.8 79.3 L575.8 83.8 L576.9 88.1 L577.9 92.3 L578.9 96.2 L580.0 100.0 L581.0 103.6 L582.0 107.1 L583.1 110.4 L584.1 113.5 L585.1 116.4 L586.2 119.2 L587.2 121.9 L588.2 124.4 L589.3 126.8 L590.3 129.0 L591.3 131.1 L592.4 133.1 L593.4 134.9 L594.4 136.7 L595.5 138.3 L596.5 139.8 L597.5 141.2 L598.6 142.5 L599.6 143.6 L600.6 144.7 L601.7 145.7 L602.7 146.6 L603.7 147.4 L604.8 148.1 L605.8 148.7 L606.8 149.3 L607.9 149.8 L608.9 150.2 L609.9 150.5 L611.0 150.8 L612.0 151.0 L613.0 151.1 L614.1 151.2 L615.1 151.3 L616.1 151.2 L617.2 151.2 L618.2 151.1 L619.2 150.9 L620.3 150.7 L621.3 150.4 L622.3 150.2 L623.4 149.8 L624.4 149.5 L625.4 149.1 L626.5 148.7 L627.5 148.3 L628.5 147.8 L629.6 147.3 L630.6 146.8 L631.6 146.3 L632.7 145.8 L633.7 145.2 L634.7 144.7 L635.8 144.1 L636.8 143.5 L637.8 142.9 L638.9 142.3 L639.9 141.7 L640.9 141.1 L642.0 140.5 L643.0 139.9 L644.0 139.3 L645.1 138.7 L646.1 138.2 L647.1 137.6 L648.2 137.0 L649.2 136.4 L650.2 135.8 L651.3 135.3 L652.3 134.7 L653.3 134.2 L654.4 133.7 L655.4 133.2 L656.4 132.7 L657.5 132.2 L658.5 131.7 L659.5 131.2 L660.6 130.8 L661.6 130.4 L662.6 130.0 L663.7 129.6 L664.7 129.2 L665.7 128.8 L666.8 128.5 L667.8 128.2 L668.8 127.9 L669.9 127.6 L670.9 127.3 L671.9 127.1 L673.0 126.8 L674.0 126.6 L675.0 126.4 L676.1 126.2 L677.1 126.0 L678.1 125.9 L679.2 125.7 L680.2 125.6 L681.2 125.5 L682.3 125.4 L683.3 125.3 L684.3 125.2 L685.4 125.2 L686.4 125.1 L687.4 125.1 L688.5 125.1 L689.5 125.0 L690.5 125.0 L691.6 125.0 L692.6 125.0 L693.6 125.0 L694.7 125.0 L695.7 125.0 L696.7 125.0 L697.8 125.0 L698.8 125.0 L699.8 125.0 L700.9 125.0 L701.9 124.9 L702.9 124.9 L704.0 124.9 L705.0 124.8 L706.0 124.7 L707.1 124.6 L708.1 124.5 L709.1 124.4 L710.2 124.2 L711.2 124.1 L712.2 123.9 L713.3 123.6 L714.3 123.4 L715.3 123.1 L716.4 122.7 L717.4 122.4 L718.4 122.0 L719.5 121.5 L720.5 121.0 L721.5 120.5 L722.6 119.9 L723.6 119.2 L724.6 118.5 L725.7 117.7 L726.7 116.9 L727.7 116.0 L728.8 115.0 L729.8 114.0 L730.8 112.9 L731.9 111.7 L732.9 110.5 L733.9 109.1 L735.0 107.7 L736.0 106.1 L737.0 104.5 L738.1 102.8 L739.1 101.0 L740.1 99.1 L741.2 97.0 L742.2 94.9 L743.2 92.7 L744.3 90.3 L745.3 87.8 L746.3 85.2 L747.4 82.4 L748.4 79.5 L749.4 76.5 L750.5 73.4 L751.5 70.0 L752.5 66.6 L753.6 63.0 L754.6 59.2 L755.6 55.3 L756.7 51.2 L757.7 46.9 L758.7 42.4 L759.8 37.8 L760.8 33.0 L761.8 28.0 L762.9 22.8 L763.9 17.4 L764.9 11.8 L766.0 6.0 L767.0 -0.1 L768.0 -6.3 L769.1 -12.8 L770.1 -19.5 L771.1 -26.4 L772.2 -33.6 L773.2 -41.0 L774.2 -48.7 L775.3 -56.6 L776.3 -64.8 L777.3 -73.3 L778.4 -82.0 L779.4 -91.0 L780.4 -100.2 L781.5 -109.8 L782.5 -119.7 L783.5 -129.8 L784.6 -140.3 L785.6 -151.1 L786.6 -162.2 L787.7 -173.6 L788.7 -185.3 L789.7 -197.4 L790.8 -209.8 L791.8 -222.6 L792.8 -235.7 L793.9 -249.2 L794.9 -263.0 L795.9 -277.3 L797.0 -291.8 L798.0 -306.8 " class="ln" style="stroke:var(--accent);stroke-width:2.8"/></g>
+<circle cx="695.4" cy="125.0" r="6" style="fill:var(--good)"/>
+<text x="695.4" y="143.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<circle cx="588.5" cy="125.0" r="5" style="fill:var(--good)"/>
+<text x="674.0" y="232.0" class="t t-s t-mono" text-anchor="middle">p(x) = (x + 1,5)(x − 1)³</text>
+<text x="674.0" y="256.0" class="t t-s t-b k-enl" text-anchor="middle">cruza aplanándose</text>
+<text x="674.0" y="274.0" class="t t-s t-m" text-anchor="middle">se ve como una cúbica</text>
+<rect x="150.0" y="296.0" width="520.0" height="48.0" rx="10" class="caja c-red"/>
+<text x="410.0" y="316.0" class="t t-s t-b k-red" text-anchor="middle">impar: cruza (como x, x³, x⁵…)     par: rebota (como x², x⁴…)</text>
+<text x="410.0" y="334.0" class="t t-s t-m" text-anchor="middle">el signo de p cambia solo en las raíces de multiplicidad impar</text>
+</svg></div><figcaption><b>La misma raíz con tres multiplicidades.</b> Tres gráficas con una raíz marcada en <span class="math">x=1</span>. Con multiplicidad 1, <span class="math">(x+1{,}5)(x-1)(x-2{,}5)</span>: la curva cruza el eje y por ahí se ve como una recta. Con multiplicidad 2, <span class="math">(x+1{,}5)(x-1)^2</span>: toca el eje y rebota, como una parábola. Con multiplicidad 3, <span class="math">(x+1{,}5)(x-1)^3</span>: cruza, pero aplanándose, como una cúbica. Debajo la regla: impar cruza, par rebota.</figcaption></figure><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Arma el polinomio: arrastra sus raíces sobre el eje y su multiplicidad, y mira la gráfica cruzar o rebotar</h3></div><p class="hint">Hay tres raíces. Arrastra cada punto naranja sobre el eje y elige su multiplicidad (0, 1, 2 o 3) en el menú. Si dos raíces coinciden, sus multiplicidades se suman. La lectura escribe el polinomio factorizado y desarrollado, su grado, y dice en cada raíz si la gráfica cruza o rebota. También se elige el coeficiente principal.</p><div class="ctls">
+  <label class="ctl">Raíz 1 <output id="c6a-r1-o"></output><input id="c6a-r1" type="range" min="-4.5" max="4.5" step="0.25" value="-2"></label>
+  <label class="ctl">Raíz 2 <output id="c6a-r2-o"></output><input id="c6a-r2" type="range" min="-4.5" max="4.5" step="0.25" value="1"></label>
+  <label class="ctl">Raíz 3 <output id="c6a-r3-o"></output><input id="c6a-r3" type="range" min="-4.5" max="4.5" step="0.25" value="3"></label>
+</div>
+<div class="opciones">
+  <label>Multiplicidad de la raíz 1
+    <select id="c6a-m1"><option value="0">no hay (0)</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></label>
+  <label>Multiplicidad de la raíz 2
+    <select id="c6a-m2"><option value="0">no hay (0)</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label>
+  <label>Multiplicidad de la raíz 3
+    <select id="c6a-m3"><option value="0">no hay (0)</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></label>
+  <label>Coeficiente principal a
+    <select id="c6a-a"><option value="1" selected>1</option><option value="2">2</option><option value="0.5">0,5</option><option value="-1">−1</option><option value="-2">−2</option><option value="-0.5">−0,5</option></select></label>
+</div>
+<canvas id="c6a-cv" role="img" aria-label="Gráfica del polinomio a por x menos r1 a la m1, por x menos r2 a la m2, por x menos r3 a la m3, con sus raíces como puntos arrastrables sobre el eje horizontal"></canvas>
+<p class="hint">Arrastra los puntos naranja sobre el eje, o usa los deslizadores. Pon dos raíces en el mismo lugar y sus multiplicidades se suman.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>el polinomio</span><span><i style="background:var(--warm)"></i>una raíz que arrastras (×m: su multiplicidad)</span></div>
+<div class="readout texto" id="c6a-out" aria-live="polite"></div></div><div class="prose"><p>La caja del comienzo lo muestra en una situación física. Como <span class="math">V(x)=4x(x-6)^2</span>, la raíz <span class="math">x=0</span> es simple y la raíz <span class="math">x=6</span> es doble: el volumen vale cero en <span class="math">6</span> y no cambia de signo, de modo que la curva solo roza el eje. En el modelo real solo importa <span class="math">0&lt;x&lt;6</span>, y el máximo está en el medio, en <span class="math">x=2</span>, con <span class="math">128\ \mathrm{cm}^3</span>.</p></div></section>
+<section><h2>Comportamiento en los extremos y la tabla de signos</h2><div class="prose"><p>Si se aleja la vista, las curvas de los polinomios se parecen entre sí: lo que manda es el término de mayor grado. Para <span class="math">p(x)=x^4-3x^3+5x-7</span> y <span class="math">x=1000</span>, el término <span class="math">x^4</span> vale <span class="math">10^{12}</span> y el resto del polinomio resta unos tres mil millones: el cociente <span class="math">p(x)/x^4</span> ya es <span class="math">0{,}997</span>.</p></div><div class="enunciado enunciado-proposicion" id="c06-extremos"><p class="enunciado-t"><b>Proposición 6.15</b> <span class="nombre">(los extremos mandan)</span></p><p>Sea <span class="math">p(x)=a_nx^n+\cdots+a_0</span> con <span class="math">a_n\ne0</span>. Existe un número <span class="math">R</span> tal que, para <span class="math">|x|&gt;R</span>, se cumple</p><div class="math-display">\tfrac12\,|a_nx^n|\le|p(x)|\le\tfrac32\,|a_nx^n|</div><p>y <span class="math">p(x)</span> tiene el mismo signo que <span class="math">a_nx^n</span>.</p></div><div class="prose"><p>La idea de la demostración: se saca <span class="math">a_nx^n</span> como factor común y lo que queda es <span class="math">1</span> más una suma de términos con <span class="math">x</span> en el denominador, que se hacen pequeños.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-extremos">Proposición 6.15</a></summary><p>Sea <span class="math">M</span> el mayor de los números <span class="math">|a_k/a_n|</span> con <span class="math">k&lt;n</span>. Para <span class="math">|x|\ge1</span>, <span class="math">p(x)=a_nx^n\,(1+s(x))</span> con <span class="math">s(x)=\frac{a_{n-1}}{a_n}\frac1x+\cdots+\frac{a_0}{a_n}\frac1{x^n}</span>, y</p><div class="math-display">|s(x)|\le M\left(\frac1{|x|}+\cdots+\frac1{|x|^n}\right)\le\frac{nM}{|x|}.</div><p>Con <span class="math">R=\max\{1,2nM\}</span>, para <span class="math">|x|&gt;R</span> queda <span class="math">|s(x)|&lt;\tfrac12</span>, así que <span class="math">1+s(x)</span> está entre <span class="math">\tfrac12</span> y <span class="math">\tfrac32</span> y es positivo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Del término <span class="math">a_nx^n</span> solo importan dos cosas: la paridad de <span class="math">n</span> y el signo de <span class="math">a_n</span>. Con <span class="math">n</span> par, las dos colas apuntan al mismo lado; con <span class="math">n</span> impar, a lados opuestos. El signo de <span class="math">a_n</span> dice cuál es el lado de la derecha. Un polinomio de grado impar va de un infinito al otro y por eso cruza el eje, como ya se concluyó con las raíces conjugadas.</p></div><figure class="fig fig-comparacion" id="06-diagrama-8"><div class="lienzo"><svg viewBox="0 0 820 400" style="min-width:640px" role="img" aria-label="Cuadro de dos por dos con el comportamiento de un polinomio lejos del origen. Grado par y coeficiente principal positivo: los dos extremos suben. Grado par y coeficiente principal negativo: los dos extremos bajan. Grado impar y coeficiente principal positivo: baja a la izquierda y sube a la derecha. Grado impar y coeficiente principal negativo: sube a la izquierda y baja a la derecha. Cada celda lleva un ejemplo dibujado.">
+<defs><marker id="m06-d8-flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><clipPath id="m06-d8-cp1"><rect x="110" y="40" width="280" height="130"/></clipPath><clipPath id="m06-d8-cp2"><rect x="410" y="40" width="280" height="130"/></clipPath><clipPath id="m06-d8-cp3"><rect x="110" y="215" width="280" height="130"/></clipPath><clipPath id="m06-d8-cp4"><rect x="410" y="215" width="280" height="130"/></clipPath></defs>
+<text x="250.0" y="26.0" class="t t-s t-b k-apl" text-anchor="middle">coeficiente principal  aₙ &gt; 0</text>
+<text x="550.0" y="26.0" class="t t-s t-b k-red" text-anchor="middle">coeficiente principal  aₙ &lt; 0</text>
+<text x="20.0" y="140.0" class="t t-s t-b">grado</text>
+<text x="20.0" y="156.0" class="t t-s t-b">par</text>
+<text x="20.0" y="330.0" class="t t-s t-b">grado</text>
+<text x="20.0" y="346.0" class="t t-s t-b">impar</text>
+<rect x="110.0" y="40.0" width="280.0" height="130.0" rx="8" class="caja"/>
+<path d="M110.0 105.0 L390.0 105.0" class="ln"/>
+<path d="M250.0 40.0 L250.0 170.0" class="ln"/>
+<g clip-path="url(#m06-d8-cp1)"><path d="M110.0 -155.0 L111.2 -142.5 L112.3 -130.4 L113.5 -118.7 L114.7 -107.4 L115.8 -96.5 L117.0 -85.9 L118.2 -75.6 L119.3 -65.7 L120.5 -56.2 L121.7 -47.0 L122.8 -38.1 L124.0 -29.5 L125.2 -21.3 L126.3 -13.3 L127.5 -5.7 L128.7 1.7 L129.8 8.7 L131.0 15.5 L132.2 22.0 L133.3 28.2 L134.5 34.2 L135.7 39.9 L136.8 45.3 L138.0 50.5 L139.2 55.5 L140.3 60.2 L141.5 64.7 L142.7 69.0 L143.8 73.1 L145.0 76.9 L146.2 80.6 L147.3 84.0 L148.5 87.3 L149.7 90.3 L150.8 93.2 L152.0 95.9 L153.2 98.4 L154.3 100.8 L155.5 103.0 L156.7 105.0 L157.8 106.9 L159.0 108.6 L160.2 110.2 L161.3 111.6 L162.5 112.9 L163.7 114.1 L164.8 115.1 L166.0 116.1 L167.2 116.9 L168.3 117.6 L169.5 118.2 L170.7 118.6 L171.8 119.0 L173.0 119.3 L174.2 119.5 L175.3 119.6 L176.5 119.6 L177.7 119.6 L178.8 119.4 L180.0 119.2 L181.2 118.9 L182.3 118.6 L183.5 118.2 L184.7 117.7 L185.8 117.2 L187.0 116.6 L188.2 116.0 L189.3 115.4 L190.5 114.7 L191.7 113.9 L192.8 113.1 L194.0 112.3 L195.2 111.5 L196.3 110.6 L197.5 109.7 L198.7 108.8 L199.8 107.9 L201.0 106.9 L202.2 106.0 L203.3 105.0 L204.5 104.0 L205.7 103.0 L206.8 102.0 L208.0 101.1 L209.2 100.1 L210.3 99.1 L211.5 98.1 L212.7 97.1 L213.8 96.2 L215.0 95.2 L216.2 94.3 L217.3 93.4 L218.5 92.5 L219.7 91.6 L220.8 90.7 L222.0 89.9 L223.2 89.0 L224.3 88.2 L225.5 87.5 L226.7 86.7 L227.8 86.0 L229.0 85.3 L230.2 84.7 L231.3 84.0 L232.5 83.4 L233.7 82.9 L234.8 82.4 L236.0 81.9 L237.2 81.4 L238.3 81.0 L239.5 80.6 L240.7 80.3 L241.8 80.0 L243.0 79.7 L244.2 79.5 L245.3 79.3 L246.5 79.2 L247.7 79.1 L248.8 79.0 L250.0 79.0 L251.2 79.0 L252.3 79.1 L253.5 79.2 L254.7 79.3 L255.8 79.5 L257.0 79.7 L258.2 80.0 L259.3 80.3 L260.5 80.6 L261.7 81.0 L262.8 81.4 L264.0 81.9 L265.2 82.4 L266.3 82.9 L267.5 83.4 L268.7 84.0 L269.8 84.7 L271.0 85.3 L272.2 86.0 L273.3 86.7 L274.5 87.5 L275.7 88.2 L276.8 89.0 L278.0 89.9 L279.2 90.7 L280.3 91.6 L281.5 92.5 L282.7 93.4 L283.8 94.3 L285.0 95.2 L286.2 96.2 L287.3 97.1 L288.5 98.1 L289.7 99.1 L290.8 100.1 L292.0 101.1 L293.2 102.0 L294.3 103.0 L295.5 104.0 L296.7 105.0 L297.8 106.0 L299.0 106.9 L300.2 107.9 L301.3 108.8 L302.5 109.7 L303.7 110.6 L304.8 111.5 L306.0 112.3 L307.2 113.1 L308.3 113.9 L309.5 114.7 L310.7 115.4 L311.8 116.0 L313.0 116.6 L314.2 117.2 L315.3 117.7 L316.5 118.2 L317.7 118.6 L318.8 118.9 L320.0 119.2 L321.2 119.4 L322.3 119.6 L323.5 119.6 L324.7 119.6 L325.8 119.5 L327.0 119.3 L328.2 119.0 L329.3 118.6 L330.5 118.2 L331.7 117.6 L332.8 116.9 L334.0 116.1 L335.2 115.1 L336.3 114.1 L337.5 112.9 L338.7 111.6 L339.8 110.2 L341.0 108.6 L342.2 106.9 L343.3 105.0 L344.5 103.0 L345.7 100.8 L346.8 98.4 L348.0 95.9 L349.2 93.2 L350.3 90.3 L351.5 87.3 L352.7 84.0 L353.8 80.6 L355.0 76.9 L356.2 73.1 L357.3 69.0 L358.5 64.7 L359.7 60.2 L360.8 55.5 L362.0 50.5 L363.2 45.3 L364.3 39.9 L365.5 34.2 L366.7 28.2 L367.8 22.0 L369.0 15.5 L370.2 8.7 L371.3 1.7 L372.5 -5.7 L373.7 -13.3 L374.8 -21.3 L376.0 -29.5 L377.2 -38.1 L378.3 -47.0 L379.5 -56.2 L380.7 -65.7 L381.8 -75.6 L383.0 -85.9 L384.2 -96.5 L385.3 -107.4 L386.5 -118.7 L387.7 -130.4 L388.8 -142.5 L390.0 -155.0 " class="ln" style="stroke:var(--accent);stroke-width:2.8"/></g>
+<text x="250.0" y="190.0" class="t t-s t-b" text-anchor="middle">ambos extremos suben</text>
+<rect x="410.0" y="40.0" width="280.0" height="130.0" rx="8" class="caja"/>
+<path d="M410.0 105.0 L690.0 105.0" class="ln"/>
+<path d="M550.0 40.0 L550.0 170.0" class="ln"/>
+<g clip-path="url(#m06-d8-cp2)"><path d="M410.0 365.0 L411.2 352.5 L412.3 340.4 L413.5 328.7 L414.7 317.4 L415.8 306.5 L417.0 295.9 L418.2 285.6 L419.3 275.7 L420.5 266.2 L421.7 257.0 L422.8 248.1 L424.0 239.5 L425.2 231.3 L426.3 223.3 L427.5 215.7 L428.7 208.3 L429.8 201.3 L431.0 194.5 L432.2 188.0 L433.3 181.8 L434.5 175.8 L435.7 170.1 L436.8 164.7 L438.0 159.5 L439.2 154.5 L440.3 149.8 L441.5 145.3 L442.7 141.0 L443.8 136.9 L445.0 133.1 L446.2 129.4 L447.3 126.0 L448.5 122.7 L449.7 119.7 L450.8 116.8 L452.0 114.1 L453.2 111.6 L454.3 109.2 L455.5 107.0 L456.7 105.0 L457.8 103.1 L459.0 101.4 L460.2 99.8 L461.3 98.4 L462.5 97.1 L463.7 95.9 L464.8 94.9 L466.0 93.9 L467.2 93.1 L468.3 92.4 L469.5 91.8 L470.7 91.4 L471.8 91.0 L473.0 90.7 L474.2 90.5 L475.3 90.4 L476.5 90.4 L477.7 90.4 L478.8 90.6 L480.0 90.8 L481.2 91.1 L482.3 91.4 L483.5 91.8 L484.7 92.3 L485.8 92.8 L487.0 93.4 L488.2 94.0 L489.3 94.6 L490.5 95.3 L491.7 96.1 L492.8 96.9 L494.0 97.7 L495.2 98.5 L496.3 99.4 L497.5 100.3 L498.7 101.2 L499.8 102.1 L501.0 103.1 L502.2 104.0 L503.3 105.0 L504.5 106.0 L505.7 107.0 L506.8 108.0 L508.0 108.9 L509.2 109.9 L510.3 110.9 L511.5 111.9 L512.7 112.9 L513.8 113.8 L515.0 114.8 L516.2 115.7 L517.3 116.6 L518.5 117.5 L519.7 118.4 L520.8 119.3 L522.0 120.1 L523.2 121.0 L524.3 121.8 L525.5 122.5 L526.7 123.3 L527.8 124.0 L529.0 124.7 L530.2 125.3 L531.3 126.0 L532.5 126.6 L533.7 127.1 L534.8 127.6 L536.0 128.1 L537.2 128.6 L538.3 129.0 L539.5 129.4 L540.7 129.7 L541.8 130.0 L543.0 130.3 L544.2 130.5 L545.3 130.7 L546.5 130.8 L547.7 130.9 L548.8 131.0 L550.0 131.0 L551.2 131.0 L552.3 130.9 L553.5 130.8 L554.7 130.7 L555.8 130.5 L557.0 130.3 L558.2 130.0 L559.3 129.7 L560.5 129.4 L561.7 129.0 L562.8 128.6 L564.0 128.1 L565.2 127.6 L566.3 127.1 L567.5 126.6 L568.7 126.0 L569.8 125.3 L571.0 124.7 L572.2 124.0 L573.3 123.3 L574.5 122.5 L575.7 121.8 L576.8 121.0 L578.0 120.1 L579.2 119.3 L580.3 118.4 L581.5 117.5 L582.7 116.6 L583.8 115.7 L585.0 114.8 L586.2 113.8 L587.3 112.9 L588.5 111.9 L589.7 110.9 L590.8 109.9 L592.0 108.9 L593.2 108.0 L594.3 107.0 L595.5 106.0 L596.7 105.0 L597.8 104.0 L599.0 103.1 L600.2 102.1 L601.3 101.2 L602.5 100.3 L603.7 99.4 L604.8 98.5 L606.0 97.7 L607.2 96.9 L608.3 96.1 L609.5 95.3 L610.7 94.6 L611.8 94.0 L613.0 93.4 L614.2 92.8 L615.3 92.3 L616.5 91.8 L617.7 91.4 L618.8 91.1 L620.0 90.8 L621.2 90.6 L622.3 90.4 L623.5 90.4 L624.7 90.4 L625.8 90.5 L627.0 90.7 L628.2 91.0 L629.3 91.4 L630.5 91.8 L631.7 92.4 L632.8 93.1 L634.0 93.9 L635.2 94.9 L636.3 95.9 L637.5 97.1 L638.7 98.4 L639.8 99.8 L641.0 101.4 L642.2 103.1 L643.3 105.0 L644.5 107.0 L645.7 109.2 L646.8 111.6 L648.0 114.1 L649.2 116.8 L650.3 119.7 L651.5 122.7 L652.7 126.0 L653.8 129.4 L655.0 133.1 L656.2 136.9 L657.3 141.0 L658.5 145.3 L659.7 149.8 L660.8 154.5 L662.0 159.5 L663.2 164.7 L664.3 170.1 L665.5 175.8 L666.7 181.8 L667.8 188.0 L669.0 194.5 L670.2 201.3 L671.3 208.3 L672.5 215.7 L673.7 223.3 L674.8 231.3 L676.0 239.5 L677.2 248.1 L678.3 257.0 L679.5 266.2 L680.7 275.7 L681.8 285.6 L683.0 295.9 L684.2 306.5 L685.3 317.4 L686.5 328.7 L687.7 340.4 L688.8 352.5 L690.0 365.0 " class="ln" style="stroke:var(--warm);stroke-width:2.8"/></g>
+<text x="550.0" y="190.0" class="t t-s t-b" text-anchor="middle">ambos extremos bajan</text>
+<rect x="110.0" y="215.0" width="280.0" height="130.0" rx="8" class="caja"/>
+<path d="M110.0 280.0 L390.0 280.0" class="ln"/>
+<path d="M250.0 215.0 L250.0 345.0" class="ln"/>
+<g clip-path="url(#m06-d8-cp3)"><path d="M110.0 369.9 L111.2 366.5 L112.3 363.2 L113.5 359.9 L114.7 356.7 L115.8 353.6 L117.0 350.5 L118.2 347.5 L119.3 344.6 L120.5 341.7 L121.7 338.9 L122.8 336.1 L124.0 333.4 L125.2 330.8 L126.3 328.2 L127.5 325.7 L128.7 323.2 L129.8 320.8 L131.0 318.5 L132.2 316.2 L133.3 314.0 L134.5 311.8 L135.7 309.6 L136.8 307.6 L138.0 305.6 L139.2 303.6 L140.3 301.7 L141.5 299.8 L142.7 298.0 L143.8 296.2 L145.0 294.5 L146.2 292.8 L147.3 291.2 L148.5 289.7 L149.7 288.1 L150.8 286.7 L152.0 285.2 L153.2 283.9 L154.3 282.5 L155.5 281.2 L156.7 280.0 L157.8 278.8 L159.0 277.6 L160.2 276.5 L161.3 275.5 L162.5 274.4 L163.7 273.4 L164.8 272.5 L166.0 271.6 L167.2 270.7 L168.3 269.9 L169.5 269.1 L170.7 268.3 L171.8 267.6 L173.0 266.9 L174.2 266.3 L175.3 265.7 L176.5 265.1 L177.7 264.6 L178.8 264.1 L180.0 263.6 L181.2 263.2 L182.3 262.7 L183.5 262.4 L184.7 262.0 L185.8 261.7 L187.0 261.4 L188.2 261.2 L189.3 261.0 L190.5 260.8 L191.7 260.6 L192.8 260.5 L194.0 260.3 L195.2 260.3 L196.3 260.2 L197.5 260.2 L198.7 260.2 L199.8 260.2 L201.0 260.2 L202.2 260.3 L203.3 260.3 L204.5 260.4 L205.7 260.6 L206.8 260.7 L208.0 260.9 L209.2 261.1 L210.3 261.3 L211.5 261.5 L212.7 261.7 L213.8 262.0 L215.0 262.3 L216.2 262.6 L217.3 262.9 L218.5 263.2 L219.7 263.6 L220.8 263.9 L222.0 264.3 L223.2 264.7 L224.3 265.0 L225.5 265.5 L226.7 265.9 L227.8 266.3 L229.0 266.7 L230.2 267.2 L231.3 267.6 L232.5 268.1 L233.7 268.6 L234.8 269.1 L236.0 269.6 L237.2 270.1 L238.3 270.6 L239.5 271.1 L240.7 271.6 L241.8 272.1 L243.0 272.6 L244.2 273.1 L245.3 273.7 L246.5 274.2 L247.7 274.7 L248.8 275.3 L250.0 275.8 L251.2 276.3 L252.3 276.9 L253.5 277.4 L254.7 277.9 L255.8 278.4 L257.0 279.0 L258.2 279.5 L259.3 280.0 L260.5 280.5 L261.7 281.0 L262.8 281.5 L264.0 282.0 L265.2 282.5 L266.3 283.0 L267.5 283.5 L268.7 283.9 L269.8 284.4 L271.0 284.8 L272.2 285.3 L273.3 285.7 L274.5 286.1 L275.7 286.5 L276.8 286.9 L278.0 287.3 L279.2 287.7 L280.3 288.0 L281.5 288.4 L282.7 288.7 L283.8 289.0 L285.0 289.3 L286.2 289.6 L287.3 289.8 L288.5 290.1 L289.7 290.3 L290.8 290.5 L292.0 290.7 L293.2 290.9 L294.3 291.0 L295.5 291.1 L296.7 291.2 L297.8 291.3 L299.0 291.4 L300.2 291.4 L301.3 291.4 L302.5 291.4 L303.7 291.4 L304.8 291.3 L306.0 291.2 L307.2 291.1 L308.3 291.0 L309.5 290.8 L310.7 290.6 L311.8 290.4 L313.0 290.1 L314.2 289.9 L315.3 289.5 L316.5 289.2 L317.7 288.8 L318.8 288.4 L320.0 288.0 L321.2 287.5 L322.3 287.0 L323.5 286.5 L324.7 285.9 L325.8 285.3 L327.0 284.6 L328.2 284.0 L329.3 283.2 L330.5 282.5 L331.7 281.7 L332.8 280.9 L334.0 280.0 L335.2 279.1 L336.3 278.1 L337.5 277.2 L338.7 276.1 L339.8 275.0 L341.0 273.9 L342.2 272.8 L343.3 271.6 L344.5 270.3 L345.7 269.0 L346.8 267.7 L348.0 266.3 L349.2 264.9 L350.3 263.4 L351.5 261.9 L352.7 260.3 L353.8 258.7 L355.0 257.1 L356.2 255.4 L357.3 253.6 L358.5 251.8 L359.7 249.9 L360.8 248.0 L362.0 246.0 L363.2 244.0 L364.3 241.9 L365.5 239.8 L366.7 237.6 L367.8 235.4 L369.0 233.1 L370.2 230.7 L371.3 228.3 L372.5 225.9 L373.7 223.4 L374.8 220.8 L376.0 218.1 L377.2 215.4 L378.3 212.7 L379.5 209.9 L380.7 207.0 L381.8 204.1 L383.0 201.1 L384.2 198.0 L385.3 194.9 L386.5 191.7 L387.7 188.4 L388.8 185.1 L390.0 181.7 " class="ln" style="stroke:var(--accent);stroke-width:2.8"/></g>
+<text x="250.0" y="365.0" class="t t-s t-b" text-anchor="middle">izquierda baja, derecha sube</text>
+<rect x="410.0" y="215.0" width="280.0" height="130.0" rx="8" class="caja"/>
+<path d="M410.0 280.0 L690.0 280.0" class="ln"/>
+<path d="M550.0 215.0 L550.0 345.0" class="ln"/>
+<g clip-path="url(#m06-d8-cp4)"><path d="M410.0 190.1 L411.2 193.5 L412.3 196.8 L413.5 200.1 L414.7 203.3 L415.8 206.4 L417.0 209.5 L418.2 212.5 L419.3 215.4 L420.5 218.3 L421.7 221.1 L422.8 223.9 L424.0 226.6 L425.2 229.2 L426.3 231.8 L427.5 234.3 L428.7 236.8 L429.8 239.2 L431.0 241.5 L432.2 243.8 L433.3 246.0 L434.5 248.2 L435.7 250.4 L436.8 252.4 L438.0 254.4 L439.2 256.4 L440.3 258.3 L441.5 260.2 L442.7 262.0 L443.8 263.8 L445.0 265.5 L446.2 267.2 L447.3 268.8 L448.5 270.3 L449.7 271.9 L450.8 273.3 L452.0 274.8 L453.2 276.1 L454.3 277.5 L455.5 278.8 L456.7 280.0 L457.8 281.2 L459.0 282.4 L460.2 283.5 L461.3 284.5 L462.5 285.6 L463.7 286.6 L464.8 287.5 L466.0 288.4 L467.2 289.3 L468.3 290.1 L469.5 290.9 L470.7 291.7 L471.8 292.4 L473.0 293.1 L474.2 293.7 L475.3 294.3 L476.5 294.9 L477.7 295.4 L478.8 295.9 L480.0 296.4 L481.2 296.8 L482.3 297.3 L483.5 297.6 L484.7 298.0 L485.8 298.3 L487.0 298.6 L488.2 298.8 L489.3 299.0 L490.5 299.2 L491.7 299.4 L492.8 299.5 L494.0 299.7 L495.2 299.7 L496.3 299.8 L497.5 299.8 L498.7 299.8 L499.8 299.8 L501.0 299.8 L502.2 299.7 L503.3 299.7 L504.5 299.6 L505.7 299.4 L506.8 299.3 L508.0 299.1 L509.2 298.9 L510.3 298.7 L511.5 298.5 L512.7 298.3 L513.8 298.0 L515.0 297.7 L516.2 297.4 L517.3 297.1 L518.5 296.8 L519.7 296.4 L520.8 296.1 L522.0 295.7 L523.2 295.3 L524.3 295.0 L525.5 294.5 L526.7 294.1 L527.8 293.7 L529.0 293.3 L530.2 292.8 L531.3 292.4 L532.5 291.9 L533.7 291.4 L534.8 290.9 L536.0 290.4 L537.2 289.9 L538.3 289.4 L539.5 288.9 L540.7 288.4 L541.8 287.9 L543.0 287.4 L544.2 286.9 L545.3 286.3 L546.5 285.8 L547.7 285.3 L548.8 284.7 L550.0 284.2 L551.2 283.7 L552.3 283.1 L553.5 282.6 L554.7 282.1 L555.8 281.6 L557.0 281.0 L558.2 280.5 L559.3 280.0 L560.5 279.5 L561.7 279.0 L562.8 278.5 L564.0 278.0 L565.2 277.5 L566.3 277.0 L567.5 276.5 L568.7 276.1 L569.8 275.6 L571.0 275.2 L572.2 274.7 L573.3 274.3 L574.5 273.9 L575.7 273.5 L576.8 273.1 L578.0 272.7 L579.2 272.3 L580.3 272.0 L581.5 271.6 L582.7 271.3 L583.8 271.0 L585.0 270.7 L586.2 270.4 L587.3 270.2 L588.5 269.9 L589.7 269.7 L590.8 269.5 L592.0 269.3 L593.2 269.1 L594.3 269.0 L595.5 268.9 L596.7 268.8 L597.8 268.7 L599.0 268.6 L600.2 268.6 L601.3 268.6 L602.5 268.6 L603.7 268.6 L604.8 268.7 L606.0 268.8 L607.2 268.9 L608.3 269.0 L609.5 269.2 L610.7 269.4 L611.8 269.6 L613.0 269.9 L614.2 270.1 L615.3 270.5 L616.5 270.8 L617.7 271.2 L618.8 271.6 L620.0 272.0 L621.2 272.5 L622.3 273.0 L623.5 273.5 L624.7 274.1 L625.8 274.7 L627.0 275.4 L628.2 276.0 L629.3 276.8 L630.5 277.5 L631.7 278.3 L632.8 279.1 L634.0 280.0 L635.2 280.9 L636.3 281.9 L637.5 282.8 L638.7 283.9 L639.8 285.0 L641.0 286.1 L642.2 287.2 L643.3 288.4 L644.5 289.7 L645.7 291.0 L646.8 292.3 L648.0 293.7 L649.2 295.1 L650.3 296.6 L651.5 298.1 L652.7 299.7 L653.8 301.3 L655.0 302.9 L656.2 304.6 L657.3 306.4 L658.5 308.2 L659.7 310.1 L660.8 312.0 L662.0 314.0 L663.2 316.0 L664.3 318.1 L665.5 320.2 L666.7 322.4 L667.8 324.6 L669.0 326.9 L670.2 329.3 L671.3 331.7 L672.5 334.1 L673.7 336.6 L674.8 339.2 L676.0 341.9 L677.2 344.6 L678.3 347.3 L679.5 350.1 L680.7 353.0 L681.8 355.9 L683.0 358.9 L684.2 362.0 L685.3 365.1 L686.5 368.3 L687.7 371.6 L688.8 374.9 L690.0 378.3 " class="ln" style="stroke:var(--warm);stroke-width:2.8"/></g>
+<text x="550.0" y="365.0" class="t t-s t-b" text-anchor="middle">izquierda sube, derecha baja</text>
+</svg></div><figcaption><b>Las cuatro formas de los extremos.</b> Un cuadro de dos por dos. Columnas: coeficiente principal positivo (azul) o negativo (naranja). Filas: grado par o impar. Grado par con <span class="math">a_n&gt;0</span>: ambos extremos suben. Grado par con <span class="math">a_n&lt;0</span>: ambos bajan. Grado impar con <span class="math">a_n&gt;0</span>: baja a la izquierda y sube a la derecha. Grado impar con <span class="math">a_n&lt;0</span>: sube a la izquierda y baja a la derecha. Cada celda lleva un polinomio de ejemplo.</figcaption></figure><div class="lab" id="06-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Los extremos mandan: aleja la ventana y mira un polinomio de grado 4 parecerse cada vez más a su término principal</h3></div><p class="hint">Elige un polinomio de grado 4 y ensancha la ventana con el deslizador. La curva continua es <span class="math">p</span> y la punteada es su término principal <span class="math">a_4x^4</span>. Con la ventana angosta, el centro de <span class="math">p</span> (sus raíces y sus giros) no se parece en nada a <span class="math">a_4x^4</span>; al ensancharla, las dos curvas se confunden. La lectura da, en los bordes, el cociente <span class="math">p(x)/(a_4x^4)</span>, que tiende a 1.</p><div class="opciones">
+  <label>Polinomio de grado 4
+    <select id="c6e-p">
+      <option value="1,-3,-6,8,5" selected>x⁴ − 3x³ − 6x² + 8x + 5</option>
+      <option value="-2,5,20,-10,7">−2x⁴ + 5x³ + 20x² − 10x + 7</option>
+      <option value="0.5,4,-1,-12,0">0,5x⁴ + 4x³ − x² − 12x</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Ancho de la ventana: x entre −L y L, con L = <output id="c6e-z-o"></output><input id="c6e-z" type="range" min="0.3" max="2.5" step="0.01" value="0.4"></label>
+</div>
+<div class="btns" role="group" aria-label="Atajos de zoom">
+  <button type="button" id="c6e-cerca" class="primary">Mirar el centro (L = 3)</button>
+  <button type="button" id="c6e-lejos">Alejar al máximo (L = 300)</button>
+</div>
+<canvas id="c6e-cv" role="img" aria-label="Gráfica de un polinomio de grado 4 en trazo continuo y de su término principal en trazo punteado, en una ventana que se puede ensanchar hasta que las dos curvas se confunden"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>p(x)</span><span><i style="background:var(--muted)"></i>su término principal aₙxⁿ</span></div>
+<div class="readout texto" id="c6e-out" aria-live="polite"></div></div><div class="prose"><p>Un polinomio de grado <span class="math">n</span> puede tener hasta <span class="math">n-1</span> giros, pero no más. Por qué lo prueba <a href="https://aaramirez.github.io/mate-calculo/temario.html" target="_blank" rel="noopener">Cálculo en una variable</a>, con la derivada. Entre los extremos y las raíces ya hay casi todo lo necesario para dibujar.</p><p>La herramienta final es la <b>tabla de signos</b> (<i>sign chart</i>). Entre dos raíces consecutivas, un polinomio no puede cambiar de signo, por el mismo teorema del valor intermedio de la sección anterior; así que basta saber su signo en un solo punto de cada intervalo, o mejor aún, el de cada factor. El procedimiento:</p><ol class="steps"><li><span>Hallar las raíces reales y su multiplicidad.</span></li><li><span>Marcarlas en la recta; quedan intervalos.</span></li><li><span>Poner el signo de cada factor en cada intervalo y multiplicarlos. O, más rápido: tomar el signo de la cola derecha (el de <span class="math">a_n</span>) y retroceder, cambiando el signo al pasar cada raíz de multiplicidad <b>impar</b> y no cambiándolo al pasar una de multiplicidad par.</span></li></ol></div><div class="enunciado enunciado-ejemplo" id="c06-ej-signos"><p class="enunciado-t"><b>Ejemplo 6.16</b> <span class="nombre">(la tabla de (x + 2)(x − 1)²(x − 3))</span></p><p>Las raíces son <span class="math">-2</span>, <span class="math">1</span> (doble) y <span class="math">3</span>. El coeficiente principal es <span class="math">1&gt;0</span> y el grado es 4, par, así que <span class="math">p&gt;0</span> a la derecha de <span class="math">3</span>. Al pasar por <span class="math">3</span> el signo cambia (<span class="math">m=1</span>): <span class="math">p&lt;0</span> en <span class="math">(1,3)</span>. Al pasar por <span class="math">1</span> no cambia (<span class="math">m=2</span>): <span class="math">p&lt;0</span> también en <span class="math">(-2,1)</span>. Al pasar por <span class="math">-2</span> cambia: <span class="math">p&gt;0</span> a la izquierda de <span class="math">-2</span>. Por tanto <span class="math">p(x)\ge0</span> exactamente en <span class="math">(-\infty,-2]\cup\{1\}\cup[3,\infty)</span>: el punto aislado <span class="math">x=1</span> también cumple la desigualdad.</p></div><figure class="fig fig-esquema" id="06-diagrama-9"><div class="lienzo"><svg viewBox="0 0 820 470" style="min-width:700px" role="img" aria-label="Tabla de signos de p de x igual a (x más 2) por (x menos 1) al cuadrado por (x menos 3), con la gráfica alineada encima. Las raíces son menos 2, 1 y 3. Filas de signos: x más 2 es negativo hasta menos 2 y positivo después; x menos 1 al cuadrado es positivo siempre y cero en 1; x menos 3 es negativo hasta 3 y positivo después. El producto es positivo antes de menos 2, negativo entre menos 2 y 1, negativo entre 1 y 3 y positivo después de 3. En 1 la gráfica toca el eje sin cruzar.">
+<defs><marker id="m06-d9-flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><clipPath id="m06-d9-cp1"><rect x="150" y="20" width="650" height="200"/></clipPath></defs>
+<rect x="150.0" y="20.0" width="650.0" height="200.0" rx="8" class="caja"/>
+<path d="M150.0 140.0 L800.0 140.0" class="ln"/>
+<path d="M428.6 20.0 L428.6 220.0" class="ln"/>
+<g clip-path="url(#m06-d9-cp1)"><path d="M150.0 -244.0 L152.7 -225.6 L155.4 -207.7 L158.1 -190.3 L160.8 -173.5 L163.5 -157.1 L166.2 -141.2 L169.0 -125.8 L171.7 -110.9 L174.4 -96.4 L177.1 -82.4 L179.8 -68.8 L182.5 -55.7 L185.2 -43.0 L187.9 -30.7 L190.6 -18.8 L193.3 -7.4 L196.0 3.7 L198.8 14.4 L201.5 24.7 L204.2 34.6 L206.9 44.2 L209.6 53.4 L212.3 62.2 L215.0 70.7 L217.7 78.9 L220.4 86.8 L223.1 94.3 L225.8 101.5 L228.5 108.4 L231.2 115.0 L234.0 121.3 L236.7 127.3 L239.4 133.0 L242.1 138.5 L244.8 143.7 L247.5 148.6 L250.2 153.3 L252.9 157.7 L255.6 161.9 L258.3 165.9 L261.0 169.6 L263.8 173.1 L266.5 176.4 L269.2 179.5 L271.9 182.3 L274.6 185.0 L277.3 187.5 L280.0 189.8 L282.7 191.9 L285.4 193.8 L288.1 195.5 L290.8 197.1 L293.5 198.6 L296.2 199.9 L299.0 201.0 L301.7 202.0 L304.4 202.8 L307.1 203.5 L309.8 204.1 L312.5 204.5 L315.2 204.9 L317.9 205.1 L320.6 205.2 L323.3 205.2 L326.0 205.1 L328.8 204.9 L331.5 204.6 L334.2 204.3 L336.9 203.8 L339.6 203.3 L342.3 202.6 L345.0 201.9 L347.7 201.2 L350.4 200.4 L353.1 199.5 L355.8 198.6 L358.5 197.6 L361.2 196.5 L364.0 195.4 L366.7 194.3 L369.4 193.2 L372.1 192.0 L374.8 190.7 L377.5 189.5 L380.2 188.2 L382.9 186.9 L385.6 185.5 L388.3 184.2 L391.0 182.8 L393.8 181.5 L396.5 180.1 L399.2 178.7 L401.9 177.3 L404.6 175.9 L407.3 174.6 L410.0 173.2 L412.7 171.8 L415.4 170.4 L418.1 169.1 L420.8 167.7 L423.5 166.4 L426.2 165.1 L429.0 163.8 L431.7 162.5 L434.4 161.3 L437.1 160.1 L439.8 158.9 L442.5 157.7 L445.2 156.6 L447.9 155.5 L450.6 154.4 L453.3 153.3 L456.0 152.3 L458.8 151.3 L461.5 150.4 L464.2 149.5 L466.9 148.6 L469.6 147.8 L472.3 147.0 L475.0 146.2 L477.7 145.5 L480.4 144.9 L483.1 144.2 L485.8 143.7 L488.5 143.1 L491.2 142.6 L494.0 142.2 L496.7 141.8 L499.4 141.4 L502.1 141.1 L504.8 140.8 L507.5 140.6 L510.2 140.4 L512.9 140.2 L515.6 140.1 L518.3 140.0 L521.0 140.0 L523.8 140.0 L526.5 140.1 L529.2 140.2 L531.9 140.3 L534.6 140.5 L537.3 140.7 L540.0 140.9 L542.7 141.2 L545.4 141.5 L548.1 141.9 L550.8 142.2 L553.5 142.6 L556.2 143.1 L559.0 143.5 L561.7 144.0 L564.4 144.6 L567.1 145.1 L569.8 145.7 L572.5 146.2 L575.2 146.8 L577.9 147.4 L580.6 148.1 L583.3 148.7 L586.0 149.3 L588.8 150.0 L591.5 150.6 L594.2 151.3 L596.9 152.0 L599.6 152.6 L602.3 153.3 L605.0 153.9 L607.7 154.5 L610.4 155.1 L613.1 155.7 L615.8 156.3 L618.5 156.9 L621.2 157.4 L624.0 157.9 L626.7 158.4 L629.4 158.8 L632.1 159.2 L634.8 159.6 L637.5 159.9 L640.2 160.2 L642.9 160.4 L645.6 160.6 L648.3 160.7 L651.0 160.7 L653.8 160.7 L656.5 160.6 L659.2 160.4 L661.9 160.1 L664.6 159.8 L667.3 159.4 L670.0 158.8 L672.7 158.2 L675.4 157.5 L678.1 156.7 L680.8 155.8 L683.5 154.7 L686.2 153.5 L689.0 152.2 L691.7 150.8 L694.4 149.3 L697.1 147.6 L699.8 145.7 L702.5 143.8 L705.2 141.6 L707.9 139.3 L710.6 136.9 L713.3 134.2 L716.0 131.4 L718.8 128.4 L721.5 125.3 L724.2 121.9 L726.9 118.3 L729.6 114.5 L732.3 110.6 L735.0 106.4 L737.7 101.9 L740.4 97.3 L743.1 92.4 L745.8 87.3 L748.5 81.9 L751.2 76.3 L754.0 70.4 L756.7 64.2 L759.4 57.8 L762.1 51.1 L764.8 44.1 L767.5 36.8 L770.2 29.3 L772.9 21.4 L775.6 13.2 L778.3 4.6 L781.0 -4.2 L783.8 -13.4 L786.5 -22.9 L789.2 -32.8 L791.9 -43.1 L794.6 -53.7 L797.3 -64.6 L800.0 -76.0 " class="ln" style="stroke:var(--accent);stroke-width:2.8"/></g>
+<path d="M242.9 20.0 L242.9 400.0" class="ln ln-d"/>
+<circle cx="242.9" cy="140.0" r="6" style="fill:var(--good)"/>
+<path d="M521.4 20.0 L521.4 400.0" class="ln ln-d"/>
+<circle cx="521.4" cy="140.0" r="6" style="fill:var(--good)"/>
+<path d="M707.1 20.0 L707.1 400.0" class="ln ln-d"/>
+<circle cx="707.1" cy="140.0" r="6" style="fill:var(--good)"/>
+<text x="20.0" y="125.0" class="t t-s t-b k-apl">gráfica de p</text>
+<text x="20.0" y="270.0" class="t t-s t-mono">x + 2</text>
+<text x="196.4" y="273.0" class="t t-b k-red" text-anchor="middle" style="font-size:20px">−</text>
+<text x="382.1" y="273.0" class="t t-b k-enl" text-anchor="middle" style="font-size:20px">+</text>
+<text x="614.3" y="273.0" class="t t-b k-enl" text-anchor="middle" style="font-size:20px">+</text>
+<text x="753.6" y="273.0" class="t t-b k-enl" text-anchor="middle" style="font-size:20px">+</text>
+<text x="242.9" y="271.0" class="t t-s t-mono t-b" text-anchor="middle">0</text>
+<path d="M14.0 286.0 L804.0 286.0" class="ln" style="stroke:var(--line)"/>
+<text x="20.0" y="318.0" class="t t-s t-mono">(x − 1)²</text>
+<text x="196.4" y="321.0" class="t t-b k-enl" text-anchor="middle" style="font-size:20px">+</text>
+<text x="382.1" y="321.0" class="t t-b k-enl" text-anchor="middle" style="font-size:20px">+</text>
+<text x="614.3" y="321.0" class="t t-b k-enl" text-anchor="middle" style="font-size:20px">+</text>
+<text x="753.6" y="321.0" class="t t-b k-enl" text-anchor="middle" style="font-size:20px">+</text>
+<text x="521.4" y="319.0" class="t t-s t-mono t-b" text-anchor="middle">0</text>
+<path d="M14.0 334.0 L804.0 334.0" class="ln" style="stroke:var(--line)"/>
+<text x="20.0" y="366.0" class="t t-s t-mono">x − 3</text>
+<text x="196.4" y="369.0" class="t t-b k-red" text-anchor="middle" style="font-size:20px">−</text>
+<text x="382.1" y="369.0" class="t t-b k-red" text-anchor="middle" style="font-size:20px">−</text>
+<text x="614.3" y="369.0" class="t t-b k-red" text-anchor="middle" style="font-size:20px">−</text>
+<text x="753.6" y="369.0" class="t t-b k-enl" text-anchor="middle" style="font-size:20px">+</text>
+<text x="707.1" y="367.0" class="t t-s t-mono t-b" text-anchor="middle">0</text>
+<path d="M14.0 382.0 L804.0 382.0" class="ln" style="stroke:var(--line)"/>
+<rect x="14.0" y="388.0" width="790.0" height="42.0" rx="8" class="caja c-apl" style="fill-opacity:.5"/>
+<text x="20.0" y="414.0" class="t t-s t-mono t-b">producto p</text>
+<text x="196.4" y="417.0" class="t t-b k-enl" text-anchor="middle" style="font-size:20px">+</text>
+<text x="382.1" y="417.0" class="t t-b k-red" text-anchor="middle" style="font-size:20px">−</text>
+<text x="614.3" y="417.0" class="t t-b k-red" text-anchor="middle" style="font-size:20px">−</text>
+<text x="753.6" y="417.0" class="t t-b k-enl" text-anchor="middle" style="font-size:20px">+</text>
+<rect x="150.0" y="20.0" width="92.9" height="200.0" rx="0" class="" style="fill:var(--accent);fill-opacity:.07;stroke:none"/>
+<rect x="242.9" y="20.0" width="464.3" height="200.0" rx="0" class="" style="fill:var(--warm);fill-opacity:.07;stroke:none"/>
+<rect x="707.1" y="20.0" width="92.9" height="200.0" rx="0" class="" style="fill:var(--accent);fill-opacity:.07;stroke:none"/>
+<text x="242.9" y="238.0" class="t t-s t-mono t-b" text-anchor="middle">−2</text>
+<text x="521.4" y="238.0" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<text x="707.1" y="238.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<text x="410.0" y="452.0" class="t t-s t-m" text-anchor="middle">En 1 el factor (x − 1)² vale 0 pero no cambia de signo: la gráfica toca el eje y rebota.</text>
+</svg></div><figcaption><b>La tabla de signos junto a su gráfica.</b> Arriba, la gráfica de <span class="math">p(x)=(x+2)(x-1)^2(x-3)</span> con sus tres raíces y franjas azul (positivo) y naranja (negativo). Debajo, una fila por factor y la fila del producto, alineadas con la gráfica: <span class="math">x+2</span> cambia en <span class="math">-2</span>, <span class="math">(x-1)^2</span> vale cero en <span class="math">1</span> y es positivo a ambos lados, <span class="math">x-3</span> cambia en <span class="math">3</span>. El producto es <span class="math">+,-,-,+</span>: en <span class="math">1</span> el signo no cambia y la gráfica rebota.</figcaption></figure><div class="lab" id="06-lab-6"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tabla de signos: marca las raíces en la recta, predice el signo en cada intervalo y comprueba con la gráfica</h3></div><p class="hint">Elige uno de los cuatro polinomios factorizados. Marca en la recta los enteros donde crees que <span class="math">p</span> vale cero (las raíces son enteros entre <span class="math">-5</span> y <span class="math">5</span>), toca cada tramo para predecir su signo y pulsa «Comprobar». Aparece la gráfica con franjas de color y la lectura dice qué acertaste, qué raíz te faltó y en cuáles el signo no cambia.</p><style>
+[id="06-lab-6"] .c6f-recta{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+[id="06-lab-6"] .c6f-recta button{min-width:42px;padding:7px 6px;font:600 .9rem var(--f-mono)}
+[id="06-lab-6"] .c6f-recta button[aria-pressed="true"]{background:var(--warm);color:var(--card);border-color:var(--warm)}
+[id="06-lab-6"] .c6f-tramos{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+[id="06-lab-6"] .c6f-tramos button{font:600 .9rem var(--f-mono);padding:8px 12px}
+[id="06-lab-6"] .c6f-tramos button.ok{border-color:var(--good);color:var(--good)}
+[id="06-lab-6"] .c6f-tramos button.mal{border-color:var(--warm);color:var(--warm)}
+</style>
+<div class="opciones">
+  <label>Polinomio
+    <select id="c6f-p">
+      <option value="0" selected>(x + 2)(x − 1)²(x − 3)</option>
+      <option value="1">x(x + 2)(x − 2)(x − 3)</option>
+      <option value="2">−(x + 3)(x + 1)³(x − 2)²</option>
+      <option value="3">x²(x − 2)(x + 3)</option>
+    </select></label>
+</div>
+<p class="hint" style="margin:0">Paso 1: marca en la recta los números donde crees que p vale 0.</p>
+<div class="c6f-recta" id="c6f-recta" role="group" aria-label="Recta numérica de menos 5 a 5: pulsa un número para marcarlo como raíz"></div>
+<p class="hint" style="margin:0">Paso 2: toca cada tramo para predecir el signo de p en él (? → + → −).</p>
+<div class="c6f-tramos" id="c6f-tramos" role="group" aria-label="Intervalos entre las raíces marcadas"></div>
+<div class="btns"><button type="button" id="c6f-ver" class="primary">Comprobar con la gráfica</button><button type="button" id="c6f-borrar">Borrar mis marcas</button></div>
+<canvas id="c6f-cv" role="img" aria-label="Gráfica del polinomio elegido, oculta hasta que se pulsa comprobar; después muestra la curva, sus raíces y los intervalos donde es positiva o negativa"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>p(x)</span><span><i style="background:var(--good)"></i>las raíces verdaderas</span><span><i style="background:var(--accent)"></i>franja azul: p &gt; 0</span><span><i style="background:var(--warm)"></i>franja naranja: p &lt; 0</span></div>
+<div class="readout texto" id="c6f-out" aria-live="polite"></div></div><div class="prose"><p>Con las raíces, su multiplicidad, el comportamiento en los extremos y el término independiente <span class="math">p(0)=a_0</span>, el dibujo ya sale: se sitúan los puntos, se traza una curva que cruza en las raíces impares, rebota en las pares y termina como pide <span class="math">a_nx^n</span>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Raíces, evaluación, factorización y división con NumPy y SymPy</h3></div><p>Vas a calcular las raíces de un polinomio, evaluarlo, factorizarlo, dividirlo y ver los pares conjugados. Necesitas Python 3.10 o más reciente con NumPy y SymPy. Crea una carpeta y su entorno virtual (la misma que uses en este curso, si ya la tienes):</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy sympy matplotlib scipy</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy sympy matplotlib scipy</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>polinomios.py</code>. NumPy guarda un polinomio como la lista de sus coeficientes, del término de mayor grado al de menor. <code>np.roots</code> da todas las raíces, reales y complejas; <code>np.polyval</code> evalúa (con la <b>regla de Horner</b> (<i>Horner's method</i>), que es Ruffini); y SymPy trabaja con exactitud: <code>factor</code> factoriza, <code>div</code> divide y <code>roots</code> cuenta multiplicidades.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Raíces, evaluación, factorización y división de polinomios con NumPy y SymPy.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python polinomios.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">from sympy import Poly, Symbol, div, factor, roots</span>
+<span class="ln"></span>
+<span class="ln">x = Symbol("x")</span>
+<span class="ln"></span>
+<span class="ln"># 1. NumPy: la lista de coeficientes, de mayor a menor grado</span>
+<span class="ln">p = [2, -3, -11, 6]                       # 2x^3 - 3x^2 - 11x + 6</span>
+<span class="ln">print("raíces:", np.roots(p))</span>
+<span class="ln">print("p(3) =", np.polyval(p, 3), "  p(2) =", np.polyval(p, 2))</span>
+<span class="ln"></span>
+<span class="ln"># 2. Raíces complejas: x^2 - 2x + 5 y x^3 - 1 (coeficientes reales)</span>
+<span class="ln">print("x^2 - 2x + 5:", np.roots([1, -2, 5]))</span>
+<span class="ln">print("x^3 - 1:", np.round(np.roots([1, 0, 0, -1]), 4))</span>
+<span class="ln"></span>
+<span class="ln"># 3. SymPy factoriza y divide con exactitud</span>
+<span class="ln">f = 2*x**3 - 3*x**2 - 11*x + 6</span>
+<span class="ln">print("factor:", factor(f))</span>
+<span class="ln">print("raíces con multiplicidad:", roots(Poly(f, x)))</span>
+<span class="ln">q, r = div(2*x**3 - 3*x**2 + 4*x - 5, x**2 - x + 2, x)</span>
+<span class="ln">print("cociente:", q, "  resto:", r)</span>
+<span class="ln">q, r = div(x**3 - 2*x**2 - 5*x + 6, x - 2, x)</span>
+<span class="ln">print("Ruffini con a = 2: cociente:", q, "  resto:", r, "  p(2) =", (x**3 - 2*x**2 - 5*x + 6).subs(x, 2))</span>
+<span class="ln"></span>
+<span class="ln"># 4. Multiplicidad: (x-1)^2 (x+2)^3</span>
+<span class="ln">g = (x - 1)**2 * (x + 2)**3</span>
+<span class="ln">print("expandido:", g.expand())</span>
+<span class="ln">print("multiplicidades:", roots(Poly(g, x)))</span>
+<span class="ln"></span>
+<span class="ln"># 5. Los extremos: p(t) / t^4 se acerca a 1</span>
+<span class="ln">c4 = [1, -3, 0, 5, -7]                    # x^4 - 3x^3 + 5x - 7</span>
+<span class="ln">for t in (10, 100, 1000):</span>
+<span class="ln">    print(f"t = {t}: p(t)/t^4 = {np.polyval(c4, t) / t**4:.6f}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 36 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python polinomios.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 polinomios.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">raíces: [ 3.  -2.   0.5]</span>
+<span class="ln">p(3) = 0   p(2) = -12</span>
+<span class="ln">x^2 - 2x + 5: [1.+2.j 1.-2.j]</span>
+<span class="ln">x^3 - 1: [-0.5+0.866j -0.5-0.866j  1. +0.j   ]</span>
+<span class="ln">factor: (x - 3)*(x + 2)*(2*x - 1)</span>
+<span class="ln">raíces con multiplicidad: {3: 1, -2: 1, 1/2: 1}</span>
+<span class="ln">cociente: 2*x - 1   resto: -x - 3</span>
+<span class="ln">Ruffini con a = 2: cociente: x**2 - 5   resto: -4   p(2) = -4</span>
+<span class="ln">expandido: x**5 + 4*x**4 + x**3 - 10*x**2 - 4*x + 8</span>
+<span class="ln">multiplicidades: {1: 2, -2: 3}</span>
+<span class="ln">t = 10: p(t)/t^4 = 0.704300</span>
+<span class="ln">t = 100: p(t)/t^4 = 0.970005</span>
+<span class="ln">t = 1000: p(t)/t^4 = 0.997000</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Para ver el polinomio y sus raíces en el navegador, abre <a href="https://www.geogebra.org/calculator" target="_blank" rel="noopener">GeoGebra</a>, escribe <code>f(x) = 2x^3 - 3x^2 - 11x + 6</code> y después <code>Root(f)</code> (<code>Raíz(f)</code> en la interfaz en español).</span></li></ol><p><b>Qué observar:</b> el polinomio <span class="math">x^2-2x+5</span> no tiene raíces reales, pero NumPy devuelve <code>1+2j</code> y <code>1-2j</code>: un par conjugado, como dice la <a class="ref" href="#c06-conjugadas">Proposición 6.12</a>; y las tres raíces de <span class="math">x^3-1</span> son <span class="math">1</span> y el par <span class="math">-0{,}5\pm0{,}866i</span>. <code>factor</code> y <code>roots</code> confirman <span class="math">2x^3-3x^2-11x+6=(x-3)(x+2)(2x-1)</span>. El resto de dividir entre <span class="math">x-2</span> es <span class="math">-4</span>, igual a <code>p(2)</code>. El cociente <span class="math">p(t)/t^4</span> se acerca a <span class="math">1</span> cuando <span class="math">t</span> crece: lo que mostrará la sección de los extremos.</p></div></section>
+<section><h2>Los polinomios como anillo están en Álgebra abstracta</h2><div class="prose"><p>Los polinomios se suman, se restan y se multiplican sin salir de la familia, como los enteros, y hay una división con resto, como la de este capítulo. Esas dos propiedades los convierten en un <b>anillo</b> (<i>ring</i>), un objeto que el curso de <a href="https://aaramirez.github.io/mate-algebra/temario.html" target="_blank" rel="noopener">Álgebra abstracta</a> estudia con coeficientes en cualquier cuerpo y no solo en <span class="math">\mathbb{R}</span>: allí se demuestra, por ejemplo, la factorización única en irreducibles. Aquí basta recordar que <span class="math">x-a</span> es un factor cuando <span class="math">a</span> es raíz.</p></div><div class="ml"><b>En la práctica</b><p><b>Dónde viven los polinomios.</b> La regla de Horner, que es la de Ruffini vista como evaluación, es como <code>numpy.polyval</code> y las calculadoras evalúan un polinomio con pocas multiplicaciones y sin calcular potencias. Las curvas suaves de los programas de dibujo y de las tipografías son tramos de polinomios cúbicos (curvas de Bézier, <i>Bézier curves</i>, y <i>splines</i>). Los códigos que corrigen errores en los códigos QR (<i>quick response</i>) y en los discos usan polinomios con coeficientes en <b>cuerpos finitos</b> (<i>finite fields</i>: conjuntos finitos donde se suma, se resta, se multiplica y se divide): los datos son los coeficientes y el error se localiza buscando raíces. Y la ecuación característica de una matriz o de un sistema dinámico es un polinomio, cuyas raíces (reales o complejas conjugadas) deciden si el sistema es estable.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c06-ejr-1"><p class="enunciado-t"><b>Ejercicio 6.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Di el grado y el coeficiente principal de <span class="math">(2x-1)^3(x^2+3)-8x^5</span>. ¿Por qué no es de grado 5?</p></div><details class="pista"><summary>Pista</summary><p>Desarrolla solo los términos de mayor grado del producto.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(2x-1)^3=8x^3-12x^2+6x-1</span>; multiplicado por <span class="math">x^2+3</span>, el término de mayor grado es <span class="math">8x^5</span>, y luego sigue <span class="math">-12x^4</span>. Al restar <span class="math">8x^5</span> se cancela, y queda de grado 4 con coeficiente principal <span class="math">-12</span>: <span class="math">-12x^4+30x^3-37x^2+18x-3</span>.</p></details><div class="ejercicio" id="c06-ejr-2"><p class="enunciado-t"><b>Ejercicio 6.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Sin dividir, halla el resto de dividir <span class="math">x^4-3x^2+x-5</span> entre <span class="math">x+2</span>. Después halla <span class="math">k</span> para que <span class="math">x-3</span> divida a <span class="math">x^3-4x^2+kx+6</span>.</p></div><details class="pista"><summary>Pista</summary><p>El resto de dividir entre <span class="math">x-a</span> es <span class="math">p(a)</span>. Aquí <span class="math">x+2=x-(-2)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">p(-2)=16-12-2-5=-3</span>. Para la segunda parte, <span class="math">p(3)=27-36+3k+6=3k-3=0</span> da <span class="math">k=1</span>.</p></details><div class="ejercicio" id="c06-ejr-3"><p class="enunciado-t"><b>Ejercicio 6.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Divide <span class="math">3x^3-5x^2+x-2</span> entre <span class="math">x-2</span> con la regla de Ruffini y escribe el resultado como <span class="math">p(x)=(x-2)q(x)+r</span>.</p></div><details class="pista"><summary>Pista</summary><p>Coeficientes <span class="math">3,-5,1,-2</span> y <span class="math">a=2</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Se baja <span class="math">3</span>; <span class="math">3\cdot2=6</span>, <span class="math">-5+6=1</span>; <span class="math">1\cdot2=2</span>, <span class="math">1+2=3</span>; <span class="math">3\cdot2=6</span>, <span class="math">-2+6=4</span>. Entonces <span class="math">p(x)=(x-2)(3x^2+x+3)+4</span>, y <span class="math">p(2)=24-20+2-2=4</span> lo confirma.</p></details><div class="ejercicio" id="c06-ejr-4"><p class="enunciado-t"><b>Ejercicio 6.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Haz la división larga de <span class="math">x^4+2x^2-x+1</span> entre <span class="math">x^2-x+3</span> y comprueba el resultado con la igualdad del algoritmo de la división.</p></div><details class="pista"><summary>Pista</summary><p>Escribe <span class="math">x^4+0x^3+2x^2-x+1</span> con el término de <span class="math">x^3</span> en cero para alinear las columnas.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">x^4\div x^2=x^2</span>; restar <span class="math">x^2(x^2-x+3)=x^4-x^3+3x^2</span> deja <span class="math">x^3-x^2-x+1</span>. <span class="math">x^3\div x^2=x</span>; restar <span class="math">x(x^2-x+3)</span> deja <span class="math">-4x+1</span>, de grado 1. Cociente <span class="math">x^2+x</span>, resto <span class="math">-4x+1</span>. Comprobación: <span class="math">(x^2-x+3)(x^2+x)=x^4+2x^2+3x</span>, y sumando <span class="math">-4x+1</span> queda <span class="math">x^4+2x^2-x+1</span>.</p></details><div class="ejercicio" id="c06-ejr-5"><p class="enunciado-t"><b>Ejercicio 6.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Halla todas las raíces de <span class="math">2x^3+3x^2-8x+3</span> con el teorema de las raíces racionales y factoriza.</p></div><details class="pista"><summary>Pista</summary><p>Candidatos: divisores de <span class="math">3</span> entre divisores de <span class="math">2</span>. Prueba primero <span class="math">1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Los candidatos son <span class="math">\pm1,\pm3,\pm\tfrac12,\pm\tfrac32</span>. <span class="math">p(1)=2+3-8+3=0</span>. Ruffini con <span class="math">a=1</span> sobre <span class="math">2,3,-8,3</span> da <span class="math">2,5,-3</span> y resto <span class="math">0</span>, con cociente <span class="math">2x^2+5x-3=(2x-1)(x+3)</span>. Las raíces son <span class="math">1</span>, <span class="math">\tfrac12</span> y <span class="math">-3</span>, y <span class="math">p(x)=(x-1)(2x-1)(x+3)</span>.</p></details><div class="ejercicio" id="c06-ejr-6"><p class="enunciado-t"><b>Ejercicio 6.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Para <span class="math">p(x)=-(x+1)^2(x-2)^3</span>, da las raíces con su multiplicidad, di si la gráfica cruza o rebota en cada una, cómo son los extremos y cuánto vale <span class="math">p(0)</span>, y describe la curva.</p></div><details class="pista"><summary>Pista</summary><p>El grado es <span class="math">2+3=5</span>. Para el signo de la cola derecha, mira el coeficiente principal.</p></details><details class="solucion"><summary>Solución</summary><p>Raíces: <span class="math">-1</span> (doble: rebota) y <span class="math">2</span> (triple: cruza aplanándose). Grado 5 y coeficiente principal <span class="math">-1</span>: sube por la izquierda y baja por la derecha. <span class="math">p(0)=-(1)(-8)=8</span>. La curva viene de arriba, baja hasta tocar el eje en <span class="math">-1</span> y rebota, pasa por <span class="math">(0,8)</span>, baja y cruza el eje en <span class="math">2</span> con tramo plano, y sigue hacia abajo. Es positiva en todo <span class="math">(-\infty,2)</span> salvo en <span class="math">-1</span>, y negativa a la derecha de <span class="math">2</span>.</p></details><div class="ejercicio" id="c06-ejr-7"><p class="enunciado-t"><b>Ejercicio 6.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Halla un polinomio mónico, de coeficientes reales y grado 4, con raíz doble en <span class="math">3</span> y raíz <span class="math">1+2i</span>. ¿Cuántas veces toca su gráfica el eje horizontal?</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">1+2i</span> es raíz y los coeficientes son reales, ¿qué otra raíz hay? Junta los dos factores complejos en uno real.</p></details><details class="solucion"><summary>Solución</summary><p>La otra raíz es <span class="math">1-2i</span>, y <span class="math">(x-1-2i)(x-1+2i)=(x-1)^2+4=x^2-2x+5</span>. Entonces <span class="math">p(x)=(x-3)^2(x^2-2x+5)=x^4-8x^3+26x^2-48x+45</span>. Solo toca el eje en <span class="math">x=3</span>, donde rebota: un punto de contacto, porque las otras dos raíces no son reales.</p></details><div class="ejercicio" id="c06-ejr-8"><p class="enunciado-t"><b>Ejercicio 6.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">p</span> es mónico con coeficientes enteros y una fracción irreducible <span class="math">\tfrac uv</span> es raíz, entonces <span class="math">v=\pm1</span>. Deduce que <span class="math">\sqrt[3]{2}</span> es irracional.</p></div><details class="pista"><summary>Pista</summary><p>Usa el teorema de las raíces racionales con <span class="math">a_n=1</span>. Para la segunda parte, <span class="math">\sqrt[3]{2}</span> es raíz de <span class="math">x^3-2</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Por el <a class="ref" href="#c06-racionales">Teorema 6.9</a>, <span class="math">v</span> divide a <span class="math">a_n=1</span>, así que <span class="math">v=\pm1</span> y la fracción es un entero. Los enteros que dividen a <span class="math">-2</span> son <span class="math">\pm1</span> y <span class="math">\pm2</span>, y <span class="math">x^3-2</span> vale <span class="math">-1,-3,6,-10</span> en <span class="math">1,-1,2,-2</span>: ninguno es raíz. Como <span class="math">\sqrt[3]{2}</span> es raíz de <span class="math">x^3-2</span> y no es entero (está entre <span class="math">1</span> y <span class="math">2</span>), no es racional.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi tabla de signos</h3></div><div class="code-copia"><pre><code>Te paso mi tabla de signos de $p(x)=x^2(x-2)(x+3)$ y el dibujo que hice. No me des el dibujo: dime en cuál raíz me equivoqué entre cruzar y rebotar, qué pasa con el signo cuando la multiplicidad es par, y cómo sé que la cola derecha es positiva.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Polinomios con raíces dadas</h3></div><div class="code-copia"><pre><code>Dame cinco polinomios de grado 4 o 5, de dificultad creciente, definidos por sus raíces (reales con multiplicidad y complejas conjugadas). Para cada uno pídeme que prediga los extremos, dónde cruza y dónde rebota, y espera mi respuesta antes de darme la solución con una verificación en Python.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un polinomio es una suma de potencias, y se puede leer entero con tres datos. Las <b>raíces</b> fijan dónde corta el eje: por el teorema del factor, cada raíz <span class="math">a</span> aporta un factor <span class="math">x-a</span>, y dividir con la regla de Ruffini baja el grado hasta no dejar más raíces. La <b>multiplicidad</b> dice cómo lo corta: las impares cruzan, las pares rebotan. Los <b>extremos</b> dicen adónde va lejos del origen: lo manda el término <span class="math">a_nx^n</span>, según la paridad del grado y el signo de <span class="math">a_n</span>. Si hay raíces complejas, vienen en pares conjugados y no tocan la gráfica. Con eso y el valor <span class="math">p(0)=a_0</span> basta para dibujar la curva, y la tabla de signos resuelve las desigualdades. Conocer las raíces y su multiplicidad basta para dibujar un polinomio.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuál es el resto de dividir <span class="math">p(x)</span> entre <span class="math">x-5</span>?</summary><p><span class="math">p(5)</span>: el teorema del resto lo da sin dividir.</p></details><details><summary>Si <span class="math">p</span> tiene grado 6, ¿cuántas raíces reales distintas puede tener como máximo? ¿Y como mínimo?</summary><p>Como máximo 6. Como mínimo 0: por ejemplo <span class="math">x^6+1</span> no tiene ninguna.</p></details><details><summary>¿Por qué un polinomio real de grado impar siempre tiene una raíz real?</summary><p>Las raíces no reales vienen en pares conjugados, así que su número es par y, como el total es impar, sobra al menos una real.</p></details><details><summary>¿Cruza o rebota la gráfica de <span class="math">(x-1)^3(x+4)^2</span> en <span class="math">x=-4</span> y en <span class="math">x=1</span>?</summary><p>Rebota en <span class="math">-4</span> (multiplicidad 2) y cruza en <span class="math">1</span> (multiplicidad 3).</p></details><details><summary>Con <span class="math">2x^3-x^2+4x+3</span>, ¿qué candidatos a raíz racional hay?</summary><p>Divisores de <span class="math">3</span> sobre divisores de <span class="math">2</span>: <span class="math">\pm1,\pm3,\pm\tfrac12,\pm\tfrac32</span>.</p></details><details><summary>¿Cómo se comporta <span class="math">-3x^5+x^2</span> lejos del origen?</summary><p>Como <span class="math">-3x^5</span>: sube a la izquierda y baja a la derecha.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Por qué no existe una fórmula con raíces para resolver todas las ecuaciones de grado 5 o más, y qué demostraron Abel y Galois?<small>Pista: busca «teorema de Abel-Ruffini» y «teoría de Galois ecuación quíntica».</small></li><li>¿Cómo se calculan en la práctica las raíces de un polinomio de grado alto, y por qué <code>np.roots</code> usa los valores propios de una matriz?<small>Pista: busca «matriz compañera de un polinomio».</small></li><li>¿Qué es la regla de los signos de Descartes y qué cuenta exactamente?<small>Pista: busca «regla de los signos de Descartes».</small></li><li>¿Qué es el fenómeno de Runge cuando se ajusta un polinomio de grado alto a puntos igualmente espaciados?<small>Pista: busca «Runge phenomenon polynomial interpolation».</small></li><li>¿Qué tienen que ver los polinomios con los códigos Reed-Solomon de los códigos QR?<small>Pista: busca «Reed-Solomon polynomial finite field QR code».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://es.wikipedia.org/wiki/Regla_de_Ruffini" target="_blank" rel="noopener">Regla de Ruffini <small>la regla de este capítulo, con ejemplos y su relación con el teorema del resto</small></a><a class="vid" href="https://tutorial.math.lamar.edu/Classes/Alg/GraphingPolynomials.aspx" target="_blank" rel="noopener">Polynomials and graphing <small>el apunte de Paul Dawkins sobre cómo dibujar polinomios con raíces, multiplicidad y extremos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Horner%27s_method" target="_blank" rel="noopener">Horner's method <small>la evaluación con una multiplicación y una suma por coeficiente y su historia, en inglés</small></a><a class="vid" href="https://numpy.org/doc/stable/reference/generated/numpy.roots.html" target="_blank" rel="noopener">numpy.roots <small>la función de la práctica y el método de la matriz compañera, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/polys/index.html" target="_blank" rel="noopener">Polinomios en SymPy <small><code>factor</code>, <code>div</code>, <code>roots</code> y el resto del módulo, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const nf=(x,d=1)=>{const p=Math.pow(10,d);let r=Math.round(x*p)/p;if(Math.abs(r)<1e-12)r=0;return String(r).replace('.',',').replace('-','−');};
+  const V=()=>['a','b','c','d'].map(k=>parseFloat($('#c6c-'+k).value));
+  let ref=[1,0,-3,2];
+  const P=(v,x)=>((v[0]*x+v[1])*x+v[2])*x+v[3];
+  const dibujar=canvasWidget($('#c6c-cv'),Lab.wide,(ctx,w,h)=>{
+    const v=V();
+    const F=frame(ctx,w,h,{x0:-4,x1:4,y0:-8,y1:8,etiqueta:coma});
+    curve(ctx,F,x=>P(ref,x),tok('--muted'),1.8,[6,5]);
+    if($('#c6c-par').checked)curve(ctx,F,x=>v[1]*x*x+v[2]*x+v[3],tok('--c-apl'),2,[2,3]);
+    if($('#c6c-rec').checked)curve(ctx,F,x=>v[2]*x+v[3],tok('--c-apl'),2,[8,4]);
+    curve(ctx,F,x=>P(v,x),tok('--accent'),2.5);
+    dot(ctx,F.X(0),F.Y(v[3]),tok('--good'),6);
+  });
+  function leer(){
+    const [a,b,c,d]=V();
+    ['a','b','c','d'].forEach((k,i)=>$('#c6c-'+k+'-o').textContent=nf(V()[i]));
+    dibujar();
+    let s='<span class="big">p(x) = '+nf(a)+'x³ '+(b<0?'− ':'+ ')+nf(Math.abs(b))+'x² '+(c<0?'− ':'+ ')+nf(Math.abs(c))+'x '+(d<0?'− ':'+ ')+nf(Math.abs(d))+'</span>';
+    s+='<span><b>d</b> = '+nf(d)+': la gráfica corta el eje vertical en (0; '+nf(d)+'), porque p(0) = d. Cambiar d sube o baja toda la curva sin deformarla.</span>';
+    s+='<span><b>c</b> = '+nf(c)+': cerca del origen la curva se parece a la recta y = '+nf(c)+'x '+(d<0?'− ':'+ ')+nf(Math.abs(d))+', de pendiente '+nf(c)+(c>0?' (sube)':c<0?' (baja)':' (horizontal)')+'.</span>';
+    s+='<span><b>b</b> = '+nf(b)+': incurva esa recta; la parábola auxiliar abre hacia '+(b>0?'arriba':b<0?'abajo':'ningún lado (es una recta)')+'.</span>';
+    if(Math.abs(a)<1e-9)s+='<span class="warn">Con a = 0 desaparece el término cúbico y p baja a grado 2 o menos.</span>';
+    else{
+      s+='<span><b>a</b> = '+nf(a)+': manda lejos del origen. '+(a>0?'Baja a la izquierda y sube a la derecha.':'Sube a la izquierda y baja a la derecha.')+' Cuanto mayor es |a|, más empinada la subida.</span>';
+      const D=18*a*b*c*d-4*b*b*b*d+b*b*c*c-4*a*c*c*c-27*a*a*d*d;
+      const eps=1e-9*(1+Math.abs(18*a*b*c*d)+4*Math.abs(b*b*b*d)+b*b*c*c+4*Math.abs(a*c*c*c)+27*a*a*d*d);
+      s+='<span class="ok">Discriminante '+nf(D,2)+': '+(D>eps?'tres raíces reales distintas.':D<-eps?'una raíz real y un par de raíces complejas conjugadas.':'hay una raíz repetida (la gráfica toca el eje y rebota o se aplana).')+'</span>';
+    }
+    $('#c6c-out').innerHTML=s;
+  }
+  ['a','b','c','d'].forEach(k=>$('#c6c-'+k).addEventListener('input',leer));
+  $('#c6c-rec').addEventListener('change',leer);$('#c6c-par').addEventListener('change',leer);
+  $('#c6c-fijar').addEventListener('click',()=>{ref=V();leer();});
+  $('#c6c-ini').addEventListener('click',()=>{[1,0,-3,2].forEach((x,i)=>{$('#c6c-'+'abcd'[i]).value=x;});ref=[1,0,-3,2];leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const minus=s=>String(s).replace(/-/g,'−');
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+  const fr=(n,d)=>{if(d<0){n=-n;d=-d;}const g=gcd(n,d);return [n/g,d/g];};
+  const add=(x,y)=>fr(x[0]*y[1]+y[0]*x[1],x[1]*y[1]);
+  const mul=(x,y)=>fr(x[0]*y[0],x[1]*y[1]);
+  const txt=x=>minus(x[1]===1?String(x[0]):x[0]+'/'+x[1]);
+  const dec=x=>minus(String(Math.round(x[0]/x[1]*1000)/1000).replace('.',','));
+  const ids=['c4','c3','c2','c1','c0'];
+  const coefs=()=>{let c=ids.map(i=>+$('#c6b-'+i).value);while(c.length>1&&c[0]===0)c.shift();return c;};
+  const A=()=>fr(+$('#c6b-a').value,2);
+  const valor=(c,x)=>c.reduce((s,v)=>s*x+v,0);
+  let paso=0;
+  function calcular(){
+    const c=coefs(),a=A();
+    const b=[[c[0],1]],prod=[null];
+    for(let i=1;i<c.length;i++){const m=mul(b[i-1],a);prod.push(m);b.push(add([c[i],1],m));}
+    return {c,a,b,prod};
+  }
+  const polTxt=(co,varn='x')=>{const n=co.length-1;let s='';co.forEach((v,i)=>{const e=n-i;if(v===0)return;const ab=Math.abs(v);const t=(ab===1&&e>0)?'':String(ab);const x=e===0?'':e===1?varn:varn+(e===2?'²':e===3?'³':'⁴');
+    s+=(s===''?(v<0?'−':''):(v<0?' − ':' + '))+t+x;});return s||'0';};
+  let st=null,Fx=null,arr=false;
+  function tabla(){
+    const {c,a,b,prod}=st,n=c.length;
+    let h='<tr class="c6b-r1"><td class="c6b-lab">coeficientes</td><td class="c6b-a">&nbsp;</td>'+c.map(v=>'<td>'+minus(v)+'</td>').join('')+'</tr>';
+    h+='<tr class="c6b-r2"><td class="c6b-lab">× a</td><td class="c6b-a">'+(a[1]===1?minus(a[0]):minus(a[0])+'/'+a[1])+'</td><td></td>';
+    for(let i=1;i<n;i++){const vis=paso>=i+1;h+='<td'+(vis&&paso===i+1?' class="c6b-nuevo"':'')+'>'+(vis?txt(prod[i]):'')+'</td>';}
+    h+='</tr>';
+    h+='<tr><td class="c6b-lab">suma</td><td class="c6b-a">&nbsp;</td>';
+    for(let i=0;i<n;i++){const vis=paso>=i+1;const ult=i===n-1;
+      const cls=[];if(vis&&paso===i+1)cls.push('c6b-nuevo');if(vis)cls.push(ult?'c6b-resto':'c6b-q');
+      h+='<td'+(cls.length?' class="'+cls.join(' ')+'"':'')+'>'+(vis?txt(b[i]):'')+'</td>';}
+    h+='</tr>';
+    $('#c6b-tab').innerHTML=h;
+  }
+  const dibujar=canvasWidget($('#c6b-cv'),Lab.wide,(ctx,w,h)=>{
+    if(!st)return;const {c,a}=st;const ax=a[0]/a[1];
+    const f=x=>valor(c,x);
+    let M=6;for(let i=0;i<=200;i++){M=Math.max(M,Math.abs(f(-6+12*i/200)));}M=Math.min(M,40)*1.1;
+    const F=frame(ctx,w,h,{x0:-6,x1:6,y0:-M,y1:M,etiqueta:coma});Fx=F;
+    const r=f(ax);
+    curve(ctx,F,f,tok('--accent'),2.5);
+    curve(ctx,F,x=>f(x)-r,tok('--c-apl'),2,[6,4]);
+    const bx=F.X(ax);
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(bx,F.Y(0));ctx.lineTo(bx,Math.max(F.p.t,Math.min(F.p.t+F.ph,F.Y(r))));ctx.stroke();
+    dot(ctx,F.X(ax),Math.max(F.p.t,Math.min(F.p.t+F.ph,F.Y(r))),tok('--warm'),7);
+    dot(ctx,F.X(ax),F.Y(0),tok('--good'),5);
+  });
+  function leer(reiniciar){
+    if(reiniciar)paso=0;
+    ids.forEach(i=>$('#c6b-'+i+'-o').textContent=minus($('#c6b-'+i).value));
+    st=calcular();const {c,a,b}=st,n=c.length;
+    const av=a[0]/a[1];
+    $('#c6b-a-o').textContent=dec(a);
+    tabla();dibujar();
+    const q=b.slice(0,n-1).map(x=>x[0]/x[1]);
+    const resto=b[n-1];
+    const px=valor(c,av);
+    let s='<span class="big">p(x) = '+polTxt(c)+'    dividido entre (x '+(av<0?'+ ':'− ')+dec([Math.abs(a[0]),a[1]])+')</span>';
+    if(n===1)s+='<span>p es una constante: no hay nada que dividir.</span>';
+    else if(paso>=n){
+      const qs=b.slice(0,n-1);
+      s+='<span>Cociente: q(x) = '+(function(){let t='',m=qs.length-1;qs.forEach((v,i)=>{const e=m-i,x=v[0]/v[1];if(x===0)return;const ab=txt([Math.abs(v[0]),v[1]]);const k=(ab==='1'&&e>0)?'':ab;const xx=e===0?'':e===1?'x':'x'+(e===2?'²':'³');t+=(t===''?(x<0?'−':''):(x<0?' − ':' + '))+k+xx;});return t||'0';})()+'</span>';
+      s+='<span>Resto por Ruffini: '+txt(resto)+'</span>';
+      s+='<span>p('+dec(a)+') evaluado directo: '+minus(String(Math.round(px*1e6)/1e6).replace('.',','))+(Math.abs(px-resto[0]/resto[1])<1e-9?'  →  coinciden: el resto es el valor del polinomio en a.':'')+'</span>';
+      s+=resto[0]===0?'<span class="ok">El resto es 0: x = '+dec(a)+' es raíz y (x '+(av<0?'+ ':'− ')+dec([Math.abs(a[0]),a[1]])+') es un factor de p.</span>':'<span class="warn">El resto no es 0: '+dec(a)+' no es raíz de p.</span>';
+    }else s+='<span>Paso '+paso+' de '+n+': pulsa «Siguiente paso». Se baja el primer coeficiente; cada suma se multiplica por a y se escribe en la columna siguiente.</span>';
+    $('#c6b-out').innerHTML=s;
+  }
+  const poner=v=>{ids.forEach((i,k)=>{$('#c6b-'+i).value=v[k];});leer(true);};
+  $('#c6b-e1').addEventListener('click',()=>{poner([0,1,-2,-5,6]);$('#c6b-a').value=6;leer(true);});
+  $('#c6b-e2').addEventListener('click',()=>{poner([0,2,-3,-11,6]);$('#c6b-a').value=1;leer(true);});
+  $('#c6b-e3').addEventListener('click',()=>{poner([1,0,-5,0,4]);$('#c6b-a').value=4;leer(true);});
+  $('#c6b-e4').addEventListener('click',()=>{poner([0,1,2,-1,3]);$('#c6b-a').value=-6;leer(true);});
+  $('#c6b-paso').addEventListener('click',()=>{if(paso<st.c.length)paso++;leer();});
+  $('#c6b-todo').addEventListener('click',()=>{paso=st.c.length;leer();});
+  $('#c6b-reset').addEventListener('click',()=>leer(true));
+  ids.concat(['a']).forEach(i=>$('#c6b-'+i).addEventListener('input',()=>leer(true)));
+  const cv=$('#c6b-cv');cv.style.touchAction='none';
+  const mover=ev=>{if(!Fx)return;const r=cv.getBoundingClientRect();let x=Fx.IX(ev.clientX-r.left);let k=Math.max(-12,Math.min(12,Math.round(x*2)));$('#c6b-a').value=k;leer(true);};
+  cv.addEventListener('pointerdown',ev=>{arr=true;cv.setPointerCapture(ev.pointerId);mover(ev);});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  cv.addEventListener('pointerup',()=>{arr=false;});
+  leer(true);
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const nf=(x,d=3)=>{const p=Math.pow(10,d);let r=Math.round(x*p)/p;if(Math.abs(r)<1e-12)r=0;return String(r).replace('.',',').replace('-','−');};
+  const K=()=>Math.round(parseFloat($('#c6d-k').value)*100)/100,H=()=>parseFloat($('#c6d-h').value),A=()=>parseFloat($('#c6d-a').value);
+  let Fx=null,arr=false,anim=null;
+  const raices=()=>{const a=A(),k=K(),h=H();const t=-k/a;
+    if(Math.abs(k)<1e-9)return {tipo:'doble',re:h,im:0};
+    return t>0?{tipo:'reales',re:h,im:Math.sqrt(t)}:{tipo:'complejas',re:h,im:Math.sqrt(-t)};};
+  const g=canvasWidget($('#c6d-g'),Lab.wide,(ctx,w,h)=>{
+    const a=A(),k=K(),hh=H(),r=raices();
+    const F=frame(ctx,w,h,{x0:-6,x1:6,y0:-6,y1:6,etiqueta:coma});Fx=F;
+    curve(ctx,F,x=>a*(x-hh)*(x-hh)+k,tok('--accent'),2.5);
+    if(r.tipo==='doble')dot(ctx,F.X(r.re),F.Y(0),tok('--good'),7);
+    if(r.tipo==='reales'){dot(ctx,F.X(r.re-r.im),F.Y(0),tok('--good'),7);dot(ctx,F.X(r.re+r.im),F.Y(0),tok('--good'),7);}
+    dot(ctx,F.X(hh),F.Y(k),tok('--warm'),7);
+  });
+  const pl=canvasWidget($('#c6d-pl'),w=>w<520?0.75:0.5,(ctx,w,h)=>{
+    const r=raices();
+    const F=frame(ctx,w,h,{x0:-6,x1:6,y0:-3,y1:3,equal:true,etiqueta:coma});
+    ctx.font='600 12px '+tok('--f-display');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='bottom';
+    ctx.fillText('Re',F.p.l+F.pw-4,F.Y(0)-4);ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('Im',F.X(0)+5,F.p.t+3);
+    const pts=r.tipo==='doble'?[[r.re,0]]:[[r.re-(r.tipo==='reales'?r.im:0),r.tipo==='reales'?0:-r.im],[r.re+(r.tipo==='reales'?r.im:0),r.tipo==='reales'?0:r.im]];
+    if(r.tipo==='complejas'){ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(F.X(r.re),F.Y(r.im));ctx.lineTo(F.X(r.re),F.Y(-r.im));ctx.stroke();ctx.setLineDash([]);}
+    pts.forEach(p=>dot(ctx,F.X(p[0]),F.Y(p[1]),tok('--good'),7));
+    if(r.tipo==='complejas'){ctx.font='700 13px '+tok('--f-body');ctx.fillStyle=tok('--good');ctx.textAlign='left';ctx.textBaseline='middle';
+      ctx.fillText(nf(r.re,2)+' + '+nf(r.im,2)+'i',F.X(r.re)+10,F.Y(r.im));ctx.fillText(nf(r.re,2)+' − '+nf(r.im,2)+'i',F.X(r.re)+10,F.Y(-r.im));}
+  });
+  function leer(){
+    const a=A(),k=K(),h=H();
+    $('#c6d-k-o').textContent=nf(k,2);$('#c6d-h-o').textContent=nf(h,2);
+    g();pl();
+    const b=-2*a*h,c=a*h*h+k,D=b*b-4*a*c,r=raices();
+    let s='<span class="big">p(x) = '+nf(a,2)+'(x '+(h<0?'+ ':'− ')+nf(Math.abs(h),2)+')² '+(k<0?'− ':'+ ')+nf(Math.abs(k),2)+'  =  '+nf(a,2)+'x² '+(b<0?'− ':'+ ')+nf(Math.abs(b),3)+'x '+(c<0?'− ':'+ ')+nf(Math.abs(c),3)+'</span>';
+    s+='<span>Discriminante Δ = b² − 4ac = '+nf(D,3)+'</span>';
+    if(r.tipo==='reales')s+='<span class="ok">Δ > 0: la parábola corta el eje en dos puntos. Raíces reales: '+nf(r.re-r.im)+' y '+nf(r.re+r.im)+'.</span>';
+    else if(r.tipo==='doble')s+='<span class="ok">Δ = 0: el vértice toca el eje. Una raíz doble, x = '+nf(r.re)+'.</span>';
+    else{
+      s+='<span class="warn">Δ < 0: la parábola no toca el eje, pero las raíces existen en el plano complejo: x = '+nf(r.re)+' ± '+nf(r.im)+'i, un par de conjugados.</span>';
+      s+='<span>Suma de las raíces = '+nf(2*r.re)+' = −b/a = '+nf(-b/a)+'.  Producto = '+nf(r.re*r.re+r.im*r.im)+' = c/a = '+nf(c/a)+'.</span>';
+      const re=a*((r.re-h)*(r.re-h)-r.im*r.im)*1+k,im=a*2*(r.re-h)*r.im;
+      s+='<span>Comprobación: p('+nf(r.re,2)+' + '+nf(r.im,2)+'i) = '+nf(re,6)+' + '+nf(im,6)+'i = 0.</span>';
+    }
+    $('#c6d-out').innerHTML=s;
+  }
+  const cv=$('#c6d-g');cv.style.touchAction='none';
+  const parar=()=>{if(anim){cancelAnimationFrame(anim);anim=null;}};
+  const mover=ev=>{if(!Fx)return;const r=cv.getBoundingClientRect();let x=Fx.IX(ev.clientX-r.left),y=Fx.IY(ev.clientY-r.top);
+    $('#c6d-h').value=Math.max(-3,Math.min(3,Math.round(x*4)/4));$('#c6d-k').value=Math.max(-4,Math.min(4,Math.round(y*20)/20));leer();};
+  cv.addEventListener('pointerdown',ev=>{parar();arr=true;cv.setPointerCapture(ev.pointerId);mover(ev);});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  cv.addEventListener('pointerup',()=>{arr=false;});
+  ['k','h'].forEach(i=>$('#c6d-'+i).addEventListener('input',()=>{parar();leer();}));
+  $('#c6d-a').addEventListener('change',leer);
+  $('#c6d-parar').addEventListener('click',parar);
+  $('#c6d-bajar').addEventListener('click',()=>{parar();$('#c6d-k').value=4;let t0=null;
+    const paso=t=>{if(t0===null)t0=t;const k=4-(t-t0)/1000*1.2;if(k<=-4){$('#c6d-k').value=-4;leer();anim=null;return;}$('#c6d-k').value=Math.round(k*20)/20;leer();anim=requestAnimationFrame(paso);};
+    anim=requestAnimationFrame(paso);});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const nf=(x,d=3)=>{const p=Math.pow(10,d);let r=Math.round(x*p)/p;if(Math.abs(r)<1e-12)r=0;return String(r).replace('.',',').replace('-','−');};
+  const R=[1,2,3].map(i=>$('#c6a-r'+i)),M=[1,2,3].map(i=>$('#c6a-m'+i));
+  const sup={1:'',2:'²',3:'³'};
+  const A=()=>parseFloat($('#c6a-a').value);
+  const raices=()=>{ // raíces distintas con multiplicidad total
+    const mp=new Map();
+    for(let i=0;i<3;i++){const m=+M[i].value;if(!m)continue;const r=Math.round(parseFloat(R[i].value)*4)/4;mp.set(r,(mp.get(r)||0)+m);}
+    return [...mp.entries()].map(([r,m])=>({r,m})).sort((a,b)=>a.r-b.r);
+  };
+  const valor=x=>{let v=A();for(const {r,m} of raices())v*=Math.pow(x-r,m);return v;};
+  const coefs=()=>{let c=[A()];for(const {r,m} of raices())for(let k=0;k<m;k++){const n=c.length+1,d=new Array(n).fill(0);for(let i=0;i<c.length;i++){d[i]+=c[i];d[i+1]-=r*c[i];}c=d;}return c;};
+  const factor=()=>{const a=A();const rs=raices();let s=a===1?'':a===-1?'−':nf(a);if(!rs.length)return nf(a);
+    return s+rs.map(({r,m})=>(r===0?(m===1?'x':'x'+sup[m]):'(x '+(r<0?'+ ':'− ')+nf(Math.abs(r))+')'+sup[m])).join('');};
+  const desarrollado=()=>{const c=coefs(),n=c.length-1;let s='';c.forEach((v,i)=>{const e=n-i;if(Math.abs(v)<1e-12)return;const ab=Math.abs(v);const t=(ab===1&&e>0)?'':nf(ab);const x=e===0?'':e===1?'x':'x'+(e===2?'²':e===3?'³':'⁴⁵⁶⁷⁸⁹'[e-4]);
+      s+=(s===''?(v<0?'−':''):(v<0?' − ':' + '))+t+x;});return s||'0';};
+  let Fx=null,arr=-1;
+  const dibujar=canvasWidget($('#c6a-cv'),Lab.wide,(ctx,w,h)=>{
+    const rs=raices();
+    let lo=-2,hi=2;if(rs.length){lo=rs[0].r-1.5;hi=rs[rs.length-1].r+1.5;}
+    let Mx=2;for(let i=0;i<=200;i++){Mx=Math.max(Mx,Math.abs(valor(lo+(hi-lo)*i/200)));}
+    Mx=Math.min(Mx*1.15,60);
+    const F=frame(ctx,w,h,{x0:-5,x1:5,y0:-Mx,y1:Mx,etiqueta:coma});Fx=F;
+    curve(ctx,F,valor,tok('--accent'),2.5);
+    rs.forEach(({r,m})=>{dot(ctx,F.X(r),F.Y(0),tok('--warm'),7);
+      ctx.font='700 12px '+tok('--f-body');ctx.fillStyle=tok('--warm');ctx.textAlign='center';ctx.textBaseline='bottom';
+      ctx.fillText('×'+m,F.X(r),F.Y(0)-10);});
+  });
+  function leer(){
+    for(let i=0;i<3;i++)$('#c6a-r'+(i+1)+'-o').textContent=nf(parseFloat(R[i].value),2);
+    dibujar();
+    const rs=raices(),gr=rs.reduce((s,q)=>s+q.m,0);
+    let s='<span class="big">p(x) = '+factor()+'</span>';
+    s+='<span>Desarrollado: p(x) = '+desarrollado()+'</span>';
+    s+='<span>Grado = suma de las multiplicidades = '+gr+(rs.length?'. Raíces distintas: '+rs.length+'.':'. Sin raíces: p es la constante '+nf(A())+'.')+'</span>';
+    rs.forEach(({r,m})=>{s+='<span>x = '+nf(r,2)+' · multiplicidad '+m+(m%2?' (impar): la gráfica cruza el eje.':' (par): la gráfica toca el eje y rebota.')+'</span>';});
+    if(rs.length&&gr>0){const a=A();const der=a>0?'arriba':'abajo';
+      s+='<span class="ok">Extremos: a la derecha '+der+'; a la izquierda '+((gr%2===0)?der:(a>0?'abajo':'arriba'))+' (grado '+(gr%2?'impar':'par')+', a '+(a>0?'>':'<')+' 0).</span>';}
+    $('#c6a-out').innerHTML=s;
+  }
+  const cv=$('#c6a-cv');cv.style.touchAction='none';
+  const cerca=ev=>{if(!Fx)return -1;const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;let best=-1,bd=22;
+    for(let i=0;i<3;i++){if(!+M[i].value)continue;const d=Math.hypot(px-Fx.X(parseFloat(R[i].value)),py-Fx.Y(0));if(d<bd){bd=d;best=i;}}return best;};
+  const mover=ev=>{const r=cv.getBoundingClientRect();let x=Fx.IX(ev.clientX-r.left);x=Math.max(-4.5,Math.min(4.5,Math.round(x*4)/4));R[arr].value=x;leer();};
+  cv.addEventListener('pointerdown',ev=>{arr=cerca(ev);if(arr>=0){cv.setPointerCapture(ev.pointerId);mover(ev);}});
+  cv.addEventListener('pointermove',ev=>{if(arr>=0)mover(ev);});
+  cv.addEventListener('pointerup',()=>{arr=-1;});
+  R.forEach(e=>e.addEventListener('input',leer));M.forEach(e=>e.addEventListener('change',leer));$('#c6a-a').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve}=window.Lab;
+  const nf=(x,d=3)=>{const p=Math.pow(10,d);let r=Math.round(x*p)/p;if(Math.abs(r)<1e-12)r=0;return String(r).replace('.',',').replace('-','−');};
+  const corto=n=>{const a=Math.abs(n);const s=n<0?'−':'';
+    if(a<1000)return s+Lab.short(a).replace('.',',');
+    if(a<1e6)return s+(Math.round(a/100)/10).toString().replace('.',',')+'k';
+    if(a<1e9)return s+(Math.round(a/1e5)/10).toString().replace('.',',')+'M';
+    return s+(Math.round(a/1e8)/10).toString().replace('.',',')+'G';};
+  const C=()=>$('#c6e-p').value.split(',').map(Number);
+  const val=(c,x)=>c.reduce((s,v)=>s*x+v,0);
+  const L=()=>Math.pow(10,parseFloat($('#c6e-z').value));
+  const dibujar=canvasWidget($('#c6e-cv'),Lab.wide,(ctx,w,h)=>{
+    const c=C(),l=L(),a=c[0],t=x=>a*Math.pow(x,4);
+    let lo=0,hi=0;for(let i=0;i<=400;i++){const x=-l+2*l*i/400;const y=val(c,x);lo=Math.min(lo,y,t(x));hi=Math.max(hi,y,t(x));}
+    const m=(hi-lo)*0.06;
+    const F=frame(ctx,w,h,{x0:-l,x1:l,y0:lo-m,y1:hi+m,etiqueta:corto});
+    curve(ctx,F,t,tok('--muted'),1.8,[6,5]);
+    curve(ctx,F,x=>val(c,x),tok('--accent'),2.5);
+  });
+  function leer(){
+    const c=C(),l=L(),a=c[0];
+    $('#c6e-z-o').textContent=l>=100?String(Math.round(l)):nf(l,1);
+    dibujar();
+    const tp=x=>a*Math.pow(x,4);
+    let s='<span class="big">p(x) = '+$('#c6e-p').selectedOptions[0].textContent+'    término principal: '+nf(a,1)+'x⁴</span>';
+    s+='<table style="border-collapse:collapse;font-variant-numeric:tabular-nums"><tbody>';
+    s+='<tr style="color:var(--muted)"><td style="padding:2px 12px 2px 0">en x =</td><td style="padding:2px 12px">p(x)</td><td style="padding:2px 12px">'+nf(a,1)+'x⁴</td><td style="padding:2px 12px">p(x) / ('+nf(a,1)+'x⁴)</td></tr>';
+    [-l,l].forEach(x=>{const p=val(c,x),q=tp(x);s+='<tr><td style="padding:2px 12px 2px 0">'+nf(x,1)+'</td><td style="padding:2px 12px">'+nf(p,1)+'</td><td style="padding:2px 12px">'+nf(q,1)+'</td><td style="padding:2px 12px"><b>'+nf(p/q,4)+'</b></td></tr>';});
+    s+='</tbody></table>';
+    const r=Math.max(Math.abs(val(c,l)/tp(l)-1),Math.abs(val(c,-l)/tp(-l)-1));
+    s+=r<0.02?'<span class="ok">Los dos cocientes están a menos de 2 % de 1: en esta ventana p y su término principal casi no se distinguen.</span>':
+      r<0.2?'<span>Los cocientes se acercan a 1 (diferencia de '+nf(r*100,1)+' %). Sigue alejando la ventana.</span>':
+      '<span class="warn">Todavía manda el centro: los términos de menor grado pesan ('+nf(r*100,0)+' % de diferencia en los bordes).</span>';
+    $('#c6e-out').innerHTML=s;
+  }
+  $('#c6e-z').addEventListener('input',leer);$('#c6e-p').addEventListener('change',leer);
+  $('#c6e-cerca').addEventListener('click',()=>{$('#c6e-z').value=Math.log10(3);leer();});
+  $('#c6e-lejos').addEventListener('click',()=>{$('#c6e-z').value=Math.log10(300);leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const PRE=[
+    {k:1,r:[[-2,1],[1,2],[3,1]]},
+    {k:1,r:[[0,1],[-2,1],[2,1],[3,1]]},
+    {k:-1,r:[[-3,1],[-1,3],[2,2]]},
+    {k:1,r:[[0,2],[2,1],[-3,1]]}
+  ];
+  const cur=()=>PRE[+$('#c6f-p').value];
+  const val=x=>{const p=cur();let v=p.k;p.r.forEach(([r,m])=>v*=Math.pow(x-r,m));return v;};
+  const sg=v=>v>0?1:v<0?-1:0;
+  const marcas=new Set(),guess=new Map();let revisado=false;
+  const recta=$('#c6f-recta');
+  for(let n=-5;n<=5;n++){const b=document.createElement('button');b.type='button';b.textContent=String(n).replace('-','−');b.setAttribute('aria-pressed','false');b.dataset.n=n;
+    b.addEventListener('click',()=>{if(marcas.has(n))marcas.delete(n);else marcas.add(n);b.setAttribute('aria-pressed',marcas.has(n)?'true':'false');revisado=false;tramos();leer();});recta.appendChild(b);}
+  const lista=()=>[...marcas].sort((a,b)=>a-b);
+  const claves=()=>{const m=lista();const t=[];if(!m.length)return [[-Infinity,Infinity]];t.push([-Infinity,m[0]]);for(let i=0;i<m.length-1;i++)t.push([m[i],m[i+1]]);t.push([m[m.length-1],Infinity]);return t;};
+  const nombre=([a,b])=>'('+(a===-Infinity?'−∞':String(a).replace('-','−'))+', '+(b===Infinity?'+∞':String(b).replace('-','−'))+')';
+  const kk=t=>t[0]+'|'+t[1];
+  const simb={0:'?',1:'+','-1':'−'};
+  function tramos(){
+    const c=$('#c6f-tramos');c.innerHTML='';
+    claves().forEach(t=>{const b=document.createElement('button');b.type='button';const g=guess.get(kk(t))||0;
+      b.textContent=nombre(t)+' : '+simb[g];b.setAttribute('aria-label','Intervalo '+nombre(t)+', signo predicho '+simb[g]);
+      b.addEventListener('click',()=>{const n=guess.get(kk(t))||0;guess.set(kk(t),n===0?1:n===1?-1:0);revisado=false;tramos();leer();});
+      if(revisado){const r=estado(t);b.classList.add(r.ok?'ok':'mal');}
+      c.appendChild(b);});
+  }
+  // signo del intervalo: +1, −1, o 0 si cambia dentro
+  function signoTramo(t){
+    const a=t[0]===-Infinity?-7:t[0],b=t[1]===Infinity?7:t[1];let s=null,mix=false;
+    for(let i=1;i<400;i++){const x=a+(b-a)*i/400;const v=val(x);if(Math.abs(v)<1e-9)continue;const q=sg(v);if(s===null)s=q;else if(q!==s){mix=true;break;}}
+    return mix?0:s;
+  }
+  function estado(t){const real=signoTramo(t),g=guess.get(kk(t))||0;return {real,g,ok:real!==0&&g===real};}
+  const dibujar=canvasWidget($('#c6f-cv'),Lab.wide,(ctx,w,h)=>{
+    let M=4;for(let i=0;i<=300;i++)M=Math.max(M,Math.abs(val(-5.5+11*i/300)));M=Math.min(M,60)*1.1;
+    const F=frame(ctx,w,h,{x0:-5.5,x1:5.5,y0:-M,y1:M,sx:1,etiqueta:coma});
+    if(!revisado){ctx.font='600 14px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText('La gráfica aparece al pulsar «Comprobar con la gráfica»',F.p.l+F.pw/2,F.p.t+F.ph/2-30);
+      lista().forEach(n=>dot(ctx,F.X(n),F.Y(0),tok('--warm'),6));return;}
+    claves().forEach(t=>{const e=estado(t);if(e.real===0)return;const a=t[0]===-Infinity?F.x0:t[0],b=t[1]===Infinity?F.x1:t[1];
+      const [r,g,bb]=hexRgb(tok(e.real>0?'--accent':'--warm'));ctx.fillStyle='rgba('+r+','+g+','+bb+',.14)';
+      ctx.fillRect(F.X(Math.max(a,F.x0)),F.p.t,F.X(Math.min(b,F.x1))-F.X(Math.max(a,F.x0)),F.ph);});
+    curve(ctx,F,val,tok('--accent'),2.5);
+    cur().r.forEach(([r])=>dot(ctx,F.X(r),F.Y(0),tok('--good'),6));
+    lista().forEach(n=>{ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(F.X(n),F.p.t);ctx.lineTo(F.X(n),F.p.t+F.ph);ctx.stroke();ctx.setLineDash([]);});
+  });
+  function leer(){
+    dibujar();
+    const o=$('#c6f-out');
+    if(!revisado){o.innerHTML='<span>Marca las raíces que creas, predice los signos y pulsa «Comprobar». Pista: un factor elevado a una potencia par no cambia el signo.</span>';return;}
+    const raices=cur().r.map(r=>r[0]).sort((a,b)=>a-b),m=lista();
+    let s='';
+    const falta=raices.filter(r=>!marcas.has(r)),sobra=m.filter(n=>!raices.includes(n));
+    s+='<span class="big">Raíces: marcaste '+(m.length-sobra.length)+' de '+raices.length+(falta.length?' (te falta '+falta.map(r=>String(r).replace('-','−')).join(', ')+')':'')+(sobra.length?'; '+sobra.map(r=>String(r).replace('-','−')).join(', ')+' no '+(sobra.length>1?'son raíces':'es raíz')+'.':'.')+'</span>';
+    let ok=0,tot=0;
+    claves().forEach(t=>{const e=estado(t);tot++;if(e.ok)ok++;
+      s+=e.real===0?'<span class="warn">'+nombre(t)+': el signo cambia adentro; falta marcar una raíz en ese tramo.</span>':
+        e.g===0?'<span class="warn">'+nombre(t)+': sin predicción; p '+(e.real>0?'> 0':'< 0')+' ahí.</span>':
+        e.ok?'<span class="ok">'+nombre(t)+': '+(e.real>0?'+':'−')+' correcto.</span>':'<span class="warn">'+nombre(t)+': dijiste '+(e.g>0?'+':'−')+' y es '+(e.real>0?'+':'−')+'.</span>';});
+    s+='<span>Acertaste '+ok+' de '+tot+' tramos.</span>';
+    s+='<span>Multiplicidades: '+cur().r.map(([r,mm])=>'x = '+String(r).replace('-','−')+' → '+mm+(mm%2?' (el signo cambia)':' (el signo no cambia)')).join(';  ')+'.</span>';
+    o.innerHTML=s;
+  }
+  $('#c6f-ver').addEventListener('click',()=>{revisado=true;tramos();leer();});
+  $('#c6f-borrar').addEventListener('click',()=>{marcas.clear();guess.clear();revisado=false;[...recta.children].forEach(b=>b.setAttribute('aria-pressed','false'));tramos();leer();});
+  $('#c6f-p').addEventListener('change',()=>{guess.clear();revisado=false;tramos();leer();});
+  tramos();leer();
+})();
+</script>
+</body>
+</html>

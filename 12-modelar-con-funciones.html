@@ -1,0 +1,1372 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modelar · Funciones · Funciones</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Las funciones reales y sus gráficas: dominio y rango, transformaciones, composición e inversa, polinomios, funciones racionales, exponencial y logaritmo, trigonométricas y sus inversas, ecuaciones resueltas con gráficas y modelos a partir de datos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="modelar-con-funciones">
+<header class="topbar"><a class="brand" href="index.html"><b>Funciones</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 12</span><h1>Modelar datos con funciones</h1><p class="lede">Una tabla de números no explica nada hasta que alguien dice qué función la genera. Este capítulo reúne todo el catálogo: recta, potencia, exponencial, logaritmo y sinusoide, y enseña a elegir la familia mirando los datos, a enderezarlos con escalas logarítmicas, a medir cuánto se equivoca un modelo y a no creerle más de lo que merece.</p><p class="descargas"><a href="12-modelar-con-funciones.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Del fenómeno a la fórmula: variables, unidades y parámetros</h2><div class="prose"><p>El Banco Mundial publica cuánta gente vivía en cada país cada año. Para Kenia, de 1960 a 2020, son trece cifras cada cinco años: de <span class="math">7{,}70</span> a <span class="math">52{,}22</span> millones. Una tabla así responde lo que ya pasó. Para responder «¿cuántos serán en 2030?» o «¿cuándo se duplica?», hace falta una <b>función</b> que reproduzca la tabla y que se pueda evaluar donde no hay datos. Esa función es un modelo.</p></div><div class="enunciado enunciado-definicion" id="c12-modelo"><p class="enunciado-t"><b>Definición 12.1</b> <span class="nombre">(modelo)</span></p><p>Un <b>modelo</b> (<i>model</i>) es una función <span class="math">y=f(x;\,p_1,\dots,p_k)</span> que se propone para describir un fenómeno. La <span class="math">x</span> y la <span class="math">y</span> son las <b>variables</b> (<i>variables</i>: lo que se mide); los <span class="math">p_i</span> son los <b>parámetros</b> (<i>parameters</i>: números que quedan fijos en el fenómeno y que se ajustan con los datos). La <b>familia</b> (<i>family</i>) del modelo es el tipo de fórmula: recta <span class="math">mx+n</span>, potencia <span class="math">Cx^p</span>, exponencial <span class="math">Cb^x</span>, etc.</p></div><div class="prose"><p>Elegir un modelo son dos decisiones separadas: primero la familia, que dice la <i>forma</i>, y después los parámetros, que fijan <i>cuánto</i>. Un modelo no es la realidad: es una simplificación útil, y su valor se juzga por lo bien que predice, no por lo bonita que sea la fórmula.</p></div><figure class="fig fig-flujo" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 850 290" style="min-width:720px" role="img" aria-label="Seis cajas en fila, unidas por flechas: 1 fenómeno, por ejemplo la población de un país; 2 datos, trece cifras de 1960 a 2020; 3 familia, donde la huella de los datos sugiere una exponencial; 4 parámetros, los números N cero y k, a ojo o con un ajuste; 5 error, la suma de cuadrados de los residuos; 6 predecir y validar, por ejemplo qué pasará en 2030. Una flecha de rayas vuelve desde la última caja a la tercera: si el error es grande o la predicción falla, se elige otra familia.">
+<defs><marker id="m12-d1-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">DEL FENÓMENO AL MODELO: EL CICLO QUE SE REPITE</text>
+<rect x="16" y="62" width="118" height="96" rx="10" class="caja c-tra"/>
+<text x="75.0" y="84.0" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<text x="75.0" y="106.0" class="t t-b" text-anchor="middle">Fenómeno</text>
+<text x="75.0" y="126.0" class="t t-s" text-anchor="middle">población de</text>
+<text x="75.0" y="142.0" class="t t-s" text-anchor="middle">un país</text>
+<path d="M137 110 L153 110" class="ln" marker-end="url(#m12-d1-mut)"/>
+<rect x="156" y="62" width="118" height="96" rx="10" class="caja c-apl"/>
+<text x="215.0" y="84.0" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<text x="215.0" y="106.0" class="t t-b" text-anchor="middle">Datos</text>
+<text x="215.0" y="126.0" class="t t-s" text-anchor="middle">13 cifras,</text>
+<text x="215.0" y="142.0" class="t t-s" text-anchor="middle">1960 a 2020</text>
+<path d="M277 110 L293 110" class="ln" marker-end="url(#m12-d1-mut)"/>
+<rect x="296" y="62" width="118" height="96" rx="10" class="caja c-enl"/>
+<text x="355.0" y="84.0" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<text x="355.0" y="106.0" class="t t-b" text-anchor="middle">Familia</text>
+<text x="355.0" y="126.0" class="t t-s" text-anchor="middle">la huella dice</text>
+<text x="355.0" y="142.0" class="t t-s" text-anchor="middle">«exponencial»</text>
+<path d="M417 110 L433 110" class="ln" marker-end="url(#m12-d1-mut)"/>
+<rect x="436" y="62" width="118" height="96" rx="10" class="caja c-red"/>
+<text x="495.0" y="84.0" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<text x="495.0" y="106.0" class="t t-b" text-anchor="middle">Parámetros</text>
+<text x="495.0" y="126.0" class="t t-s" text-anchor="middle">N₀ y k</text>
+<text x="495.0" y="142.0" class="t t-s" text-anchor="middle">a ojo o con ajuste</text>
+<path d="M557 110 L573 110" class="ln" marker-end="url(#m12-d1-mut)"/>
+<rect x="576" y="62" width="118" height="96" rx="10" class="caja c-apl"/>
+<text x="635.0" y="84.0" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<text x="635.0" y="106.0" class="t t-b" text-anchor="middle">Error</text>
+<text x="635.0" y="126.0" class="t t-s" text-anchor="middle">suma de cuadrados</text>
+<text x="635.0" y="142.0" class="t t-s" text-anchor="middle">de los residuos</text>
+<path d="M697 110 L713 110" class="ln" marker-end="url(#m12-d1-mut)"/>
+<rect x="716" y="62" width="118" height="96" rx="10" class="caja c-tra"/>
+<text x="775.0" y="84.0" class="t t-s t-b t-mono" text-anchor="middle">6</text>
+<text x="775.0" y="106.0" class="t t-b" text-anchor="middle">Predecir</text>
+<text x="775.0" y="126.0" class="t t-s" text-anchor="middle">y validar:</text>
+<text x="775.0" y="142.0" class="t t-s" text-anchor="middle">¿2030?</text>
+<path d="M775.0 160 L775.0 206 L355.0 206 L355.0 162" class="ln ln-d" marker-end="url(#m12-d1-mut)"/>
+<text x="565.0" y="226.0" class="t t-s t-m" text-anchor="middle">si el error es grande o la predicción falla, se vuelve a elegir la familia</text>
+<text x="425.0" y="268.0" class="t t-s t-m" text-anchor="middle">Ningún paso es el último: un modelo es una simplificación que se corrige con datos nuevos.</text>
+</svg></div><figcaption><b>El ciclo del modelado.</b> Seis pasos, desde el fenómeno hasta la predicción, con un camino de vuelta: si el error es grande o la predicción falla, se elige otra familia.</figcaption></figure><div class="prose"><p>Antes de mirar datos conviene mirar las <b>unidades</b>. Cada variable y cada parámetro mide algo: metros, segundos, grados, personas. Una fórmula solo tiene sentido si sus dos lados miden lo mismo.</p></div><div class="enunciado enunciado-observacion" id="c12-homogeneidad"><p class="enunciado-t"><b>Observación 12.2</b> <span class="nombre">(las unidades de los dos lados coinciden)</span></p><p>En una fórmula correcta (<b>homogeneidad dimensional</b>, <i>dimensional homogeneity</i>): <b>(a)</b> todos los términos que se suman o se igualan tienen la misma unidad; <b>(b)</b> el argumento de <span class="math">\operatorname{sen}</span>, <span class="math">\cos</span>, <span class="math">e^{(\cdot)}</span>, <span class="math">\ln</span> o de una potencia de base fija como <span class="math">2^{(\cdot)}</span> es un número puro, sin unidad. Por (b), en <span class="math">e^{kt}</span> el parámetro <span class="math">k</span> tiene la unidad inversa de <span class="math">t</span>.</p></div><div class="prose"><p>La razón de (b) es que estas funciones se construyen con potencias y sumas de su argumento: <span class="math">e^u=1+u+u^2/2+\cdots</span> sumaría metros con metros cuadrados. Por eso <span class="math">\operatorname{sen}(\text{3 s})</span> no significa nada y el radián, una longitud entre una longitud, es un número puro (<a class="ref" href="09-trigonometricas.html#c09-sin-unidad">Observación 9.2</a>).</p></div><div class="enunciado enunciado-ejemplo" id="c12-ej-caida"><p class="enunciado-t"><b>Ejemplo 12.3</b> <span class="nombre">(caída libre)</span></p><p>La altura de un objeto que cae desde <span class="math">h_0</span> es <span class="math">h=h_0-\tfrac12\,g\,t^2</span>. Con <span class="math">h</span> y <span class="math">h_0</span> en metros y <span class="math">t</span> en segundos, el último término debe medir metros, así que <span class="math">g</span> mide <span class="math">\text{m/s}^2</span>: la unidad de <span class="math">g</span> se <i>deduce</i>. Si alguien escribe <span class="math">h=h_0-\tfrac12\,g\,t</span>, el término da <span class="math">(\text{m/s}^2)\cdot\text{s}=\text{m/s}</span>, que no es metros: la fórmula está mal, y se descubre sin ningún dato.</p></div><div class="enunciado enunciado-ejemplo" id="c12-ej-pendulo"><p class="enunciado-t"><b>Ejemplo 12.4</b> <span class="nombre">(el periodo del péndulo)</span></p><p>Un péndulo de largo <span class="math">L</span> (m) en un lugar con gravedad <span class="math">g</span> (m/s²) tiene periodo <span class="math">P=2\pi\sqrt{L/g}</span>. Unidades: <span class="math">\sqrt{\text{m}\big/(\text{m/s}^2)}=\sqrt{\text{s}^2}=\text{s}</span>. Es una potencia <span class="math">L^{1/2}g^{-1/2}</span> (<a href="05-potencias-y-raices.html">capítulo 5</a>) cuyo exponente <span class="math">1/2</span> no se midió: lo impone el análisis de unidades.</p></div><div class="prose"><p>Esta comprobación no demuestra que la fórmula sea cierta (una fórmula con las unidades bien puede tener un coeficiente equivocado), pero descarta de golpe las que no pueden serlo.</p></div><div class="lab" id="12-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Unidades primero: arma un modelo con variables y parámetros y mira cómo el laboratorio verifica que las unidades de los dos lados coinciden</h3></div><p class="hint">Elige un fenómeno (caída libre, enfriamiento, población, marea o péndulo). Las variables tienen su unidad fija; tú eliges la unidad de cada parámetro. Una balanza pone en un platillo la unidad del lado izquierdo y, en el otro, la de cada término del lado derecho: se nivela y se pone verde cuando todas coinciden y los argumentos de <span class="math">\operatorname{sen}</span>, <span class="math">e</span> y <span class="math">2^{(\cdot)}</span> no tienen unidad. La casilla «versión con un error» cambia la fórmula por una incorrecta: busca qué unidades la harían pasar.</p><style>
+[id="12-lab-3"] .c12c-par{display:flex;flex-wrap:wrap;gap:8px 16px}
+[id="12-lab-3"] .c12c-fija{font:.85rem var(--f-mono);color:var(--muted);margin:4px 0}
+[id="12-lab-3"] .c12c-tab{width:100%;border-collapse:collapse;font:.82rem var(--f-mono);margin:6px 0 0}
+[id="12-lab-3"] .c12c-tab td,[id="12-lab-3"] .c12c-tab th{padding:2px 8px;border-bottom:1px solid var(--line);text-align:left}
+</style>
+<div class="opciones">
+  <label>Fenómeno
+    <select id="c12c-m">
+      <option value="cai" selected>caída libre: h = h₀ − ½·g·t²</option>
+      <option value="enf">enfriamiento: D = D₀·2^(−t/T½)</option>
+      <option value="pob">población: N = N₀·e^(k·t)</option>
+      <option value="mar">marea: h = a·sen(ω·t + φ) + d</option>
+      <option value="pen">péndulo: P = 2π·√(L/g)</option>
+    </select></label>
+  <label><span><input type="checkbox" id="c12c-err"> usar la versión con un error</span></label>
+</div>
+<div class="c12c-fija" id="c12c-fija"></div>
+<div class="c12c-par" id="c12c-par"></div>
+<canvas id="c12c-cv" role="img" aria-label="Una balanza. En el platillo izquierdo está la unidad del lado izquierdo de la fórmula; en el derecho, la unidad de cada término del lado derecho. Si todas coinciden, la balanza está nivelada y en verde; si alguna difiere, se inclina y se pinta de rojo"></canvas>
+<p class="hint">Variables: unidad fija. Parámetros: elige tú su unidad. La balanza se nivela cuando todos los términos tienen la unidad del lado izquierdo y lo que va dentro de sen, e o una potencia de base fija no tiene unidades.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>coinciden</span><span><i style="background:var(--warm)"></i>no coinciden</span></div>
+<div class="readout texto" id="c12c-out" aria-live="polite"></div></div></section>
+<section><h2>Reconocer la familia en una tabla de datos</h2><div class="prose"><p>Cada familia deja una huella distinta en una tabla de valores con <span class="math">x</span> equiespaciada. Se mira cuánto cambia <span class="math">y</span> de una fila a la siguiente, de dos maneras: restando y dividiendo.</p></div><div class="enunciado enunciado-proposicion" id="c12-huella"><p class="enunciado-t"><b>Proposición 12.5</b> <span class="nombre">(la huella de cada familia)</span></p><p>Sean <span class="math">x_i=x_0+ih</span> equiespaciados y <span class="math">y_i=f(x_i)</span>. Escribimos <span class="math">\Delta y_i=y_{i+1}-y_i</span> y <span class="math">\Delta^2y_i=\Delta y_{i+1}-\Delta y_i</span>. <b>(a)</b> Si <span class="math">f(x)=mx+n</span>, entonces <span class="math">\Delta y_i=mh</span> para todo <span class="math">i</span>. <b>(b)</b> Si <span class="math">f(x)=ax^2+bx+c</span>, entonces <span class="math">\Delta^2y_i=2ah^2</span> para todo <span class="math">i</span>. <b>(c)</b> Si <span class="math">f(x)=C\,b^x</span>, entonces <span class="math">y_{i+1}/y_i=b^h</span> para todo <span class="math">i</span>. <b>(d)</b> Si <span class="math">f(x)=C\,x^p</span> y los <span class="math">x_i=x_0r^i</span>, con <span class="math">x_0&gt;0</span> y <span class="math">r&gt;0</span>, se <b>multiplican</b> por <span class="math">r</span> en cada paso, entonces <span class="math">y_{i+1}/y_i=r^p</span> para todo <span class="math">i</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-huella">Proposición 12.5</a></summary><p>Idea: una familia es una ley de crecimiento, y cada fila de diferencias o cocientes la deja al descubierto. (a) <span class="math">m(x+h)+n-(mx+n)=mh</span>. (b) <span class="math">\Delta y_i=a(2x_ih+h^2)+bh</span>, y restar dos de estas da <span class="math">2ah^2</span>. (c) <span class="math">Cb^{x+h}/(Cb^{x})=b^{h}</span>: <span class="math">C</span> se cancela y queda un cociente de potencias de la misma base (como en la proposición <a class="ref" href="08-exponencial-y-logaritmo.html#c08-exp-forma">Proposición 8.7</a>). (d) <span class="math">C(x_0r^{i+1})^p/\bigl(C(x_0r^i)^p\bigr)=r^p</span>, y la cuenta tiene sentido porque <span class="math">x_0&gt;0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 830 300" style="min-width:760px" role="img" aria-label="Tres tablas lado a lado con las filas y, primera diferencia, segunda diferencia y cociente de valores seguidos para x de 0 a 5. Lineal, 5 más 3 x: y vale 5, 8, 11, 14, 17, 20; la primera diferencia es siempre 3 y está resaltada; la segunda es siempre 0. Cuadrática, 2 más x al cuadrado: y vale 2, 3, 6, 11, 18, 27; las primeras diferencias son 1, 3, 5, 7, 9 y las segundas son siempre 2, resaltadas. Exponencial, 3 por 2 a la x: y vale 3, 6, 12, 24, 48, 96; las diferencias crecen pero el cociente es siempre 2, resaltado.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">DIFERENCIAS QUE DELATAN: CUÁL FILA QUEDA CONSTANTE</text>
+<text x="142.0" y="54.0" class="t t-b" text-anchor="middle">Lineal  y = 5 + 3x</text>
+<rect x="12" y="72" width="262" height="32" rx="6" class="caja"/>
+<text x="20.0" y="93.0" class="t t-s t-b t-mono" text-anchor="start">y</text>
+<text x="91.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<text x="125.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">8</text>
+<text x="159.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">11</text>
+<text x="193.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">14</text>
+<text x="227.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">17</text>
+<text x="261.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">20</text>
+<rect x="12" y="112" width="262" height="32" rx="6" class="caja c-tra"/>
+<text x="20.0" y="133.0" class="t t-s t-b t-mono" text-anchor="start">Δy</text>
+<text x="108.0" y="133.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<text x="142.0" y="133.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<text x="176.0" y="133.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<text x="210.0" y="133.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<text x="244.0" y="133.0" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<rect x="12" y="152" width="262" height="32" rx="6" class="caja"/>
+<text x="20.0" y="173.0" class="t t-s t-b t-mono" text-anchor="start">Δ²y</text>
+<text x="125.0" y="173.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="159.0" y="173.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="193.0" y="173.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="227.0" y="173.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<rect x="12" y="192" width="262" height="32" rx="6" class="caja"/>
+<text x="20.0" y="213.0" class="t t-s t-b t-mono" text-anchor="start">y₊₁/y</text>
+<text x="108.0" y="213.0" class="t t-s t-mono t-m" text-anchor="middle">1,60</text>
+<text x="142.0" y="213.0" class="t t-s t-mono t-m" text-anchor="middle">1,38</text>
+<text x="176.0" y="213.0" class="t t-s t-mono t-m" text-anchor="middle">1,27</text>
+<text x="210.0" y="213.0" class="t t-s t-mono t-m" text-anchor="middle">1,21</text>
+<text x="244.0" y="213.0" class="t t-s t-mono t-m" text-anchor="middle">1,18</text>
+<text x="142.0" y="252.0" class="t t-s t-b k-tra" text-anchor="middle">Δy constante = 3: recta</text>
+<text x="414.0" y="54.0" class="t t-b" text-anchor="middle">Cuadrática  y = 2 + x²</text>
+<rect x="284" y="72" width="262" height="32" rx="6" class="caja"/>
+<text x="292.0" y="93.0" class="t t-s t-b t-mono" text-anchor="start">y</text>
+<text x="363.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<text x="397.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<text x="431.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<text x="465.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">11</text>
+<text x="499.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">18</text>
+<text x="533.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">27</text>
+<rect x="284" y="112" width="262" height="32" rx="6" class="caja"/>
+<text x="292.0" y="133.0" class="t t-s t-b t-mono" text-anchor="start">Δy</text>
+<text x="380.0" y="133.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<text x="414.0" y="133.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<text x="448.0" y="133.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<text x="482.0" y="133.0" class="t t-s t-mono t-m" text-anchor="middle">7</text>
+<text x="516.0" y="133.0" class="t t-s t-mono t-m" text-anchor="middle">9</text>
+<rect x="284" y="152" width="262" height="32" rx="6" class="caja c-tra"/>
+<text x="292.0" y="173.0" class="t t-s t-b t-mono" text-anchor="start">Δ²y</text>
+<text x="397.0" y="173.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<text x="431.0" y="173.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<text x="465.0" y="173.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<text x="499.0" y="173.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<rect x="284" y="192" width="262" height="32" rx="6" class="caja"/>
+<text x="292.0" y="213.0" class="t t-s t-b t-mono" text-anchor="start">y₊₁/y</text>
+<text x="380.0" y="213.0" class="t t-s t-mono t-m" text-anchor="middle">1,50</text>
+<text x="414.0" y="213.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<text x="448.0" y="213.0" class="t t-s t-mono t-m" text-anchor="middle">1,83</text>
+<text x="482.0" y="213.0" class="t t-s t-mono t-m" text-anchor="middle">1,64</text>
+<text x="516.0" y="213.0" class="t t-s t-mono t-m" text-anchor="middle">1,50</text>
+<text x="414.0" y="252.0" class="t t-s t-b k-tra" text-anchor="middle">Δ²y constante = 2: cuadrática</text>
+<text x="686.0" y="54.0" class="t t-b" text-anchor="middle">Exponencial  y = 3·2ˣ</text>
+<rect x="556" y="72" width="262" height="32" rx="6" class="caja"/>
+<text x="564.0" y="93.0" class="t t-s t-b t-mono" text-anchor="start">y</text>
+<text x="635.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<text x="669.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<text x="703.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">12</text>
+<text x="737.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">24</text>
+<text x="771.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">48</text>
+<text x="805.0" y="93.0" class="t t-s t-mono t-m" text-anchor="middle">96</text>
+<rect x="556" y="112" width="262" height="32" rx="6" class="caja"/>
+<text x="564.0" y="133.0" class="t t-s t-b t-mono" text-anchor="start">Δy</text>
+<text x="652.0" y="133.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<text x="686.0" y="133.0" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<text x="720.0" y="133.0" class="t t-s t-mono t-m" text-anchor="middle">12</text>
+<text x="754.0" y="133.0" class="t t-s t-mono t-m" text-anchor="middle">24</text>
+<text x="788.0" y="133.0" class="t t-s t-mono t-m" text-anchor="middle">48</text>
+<rect x="556" y="152" width="262" height="32" rx="6" class="caja"/>
+<text x="564.0" y="173.0" class="t t-s t-b t-mono" text-anchor="start">Δ²y</text>
+<text x="669.0" y="173.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<text x="703.0" y="173.0" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<text x="737.0" y="173.0" class="t t-s t-mono t-m" text-anchor="middle">12</text>
+<text x="771.0" y="173.0" class="t t-s t-mono t-m" text-anchor="middle">24</text>
+<rect x="556" y="192" width="262" height="32" rx="6" class="caja c-tra"/>
+<text x="564.0" y="213.0" class="t t-s t-b t-mono" text-anchor="start">y₊₁/y</text>
+<text x="652.0" y="213.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<text x="686.0" y="213.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<text x="720.0" y="213.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<text x="754.0" y="213.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<text x="788.0" y="213.0" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<text x="686.0" y="252.0" class="t t-s t-b k-tra" text-anchor="middle">cociente constante = 2: exponencial</text>
+<text x="400.0" y="284.0" class="t t-s t-m" text-anchor="middle">Cada columna avanza un paso de x (0 a 5). Δy es la resta de dos valores seguidos, y₊₁/y su cociente.</text>
+</svg></div><figcaption><b>Tres tablas y su huella.</b> Para <span class="math">x=0,\dots,5</span>: una recta (<span class="math">\Delta y</span> constante), una parábola (<span class="math">\Delta^2y</span> constante) y una exponencial (cociente constante). En cada tabla hay una fila que delata la familia: <span class="math">\Delta y</span> en la recta, <span class="math">\Delta^2y</span> en la parábola, el cociente en la exponencial. (En la recta, <span class="math">\Delta^2y=0</span> también es constante, pero <span class="math">\Delta y</span> ya lo avisó.)</figcaption></figure><div class="prose"><p>El resultado se usa al revés: si una fila queda (casi) constante, se sospecha su familia. Con datos reales nunca es exacta: hay medida, redondeo y, sobre todo, el fenómeno no es una fórmula pura.</p></div><div class="enunciado enunciado-ejemplo" id="c12-ej-kenia"><p class="enunciado-t"><b>Ejemplo 12.6</b> <span class="nombre">(la población de Kenia)</span></p><p>Los cocientes de las trece cifras de Kenia, cada cinco años, son 1,21; 1,22; 1,19; 1,19; 1,20; 1,19; 1,16; 1,15; 1,17; 1,16; 1,13 y 1,11. Son casi constantes, y eso sugiere una exponencial; pero <b>bajan</b>, de <span class="math">1{,}21</span> a <span class="math">1{,}11</span>: el crecimiento por periodo se frena. Las diferencias <span class="math">\Delta y</span> van de <span class="math">1{,}64</span> a más de <span class="math">5</span> millones: tampoco es una recta. La familia exponencial es la mejor de las dos y aun así se desgasta: los datos avisan hasta dónde sirve el modelo.</p></div><div class="prose"><p>Las cinco familias del catálogo tienen una huella reconocible:</p></div><figure class="fig fig-mapa" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 880 392" style="min-width:780px" role="img" aria-label="Cinco tarjetas en fila, una por familia de modelos, cada una con una miniatura de su gráfica, su fórmula, qué hace y su huella en los datos. Lineal, y igual a m x más n: sube lo mismo en cada paso y sus diferencias son constantes; ejemplo, una tarifa. Potencia, y igual a C por x a la p: recta en log-log con pendiente p; ejemplo, el periodo de los planetas. Exponencial, y igual a C por b a la x: sus cocientes son constantes y es recta en semilog; ejemplo, una población. Logarítmica, y igual a a por ln x más d: crece cada vez más despacio y es recta si x va en escala logarítmica; ejemplo, decibeles. Sinusoide, y igual a a seno de b x más c más d: se repite cada 2 pi sobre b; ejemplo, una marea.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">CINCO FAMILIAS PARA MODELAR: LA FÓRMULA, LA HUELLA Y UN EJEMPLO</text>
+<rect x="14" y="44" width="164" height="332" rx="10" class="caja"/>
+<text x="96.0" y="66.0" class="t t-b" text-anchor="middle">Lineal</text>
+<text x="96.0" y="84.0" class="t t-s t-mono" text-anchor="middle">y = m·x + n</text>
+<path d="M34.0 98.0 L34.0 174.0 L158.0 174.0" class="ln" style="stroke-width:1.1"/>
+<path d="M34.0 158.8 L35.0 158.3 L36.1 157.8 L37.1 157.3 L38.1 156.8 L39.2 156.3 L40.2 155.8 L41.2 155.3 L42.3 154.7 L43.3 154.2 L44.3 153.7 L45.4 153.2 L46.4 152.7 L47.4 152.2 L48.5 151.7 L49.5 151.2 L50.5 150.7 L51.6 150.2 L52.6 149.7 L53.6 149.2 L54.7 148.7 L55.7 148.2 L56.7 147.7 L57.8 147.1 L58.8 146.6 L59.8 146.1 L60.9 145.6 L61.9 145.1 L62.9 144.6 L64.0 144.1 L65.0 143.6 L66.0 143.1 L67.1 142.6 L68.1 142.1 L69.1 141.6 L70.2 141.1 L71.2 140.6 L72.2 140.1 L73.3 139.5 L74.3 139.0 L75.3 138.5 L76.4 138.0 L77.4 137.5 L78.4 137.0 L79.5 136.5 L80.5 136.0 L81.5 135.5 L82.6 135.0 L83.6 134.5 L84.6 134.0 L85.7 133.5 L86.7 133.0 L87.7 132.5 L88.8 131.9 L89.8 131.4 L90.8 130.9 L91.9 130.4 L92.9 129.9 L93.9 129.4 L95.0 128.9 L96.0 128.4 L97.0 127.9 L98.1 127.4 L99.1 126.9 L100.1 126.4 L101.2 125.9 L102.2 125.4 L103.2 124.9 L104.3 124.3 L105.3 123.8 L106.3 123.3 L107.4 122.8 L108.4 122.3 L109.4 121.8 L110.5 121.3 L111.5 120.8 L112.5 120.3 L113.6 119.8 L114.6 119.3 L115.6 118.8 L116.7 118.3 L117.7 117.8 L118.7 117.3 L119.8 116.7 L120.8 116.2 L121.8 115.7 L122.9 115.2 L123.9 114.7 L124.9 114.2 L126.0 113.7 L127.0 113.2 L128.0 112.7 L129.1 112.2 L130.1 111.7 L131.1 111.2 L132.2 110.7 L133.2 110.2 L134.2 109.7 L135.3 109.1 L136.3 108.6 L137.3 108.1 L138.4 107.6 L139.4 107.1 L140.4 106.6 L141.5 106.1 L142.5 105.6 L143.5 105.1 L144.6 104.6 L145.6 104.1 L146.6 103.6 L147.7 103.1 L148.7 102.6 L149.7 102.1 L150.8 101.5 L151.8 101.0 L152.8 100.5 L153.9 100.0 L154.9 99.5 L155.9 99.0 L157.0 98.5 L158.0 98.0" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<text x="24.0" y="204.0" class="t t-xs t-b k-apl" text-anchor="start">qué hace</text>
+<text x="24.0" y="220.0" class="t t-s" text-anchor="start">sube lo mismo en cada</text>
+<text x="24.0" y="235.0" class="t t-s" text-anchor="start">paso</text>
+<text x="24.0" y="266.0" class="t t-xs t-b k-tra" text-anchor="start">su huella</text>
+<text x="24.0" y="282.0" class="t t-s" text-anchor="start">las diferencias Δy son</text>
+<text x="24.0" y="297.0" class="t t-s" text-anchor="start">constantes</text>
+<text x="24.0" y="350.0" class="t t-xs t-m" text-anchor="start">ej.: una tarifa: fijo +</text>
+<text x="24.0" y="363.0" class="t t-xs t-m" text-anchor="start">por minuto</text>
+<rect x="189" y="44" width="164" height="332" rx="10" class="caja"/>
+<text x="271.0" y="66.0" class="t t-b" text-anchor="middle">Potencia</text>
+<text x="271.0" y="84.0" class="t t-s t-mono" text-anchor="middle">y = C·xᵖ</text>
+<path d="M209.0 98.0 L209.0 174.0 L333.0 174.0" class="ln" style="stroke-width:1.1"/>
+<path d="M209.0 174.0 L210.0 174.0 L211.1 173.9 L212.1 173.8 L213.1 173.7 L214.2 173.5 L215.2 173.4 L216.2 173.2 L217.3 173.0 L218.3 172.8 L219.3 172.6 L220.4 172.3 L221.4 172.1 L222.4 171.8 L223.5 171.6 L224.5 171.3 L225.5 171.0 L226.6 170.7 L227.6 170.3 L228.6 170.0 L229.7 169.7 L230.7 169.3 L231.7 169.0 L232.8 168.6 L233.8 168.2 L234.8 167.8 L235.9 167.4 L236.9 167.0 L237.9 166.6 L239.0 166.2 L240.0 165.7 L241.0 165.3 L242.1 164.8 L243.1 164.4 L244.1 163.9 L245.2 163.4 L246.2 162.9 L247.2 162.4 L248.3 161.9 L249.3 161.4 L250.3 160.9 L251.4 160.4 L252.4 159.8 L253.4 159.3 L254.5 158.7 L255.5 158.2 L256.5 157.6 L257.6 157.0 L258.6 156.5 L259.6 155.9 L260.7 155.3 L261.7 154.7 L262.7 154.1 L263.8 153.4 L264.8 152.8 L265.8 152.2 L266.9 151.5 L267.9 150.9 L268.9 150.3 L270.0 149.6 L271.0 148.9 L272.0 148.3 L273.1 147.6 L274.1 146.9 L275.1 146.2 L276.2 145.5 L277.2 144.8 L278.2 144.1 L279.3 143.4 L280.3 142.6 L281.3 141.9 L282.4 141.2 L283.4 140.4 L284.4 139.7 L285.5 138.9 L286.5 138.2 L287.5 137.4 L288.6 136.6 L289.6 135.9 L290.6 135.1 L291.7 134.3 L292.7 133.5 L293.7 132.7 L294.8 131.9 L295.8 131.0 L296.8 130.2 L297.9 129.4 L298.9 128.6 L299.9 127.7 L301.0 126.9 L302.0 126.0 L303.0 125.2 L304.1 124.3 L305.1 123.5 L306.1 122.6 L307.2 121.7 L308.2 120.8 L309.2 119.9 L310.3 119.0 L311.3 118.1 L312.3 117.2 L313.4 116.3 L314.4 115.4 L315.4 114.5 L316.5 113.6 L317.5 112.6 L318.5 111.7 L319.6 110.7 L320.6 109.8 L321.6 108.8 L322.7 107.9 L323.7 106.9 L324.7 105.9 L325.8 105.0 L326.8 104.0 L327.8 103.0 L328.9 102.0 L329.9 101.0 L330.9 100.0 L332.0 99.0 L333.0 98.0" style="stroke:var(--c-apl);stroke-width:2.6;fill:none"/>
+<text x="199.0" y="204.0" class="t t-xs t-b k-apl" text-anchor="start">qué hace</text>
+<text x="199.0" y="220.0" class="t t-s" text-anchor="start">cambia por factores, no</text>
+<text x="199.0" y="235.0" class="t t-s" text-anchor="start">por sumas</text>
+<text x="199.0" y="266.0" class="t t-xs t-b k-tra" text-anchor="start">su huella</text>
+<text x="199.0" y="282.0" class="t t-s" text-anchor="start">recta en log-log,</text>
+<text x="199.0" y="297.0" class="t t-s" text-anchor="start">pendiente p</text>
+<text x="199.0" y="350.0" class="t t-xs t-m" text-anchor="start">ej.: T = a^1,5 de los</text>
+<text x="199.0" y="363.0" class="t t-xs t-m" text-anchor="start">planetas</text>
+<rect x="364" y="44" width="164" height="332" rx="10" class="caja"/>
+<text x="446.0" y="66.0" class="t t-b" text-anchor="middle">Exponencial</text>
+<text x="446.0" y="84.0" class="t t-s t-mono" text-anchor="middle">y = C·bˣ</text>
+<path d="M384.0 98.0 L384.0 174.0 L508.0 174.0" class="ln" style="stroke-width:1.1"/>
+<path d="M384.0 170.2 L385.0 170.1 L386.1 170.0 L387.1 169.9 L388.1 169.8 L389.2 169.7 L390.2 169.6 L391.2 169.5 L392.3 169.4 L393.3 169.2 L394.3 169.1 L395.4 169.0 L396.4 168.9 L397.4 168.7 L398.5 168.6 L399.5 168.5 L400.5 168.3 L401.6 168.2 L402.6 168.0 L403.6 167.9 L404.7 167.7 L405.7 167.6 L406.7 167.4 L407.8 167.2 L408.8 167.1 L409.8 166.9 L410.9 166.7 L411.9 166.5 L412.9 166.3 L414.0 166.2 L415.0 166.0 L416.0 165.8 L417.1 165.5 L418.1 165.3 L419.1 165.1 L420.2 164.9 L421.2 164.7 L422.2 164.4 L423.3 164.2 L424.3 163.9 L425.3 163.7 L426.4 163.4 L427.4 163.1 L428.4 162.9 L429.5 162.6 L430.5 162.3 L431.5 162.0 L432.6 161.7 L433.6 161.4 L434.6 161.1 L435.7 160.7 L436.7 160.4 L437.7 160.1 L438.8 159.7 L439.8 159.3 L440.8 159.0 L441.9 158.6 L442.9 158.2 L443.9 157.8 L445.0 157.4 L446.0 157.0 L447.0 156.5 L448.1 156.1 L449.1 155.6 L450.1 155.2 L451.2 154.7 L452.2 154.2 L453.2 153.7 L454.3 153.2 L455.3 152.7 L456.3 152.1 L457.4 151.6 L458.4 151.0 L459.4 150.4 L460.5 149.8 L461.5 149.2 L462.5 148.6 L463.6 148.0 L464.6 147.3 L465.6 146.6 L466.7 145.9 L467.7 145.2 L468.7 144.5 L469.8 143.7 L470.8 143.0 L471.8 142.2 L472.9 141.4 L473.9 140.6 L474.9 139.7 L476.0 138.8 L477.0 137.9 L478.0 137.0 L479.1 136.1 L480.1 135.1 L481.1 134.2 L482.2 133.1 L483.2 132.1 L484.2 131.1 L485.3 130.0 L486.3 128.8 L487.3 127.7 L488.4 126.5 L489.4 125.3 L490.4 124.1 L491.5 122.8 L492.5 121.5 L493.5 120.2 L494.6 118.9 L495.6 117.5 L496.6 116.0 L497.7 114.6 L498.7 113.1 L499.7 111.5 L500.8 109.9 L501.8 108.3 L502.8 106.6 L503.9 104.9 L504.9 103.2 L505.9 101.4 L507.0 99.6 L508.0 97.7" style="stroke:var(--c-tra);stroke-width:2.6;fill:none"/>
+<text x="374.0" y="204.0" class="t t-xs t-b k-apl" text-anchor="start">qué hace</text>
+<text x="374.0" y="220.0" class="t t-s" text-anchor="start">multiplica por lo mismo</text>
+<text x="374.0" y="235.0" class="t t-s" text-anchor="start">en cada paso</text>
+<text x="374.0" y="266.0" class="t t-xs t-b k-tra" text-anchor="start">su huella</text>
+<text x="374.0" y="282.0" class="t t-s" text-anchor="start">los cocientes son</text>
+<text x="374.0" y="297.0" class="t t-s" text-anchor="start">constantes; recta en</text>
+<text x="374.0" y="312.0" class="t t-s" text-anchor="start">semilog</text>
+<text x="374.0" y="350.0" class="t t-xs t-m" text-anchor="start">ej.: una población, un</text>
+<text x="374.0" y="363.0" class="t t-xs t-m" text-anchor="start">decaimiento</text>
+<rect x="539" y="44" width="164" height="332" rx="10" class="caja"/>
+<text x="621.0" y="66.0" class="t t-b" text-anchor="middle">Logarítmica</text>
+<text x="621.0" y="84.0" class="t t-s t-mono" text-anchor="middle">y = a·ln x + d</text>
+<path d="M559.0 98.0 L559.0 174.0 L683.0 174.0" class="ln" style="stroke-width:1.1"/>
+<path d="M559.0 164.9 L560.0 163.3 L561.1 161.9 L562.1 160.6 L563.1 159.3 L564.2 158.1 L565.2 157.0 L566.2 155.9 L567.3 154.9 L568.3 153.9 L569.3 153.0 L570.4 152.1 L571.4 151.2 L572.4 150.4 L573.5 149.6 L574.5 148.8 L575.5 148.1 L576.6 147.4 L577.6 146.7 L578.6 146.0 L579.7 145.4 L580.7 144.8 L581.7 144.1 L582.8 143.5 L583.8 143.0 L584.8 142.4 L585.9 141.9 L586.9 141.3 L587.9 140.8 L589.0 140.3 L590.0 139.8 L591.0 139.3 L592.1 138.8 L593.1 138.4 L594.1 137.9 L595.2 137.5 L596.2 137.0 L597.2 136.6 L598.3 136.2 L599.3 135.8 L600.3 135.4 L601.4 135.0 L602.4 134.6 L603.4 134.2 L604.5 133.8 L605.5 133.5 L606.5 133.1 L607.6 132.8 L608.6 132.4 L609.6 132.1 L610.7 131.7 L611.7 131.4 L612.7 131.1 L613.8 130.7 L614.8 130.4 L615.8 130.1 L616.9 129.8 L617.9 129.5 L618.9 129.2 L620.0 128.9 L621.0 128.6 L622.0 128.3 L623.1 128.0 L624.1 127.7 L625.1 127.5 L626.2 127.2 L627.2 126.9 L628.2 126.7 L629.3 126.4 L630.3 126.1 L631.3 125.9 L632.4 125.6 L633.4 125.4 L634.4 125.1 L635.5 124.9 L636.5 124.6 L637.5 124.4 L638.6 124.2 L639.6 123.9 L640.6 123.7 L641.7 123.5 L642.7 123.2 L643.7 123.0 L644.8 122.8 L645.8 122.6 L646.8 122.4 L647.9 122.1 L648.9 121.9 L649.9 121.7 L651.0 121.5 L652.0 121.3 L653.0 121.1 L654.1 120.9 L655.1 120.7 L656.1 120.5 L657.2 120.3 L658.2 120.1 L659.2 119.9 L660.3 119.7 L661.3 119.5 L662.3 119.3 L663.4 119.2 L664.4 119.0 L665.4 118.8 L666.5 118.6 L667.5 118.4 L668.5 118.2 L669.6 118.1 L670.6 117.9 L671.6 117.7 L672.7 117.5 L673.7 117.4 L674.7 117.2 L675.8 117.0 L676.8 116.9 L677.8 116.7 L678.9 116.5 L679.9 116.4 L680.9 116.2 L682.0 116.0 L683.0 115.9" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<text x="549.0" y="204.0" class="t t-xs t-b k-apl" text-anchor="start">qué hace</text>
+<text x="549.0" y="220.0" class="t t-s" text-anchor="start">crece cada vez más</text>
+<text x="549.0" y="235.0" class="t t-s" text-anchor="start">despacio</text>
+<text x="549.0" y="266.0" class="t t-xs t-b k-tra" text-anchor="start">su huella</text>
+<text x="549.0" y="282.0" class="t t-s" text-anchor="start">recta si x va en escala</text>
+<text x="549.0" y="297.0" class="t t-s" text-anchor="start">log</text>
+<text x="549.0" y="350.0" class="t t-xs t-m" text-anchor="start">ej.: decibeles frente a</text>
+<text x="549.0" y="363.0" class="t t-xs t-m" text-anchor="start">intensidad</text>
+<rect x="714" y="44" width="164" height="332" rx="10" class="caja"/>
+<text x="796.0" y="66.0" class="t t-b" text-anchor="middle">Sinusoide</text>
+<text x="796.0" y="84.0" class="t t-s t-mono" text-anchor="middle">y = a·sen(bx+c)+d</text>
+<path d="M734.0 98.0 L734.0 174.0 L858.0 174.0" class="ln" style="stroke-width:1.1"/>
+<path d="M734.0 136.0 L735.0 134.0 L736.1 132.0 L737.1 130.1 L738.1 128.1 L739.2 126.2 L740.2 124.4 L741.2 122.6 L742.3 120.8 L743.3 119.1 L744.3 117.5 L745.4 116.0 L746.4 114.5 L747.4 113.1 L748.5 111.9 L749.5 110.7 L750.5 109.7 L751.6 108.7 L752.6 107.9 L753.6 107.2 L754.7 106.6 L755.7 106.2 L756.7 105.9 L757.8 105.7 L758.8 105.6 L759.8 105.7 L760.9 105.9 L761.9 106.2 L762.9 106.6 L764.0 107.2 L765.0 107.9 L766.0 108.7 L767.1 109.7 L768.1 110.7 L769.1 111.9 L770.2 113.1 L771.2 114.5 L772.2 116.0 L773.3 117.5 L774.3 119.1 L775.3 120.8 L776.4 122.6 L777.4 124.4 L778.4 126.2 L779.5 128.1 L780.5 130.1 L781.5 132.0 L782.6 134.0 L783.6 136.0 L784.6 138.0 L785.7 140.0 L786.7 141.9 L787.7 143.9 L788.8 145.8 L789.8 147.6 L790.8 149.4 L791.9 151.2 L792.9 152.9 L793.9 154.5 L795.0 156.0 L796.0 157.5 L797.0 158.9 L798.1 160.1 L799.1 161.3 L800.1 162.3 L801.2 163.3 L802.2 164.1 L803.2 164.8 L804.3 165.4 L805.3 165.8 L806.3 166.1 L807.4 166.3 L808.4 166.4 L809.4 166.3 L810.5 166.1 L811.5 165.8 L812.5 165.4 L813.6 164.8 L814.6 164.1 L815.6 163.3 L816.7 162.3 L817.7 161.3 L818.7 160.1 L819.8 158.9 L820.8 157.5 L821.8 156.0 L822.9 154.5 L823.9 152.9 L824.9 151.2 L826.0 149.4 L827.0 147.6 L828.0 145.8 L829.1 143.9 L830.1 141.9 L831.1 140.0 L832.2 138.0 L833.2 136.0 L834.2 134.0 L835.3 132.0 L836.3 130.1 L837.3 128.1 L838.4 126.2 L839.4 124.4 L840.4 122.6 L841.5 120.8 L842.5 119.1 L843.5 117.5 L844.6 116.0 L845.6 114.5 L846.6 113.1 L847.7 111.9 L848.7 110.7 L849.7 109.7 L850.8 108.7 L851.8 107.9 L852.8 107.2 L853.9 106.6 L854.9 106.2 L855.9 105.9 L857.0 105.7 L858.0 105.6" style="stroke:var(--warm);stroke-width:2.6;fill:none"/>
+<text x="724.0" y="204.0" class="t t-xs t-b k-apl" text-anchor="start">qué hace</text>
+<text x="724.0" y="220.0" class="t t-s" text-anchor="start">sube y baja con el mismo</text>
+<text x="724.0" y="235.0" class="t t-s" text-anchor="start">periodo</text>
+<text x="724.0" y="266.0" class="t t-xs t-b k-tra" text-anchor="start">su huella</text>
+<text x="724.0" y="282.0" class="t t-s" text-anchor="start">se repite cada T = 2π/b</text>
+<text x="724.0" y="350.0" class="t t-xs t-m" text-anchor="start">ej.: una marea, la</text>
+<text x="724.0" y="363.0" class="t t-xs t-m" text-anchor="start">temperatura de un día</text>
+</svg></div><figcaption><b>Las cinco familias.</b> La recta suma lo mismo en cada paso (tarifa, <a href="01-plano-y-graficas.html">capítulo 1</a>); la potencia <span class="math">Cx^p</span> (<a href="05-potencias-y-raices.html">capítulo 5</a>) cambia por factores; la exponencial multiplica por lo mismo (<a href="08-exponencial-y-logaritmo.html">capítulo 8</a>); el logaritmo crece cada vez más despacio; y la sinusoide (<a href="09-trigonometricas.html">capítulo 9</a>) se repite.</figcaption></figure><div class="prose"><p>La logarítmica <span class="math">a\ln x+d</span> es la inversa de la exponencial: cada vez que <span class="math">x</span> se multiplica por lo mismo, <span class="math">y</span> <b>suma</b> lo mismo. Así crecen los decibeles, <span class="math">L=10\log_{10}(I/I_0)</span>: duplicar la intensidad suma unos <span class="math">3</span> dB, y multiplicarla por 10 suma 10 dB. La sinusoide <span class="math">a\operatorname{sen}(bx+c)+d</span> es la de la <a href="09-trigonometricas.html">proposición del capítulo 9</a>, con periodo <span class="math">2\pi/b</span>.</p></div><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Qué familia es? Carga datos (población, enfriamiento, mareas) y prueba modelos con deslizadores hasta minimizar el error</h3></div><p class="hint">Elige un conjunto de datos (población de Kenia, café que se enfría o marea de Boston) y una familia, y mueve los deslizadores de sus parámetros hasta que la curva pase entre los puntos: un contador da la suma de los cuadrados de los residuos. «Afinar solo» lanza una búsqueda automática desde donde estás, y la casilla «ver el mejor error de cada familia» compara las cinco. Prueba una familia equivocada con cada conjunto y mira cuánto cuesta. La exponencial es <span class="math">Ce^{kx}</span>, como en el texto (una casilla opcional le añade una constante <span class="math">d</span>); la logarítmica es <span class="math">a\ln(x+1)+d</span>, el <span class="math">a\ln x+d</span> del texto con <span class="math">x</span> corrido una unidad para que exista en <span class="math">x=0</span>.</p><style>
+[id="12-lab-1"] .c12a-sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 14px}
+[id="12-lab-1"] .c12a-tab{width:100%;border-collapse:collapse;font:.82rem var(--f-mono);margin:6px 0 0}
+[id="12-lab-1"] .c12a-tab td,[id="12-lab-1"] .c12a-tab th{padding:2px 8px;border-bottom:1px solid var(--line);text-align:left}
+[id="12-lab-1"] .c12a-tab .c12a-mejor td{color:var(--good);font-weight:700}
+</style>
+<div class="opciones">
+  <label>Datos
+    <select id="c12a-d">
+      <option value="pob" selected>Población de Kenia, 1960-2020 (Banco Mundial)</option>
+      <option value="caf">Café que se enfría (datos sintéticos)</option>
+      <option value="mar">Marea en Boston, un día (NOAA)</option>
+    </select></label>
+  <label>Modelo
+    <select id="c12a-f">
+      <option value="rec">recta: m·x + n</option>
+      <option value="pot">potencia: a·x^p</option>
+      <option value="exp" selected>exponencial: C·e^(k·x)</option>
+      <option value="log">logarítmica: a·ln(x + 1) + d (el +1 evita ln 0)</option>
+      <option value="sen">sinusoide: a·sen(b·x + c) + d</option>
+    </select></label>
+</div>
+<div class="c12a-sl" id="c12a-sl"></div>
+<div class="btns">
+  <button type="button" id="c12a-afi">Afinar solo (búsqueda automática)</button>
+  <button type="button" id="c12a-ini">Volver al comienzo</button>
+</div>
+<div class="opciones"><label><span><input type="checkbox" id="c12a-res" checked> mostrar los residuos como segmentos</span></label>
+<label><span><input type="checkbox" id="c12a-tod"> ver el mejor error que alcanza cada familia</span></label>
+<label id="c12a-dl"><span><input type="checkbox" id="c12a-d3"> exponencial con constante d: C·e^(k·x) + d (tres parámetros)</span></label></div>
+<canvas id="c12a-cv" role="img" aria-label="Los puntos de datos del conjunto elegido, en rosa, y la curva del modelo elegido, en azul, que se mueve con los deslizadores. Segmentos verticales unen cada punto con la curva: son los residuos. Un contador da la suma de sus cuadrados"></canvas>
+<p class="hint">Mueve los deslizadores hasta que la curva pase entre los puntos: la suma de cuadrados baja. Prueba también otras familias con los mismos datos y compara el error mínimo que logras.</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>los datos</span><span><i style="background:var(--accent)"></i>el modelo</span><span><i style="background:var(--warm)"></i>los residuos</span></div>
+<div class="readout texto" id="c12a-out" aria-live="polite"></div></div><div class="lab" id="12-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Diferencias que delatan: carga una tabla y mira las primeras diferencias, las segundas y los cocientes; la que queda constante revela la familia</h3></div><p class="hint">Elige una tabla: cuatro con fórmula exacta (recta, parábola, exponencial, potencia con <span class="math">x</span> duplicándose) y dos con datos reales o sintéticos. El laboratorio calcula <span class="math">\Delta y</span>, <span class="math">\Delta^2y</span> y <span class="math">y_{i+1}/y_i</span>, los dibuja y enmarca en verde la fila que queda constante (con menos del <span class="math">5\,\%</span> de variación; si <span class="math">\Delta y</span> ya es constante, no enmarca <span class="math">\Delta^2y=0</span>). En el café, resta una constante <span class="math">s</span> a <span class="math">y</span> hasta que aparezca un cociente constante.</p><style>
+[id="12-lab-4"] .c12d-gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+[id="12-lab-4"] .c12d-gr>div{min-width:0;border:2px solid transparent;border-radius:10px;padding:2px}
+[id="12-lab-4"] .c12d-gr>div.c12d-cte{border-color:var(--good)}
+[id="12-lab-4"] .c12d-gr h4{margin:0 0 4px;font:600 .85rem var(--f-display);color:var(--muted)}
+[id="12-lab-4"] .c12d-tw{overflow-x:auto}
+[id="12-lab-4"] .c12d-t{border-collapse:collapse;font:.8rem var(--f-mono);white-space:nowrap}
+[id="12-lab-4"] .c12d-t td,[id="12-lab-4"] .c12d-t th{padding:2px 8px;border-bottom:1px solid var(--line);text-align:right}
+[id="12-lab-4"] .c12d-t th{text-align:left;color:var(--muted)}
+[id="12-lab-4"] .c12d-t tr.c12d-cte td,[id="12-lab-4"] .c12d-t tr.c12d-cte th{color:var(--good);font-weight:700}
+</style>
+<div class="opciones">
+  <label>Tabla
+    <select id="c12d-d">
+      <option value="lin" selected>fórmula: y = 5 + 3x (x = 0, 1, 2, …)</option>
+      <option value="cua">fórmula: y = 2 + x² (x = 0, 1, 2, …)</option>
+      <option value="exp">fórmula: y = 3·2^x (x = 0, 1, 2, …)</option>
+      <option value="pot">fórmula: y = 2·x^1,5 (x = 1, 2, 4, 8, …)</option>
+      <option value="pob">Población de Kenia, cada 5 años (Banco Mundial)</option>
+      <option value="caf">Café que se enfría, cada 5 min (sintético)</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Restar a y la constante s <output id="c12d-s-o"></output>
+    <input id="c12d-s" type="range" min="0" max="4" step="1" value="0"></label>
+</div>
+<div class="c12d-tw" id="c12d-tw"></div>
+<div class="c12d-gr">
+  <div id="c12d-b1"><h4>Primeras diferencias Δy</h4><canvas id="c12d-c1" role="img" aria-label="Puntos de las primeras diferencias de y, unidos por una línea, con una línea de rayas en su promedio. Si la fila es constante, la línea es horizontal"></canvas></div>
+  <div id="c12d-b2"><h4>Segundas diferencias Δ²y</h4><canvas id="c12d-c2" role="img" aria-label="Puntos de las segundas diferencias de y, unidos por una línea, con una línea de rayas en su promedio. Si la fila es constante, la línea es horizontal"></canvas></div>
+  <div id="c12d-b3"><h4>Cocientes y₊₁/y</h4><canvas id="c12d-c3" role="img" aria-label="Puntos de los cocientes entre cada valor de y y el anterior, unidos por una línea, con una línea de rayas en su promedio. Si la fila es constante, la línea es horizontal"></canvas></div>
+</div>
+<p class="hint">El recuadro verde marca la fila que delata la familia: la que queda constante (si Δy ya es constante, Δ²y vale 0 y no se enmarca). Con el café, resta 20 a la temperatura y mira cómo aparece un cociente constante.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>la fila</span><span><i style="background:var(--muted)"></i>su promedio</span><span><i style="background:var(--good)"></i>fila constante</span></div>
+<div class="readout texto" id="c12d-out" aria-live="polite"></div></div></section>
+<section><h2>Linealizar: escalas log-log para potencias y semilog para exponenciales</h2><div class="prose"><p>Una recta es la única curva que el ojo juzga bien: se ve si los puntos caen sobre ella y se lee su pendiente. <b>Linealizar</b> (<i>linearize</i>) es cambiar las escalas para que una familia se vuelva recta. Ya se hizo en el <a href="08-exponencial-y-logaritmo.html">capítulo 8</a>: <span class="math">y=Cb^x</span> es una recta en semilog, de pendiente <span class="math">\log_{10}b</span> (<a class="ref" href="08-exponencial-y-logaritmo.html#c08-semilog">Proposición 8.13</a>). Una <b>escala semilog</b> (<i>semi-log plot</i>) pone solo el eje <span class="math">y</span> en logaritmos; una <b>escala log-log</b> (<i>log-log plot</i>) los dos. Falta la potencia.</p></div><div class="enunciado enunciado-proposicion" id="c12-loglog"><p class="enunciado-t"><b>Proposición 12.7</b> <span class="nombre">(la potencia es una recta en log-log)</span></p><p>Si <span class="math">y=C\,x^p</span> con <span class="math">C&gt;0</span> y <span class="math">x&gt;0</span>, entonces <span class="math">\ln y=\ln C+p\,\ln x</span>: en los ejes <span class="math">(\ln x,\ln y)</span> es una <b>recta</b> de pendiente <span class="math">p</span> y ordenada <span class="math">\ln C</span>. Lo mismo vale con <span class="math">\log_{10}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-loglog">Proposición 12.7</a></summary><p>Se toma logaritmo de los dos lados y se usa el <a class="ref" href="08-exponencial-y-logaritmo.html#c08-log-prop">Teorema 8.10</a>: <span class="math">\ln(Cx^p)=\ln C+p\ln x</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Un resumen de qué escala endereza qué:</p><div class="tbl"><table><thead><tr><th>Ejes</th><th>Recta si…</th><th>Modelo</th><th>Qué se lee</th></tr></thead><tbody><tr><td><span class="math">x</span> lineal, <span class="math">y</span> lineal</td><td><span class="math">y=mx+n</span></td><td>recta</td><td><span class="math">m</span> y <span class="math">n</span></td></tr><tr><td><span class="math">x</span> lineal, <span class="math">y</span> log</td><td><span class="math">\ln y=\ln C+x\ln b</span></td><td>exponencial <span class="math">Cb^x</span></td><td><span class="math">b</span> y <span class="math">C</span></td></tr><tr><td><span class="math">x</span> log, <span class="math">y</span> log</td><td><span class="math">\ln y=\ln C+p\ln x</span></td><td>potencia <span class="math">Cx^p</span></td><td><span class="math">p</span> y <span class="math">C</span></td></tr><tr><td><span class="math">x</span> log, <span class="math">y</span> lineal</td><td><span class="math">y=a\ln x+d</span></td><td>logarítmica</td><td><span class="math">a</span> y <span class="math">d</span></td></tr></tbody></table></div></div><div class="enunciado enunciado-ejemplo" id="c12-ej-kepler"><p class="enunciado-t"><b>Ejemplo 12.8</b> <span class="nombre">(los planetas y la tercera ley de Kepler)</span></p><p>Con la distancia media al Sol <span class="math">a</span> (en <b>unidades astronómicas</b>, UA; <i>astronomical units</i>, la distancia media de la Tierra al Sol) y el periodo <span class="math">T</span> (en años) de los ocho planetas, la tabla de la NASA va de <span class="math">(0{,}387;\ 0{,}241)</span> para Mercurio a <span class="math">(30{,}18;\ 163{,}7)</span> para Neptuno. En escala lineal es una curva que se aplana contra el eje; en log-log los ocho puntos caen sobre una recta de pendiente <span class="math">1{,}5</span>. Entonces <span class="math">T=a^{1{,}5}</span>, una <b>ley de potencia</b> (<i>power law</i>), es decir <span class="math">T^2=a^3</span>: la tercera ley de Kepler. Multiplicar <span class="math">a</span> por <span class="math">10</span> multiplica <span class="math">T</span> por <span class="math">10^{1{,}5}\approx31{,}6</span>.</p></div><figure class="fig fig-esquema" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 810 350" style="min-width:720px" role="img" aria-label="Gráfico con los dos ejes en escala logarítmica con los ocho planetas, de Mercurio a Neptuno: la distancia media al Sol de 0,39 a 30 unidades astronómicas en el eje horizontal y el periodo orbital de 0,24 a 164 años en el vertical. Los ocho puntos caen sobre una recta de rayas con pendiente 1,5. Un triángulo naranja muestra que multiplicar la distancia por 10 multiplica el periodo por 31,6. A la derecha, tres recuadros: una recta en log-log delata una potencia; su pendiente es el exponente; aquí el exponente es 1,5 y el periodo al cuadrado es la distancia al cubo.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">LEY DE POTENCIA: LOS PLANETAS EN ESCALA LOG-LOG</text>
+<path d="M124.1 52.0 L124.1 302.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M184.2 52.0 L184.2 302.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M244.3 52.0 L244.3 302.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M323.7 52.0 L323.7 302.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M383.8 52.0 L383.8 302.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M443.9 52.0 L443.9 302.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M64.0 302.0 L504.0 302.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M64.0 265.9 L504.0 265.9" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M64.0 226.3 L504.0 226.3" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M64.0 190.1 L504.0 190.1" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M64.0 150.5 L504.0 150.5" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M64.0 114.4 L504.0 114.4" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M64.0 74.8 L504.0 74.8" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M64.0 52.0 L64.0 302.0 L504.0 302.0" class="ln" style="stroke-width:1.2"/>
+<text x="124.1" y="316.0" class="t t-s t-mono t-m" text-anchor="middle">0,5</text>
+<text x="184.2" y="316.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<text x="244.3" y="316.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<text x="323.7" y="316.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<text x="383.8" y="316.0" class="t t-s t-mono t-m" text-anchor="middle">10</text>
+<text x="443.9" y="316.0" class="t t-s t-mono t-m" text-anchor="middle">20</text>
+<text x="58.0" y="306.0" class="t t-s t-mono t-m" text-anchor="end">0,1</text>
+<text x="58.0" y="269.9" class="t t-s t-mono t-m" text-anchor="end">0,3</text>
+<text x="58.0" y="230.3" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<text x="58.0" y="194.1" class="t t-s t-mono t-m" text-anchor="end">3</text>
+<text x="58.0" y="154.5" class="t t-s t-mono t-m" text-anchor="end">10</text>
+<text x="58.0" y="118.4" class="t t-s t-mono t-m" text-anchor="end">30</text>
+<text x="58.0" y="78.8" class="t t-s t-mono t-m" text-anchor="end">100</text>
+<path d="M79.8 285.7 L83.3 283.7 L86.9 281.6 L90.4 279.6 L93.9 277.6 L97.5 275.6 L101.0 273.6 L104.6 271.6 L108.1 269.6 L111.6 267.6 L115.2 265.5 L118.7 263.5 L122.2 261.5 L125.8 259.5 L129.3 257.5 L132.8 255.5 L136.4 253.5 L139.9 251.5 L143.4 249.5 L147.0 247.4 L150.5 245.4 L154.0 243.4 L157.6 241.4 L161.1 239.4 L164.6 237.4 L168.2 235.4 L171.7 233.4 L175.3 231.4 L178.8 229.3 L182.3 227.3 L185.9 225.3 L189.4 223.3 L192.9 221.3 L196.5 219.3 L200.0 217.3 L203.5 215.3 L207.1 213.2 L210.6 211.2 L214.1 209.2 L217.7 207.2 L221.2 205.2 L224.7 203.2 L228.3 201.2 L231.8 199.2 L235.3 197.2 L238.9 195.1 L242.4 193.1 L245.9 191.1 L249.5 189.1 L253.0 187.1 L256.6 185.1 L260.1 183.1 L263.6 181.1 L267.2 179.0 L270.7 177.0 L274.2 175.0 L277.8 173.0 L281.3 171.0 L284.8 169.0 L288.4 167.0 L291.9 165.0 L295.4 163.0 L299.0 160.9 L302.5 158.9 L306.0 156.9 L309.6 154.9 L313.1 152.9 L316.6 150.9 L320.2 148.9 L323.7 146.9 L327.3 144.9 L330.8 142.8 L334.3 140.8 L337.9 138.8 L341.4 136.8 L344.9 134.8 L348.5 132.8 L352.0 130.8 L355.5 128.8 L359.1 126.7 L362.6 124.7 L366.1 122.7 L369.7 120.7 L373.2 118.7 L376.7 116.7 L380.3 114.7 L383.8 112.7 L387.3 110.7 L390.9 108.6 L394.4 106.6 L398.0 104.6 L401.5 102.6 L405.0 100.6 L408.6 98.6 L412.1 96.6 L415.6 94.6 L419.2 92.5 L422.7 90.5 L426.2 88.5 L429.8 86.5 L433.3 84.5 L436.8 82.5 L440.4 80.5 L443.9 78.5 L447.4 76.5 L451.0 74.4 L454.5 72.4 L458.0 70.4 L461.6 68.4 L465.1 66.4 L468.7 64.4 L472.2 62.4 L475.7 60.4 L479.3 58.4 L482.8 56.3 L486.3 54.3 L489.9 52.3 L493.4 50.3 L496.9 48.3 L500.5 46.3 L504.0 44.3" style="stroke:var(--accent);stroke-width:2.2;fill:none;stroke-dasharray:6 5"/>
+<circle cx="101.9" cy="273.1" r="4.2" style="fill:var(--c-apl)"/>
+<circle cx="156.1" cy="242.3" r="4.2" style="fill:var(--c-apl)"/>
+<circle cx="184.2" cy="226.3" r="4.2" style="fill:var(--c-apl)"/>
+<circle cx="220.5" cy="205.5" r="4.2" style="fill:var(--c-apl)"/>
+<circle cx="327.1" cy="144.8" r="4.2" style="fill:var(--c-apl)"/>
+<circle cx="380.0" cy="115.1" r="4.2" style="fill:var(--c-apl)"/>
+<circle cx="440.2" cy="80.7" r="4.2" style="fill:var(--c-apl)"/>
+<circle cx="479.6" cy="58.6" r="4.2" style="fill:var(--c-apl)"/>
+<text x="109.9" y="289.1" class="t t-xs t-m" text-anchor="start">Mercurio</text>
+<text x="164.1" y="258.3" class="t t-xs t-m" text-anchor="start">Venus</text>
+<text x="192.2" y="242.3" class="t t-xs t-m" text-anchor="start">Tierra</text>
+<text x="228.5" y="221.5" class="t t-xs t-m" text-anchor="start">Marte</text>
+<text x="319.1" y="136.8" class="t t-xs t-m" text-anchor="end">Júpiter</text>
+<text x="372.0" y="107.1" class="t t-xs t-m" text-anchor="end">Saturno</text>
+<text x="432.2" y="72.7" class="t t-xs t-m" text-anchor="end">Urano</text>
+<text x="471.6" y="50.6" class="t t-xs t-m" text-anchor="end">Neptuno</text>
+<text x="284.0" y="336.0" class="t t-s t-m" text-anchor="middle">distancia media al Sol a, en unidades astronómicas</text>
+<text x="56.0" y="42.0" class="t t-s t-m" text-anchor="start">periodo T, en años terrestres</text>
+<path d="M279.4 172.1 L479.1 172.1 L479.1 58.5" class="ln" style="stroke:var(--warm);stroke-width:1.6"/>
+<text x="379.4" y="187.1" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">×10 en a</text>
+<text x="471.1" y="115.3" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">×31,6 en T</text>
+<rect x="540" y="62" width="250" height="78" rx="10" class="caja c-apl"/>
+<text x="552.0" y="86.0" class="t t-b" text-anchor="start">Recta en log-log</text>
+<text x="552.0" y="106.0" class="t t-s" text-anchor="start">delata una potencia:</text>
+<text x="552.0" y="124.0" class="t t-s t-mono" text-anchor="start">T = C · aᵖ</text>
+<rect x="540" y="154" width="250" height="78" rx="10" class="caja c-tra"/>
+<text x="552.0" y="178.0" class="t t-b" text-anchor="start">La pendiente es p</text>
+<text x="552.0" y="198.0" class="t t-s" text-anchor="start">ln T = ln C + p · ln a</text>
+<text x="552.0" y="216.0" class="t t-s t-mono" text-anchor="start">al subir a ×10, T sube ×10ᵖ</text>
+<rect x="540" y="246" width="250" height="78" rx="10" class="caja c-enl"/>
+<text x="552.0" y="270.0" class="t t-b" text-anchor="start">Aquí p = 1,5 y C = 1</text>
+<text x="552.0" y="290.0" class="t t-s" text-anchor="start">T = a^1,5, es decir</text>
+<text x="552.0" y="308.0" class="t t-s t-mono" text-anchor="start">T² = a³ (tercera ley de Kepler)</text>
+</svg></div><figcaption><b>La ley de potencia de los planetas.</b> Los ocho planetas en ejes logarítmicos y la recta de pendiente <span class="math">1{,}5</span>. El triángulo naranja lee la pendiente: <span class="math">\times10</span> en <span class="math">a</span> da <span class="math">\times31{,}6</span> en <span class="math">T</span>.</figcaption></figure><div class="prose"><p>La <a href="05-potencias-y-raices.html">ley de Kleiber</a>, <span class="math">m^{3/4}</span> para el gasto de energía y la masa de los mamíferos, es del mismo tipo: en log-log, una recta de pendiente <span class="math">3/4</span>. Y el fenómeno de la población de Kenia, con <span class="math">N=N_0e^{kt}</span>, con <span class="math">k=\ln 2/T</span> y <span class="math">T</span> el tiempo de duplicación, es una recta en semilog.</p></div><figure class="fig fig-comparacion" id="12-diagrama-5"><div class="lienzo"><svg viewBox="0 0 800 346" style="min-width:700px" role="img" aria-label="Dos gráficos con los trece puntos de población de Kenia, de 1960 a 2020, medidos en años desde 1960 y en millones de personas, y la curva exponencial 8,25 por e a la 0,0322 t en azul. A la izquierda, escala lineal: los puntos suben curvándose hacia arriba desde 7,7 hasta 52,2 millones. A la derecha, escala semilogarítmica con el eje vertical en 5, 10, 20, 50 y 100: los puntos se curvan: quedan por debajo de la recta en los dos extremos y por encima en el medio, señal de que el crecimiento se frena y no es exactamente exponencial.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">POBLACIÓN DE KENIA: LA MISMA CURVA EN DOS ESCALAS</text>
+<text x="202.0" y="52.0" class="t t-b" text-anchor="middle">Escala lineal</text>
+<path d="M52.0 70.0 L52.0 270.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M152.0 70.0 L152.0 270.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M252.0 70.0 L252.0 270.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M352.0 70.0 L352.0 270.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M52.0 270.0 L352.0 270.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M52.0 203.3 L352.0 203.3" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M52.0 136.7 L352.0 136.7" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M52.0 70.0 L352.0 70.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M52.0 70.0 L52.0 270.0 L352.0 270.0" class="ln" style="stroke-width:1.2"/>
+<text x="52.0" y="284.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="152.0" y="284.0" class="t t-s t-mono t-m" text-anchor="middle">20</text>
+<text x="252.0" y="284.0" class="t t-s t-mono t-m" text-anchor="middle">40</text>
+<text x="352.0" y="284.0" class="t t-s t-mono t-m" text-anchor="middle">60</text>
+<text x="46.0" y="274.0" class="t t-s t-mono t-m" text-anchor="end">0</text>
+<text x="46.0" y="207.3" class="t t-s t-mono t-m" text-anchor="end">20</text>
+<text x="46.0" y="140.7" class="t t-s t-mono t-m" text-anchor="end">40</text>
+<text x="46.0" y="74.0" class="t t-s t-mono t-m" text-anchor="end">60</text>
+<path d="M52.0 242.5 L54.5 242.1 L57.0 241.6 L59.5 241.2 L62.0 240.7 L64.5 240.2 L67.0 239.7 L69.5 239.2 L72.0 238.7 L74.5 238.2 L77.0 237.7 L79.5 237.2 L82.0 236.7 L84.5 236.1 L87.0 235.6 L89.5 235.0 L92.0 234.4 L94.5 233.9 L97.0 233.3 L99.5 232.7 L102.0 232.1 L104.5 231.5 L107.0 230.8 L109.5 230.2 L112.0 229.5 L114.5 228.9 L117.0 228.2 L119.5 227.5 L122.0 226.9 L124.5 226.2 L127.0 225.4 L129.5 224.7 L132.0 224.0 L134.5 223.2 L137.0 222.5 L139.5 221.7 L142.0 220.9 L144.5 220.1 L147.0 219.3 L149.5 218.5 L152.0 217.7 L154.5 216.8 L157.0 215.9 L159.5 215.1 L162.0 214.2 L164.5 213.3 L167.0 212.3 L169.5 211.4 L172.0 210.5 L174.5 209.5 L177.0 208.5 L179.5 207.5 L182.0 206.5 L184.5 205.5 L187.0 204.4 L189.5 203.4 L192.0 202.3 L194.5 201.2 L197.0 200.1 L199.5 198.9 L202.0 197.8 L204.5 196.6 L207.0 195.4 L209.5 194.2 L212.0 193.0 L214.5 191.7 L217.0 190.4 L219.5 189.1 L222.0 187.8 L224.5 186.5 L227.0 185.1 L229.5 183.8 L232.0 182.4 L234.5 180.9 L237.0 179.5 L239.5 178.0 L242.0 176.5 L244.5 175.0 L247.0 173.5 L249.5 171.9 L252.0 170.3 L254.5 168.7 L257.0 167.1 L259.5 165.4 L262.0 163.7 L264.5 162.0 L267.0 160.2 L269.5 158.4 L272.0 156.6 L274.5 154.8 L277.0 152.9 L279.5 151.0 L282.0 149.1 L284.5 147.1 L287.0 145.1 L289.5 143.1 L292.0 141.0 L294.5 138.9 L297.0 136.8 L299.5 134.6 L302.0 132.4 L304.5 130.2 L307.0 127.9 L309.5 125.6 L312.0 123.3 L314.5 120.9 L317.0 118.5 L319.5 116.0 L322.0 113.5 L324.5 111.0 L327.0 108.4 L329.5 105.8 L332.0 103.1 L334.5 100.4 L337.0 97.6 L339.5 94.8 L342.0 92.0 L344.5 89.1 L347.0 86.2 L349.5 83.2 L352.0 80.2" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="52.0" cy="244.3" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="77.0" cy="238.9" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="102.0" cy="232.1" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="127.0" cy="225.0" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="152.0" cy="216.6" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="177.0" cy="206.0" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="202.0" cy="193.7" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="227.0" cy="181.3" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="252.0" cy="167.9" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="277.0" cy="150.7" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="302.0" cy="131.3" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="327.0" cy="113.0" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="352.0" cy="95.9" r="3.6" style="fill:var(--c-apl)"/>
+<text x="202.0" y="304.0" class="t t-s t-m" text-anchor="middle">años desde 1960</text>
+<text x="44.0" y="62.0" class="t t-s t-m" text-anchor="start">millones de personas</text>
+<text x="600.0" y="52.0" class="t t-b" text-anchor="middle">Semilogarítmica (y en escala log)</text>
+<path d="M450.0 70.0 L450.0 270.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M550.0 70.0 L550.0 270.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M650.0 70.0 L650.0 270.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M750.0 70.0 L750.0 270.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M450.0 270.0 L750.0 270.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M450.0 223.7 L750.0 223.7" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M450.0 177.4 L750.0 177.4" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M450.0 116.3 L750.0 116.3" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M450.0 70.0 L750.0 70.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M450.0 70.0 L450.0 270.0 L750.0 270.0" class="ln" style="stroke-width:1.2"/>
+<text x="450.0" y="284.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="550.0" y="284.0" class="t t-s t-mono t-m" text-anchor="middle">20</text>
+<text x="650.0" y="284.0" class="t t-s t-mono t-m" text-anchor="middle">40</text>
+<text x="750.0" y="284.0" class="t t-s t-mono t-m" text-anchor="middle">60</text>
+<text x="444.0" y="274.0" class="t t-s t-mono t-m" text-anchor="end">5</text>
+<text x="444.0" y="227.7" class="t t-s t-mono t-m" text-anchor="end">10</text>
+<text x="444.0" y="181.4" class="t t-s t-mono t-m" text-anchor="end">20</text>
+<text x="444.0" y="120.3" class="t t-s t-mono t-m" text-anchor="end">50</text>
+<text x="444.0" y="74.0" class="t t-s t-mono t-m" text-anchor="end">100</text>
+<path d="M450.0 236.6 L452.5 235.5 L455.0 234.5 L457.5 233.4 L460.0 232.3 L462.5 231.2 L465.0 230.2 L467.5 229.1 L470.0 228.0 L472.5 226.9 L475.0 225.9 L477.5 224.8 L480.0 223.7 L482.5 222.6 L485.0 221.6 L487.5 220.5 L490.0 219.4 L492.5 218.3 L495.0 217.3 L497.5 216.2 L500.0 215.1 L502.5 214.0 L505.0 213.0 L507.5 211.9 L510.0 210.8 L512.5 209.7 L515.0 208.7 L517.5 207.6 L520.0 206.5 L522.5 205.4 L525.0 204.4 L527.5 203.3 L530.0 202.2 L532.5 201.1 L535.0 200.1 L537.5 199.0 L540.0 197.9 L542.5 196.8 L545.0 195.8 L547.5 194.7 L550.0 193.6 L552.5 192.5 L555.0 191.4 L557.5 190.4 L560.0 189.3 L562.5 188.2 L565.0 187.1 L567.5 186.1 L570.0 185.0 L572.5 183.9 L575.0 182.8 L577.5 181.8 L580.0 180.7 L582.5 179.6 L585.0 178.5 L587.5 177.5 L590.0 176.4 L592.5 175.3 L595.0 174.2 L597.5 173.2 L600.0 172.1 L602.5 171.0 L605.0 169.9 L607.5 168.9 L610.0 167.8 L612.5 166.7 L615.0 165.6 L617.5 164.6 L620.0 163.5 L622.5 162.4 L625.0 161.3 L627.5 160.3 L630.0 159.2 L632.5 158.1 L635.0 157.0 L637.5 156.0 L640.0 154.9 L642.5 153.8 L645.0 152.7 L647.5 151.7 L650.0 150.6 L652.5 149.5 L655.0 148.4 L657.5 147.4 L660.0 146.3 L662.5 145.2 L665.0 144.1 L667.5 143.1 L670.0 142.0 L672.5 140.9 L675.0 139.8 L677.5 138.8 L680.0 137.7 L682.5 136.6 L685.0 135.5 L687.5 134.5 L690.0 133.4 L692.5 132.3 L695.0 131.2 L697.5 130.2 L700.0 129.1 L702.5 128.0 L705.0 126.9 L707.5 125.9 L710.0 124.8 L712.5 123.7 L715.0 122.6 L717.5 121.6 L720.0 120.5 L722.5 119.4 L725.0 118.3 L727.5 117.3 L730.0 116.2 L732.5 115.1 L735.0 114.0 L737.5 113.0 L740.0 111.9 L742.5 110.8 L745.0 109.7 L747.5 108.7 L750.0 107.6" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="450.0" cy="241.2" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="475.0" cy="228.3" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="500.0" cy="215.2" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="525.0" cy="203.6" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="550.0" cy="192.3" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="575.0" cy="180.2" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="600.0" cy="168.4" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="625.0" cy="158.4" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="650.0" cy="149.0" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="675.0" cy="138.6" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="700.0" cy="128.6" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="725.0" cy="120.3" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="750.0" cy="113.4" r="3.6" style="fill:var(--c-apl)"/>
+<text x="600.0" y="304.0" class="t t-s t-m" text-anchor="middle">años desde 1960</text>
+<text x="744.0" y="226.0" class="t t-s k-red t-b" text-anchor="end">los puntos se curvan hacia abajo:</text>
+<text x="744.0" y="240.0" class="t t-s k-red t-b" text-anchor="end">el crecimiento se frena</text>
+<text x="400.0" y="330.0" class="t t-s t-m" text-anchor="middle">Curva: N = 8,25·e^(0,0322 t). Datos: Banco Mundial, SP.POP.TOTL, cada 5 años.</text>
+</svg></div><figcaption><b>Kenia en dos escalas.</b> A la izquierda, escala lineal: una curva. A la derecha, semilog: los puntos se curvan, por debajo de la recta en los dos extremos y por encima en el medio. De la recta ajustada salen <span class="math">N_0\approx8{,}25</span> millones y <span class="math">k\approx0{,}0322</span> por año, es decir un tiempo de duplicación de <span class="math">T=\ln2/k\approx21{,}5</span> años, que el crecimiento reciente ya no sigue (el ajuste se pasa un <span class="math">9\,\%</span> en 2020).</figcaption></figure><div class="prose"><p>Falta una trampa. Muchos fenómenos no tienden a cero sino a un valor de equilibrio, y entonces no son exponenciales: lo es <b>la distancia al equilibrio</b>.</p></div><div class="enunciado enunciado-ejemplo" id="c12-ej-cafe"><p class="enunciado-t"><b>Ejemplo 12.9</b> <span class="nombre">(restar el equilibrio)</span></p><p>Un café se enfría en un cuarto a 20 °C (datos sintéticos: <span class="math">20+70\cdot2^{-t/10}</span> con una perturbación fija de hasta 0,4 °C). Si se grafica <span class="math">T</span> en semilog, los puntos se curvan, porque <span class="math">T</span> se acerca a <span class="math">20</span> y no a <span class="math">0</span>. Si se grafica <span class="math">D=T-20</span>, los cocientes de cinco en cinco minutos son 0,71; 0,70; 0,72; 0,69; 0,73; 0,67; 0,75 y 0,70, cerca de <span class="math">2^{-1/2}\approx0{,}707</span>, y en semilog <span class="math">D</span> cae sobre una recta: <span class="math">D=70\cdot2^{-t/10}</span> y <span class="math">T=20+D</span>. El método exige conocer o estimar el equilibrio (aquí, la temperatura del cuarto).</p></div><figure class="fig fig-comparacion" id="12-diagrama-6"><div class="lienzo"><svg viewBox="0 0 820 334" style="min-width:740px" role="img" aria-label="Tres gráficos de un café que se enfría, con nueve medidas cada 5 minutos, de 0 a 40, que bajan de 90 a 24,4 grados. Primero, la temperatura en escala lineal: una curva que baja y se acerca a la recta de rayas de 20 grados, la del cuarto. Segundo, la temperatura en escala semilogarítmica: los puntos forman una curva, no una recta. Tercero, la diferencia con el cuarto, temperatura menos 20, en semilogarítmica: los puntos caen sobre una recta, es decir, esa diferencia sí es exponencial.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">EL CAFÉ: RESTAR EL EQUILIBRIO ANTES DE LINEALIZAR</text>
+<text x="151.0" y="52.0" class="t t-b" text-anchor="middle">1  Temperatura</text>
+<path d="M46.0 70.0 L46.0 260.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M151.0 70.0 L151.0 260.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M256.0 70.0 L256.0 260.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M46.0 260.0 L256.0 260.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M46.0 222.0 L256.0 222.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M46.0 184.0 L256.0 184.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M46.0 146.0 L256.0 146.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M46.0 108.0 L256.0 108.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M46.0 70.0 L256.0 70.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M46.0 70.0 L46.0 260.0 L256.0 260.0" class="ln" style="stroke-width:1.2"/>
+<text x="46.0" y="274.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="151.0" y="274.0" class="t t-s t-mono t-m" text-anchor="middle">20</text>
+<text x="256.0" y="274.0" class="t t-s t-mono t-m" text-anchor="middle">40</text>
+<text x="40.0" y="264.0" class="t t-s t-mono t-m" text-anchor="end">0</text>
+<text x="40.0" y="226.0" class="t t-s t-mono t-m" text-anchor="end">20</text>
+<text x="40.0" y="188.0" class="t t-s t-mono t-m" text-anchor="end">40</text>
+<text x="40.0" y="150.0" class="t t-s t-mono t-m" text-anchor="end">60</text>
+<text x="40.0" y="112.0" class="t t-s t-mono t-m" text-anchor="end">80</text>
+<text x="40.0" y="74.0" class="t t-s t-mono t-m" text-anchor="end">100</text>
+<path d="M46.0 222.0 L256.0 222.0" class="ln ln-d"/>
+<text x="54.0" y="216.0" class="t t-s t-m" text-anchor="start">cuarto: 20 °C</text>
+<path d="M46.0 89.0 L47.8 92.0 L49.5 95.0 L51.2 97.9 L53.0 100.7 L54.8 103.5 L56.5 106.2 L58.2 108.9 L60.0 111.4 L61.8 114.0 L63.5 116.4 L65.2 118.8 L67.0 121.2 L68.8 123.5 L70.5 125.8 L72.2 128.0 L74.0 130.1 L75.8 132.2 L77.5 134.3 L79.2 136.3 L81.0 138.2 L82.8 140.1 L84.5 142.0 L86.2 143.8 L88.0 145.6 L89.8 147.4 L91.5 149.1 L93.2 150.7 L95.0 152.4 L96.8 153.9 L98.5 155.5 L100.2 157.0 L102.0 158.5 L103.8 160.0 L105.5 161.4 L107.2 162.8 L109.0 164.1 L110.8 165.4 L112.5 166.7 L114.2 168.0 L116.0 169.2 L117.8 170.4 L119.5 171.6 L121.2 172.8 L123.0 173.9 L124.8 175.0 L126.5 176.1 L128.2 177.1 L130.0 178.1 L131.8 179.1 L133.5 180.1 L135.2 181.1 L137.0 182.0 L138.8 182.9 L140.5 183.8 L142.2 184.7 L144.0 185.5 L145.8 186.4 L147.5 187.2 L149.2 188.0 L151.0 188.8 L152.8 189.5 L154.5 190.3 L156.2 191.0 L158.0 191.7 L159.8 192.4 L161.5 193.1 L163.2 193.7 L165.0 194.4 L166.8 195.0 L168.5 195.6 L170.2 196.2 L172.0 196.8 L173.8 197.4 L175.5 197.9 L177.2 198.5 L179.0 199.0 L180.8 199.6 L182.5 200.1 L184.2 200.6 L186.0 201.1 L187.8 201.5 L189.5 202.0 L191.2 202.5 L193.0 202.9 L194.7 203.3 L196.5 203.8 L198.2 204.2 L200.0 204.6 L201.8 205.0 L203.5 205.4 L205.2 205.8 L207.0 206.1 L208.8 206.5 L210.5 206.8 L212.3 207.2 L214.0 207.5 L215.8 207.9 L217.5 208.2 L219.2 208.5 L221.0 208.8 L222.7 209.1 L224.5 209.4 L226.2 209.7 L228.0 210.0 L229.8 210.2 L231.5 210.5 L233.2 210.8 L235.0 211.0 L236.8 211.3 L238.5 211.5 L240.2 211.8 L242.0 212.0 L243.8 212.2 L245.5 212.5 L247.2 212.7 L249.0 212.9 L250.8 213.1 L252.5 213.3 L254.2 213.5 L256.0 213.7" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="46.0" cy="89.0" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="72.2" cy="127.4" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="98.5" cy="155.9" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="124.8" cy="174.3" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="151.0" cy="189.3" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="177.2" cy="198.1" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="203.5" cy="206.0" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="229.8" cy="210.0" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="256.0" cy="213.6" r="3.6" style="fill:var(--c-apl)"/>
+<text x="151.0" y="294.0" class="t t-s t-m" text-anchor="middle">minutos</text>
+<text x="38.0" y="62.0" class="t t-s t-m" text-anchor="start">T (°C)</text>
+<text x="419.0" y="52.0" class="t t-b" text-anchor="middle">2  Semilog de T</text>
+<path d="M314.0 70.0 L314.0 260.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M419.0 70.0 L419.0 260.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M524.0 70.0 L524.0 260.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M314.0 260.0 L524.0 260.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M314.0 202.8 L524.0 202.8" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M314.0 127.2 L524.0 127.2" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M314.0 70.0 L524.0 70.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M314.0 70.0 L314.0 260.0 L524.0 260.0" class="ln" style="stroke-width:1.2"/>
+<text x="314.0" y="274.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="419.0" y="274.0" class="t t-s t-mono t-m" text-anchor="middle">20</text>
+<text x="524.0" y="274.0" class="t t-s t-mono t-m" text-anchor="middle">40</text>
+<text x="308.0" y="264.0" class="t t-s t-mono t-m" text-anchor="end">10</text>
+<text x="308.0" y="206.8" class="t t-s t-mono t-m" text-anchor="end">20</text>
+<text x="308.0" y="131.2" class="t t-s t-mono t-m" text-anchor="end">50</text>
+<text x="308.0" y="74.0" class="t t-s t-mono t-m" text-anchor="end">100</text>
+<path d="M314.0 78.7 L315.8 80.2 L317.5 81.6 L319.2 83.1 L321.0 84.6 L322.8 86.0 L324.5 87.5 L326.2 88.9 L328.0 90.3 L329.8 91.7 L331.5 93.1 L333.2 94.5 L335.0 95.9 L336.8 97.3 L338.5 98.7 L340.2 100.0 L342.0 101.4 L343.8 102.7 L345.5 104.1 L347.2 105.4 L349.0 106.7 L350.8 108.0 L352.5 109.3 L354.2 110.6 L356.0 111.9 L357.8 113.1 L359.5 114.4 L361.2 115.6 L363.0 116.9 L364.8 118.1 L366.5 119.3 L368.2 120.5 L370.0 121.7 L371.8 122.9 L373.5 124.1 L375.2 125.3 L377.0 126.4 L378.8 127.6 L380.5 128.7 L382.2 129.8 L384.0 130.9 L385.8 132.0 L387.5 133.1 L389.2 134.2 L391.0 135.3 L392.8 136.4 L394.5 137.4 L396.2 138.4 L398.0 139.5 L399.8 140.5 L401.5 141.5 L403.2 142.5 L405.0 143.5 L406.8 144.4 L408.5 145.4 L410.2 146.3 L412.0 147.3 L413.8 148.2 L415.5 149.1 L417.2 150.0 L419.0 150.9 L420.8 151.8 L422.5 152.7 L424.2 153.6 L426.0 154.4 L427.8 155.2 L429.5 156.1 L431.2 156.9 L433.0 157.7 L434.8 158.5 L436.5 159.3 L438.2 160.1 L440.0 160.8 L441.8 161.6 L443.5 162.3 L445.2 163.1 L447.0 163.8 L448.8 164.5 L450.5 165.2 L452.2 165.9 L454.0 166.6 L455.8 167.2 L457.5 167.9 L459.2 168.6 L461.0 169.2 L462.8 169.8 L464.5 170.5 L466.2 171.1 L468.0 171.7 L469.8 172.3 L471.5 172.9 L473.2 173.4 L475.0 174.0 L476.8 174.6 L478.5 175.1 L480.2 175.6 L482.0 176.2 L483.8 176.7 L485.5 177.2 L487.2 177.7 L489.0 178.2 L490.8 178.7 L492.5 179.2 L494.2 179.6 L496.0 180.1 L497.8 180.6 L499.5 181.0 L501.2 181.4 L503.0 181.9 L504.8 182.3 L506.5 182.7 L508.2 183.1 L510.0 183.5 L511.8 183.9 L513.5 184.3 L515.2 184.7 L517.0 185.1 L518.8 185.4 L520.5 185.8 L522.2 186.1 L524.0 186.5" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<text x="520.0" y="92.0" class="t t-s t-b k-red" text-anchor="end">se curva: no es recta</text>
+<circle cx="314.0" cy="78.7" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="340.2" cy="99.7" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="366.5" cy="119.6" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="392.8" cy="135.7" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="419.0" cy="151.6" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="445.2" cy="162.5" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="471.5" cy="173.9" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="497.8" cy="180.2" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="524.0" cy="186.4" r="3.6" style="fill:var(--c-apl)"/>
+<text x="419.0" y="294.0" class="t t-s t-m" text-anchor="middle">minutos</text>
+<text x="306.0" y="62.0" class="t t-s t-m" text-anchor="start">T (°C)</text>
+<text x="687.0" y="52.0" class="t t-b" text-anchor="middle">3  Semilog de T − 20</text>
+<path d="M582.0 70.0 L582.0 260.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M687.0 70.0 L687.0 260.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M792.0 70.0 L792.0 260.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M582.0 260.0 L792.0 260.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M582.0 215.5 L792.0 215.5" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M582.0 181.8 L792.0 181.8" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M582.0 148.2 L792.0 148.2" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M582.0 103.7 L792.0 103.7" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M582.0 70.0 L792.0 70.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M582.0 70.0 L582.0 260.0 L792.0 260.0" class="ln" style="stroke-width:1.2"/>
+<text x="582.0" y="274.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="687.0" y="274.0" class="t t-s t-mono t-m" text-anchor="middle">20</text>
+<text x="792.0" y="274.0" class="t t-s t-mono t-m" text-anchor="middle">40</text>
+<text x="576.0" y="264.0" class="t t-s t-mono t-m" text-anchor="end">2</text>
+<text x="576.0" y="219.5" class="t t-s t-mono t-m" text-anchor="end">5</text>
+<text x="576.0" y="185.8" class="t t-s t-mono t-m" text-anchor="end">10</text>
+<text x="576.0" y="152.2" class="t t-s t-mono t-m" text-anchor="end">20</text>
+<text x="576.0" y="107.7" class="t t-s t-mono t-m" text-anchor="end">50</text>
+<text x="576.0" y="74.0" class="t t-s t-mono t-m" text-anchor="end">100</text>
+<path d="M582.0 87.3 L583.8 88.4 L585.5 89.6 L587.2 90.7 L589.0 91.8 L590.8 92.9 L592.5 94.1 L594.2 95.2 L596.0 96.3 L597.8 97.4 L599.5 98.5 L601.2 99.7 L603.0 100.8 L604.8 101.9 L606.5 103.0 L608.2 104.2 L610.0 105.3 L611.8 106.4 L613.5 107.5 L615.2 108.6 L617.0 109.8 L618.8 110.9 L620.5 112.0 L622.2 113.1 L624.0 114.3 L625.8 115.4 L627.5 116.5 L629.2 117.6 L631.0 118.7 L632.8 119.9 L634.5 121.0 L636.2 122.1 L638.0 123.2 L639.8 124.4 L641.5 125.5 L643.2 126.6 L645.0 127.7 L646.8 128.8 L648.5 130.0 L650.2 131.1 L652.0 132.2 L653.8 133.3 L655.5 134.5 L657.2 135.6 L659.0 136.7 L660.8 137.8 L662.5 138.9 L664.2 140.1 L666.0 141.2 L667.8 142.3 L669.5 143.4 L671.2 144.6 L673.0 145.7 L674.8 146.8 L676.5 147.9 L678.2 149.0 L680.0 150.2 L681.8 151.3 L683.5 152.4 L685.2 153.5 L687.0 154.7 L688.8 155.8 L690.5 156.9 L692.2 158.0 L694.0 159.1 L695.8 160.3 L697.5 161.4 L699.2 162.5 L701.0 163.6 L702.8 164.8 L704.5 165.9 L706.2 167.0 L708.0 168.1 L709.8 169.2 L711.5 170.4 L713.2 171.5 L715.0 172.6 L716.8 173.7 L718.5 174.9 L720.2 176.0 L722.0 177.1 L723.8 178.2 L725.5 179.3 L727.2 180.5 L729.0 181.6 L730.8 182.7 L732.5 183.8 L734.2 185.0 L736.0 186.1 L737.8 187.2 L739.5 188.3 L741.2 189.4 L743.0 190.6 L744.8 191.7 L746.5 192.8 L748.2 193.9 L750.0 195.1 L751.8 196.2 L753.5 197.3 L755.2 198.4 L757.0 199.5 L758.8 200.7 L760.5 201.8 L762.2 202.9 L764.0 204.0 L765.8 205.2 L767.5 206.3 L769.2 207.4 L771.0 208.5 L772.8 209.6 L774.5 210.8 L776.2 211.9 L778.0 213.0 L779.8 214.1 L781.5 215.2 L783.2 216.4 L785.0 217.5 L786.8 218.6 L788.5 219.7 L790.2 220.9 L792.0 222.0" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<text x="788.0" y="92.0" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">recta: exponencial</text>
+<circle cx="582.0" cy="87.3" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="608.2" cy="103.9" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="634.5" cy="121.3" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="660.8" cy="137.1" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="687.0" cy="155.5" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="713.2" cy="170.6" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="739.5" cy="190.3" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="765.8" cy="204.3" r="3.6" style="fill:var(--c-apl)"/>
+<circle cx="792.0" cy="221.7" r="3.6" style="fill:var(--c-apl)"/>
+<text x="687.0" y="294.0" class="t t-s t-m" text-anchor="middle">minutos</text>
+<text x="574.0" y="62.0" class="t t-s t-m" text-anchor="start">T − 20 (°C)</text>
+<text x="400.0" y="318.0" class="t t-s t-m" text-anchor="middle">Datos sintéticos: 20 + 70·2^(−t/10) con una perturbación fija de hasta 0,4 °C. Solo la diferencia con el cuarto es exponencial.</text>
+</svg></div><figcaption><b>El café en tres vistas.</b> Temperatura en escala lineal (se acerca a los 20 °C), temperatura en semilog (una curva) y diferencia con el cuarto en semilog (una recta).</figcaption></figure><div class="prose"><p>Hay un límite de las escalas logarítmicas (<a href="08-exponencial-y-logaritmo.html">capítulo 8</a>): no admiten ceros ni negativos. Datos que cruzan el cero, como una marea, no se linealizan así.</p></div><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Escalas que enderezan: cambia los ejes a logarítmicos y mira qué datos se vuelven recta</h3></div><p class="hint">Elige datos (planetas, Kenia, café, decibeles, caída libre o una tarifa) y pon cada eje en escala lineal o logarítmica. En los ejes logarítmicos cada línea gruesa multiplica por <span class="math">10</span>. La lectura da qué tan recta es la nube de puntos (<span class="math">R^2\ge0{,}999</span>) y, si lo es, la familia y el modelo; un <span class="math">R^2</span> alto solo no prueba la familia. En los ejes logarítmicos, la línea más marcada está en el valor <span class="math">1</span>, no es un cero. Con el café, el deslizador <span class="math">s</span> resta una constante a <span class="math">y</span>: ajústalo a <span class="math">20</span>.</p><div class="opciones">
+  <label>Datos
+    <select id="c12b-d">
+      <option value="pla" selected>Planetas: periodo frente a distancia (NASA)</option>
+      <option value="pob">Población de Kenia (Banco Mundial)</option>
+      <option value="caf">Café que se enfría (sintético)</option>
+      <option value="dec">Decibeles frente a intensidad (fórmula)</option>
+      <option value="cai">Caída desde el reposo: h = 4,9·t² (fórmula)</option>
+      <option value="tar">Tarifa: 5 + 3·x (fórmula)</option>
+    </select></label>
+  <label>Eje horizontal
+    <select id="c12b-ex"><option value="lin" selected>lineal</option><option value="log">logarítmico</option></select></label>
+  <label>Eje vertical
+    <select id="c12b-ey"><option value="lin" selected>lineal</option><option value="log">logarítmico</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Restar a y la constante s <output id="c12b-s-o"></output>
+    <input id="c12b-s" type="range" min="0" max="0" step="1" value="0"></label>
+</div>
+<div class="opciones"><label><span><input type="checkbox" id="c12b-aj" checked> trazar la recta que mejor pasa por los puntos, en estos ejes</span></label></div>
+<canvas id="c12b-cv" role="img" aria-label="Los puntos del conjunto de datos elegido en los ejes elegidos, cada uno lineal o logarítmico. En los ejes logarítmicos, cada línea gruesa multiplica por 10 y las finas son 2, 3, hasta 9 veces la anterior. Si los puntos caen sobre una recta, la recta ajustada en azul pasa por ellos"></canvas>
+<p class="hint">Cambia las escalas de los ejes y mira qué conjunto se vuelve recta en cuál. Con el café, resta una constante a la temperatura hasta que el semilog quede recto.</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>los datos (y − s)</span><span><i style="background:var(--accent)"></i>la recta en esos ejes</span></div>
+<div class="readout texto" id="c12b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Con NumPy: el exponente de una ley de potencia</h3></div><p>Vas a pasar a logaritmos las distancias y los periodos de los planetas y a ajustar una recta con <code>np.polyfit</code>: su pendiente es el exponente. Necesitas Python 3.10 o más reciente. Las prácticas de Python del curso usan una misma carpeta, <code>funciones</code>: si ya la tienes, solo activa su entorno e instala lo que falta.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy matplotlib</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy matplotlib</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>potencia.py</code> dentro de <code>funciones</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Estima el exponente de una ley de potencia con datos de los planetas.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python potencia.py   (guarda potencia.png)</span>
+<span class="ln">"""</span>
+<span class="ln">import matplotlib</span>
+<span class="ln">matplotlib.use("Agg")  # guarda un archivo, sin abrir ventana</span>
+<span class="ln">import matplotlib.pyplot as plt</span>
+<span class="ln">import numpy as np</span>
+<span class="ln"></span>
+<span class="ln"># NASA, Planetary Fact Sheet (valores relativos a la Tierra)</span>
+<span class="ln">a = np.array([0.387, 0.723, 1.0, 1.52, 5.20, 9.57, 19.17, 30.18])    # distancia media al Sol (UA)</span>
+<span class="ln">T = np.array([0.241, 0.615, 1.0, 1.88, 11.9, 29.4, 83.7, 163.7])     # periodo (años)</span>
+<span class="ln"></span>
+<span class="ln">p, log_c = np.polyfit(np.log(a), np.log(T), 1)   # recta ln T = ln C + p ln a</span>
+<span class="ln">C = np.exp(log_c)</span>
+<span class="ln">print(f"exponente p = {p:.4f}   constante C = {C:.4f}")</span>
+<span class="ln">print(f"T de una órbita a 4 UA: {C * 4**p:.3f} años")</span>
+<span class="ln"></span>
+<span class="ln"># comparación: una recta ajustada directamente a T frente a a</span>
+<span class="ln">m, n = np.polyfit(a, T, 1)</span>
+<span class="ln">print(f"recta T = {m:.3f}*a {n:+.3f}: en a = 0,387 predice {m*0.387 + n:.2f} años (el dato es 0,241)")</span>
+<span class="ln"></span>
+<span class="ln">fig, (izq, der) = plt.subplots(1, 2, figsize=(10, 4))</span>
+<span class="ln">izq.plot(a, T, "o")</span>
+<span class="ln">izq.set_title("escala lineal")</span>
+<span class="ln">der.loglog(a, T, "o")</span>
+<span class="ln">der.loglog(a, C * a**p, "-")</span>
+<span class="ln">der.set_title("escala log-log")</span>
+<span class="ln">for eje in (izq, der):</span>
+<span class="ln">    eje.set_xlabel("distancia a (UA)")</span>
+<span class="ln">    eje.set_ylabel("periodo T (años)")</span>
+<span class="ln">    eje.grid(True)</span>
+<span class="ln">fig.tight_layout()</span>
+<span class="ln">fig.savefig("potencia.png", dpi=120)</span>
+<span class="ln">print("listo: potencia.png")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 35 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo y abre <code>potencia.png</code>:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python potencia.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 potencia.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">exponente p = 1.4976   constante C = 1.0011</span>
+<span class="ln">T de una órbita a 4 UA: 7.982 años</span>
+<span class="ln">recta T = 5.339*a -8.658: en a = 0,387 predice -6.59 años (el dato es 0,241)</span>
+<span class="ln">listo: potencia.png</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> la pendiente en log-log, <span class="math">1{,}4976</span>, es el exponente: casi <span class="math">3/2</span>, y <span class="math">C\approx1</span> (en estas unidades, <span class="math">T=a^{3/2}</span>). A 4 UA el modelo da <span class="math">7{,}98</span> años, y <span class="math">4^{3/2}=8</span>. En cambio, la recta ajustada a los datos sin transformar predice un periodo <b>negativo</b> para Mercurio: ninguna escala lineal sirve para datos que cubren tantos órdenes de magnitud.</p></div></section>
+<section><h2>Ajustar a ojo y medir el error</h2><div class="prose"><p>Con la familia elegida quedan los parámetros. Se pueden mover a ojo hasta que la curva «pase entre los puntos», y eso funciona; pero a ojo no se puede decir cuál de dos curvas parecidas es mejor. Hace falta un número.</p></div><div class="enunciado enunciado-definicion" id="c12-residuo"><p class="enunciado-t"><b>Definición 12.10</b> <span class="nombre">(residuo y suma de cuadrados)</span></p><p>Para los datos <span class="math">(x_i,y_i)</span>, <span class="math">i=1,\dots,n</span>, y un modelo <span class="math">f</span>, el <b>residuo</b> (<i>residual</i>) en el punto <span class="math">i</span> es <span class="math">r_i=y_i-f(x_i)</span>: positivo si el dato queda arriba de la curva, negativo si abajo. La <b>suma de cuadrados de los residuos</b> (<i>sum of squared residuals</i>) es <span class="math">S=\sum_{i=1}^{n}r_i^2</span>. Se mide en el cuadrado de la unidad de <span class="math">y</span>.</p></div><div class="prose"><p>Se <b>elevan al cuadrado</b> por dos razones: así no se cancelan los residuos positivos con los negativos (una curva que cruza los puntos con errores de <span class="math">+5</span> y <span class="math">-5</span> no es perfecta), y los errores grandes pesan más que los pequeños. <span class="math">S=0</span> solo si la curva pasa exactamente por todos los puntos; cuanto menor es <span class="math">S</span>, más cerca están los datos del modelo. En la figura, cada segmento naranja es un residuo.</p></div><figure class="fig fig-comparacion" id="12-diagrama-7"><div class="lienzo"><svg viewBox="0 0 820 356" style="min-width:740px" role="img" aria-label="Dos gráficos de los mismos trece puntos de población de Kenia con un modelo cada uno. A la izquierda, la recta y igual a 3 más 0,75 t: la recta queda por encima de los puntos en el medio y por debajo en los extremos, con segmentos verticales naranjas largos; su suma de cuadrados de residuos es 87,9. A la derecha, la exponencial 8,25 por e a la 0,0322 t: los segmentos son mucho más cortos y la suma de cuadrados es 29,3. El modelo de menor suma es el que se acerca más a los datos.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">EL ERROR A LA VISTA: LOS RESIDUOS DE DOS MODELOS</text>
+<text x="206.0" y="56.0" class="t t-b" text-anchor="middle">Recta  y = 3 + 0,75·t</text>
+<path d="M46.0 76.0 L46.0 266.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M152.7 76.0 L152.7 266.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M259.3 76.0 L259.3 266.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M366.0 76.0 L366.0 266.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M46.0 266.0 L366.0 266.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M46.0 202.7 L366.0 202.7" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M46.0 139.3 L366.0 139.3" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M46.0 76.0 L366.0 76.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M46.0 76.0 L46.0 266.0 L366.0 266.0" class="ln" style="stroke-width:1.2"/>
+<text x="46.0" y="280.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="152.7" y="280.0" class="t t-s t-mono t-m" text-anchor="middle">20</text>
+<text x="259.3" y="280.0" class="t t-s t-mono t-m" text-anchor="middle">40</text>
+<text x="366.0" y="280.0" class="t t-s t-mono t-m" text-anchor="middle">60</text>
+<text x="40.0" y="270.0" class="t t-s t-mono t-m" text-anchor="end">0</text>
+<text x="40.0" y="206.7" class="t t-s t-mono t-m" text-anchor="end">20</text>
+<text x="40.0" y="143.3" class="t t-s t-mono t-m" text-anchor="end">40</text>
+<text x="40.0" y="80.0" class="t t-s t-mono t-m" text-anchor="end">60</text>
+<path d="M46.0 256.5 L48.7 255.3 L51.3 254.1 L54.0 252.9 L56.7 251.8 L59.3 250.6 L62.0 249.4 L64.7 248.2 L67.3 247.0 L70.0 245.8 L72.7 244.6 L75.3 243.4 L78.0 242.2 L80.7 241.1 L83.3 239.9 L86.0 238.7 L88.7 237.5 L91.3 236.3 L94.0 235.1 L96.7 233.9 L99.3 232.8 L102.0 231.6 L104.7 230.4 L107.3 229.2 L110.0 228.0 L112.7 226.8 L115.3 225.6 L118.0 224.4 L120.7 223.2 L123.3 222.1 L126.0 220.9 L128.7 219.7 L131.3 218.5 L134.0 217.3 L136.7 216.1 L139.3 214.9 L142.0 213.8 L144.7 212.6 L147.3 211.4 L150.0 210.2 L152.7 209.0 L155.3 207.8 L158.0 206.6 L160.7 205.4 L163.3 204.2 L166.0 203.1 L168.7 201.9 L171.3 200.7 L174.0 199.5 L176.7 198.3 L179.3 197.1 L182.0 195.9 L184.7 194.8 L187.3 193.6 L190.0 192.4 L192.7 191.2 L195.3 190.0 L198.0 188.8 L200.7 187.6 L203.3 186.4 L206.0 185.2 L208.7 184.1 L211.3 182.9 L214.0 181.7 L216.7 180.5 L219.3 179.3 L222.0 178.1 L224.7 176.9 L227.3 175.8 L230.0 174.6 L232.7 173.4 L235.3 172.2 L238.0 171.0 L240.7 169.8 L243.3 168.6 L246.0 167.4 L248.7 166.2 L251.3 165.1 L254.0 163.9 L256.7 162.7 L259.3 161.5 L262.0 160.3 L264.7 159.1 L267.3 157.9 L270.0 156.8 L272.7 155.6 L275.3 154.4 L278.0 153.2 L280.7 152.0 L283.3 150.8 L286.0 149.6 L288.7 148.4 L291.3 147.2 L294.0 146.1 L296.7 144.9 L299.3 143.7 L302.0 142.5 L304.7 141.3 L307.3 140.1 L310.0 138.9 L312.7 137.8 L315.3 136.6 L318.0 135.4 L320.7 134.2 L323.3 133.0 L326.0 131.8 L328.7 130.6 L331.3 129.4 L334.0 128.2 L336.7 127.1 L339.3 125.9 L342.0 124.7 L344.7 123.5 L347.3 122.3 L350.0 121.1 L352.7 119.9 L355.3 118.8 L358.0 117.6 L360.7 116.4 L363.3 115.2 L366.0 114.0" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M46.0 241.6 L46.0 256.5" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M72.7 236.4 L72.7 244.6" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M99.3 230.0 L99.3 232.8" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M126.0 223.2 L126.0 220.9" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M152.7 215.3 L152.7 209.0" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M179.3 205.2 L179.3 197.1" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M206.0 193.5 L206.0 185.2" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M232.7 181.8 L232.7 173.4" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M259.3 169.0 L259.3 161.5" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M286.0 152.6 L286.0 149.6" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M312.7 134.3 L312.7 137.8" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M339.3 116.9 L339.3 125.9" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M366.0 100.6 L366.0 114.0" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<circle cx="46.0" cy="241.6" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="72.7" cy="236.4" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="99.3" cy="230.0" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="126.0" cy="223.2" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="152.7" cy="215.3" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="179.3" cy="205.2" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="206.0" cy="193.5" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="232.7" cy="181.8" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="259.3" cy="169.0" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="286.0" cy="152.6" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="312.7" cy="134.3" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="339.3" cy="116.9" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="366.0" cy="100.6" r="3.8" style="fill:var(--c-apl)"/>
+<text x="206.0" y="300.0" class="t t-s t-m" text-anchor="middle">años desde 1960</text>
+<text x="206.0" y="320.0" class="t t-s t-b" text-anchor="middle">suma de cuadrados S = 87,9 (millones²)</text>
+<text x="596.0" y="56.0" class="t t-b" text-anchor="middle">Exponencial  y = 8,25·e^(0,0322 t)</text>
+<path d="M436.0 76.0 L436.0 266.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M542.7 76.0 L542.7 266.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M649.3 76.0 L649.3 266.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M756.0 76.0 L756.0 266.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M436.0 266.0 L756.0 266.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M436.0 202.7 L756.0 202.7" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M436.0 139.3 L756.0 139.3" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M436.0 76.0 L756.0 76.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M436.0 76.0 L436.0 266.0 L756.0 266.0" class="ln" style="stroke-width:1.2"/>
+<text x="436.0" y="280.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="542.7" y="280.0" class="t t-s t-mono t-m" text-anchor="middle">20</text>
+<text x="649.3" y="280.0" class="t t-s t-mono t-m" text-anchor="middle">40</text>
+<text x="756.0" y="280.0" class="t t-s t-mono t-m" text-anchor="middle">60</text>
+<text x="430.0" y="270.0" class="t t-s t-mono t-m" text-anchor="end">0</text>
+<text x="430.0" y="206.7" class="t t-s t-mono t-m" text-anchor="end">20</text>
+<text x="430.0" y="143.3" class="t t-s t-mono t-m" text-anchor="end">40</text>
+<text x="430.0" y="80.0" class="t t-s t-mono t-m" text-anchor="end">60</text>
+<path d="M436.0 239.9 L438.7 239.5 L441.3 239.0 L444.0 238.6 L446.7 238.1 L449.3 237.7 L452.0 237.2 L454.7 236.8 L457.3 236.3 L460.0 235.8 L462.7 235.3 L465.3 234.8 L468.0 234.3 L470.7 233.8 L473.3 233.3 L476.0 232.7 L478.7 232.2 L481.3 231.7 L484.0 231.1 L486.7 230.5 L489.3 230.0 L492.0 229.4 L494.7 228.8 L497.3 228.2 L500.0 227.6 L502.7 226.9 L505.3 226.3 L508.0 225.6 L510.7 225.0 L513.3 224.3 L516.0 223.7 L518.7 223.0 L521.3 222.3 L524.0 221.6 L526.7 220.8 L529.3 220.1 L532.0 219.4 L534.7 218.6 L537.3 217.8 L540.0 217.1 L542.7 216.3 L545.3 215.4 L548.0 214.6 L550.7 213.8 L553.3 212.9 L556.0 212.1 L558.7 211.2 L561.3 210.3 L564.0 209.4 L566.7 208.5 L569.3 207.6 L572.0 206.6 L574.7 205.7 L577.3 204.7 L580.0 203.7 L582.7 202.7 L585.3 201.6 L588.0 200.6 L590.7 199.5 L593.3 198.5 L596.0 197.4 L598.7 196.2 L601.3 195.1 L604.0 194.0 L606.7 192.8 L609.3 191.6 L612.0 190.4 L614.7 189.2 L617.3 187.9 L620.0 186.7 L622.7 185.4 L625.3 184.1 L628.0 182.7 L630.7 181.4 L633.3 180.0 L636.0 178.6 L638.7 177.2 L641.3 175.7 L644.0 174.3 L646.7 172.8 L649.3 171.3 L652.0 169.7 L654.7 168.2 L657.3 166.6 L660.0 165.0 L662.7 163.3 L665.3 161.7 L668.0 160.0 L670.7 158.3 L673.3 156.5 L676.0 154.7 L678.7 152.9 L681.3 151.1 L684.0 149.2 L686.7 147.3 L689.3 145.4 L692.0 143.5 L694.7 141.5 L697.3 139.4 L700.0 137.4 L702.7 135.3 L705.3 133.2 L708.0 131.0 L710.7 128.8 L713.3 126.6 L716.0 124.3 L718.7 122.0 L721.3 119.7 L724.0 117.3 L726.7 114.9 L729.3 112.5 L732.0 110.0 L734.7 107.4 L737.3 104.9 L740.0 102.3 L742.7 99.6 L745.3 96.9 L748.0 94.2 L750.7 91.4 L753.3 88.5 L756.0 85.7" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M436.0 241.6 L436.0 239.9" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M462.7 236.4 L462.7 235.3" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M489.3 230.0 L489.3 230.0" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M516.0 223.2 L516.0 223.7" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M542.7 215.3 L542.7 216.3" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M569.3 205.2 L569.3 207.6" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M596.0 193.5 L596.0 197.4" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M622.7 181.8 L622.7 185.4" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M649.3 169.0 L649.3 171.3" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M676.0 152.6 L676.0 154.7" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M702.7 134.3 L702.7 135.3" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M729.3 116.9 L729.3 112.5" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M756.0 100.6 L756.0 85.7" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<circle cx="436.0" cy="241.6" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="462.7" cy="236.4" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="489.3" cy="230.0" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="516.0" cy="223.2" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="542.7" cy="215.3" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="569.3" cy="205.2" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="596.0" cy="193.5" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="622.7" cy="181.8" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="649.3" cy="169.0" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="676.0" cy="152.6" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="702.7" cy="134.3" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="729.3" cy="116.9" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="756.0" cy="100.6" r="3.8" style="fill:var(--c-apl)"/>
+<text x="596.0" y="300.0" class="t t-s t-m" text-anchor="middle">años desde 1960</text>
+<text x="596.0" y="320.0" class="t t-s t-b" text-anchor="middle">suma de cuadrados S = 29,3 (millones²)</text>
+</svg></div><figcaption><b>Dos modelos, los mismos datos.</b> A la izquierda, la recta <span class="math">3+0{,}75\,t</span> para Kenia: los segmentos son largos y <span class="math">S\approx87{,}9</span> millones². A la derecha, la exponencial <span class="math">8{,}25\,e^{0{,}0322\,t}</span>: más corta, con <span class="math">S\approx29{,}3</span> millones².</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c12-ej-error"><p class="enunciado-t"><b>Ejemplo 12.11</b> <span class="nombre">(comparar dos rectas)</span></p><p>Para los puntos <span class="math">(0;\,1)</span>, <span class="math">(1;\,3)</span> y <span class="math">(2;\,4)</span>, la recta <span class="math">y=1+1{,}5x</span> vale <span class="math">1;\ 2{,}5;\ 4</span>, con residuos <span class="math">0;\ 0{,}5;\ 0</span> y <span class="math">S=0{,}25</span>. La recta <span class="math">y=1+x</span> vale <span class="math">1;\ 2;\ 3</span>, con residuos <span class="math">0;\ 1;\ 1</span> y <span class="math">S=2</span>. La primera es mejor, con una sola cuenta y sin dibujar nada.</p></div><div class="prose"><p>Tres precauciones. Primera: <span class="math">S</span> <b>solo compara modelos para los mismos datos y la misma unidad</b>; no se puede decir que <span class="math">S=0{,}08</span> m² es mejor que <span class="math">S=27</span> millones². Segunda: dentro de una misma familia, más parámetros siempre ayudan, o al menos no empeoran el error: un polinomio de grado <span class="math">n-1</span> pasa exactamente por <span class="math">n</span> puntos (<span class="math">S=0</span>, <a href="06-polinomios.html">capítulo 6</a>), y sin embargo es un mal modelo, porque ajusta el ruido y se dispara fuera de los datos. Tercera: un modelo ajustado en un tramo se <b>extrapola</b> (<i>extrapolate</i>) con cuidado. El ajuste exponencial sobre los 13 puntos de Kenia se pasa en los extremos (<span class="math">+7\,\%</span> en 1960, <span class="math">+9\,\%</span> en 2020) y el crecimiento se frena: proyectarlo a 2050 sobrestimaría la población.</p></div><div class="lab" id="12-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El error a la vista: ajusta una curva a ojo y mira cada residuo como un segmento vertical y su suma de cuadrados en un contador</h3></div><p class="hint">Arrastra los dos puntos naranjas por los que pasa la curva (recta, exponencial o potencia) sobre los datos que elijas. Cada residuo es un segmento morado y el contador suma sus cuadrados; registra tu menor valor. «Mejor y para estos dos x» lanza una búsqueda automática de los dos valores de <span class="math">y</span> que minimizan <span class="math">S</span>. Prueba la misma curva sobre datos de otra familia.</p><style>
+[id="12-lab-5"] .c12e-sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 14px}
+[id="12-lab-5"] .c12e-tab{width:100%;border-collapse:collapse;font:.8rem var(--f-mono);margin:6px 0 0}
+[id="12-lab-5"] .c12e-tab td,[id="12-lab-5"] .c12e-tab th{padding:2px 8px;border-bottom:1px solid var(--line);text-align:right}
+</style>
+<div class="opciones">
+  <label>Datos
+    <select id="c12e-d">
+      <option value="pob" selected>Población de Kenia (Banco Mundial)</option>
+      <option value="pla">Planetas: periodo frente a distancia (NASA)</option>
+      <option value="con">Consumo y costo (sintético: 5 + 3x con perturbación fija)</option>
+    </select></label>
+  <label>Curva que pasa por los dos puntos naranjas
+    <select id="c12e-f">
+      <option value="rec" selected>recta</option>
+      <option value="exp">exponencial</option>
+      <option value="pot">potencia</option>
+    </select></label>
+</div>
+<div class="c12e-sl">
+  <label class="ctl">x del punto 1 <output id="c12e-x1-o"></output><input id="c12e-x1" type="range" min="0" max="1" step="any" value="0"></label>
+  <label class="ctl">y del punto 1 <output id="c12e-y1-o"></output><input id="c12e-y1" type="range" min="0" max="1" step="any" value="0"></label>
+  <label class="ctl">x del punto 2 <output id="c12e-x2-o"></output><input id="c12e-x2" type="range" min="0" max="1" step="any" value="0"></label>
+  <label class="ctl">y del punto 2 <output id="c12e-y2-o"></output><input id="c12e-y2" type="range" min="0" max="1" step="any" value="0"></label>
+</div>
+<div class="btns"><button type="button" id="c12e-afi">Mejor y para estos dos x (búsqueda automática)</button><button type="button" id="c12e-ini">Volver al comienzo</button></div>
+<div class="opciones"><label><span><input type="checkbox" id="c12e-tab"> mostrar la tabla de residuos</span></label></div>
+<canvas id="c12e-cv" role="img" aria-label="Los puntos de datos en rosa, la curva en azul que pasa por dos puntos naranjas que se arrastran, y un segmento vertical morado desde cada dato hasta la curva: el residuo. Un contador grande da la suma de los cuadrados de los residuos"></canvas>
+<p class="hint">Arrastra los dos puntos naranjas, o usa los deslizadores. Cada segmento morado es un residuo; el contador suma sus cuadrados. Cambia la familia de la curva con los mismos datos y compara.</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>los datos</span><span><i style="background:var(--accent)"></i>la curva</span><span><i style="background:var(--warm)"></i>los dos puntos que arrastras</span><span><i style="background:var(--c-tra)"></i>los residuos</span></div>
+<div class="readout texto" id="c12e-out" aria-live="polite"></div></div></section>
+<section><h2>Modelos periódicos: temperaturas y mareas</h2><div class="prose"><p>Cuando los datos suben y bajan repitiéndose, las otras cuatro familias no sirven y se pasa a la sinusoide <span class="math">a\operatorname{sen}(bx+c)+d</span> del <a href="09-trigonometricas.html">capítulo 9</a>: <span class="math">|a|</span> es la <b>amplitud</b> (<i>amplitude</i>), <span class="math">d</span> la <b>línea media</b> (<i>midline</i>), <span class="math">2\pi/b</span> el periodo y el corrimiento horizontal es <span class="math">-c/b</span> (<a class="ref" href="09-trigonometricas.html#c09-sinusoide">Proposición 9.15</a>). Se estiman en orden: primero <span class="math">d</span> y <span class="math">a</span> con el máximo y el mínimo, luego <span class="math">b</span> con el periodo, y al final <span class="math">c</span> con el instante de un máximo.</p><p>La <b>NOAA</b> (<i>National Oceanic and Atmospheric Administration</i>, Administración Nacional Oceánica y Atmosférica), la agencia oceánica de Estados Unidos, publica predicciones de marea para cientos de estaciones. Las alturas horarias de la de Boston el 15 de junio de 2024, en metros sobre el nivel de referencia, oscilan entre <span class="math">0{,}535</span> y <span class="math">2{,}738</span>, con máximos hacia las 6 h (<span class="math">2{,}598</span>) y las 18 h (<span class="math">2{,}738</span>).</p></div><div class="enunciado enunciado-ejemplo" id="c12-ej-marea"><p class="enunciado-t"><b>Ejemplo 12.12</b> <span class="nombre">(la marea de Boston)</span></p><p>La línea media es <span class="math">d\approx(2{,}738+0{,}535)/2\approx1{,}64</span> m y la amplitud <span class="math">a\approx1{,}10</span> m. Los máximos se repiten cada <span class="math">12{,}42</span> horas (medio día lunar: la Luna tarda <span class="math">24{,}84</span> h en volver al mismo punto del cielo y la marea sube dos veces en ese lapso), así que <span class="math">b=2\pi/12{,}42\approx0{,}506</span>. Con un máximo hacia <span class="math">t=5{,}8</span> h, <span class="math">0{,}506\cdot5{,}8+c=\pi/2</span> da <span class="math">c\approx-1{,}36</span>. Los dos máximos del día difieren, y una sinusoide no alcanza los dos: bajar la amplitud de <span class="math">1{,}10</span> a <span class="math">1{,}04</span> reduce <span class="math">S</span> de <span class="math">0{,}128</span> a <span class="math">0{,}083</span> m², y un retoque de <span class="math">c</span> y <span class="math">d</span> lo baja más. Así, ajustando a ojo, <span class="math">h(t)=1{,}04\operatorname{sen}(0{,}506\,t-1{,}38)+1{,}63</span> deja <span class="math">S\approx0{,}078</span> m² en 24 datos: un error típico de unos <span class="math">0{,}06</span> m por dato.</p></div><figure class="fig fig-esquema" id="12-diagrama-8"><div class="lienzo"><svg viewBox="0 0 800 376" style="min-width:700px" role="img" aria-label="Gráfico de 24 alturas horarias de la marea en Boston el 15 de junio de 2024, en metros, entre 0,5 y 2,7. Los puntos suben y bajan dos veces en el día, con máximos hacia las 6 y las 18 horas. Sobre ellos, una sinusoide azul con línea media en 1,63 metros, amplitud 1,04 y periodo cercano a 12,4 horas, que pasa muy cerca de todos los puntos. Una flecha naranja marca la amplitud y una verde el periodo entre los dos máximos.">
+<defs><marker id="m12-d8-war" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m12-d8-god" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">MAREAS EN BOSTON: UNA SINUSOIDE SOBRE LOS DATOS DE UN DÍA</text>
+<path d="M56.0 64.0 L56.0 294.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M136.0 64.0 L136.0 294.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M216.0 64.0 L216.0 294.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M296.0 64.0 L296.0 294.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M376.0 64.0 L376.0 294.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M456.0 64.0 L456.0 294.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M536.0 64.0 L536.0 294.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M616.0 64.0 L616.0 294.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M696.0 64.0 L696.0 294.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M56.0 294.0 L696.0 294.0" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M56.0 222.1 L696.0 222.1" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M56.0 150.2 L696.0 150.2" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M56.0 78.4 L696.0 78.4" class="ln" style="stroke-width:.5;opacity:.35"/>
+<path d="M56.0 64.0 L56.0 294.0 L696.0 294.0" class="ln" style="stroke-width:1.2"/>
+<text x="56.0" y="308.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<text x="136.0" y="308.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<text x="216.0" y="308.0" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<text x="296.0" y="308.0" class="t t-s t-mono t-m" text-anchor="middle">9</text>
+<text x="376.0" y="308.0" class="t t-s t-mono t-m" text-anchor="middle">12</text>
+<text x="456.0" y="308.0" class="t t-s t-mono t-m" text-anchor="middle">15</text>
+<text x="536.0" y="308.0" class="t t-s t-mono t-m" text-anchor="middle">18</text>
+<text x="616.0" y="308.0" class="t t-s t-mono t-m" text-anchor="middle">21</text>
+<text x="696.0" y="308.0" class="t t-s t-mono t-m" text-anchor="middle">24</text>
+<text x="50.0" y="298.0" class="t t-s t-mono t-m" text-anchor="end">0</text>
+<text x="50.0" y="226.1" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<text x="50.0" y="154.2" class="t t-s t-mono t-m" text-anchor="end">2</text>
+<text x="50.0" y="82.4" class="t t-s t-mono t-m" text-anchor="end">3</text>
+<path d="M56.0 176.8 L696.0 176.8" class="ln ln-d"/>
+<text x="702.0" y="180.8" class="t t-s t-mono t-m" text-anchor="start">d = 1,63</text>
+<path d="M56.0 250.2 L59.2 249.2 L62.4 248.0 L65.6 246.5 L68.8 244.7 L72.0 242.6 L75.2 240.4 L78.4 237.9 L81.6 235.1 L84.8 232.2 L88.0 229.0 L91.2 225.7 L94.4 222.2 L97.6 218.5 L100.8 214.6 L104.0 210.6 L107.2 206.5 L110.4 202.3 L113.6 198.0 L116.8 193.6 L120.0 189.2 L123.2 184.7 L126.4 180.1 L129.6 175.6 L132.8 171.1 L136.0 166.6 L139.2 162.1 L142.4 157.7 L145.6 153.3 L148.8 149.1 L152.0 144.9 L155.2 140.9 L158.4 136.9 L161.6 133.2 L164.8 129.6 L168.0 126.2 L171.2 122.9 L174.4 119.9 L177.6 117.0 L180.8 114.4 L184.0 112.0 L187.2 109.9 L190.4 108.0 L193.6 106.4 L196.8 105.0 L200.0 103.9 L203.2 103.0 L206.4 102.4 L209.6 102.1 L212.8 102.1 L216.0 102.4 L219.2 102.9 L222.4 103.7 L225.6 104.7 L228.8 106.1 L232.0 107.7 L235.2 109.5 L238.4 111.6 L241.6 114.0 L244.8 116.5 L248.0 119.3 L251.2 122.3 L254.4 125.5 L257.6 128.9 L260.8 132.5 L264.0 136.2 L267.2 140.1 L270.4 144.1 L273.6 148.2 L276.8 152.5 L280.0 156.8 L283.2 161.2 L286.4 165.7 L289.6 170.2 L292.8 174.7 L296.0 179.3 L299.2 183.8 L302.4 188.3 L305.6 192.8 L308.8 197.2 L312.0 201.5 L315.2 205.7 L318.4 209.9 L321.6 213.9 L324.8 217.7 L328.0 221.5 L331.2 225.0 L334.4 228.4 L337.6 231.6 L340.8 234.6 L344.0 237.3 L347.2 239.9 L350.4 242.2 L353.6 244.3 L356.8 246.1 L360.0 247.7 L363.2 249.0 L366.4 250.1 L369.6 250.8 L372.8 251.3 L376.0 251.6 L379.2 251.5 L382.4 251.2 L385.6 250.6 L388.8 249.8 L392.0 248.6 L395.2 247.2 L398.4 245.6 L401.6 243.6 L404.8 241.5 L408.0 239.1 L411.2 236.5 L414.4 233.6 L417.6 230.6 L420.8 227.3 L424.0 223.9 L427.2 220.3 L430.4 216.5 L433.6 212.6 L436.8 208.5 L440.0 204.3 L443.2 200.1 L446.4 195.7 L449.6 191.3 L452.8 186.8 L456.0 182.3 L459.2 177.8 L462.4 173.2 L465.6 168.7 L468.8 164.2 L472.0 159.8 L475.2 155.4 L478.4 151.1 L481.6 146.9 L484.8 142.8 L488.0 138.8 L491.2 135.0 L494.4 131.3 L497.6 127.8 L500.8 124.4 L504.0 121.3 L507.2 118.4 L510.4 115.6 L513.6 113.2 L516.8 110.9 L520.0 108.9 L523.2 107.1 L526.4 105.6 L529.6 104.4 L532.8 103.4 L536.0 102.7 L539.2 102.3 L542.4 102.1 L545.6 102.2 L548.8 102.6 L552.0 103.3 L555.2 104.2 L558.4 105.4 L561.6 106.9 L564.8 108.6 L568.0 110.6 L571.2 112.8 L574.4 115.3 L577.6 117.9 L580.8 120.8 L584.0 124.0 L587.2 127.3 L590.4 130.7 L593.6 134.4 L596.8 138.2 L600.0 142.2 L603.2 146.3 L606.4 150.4 L609.6 154.7 L612.8 159.1 L616.0 163.6 L619.2 168.0 L622.4 172.6 L625.6 177.1 L628.8 181.6 L632.0 186.1 L635.2 190.6 L638.4 195.1 L641.6 199.4 L644.8 203.7 L648.0 207.9 L651.2 212.0 L654.4 215.9 L657.6 219.7 L660.8 223.3 L664.0 226.8 L667.2 230.1 L670.4 233.2 L673.6 236.1 L676.8 238.7 L680.0 241.1 L683.2 243.3 L686.4 245.3 L689.6 247.0 L692.8 248.4 L696.0 249.6" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="56.0" cy="247.4" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="82.7" cy="229.7" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="109.3" cy="202.8" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="136.0" cy="169.3" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="162.7" cy="134.5" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="189.3" cy="111.2" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="216.0" cy="107.3" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="242.7" cy="121.7" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="269.3" cy="148.7" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="296.0" cy="182.4" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="322.7" cy="218.0" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="349.3" cy="246.7" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="376.0" cy="255.5" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="402.7" cy="242.2" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="429.3" cy="216.2" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="456.0" cy="182.6" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="482.7" cy="144.1" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="509.3" cy="111.7" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="536.0" cy="97.2" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="562.7" cy="103.2" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="589.3" cy="125.2" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="616.0" cy="157.2" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="642.7" cy="194.2" r="3.8" style="fill:var(--c-apl)"/>
+<circle cx="669.3" cy="229.6" r="3.8" style="fill:var(--c-apl)"/>
+<path d="M211.5 176.8 L211.5 102.1" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#m12-d8-war)" marker-start="url(#m12-d8-war)"/>
+<text x="219.5" y="158.4" class="t t-s t-mono t-b" text-anchor="start" style="fill:var(--warm)">a = 1,04</text>
+<path d="M211.5 74.8 L542.6 74.8" class="ln" style="stroke:var(--good);stroke-width:2" marker-end="url(#m12-d8-god)" marker-start="url(#m12-d8-god)"/>
+<text x="377.1" y="68.8" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--good)">periodo 2π/b ≈ 12,4 h</text>
+<text x="376.0" y="328.0" class="t t-s t-m" text-anchor="middle">hora del 15 de junio de 2024 (hora local estándar)</text>
+<text x="48.0" y="52.0" class="t t-s t-m" text-anchor="start">altura sobre el nivel de referencia (m)</text>
+<text x="400.0" y="360.0" class="t t-s t-m" text-anchor="middle">Modelo: h(t) = 1,04·sen(0,506 t − 1,38) + 1,63. Datos: predicciones de marea de NOAA, estación 8443970.</text>
+</svg></div><figcaption><b>Una sinusoide sobre la marea.</b> Las 24 alturas horarias, la línea media <span class="math">d=1{,}63</span> (rayas), la amplitud <span class="math">a=1{,}04</span> (naranja) y el periodo de unas <span class="math">12{,}4</span> h entre dos máximos (verde).</figcaption></figure><div class="prose"><p>El modelo es muy bueno pero no perfecto: la marea real combina otras ondas (la del Sol, la de la órbita elíptica de la Luna) con otros periodos, y por eso los dos máximos del día no tienen la misma altura (<span class="math">2{,}60</span> y <span class="math">2{,}74</span>). Cada onda extra es otra sinusoide, y la suma de sinusoides es la idea de las series de Fourier, de <a href="https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/temario.html" target="_blank" rel="noopener">Ecuaciones en derivadas parciales</a>. Lo mismo con una temperatura: el ejemplo del <a href="09-trigonometricas.html">capítulo 9</a> modela un día de verano con <span class="math">22+6\operatorname{sen}\bigl(\tfrac{\pi t}{12}-\tfrac{3\pi}4\bigr)</span>; en el año completo la misma forma, con periodo <span class="math">365</span> días, describe las estaciones, y la suma de ambas, el día y el año.</p><p>Una advertencia que se repite: ajustar una sinusoide <b>supone</b> que hay un periodo. Con un solo ciclo de datos es imposible distinguir una oscilación de una subida seguida de una bajada. Y como en las otras familias, el modelo vale dentro del rango en que se probó.</p></div></section>
+<section><h2>El ajuste por mínimos cuadrados está en Álgebra lineal avanzada, y la regresión, en Modelos lineales</h2><div class="prose"><p>Hasta aquí los parámetros se movieron a ojo o con una búsqueda automática (los laboratorios) o con <code>np.polyfit</code> (la práctica), sin decir cómo. Esa búsqueda tiene nombre: <b>mínimos cuadrados</b> (<i>least squares</i>), que consiste en encontrar los parámetros que hacen mínimo <span class="math">S</span>. Para una recta o una potencia (linealizada) la respuesta sale de un sistema de ecuaciones y se demuestra con álgebra lineal: ese es el tema de <a href="https://aaramirez.github.io/mate-algebra-lineal-avanzada/temario.html" target="_blank" rel="noopener">Álgebra lineal avanzada</a>. Y las preguntas de <b>cuánto confiar</b> en los parámetros (intervalos, el coeficiente <span class="math">R^2</span> que muestra el laboratorio de escalas, qué pasa con el ruido) son de la regresión, en <a href="https://aaramirez.github.io/mate-modelos-lineales/temario.html" target="_blank" rel="noopener">Modelos lineales</a>. Aquí basta saber que existe, que <span class="math">S</span> es lo que minimiza y que las escalas log-log y semilog sirven para llevar un modelo no lineal a una recta antes de ajustar.</p></div><figure class="fig fig-flujo" id="12-diagrama-9"><div class="lienzo"><svg viewBox="0 0 880 304" style="min-width:780px" role="img" aria-label="Árbol de decisión en una fila de cinco preguntas, cada una con una flecha «no» hacia la siguiente y una flecha «sí» hacia su respuesta. Uno: si sube y baja repitiéndose cada cierto tiempo, es una sinusoide. Dos: si las diferencias de y son constantes con x equiespaciado, es una recta. Tres: si los cocientes de valores seguidos son constantes o es recta en semilog, es exponencial. Cuatro: si es recta en log-log, es una potencia. Cinco: si es recta contra el logaritmo de x, es logarítmica. Si todas fallan, caja final: más datos, otra familia, un polinomio o una combinación, y si la curva se acerca a un valor, restarlo antes.">
+<defs><marker id="m12-d9-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">¿QUÉ FAMILIA ES? SE PREGUNTA EN ESTE ORDEN</text>
+<rect x="14" y="50" width="124" height="82" rx="10" class="caja"/>
+<text x="76.0" y="76.0" class="t t-s" text-anchor="middle">¿Sube y baja,</text>
+<text x="76.0" y="93.0" class="t t-s" text-anchor="middle">repitiéndose cada</text>
+<text x="76.0" y="110.0" class="t t-s" text-anchor="middle">cierto tiempo?</text>
+<path d="M76.0 134 L76.0 186" class="ln" marker-end="url(#m12-d9-mut)"/>
+<text x="84.0" y="162.0" class="t t-s t-b" text-anchor="start">sí</text>
+<rect x="14" y="190" width="124" height="64" rx="10" class="caja c-tra"/>
+<text x="76.0" y="216.0" class="t t-b" text-anchor="middle">Sinusoide</text>
+<text x="76.0" y="236.0" class="t t-s t-mono" text-anchor="middle">a·sen(bx+c)+d</text>
+<path d="M140 91 L160 91" class="ln" marker-end="url(#m12-d9-mut)"/>
+<text x="150.0" y="84.0" class="t t-s t-b" text-anchor="middle">no</text>
+<rect x="162" y="50" width="124" height="82" rx="10" class="caja"/>
+<text x="224.0" y="76.0" class="t t-s" text-anchor="middle">¿Las diferencias</text>
+<text x="224.0" y="93.0" class="t t-s" text-anchor="middle">Δy son constantes</text>
+<text x="224.0" y="110.0" class="t t-s" text-anchor="middle">(x equiespaciado)?</text>
+<path d="M224.0 134 L224.0 186" class="ln" marker-end="url(#m12-d9-mut)"/>
+<text x="232.0" y="162.0" class="t t-s t-b" text-anchor="start">sí</text>
+<rect x="162" y="190" width="124" height="64" rx="10" class="caja c-apl"/>
+<text x="224.0" y="216.0" class="t t-b" text-anchor="middle">Recta</text>
+<text x="224.0" y="236.0" class="t t-s t-mono" text-anchor="middle">y = m·x + n</text>
+<path d="M288 91 L308 91" class="ln" marker-end="url(#m12-d9-mut)"/>
+<text x="298.0" y="84.0" class="t t-s t-b" text-anchor="middle">no</text>
+<rect x="310" y="50" width="124" height="82" rx="10" class="caja"/>
+<text x="372.0" y="76.0" class="t t-s" text-anchor="middle">¿Los cocientes</text>
+<text x="372.0" y="93.0" class="t t-s" text-anchor="middle">y₊₁/y son constantes?</text>
+<text x="372.0" y="110.0" class="t t-s" text-anchor="middle">¿Recta en semilog?</text>
+<path d="M372.0 134 L372.0 186" class="ln" marker-end="url(#m12-d9-mut)"/>
+<text x="380.0" y="162.0" class="t t-s t-b" text-anchor="start">sí</text>
+<rect x="310" y="190" width="124" height="64" rx="10" class="caja c-enl"/>
+<text x="372.0" y="216.0" class="t t-b" text-anchor="middle">Exponencial</text>
+<text x="372.0" y="236.0" class="t t-s t-mono" text-anchor="middle">y = C·bˣ</text>
+<path d="M436 91 L456 91" class="ln" marker-end="url(#m12-d9-mut)"/>
+<text x="446.0" y="84.0" class="t t-s t-b" text-anchor="middle">no</text>
+<rect x="458" y="50" width="124" height="82" rx="10" class="caja"/>
+<text x="520.0" y="76.0" class="t t-s" text-anchor="middle">¿Recta en log-log?</text>
+<text x="520.0" y="93.0" class="t t-s" text-anchor="middle">(los dos ejes</text>
+<text x="520.0" y="110.0" class="t t-s" text-anchor="middle">en escala log)</text>
+<path d="M520.0 134 L520.0 186" class="ln" marker-end="url(#m12-d9-mut)"/>
+<text x="528.0" y="162.0" class="t t-s t-b" text-anchor="start">sí</text>
+<rect x="458" y="190" width="124" height="64" rx="10" class="caja c-red"/>
+<text x="520.0" y="216.0" class="t t-b" text-anchor="middle">Potencia</text>
+<text x="520.0" y="236.0" class="t t-s t-mono" text-anchor="middle">y = C·xᵖ</text>
+<path d="M584 91 L604 91" class="ln" marker-end="url(#m12-d9-mut)"/>
+<text x="594.0" y="84.0" class="t t-s t-b" text-anchor="middle">no</text>
+<rect x="606" y="50" width="124" height="82" rx="10" class="caja"/>
+<text x="668.0" y="76.0" class="t t-s" text-anchor="middle">¿Recta contra ln x?</text>
+<text x="668.0" y="93.0" class="t t-s" text-anchor="middle">(x en escala log,</text>
+<text x="668.0" y="110.0" class="t t-s" text-anchor="middle">y lineal)</text>
+<path d="M668.0 134 L668.0 186" class="ln" marker-end="url(#m12-d9-mut)"/>
+<text x="676.0" y="162.0" class="t t-s t-b" text-anchor="start">sí</text>
+<rect x="606" y="190" width="124" height="64" rx="10" class="caja c-tra"/>
+<text x="668.0" y="216.0" class="t t-b" text-anchor="middle">Logarítmica</text>
+<text x="668.0" y="236.0" class="t t-s t-mono" text-anchor="middle">y = a·ln x + d</text>
+<path d="M732 91 L752 91" class="ln" marker-end="url(#m12-d9-mut)"/>
+<text x="742.0" y="84.0" class="t t-s t-b" text-anchor="middle">no</text>
+<rect x="754" y="50" width="124" height="204" rx="10" class="caja c-red"/>
+<text x="816.0" y="80.0" class="t t-s t-b" text-anchor="middle">Ninguna:</text>
+<text x="816.0" y="97.0" class="t t-s" text-anchor="middle">más datos,</text>
+<text x="816.0" y="114.0" class="t t-s" text-anchor="middle">otra familia,</text>
+<text x="816.0" y="131.0" class="t t-s" text-anchor="middle">un polinomio</text>
+<text x="816.0" y="148.0" class="t t-s" text-anchor="middle">(capítulo 6) o</text>
+<text x="816.0" y="165.0" class="t t-s" text-anchor="middle">una combinación.</text>
+<text x="816.0" y="182.0" class="t t-s" text-anchor="middle"></text>
+<text x="816.0" y="199.0" class="t t-s" text-anchor="middle">Si la curva se</text>
+<text x="816.0" y="216.0" class="t t-s" text-anchor="middle">acerca a un valor,</text>
+<text x="816.0" y="233.0" class="t t-s" text-anchor="middle">réstalo antes.</text>
+<text x="420.0" y="284.0" class="t t-s t-m" text-anchor="middle">Con y que cruza el cero o vale cero, las escalas log no sirven: se prueba primero la recta, la sinusoide o el polinomio.</text>
+</svg></div><figcaption><b>¿Qué familia es?</b> Cinco preguntas en orden: ¿se repite?, ¿<span class="math">\Delta y</span> constante?, ¿cocientes constantes?, ¿recta en log-log?, ¿recta contra <span class="math">\ln x</span>? La primera que responde «sí» da la familia; si ninguna, se necesitan más datos o un modelo más rico.</figcaption></figure><div class="ml"><b>En la práctica</b><p>Tres decisiones reales de modelado salen de este capítulo. Un servicio que mide el tráfico de una red y ve una recta en semilog planifica capacidad por duplicaciones, no por sumas. Un laboratorio que ve una recta en log-log entre dosis y respuesta lee el exponente como medida de sensibilidad. Y un analista que no mira el error ni el tramo de validez puede extrapolar una exponencial hasta una población mayor que la del planeta.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c12-ejr-1"><p class="enunciado-t"><b>Ejercicio 12.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>La fórmula <span class="math">v^2=v_0^2+2ad</span> relaciona velocidad final <span class="math">v</span>, velocidad inicial <span class="math">v_0</span> (en m/s), aceleración <span class="math">a</span> (m/s²) y distancia <span class="math">d</span> (m). ¿Es consistente en unidades?</p></div><details class="pista"><summary>Pista</summary><p>Calcula la unidad de cada término: <span class="math">v^2</span>, <span class="math">v_0^2</span> y <span class="math">a\,d</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">v^2</span> y <span class="math">v_0^2</span> miden <span class="math">\text{m}^2/\text{s}^2</span>, y <span class="math">2ad</span> mide <span class="math">(\text{m/s}^2)\cdot\text{m}=\text{m}^2/\text{s}^2</span>. Los tres términos coinciden: es consistente.</p></details><div class="ejercicio" id="c12-ejr-2"><p class="enunciado-t"><b>Ejercicio 12.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Para cada tabla con <span class="math">x=0,1,2,3</span> di qué familia sugiere y por qué: (a) <span class="math">y=4,7,10,13</span>; (b) <span class="math">y=5,10,20,40</span>; (c) <span class="math">y=3,12,27,48</span> (con <span class="math">x=1,2,3,4</span>).</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">\Delta y</span>, <span class="math">\Delta^2y</span> y los cocientes, y mira cuál queda constante. En (c) recuerda que <span class="math">3=3\cdot1^2</span>.</p></details><details class="solucion"><summary>Solución</summary><p>(a) <span class="math">\Delta y=3</span> constante: recta <span class="math">y=4+3x</span>. (b) Cocientes <span class="math">2</span>: exponencial <span class="math">5\cdot2^x</span>. (c) <span class="math">\Delta y=9,15,21</span>, <span class="math">\Delta^2y=6</span> constante: parábola; de hecho <span class="math">y=3x^2</span> (una potencia con <span class="math">p=2</span>).</p></details><div class="ejercicio" id="c12-ejr-3"><p class="enunciado-t"><b>Ejercicio 12.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>En un gráfico semilog, una recta pasa por <span class="math">(0;\,50)</span> y <span class="math">(6;\,400)</span>. Halla el modelo <span class="math">y=C\,b^x</span> y el tiempo de duplicación.</p></div><details class="pista"><summary>Pista</summary><p>En 6 pasos <span class="math">y</span> se multiplica por <span class="math">400/50=8=2^3</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">C=50</span> y <span class="math">b^6=8</span>, así que <span class="math">b=8^{1/6}=\sqrt2\approx1{,}414</span>. Hay 3 duplicaciones en 6 pasos: el tiempo de duplicación es <span class="math">2</span> pasos. El modelo es <span class="math">y=50\cdot2^{x/2}</span>.</p></details><div class="ejercicio" id="c12-ejr-4"><p class="enunciado-t"><b>Ejercicio 12.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En un gráfico log-log, una recta pasa por <span class="math">(2;\,12)</span> y <span class="math">(8;\,96)</span>. Halla <span class="math">y=C\,x^p</span> y predice <span class="math">y</span> en <span class="math">x=32</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">p</span> es la pendiente en logaritmos: <span class="math">\ln(96/12)/\ln(8/2)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">p=\ln8/\ln4=3/2</span>, y <span class="math">C=12/2^{3/2}=12/(2\sqrt2)=3\sqrt2\approx4{,}24</span>. En <span class="math">x=32</span>: <span class="math">y=4{,}24\cdot32^{3/2}=4{,}24\cdot181{,}0\approx768</span> (exacto: <span class="math">3\sqrt2\cdot32\sqrt{32}=768</span>).</p></details><div class="ejercicio" id="c12-ejr-5"><p class="enunciado-t"><b>Ejercicio 12.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un café sale a 80 °C en un cuarto a 25 °C y la diferencia con el cuarto se reduce a la mitad cada <span class="math">8</span> minutos. Escribe <span class="math">T(t)</span> y calcula cuándo llega a 40 °C.</p></div><details class="pista"><summary>Pista</summary><p>La diferencia inicial es <span class="math">55</span>. Resuelve <span class="math">55\cdot2^{-t/8}=15</span> con logaritmos (<a href="08-exponencial-y-logaritmo.html">capítulo 8</a>).</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">T(t)=25+55\cdot2^{-t/8}</span>. Con <span class="math">T=40</span>: <span class="math">2^{t/8}=55/15=11/3</span>, <span class="math">t=8\log_2(11/3)=8\ln(11/3)/\ln2\approx15{,}0</span> minutos.</p></details><div class="ejercicio" id="c12-ejr-6"><p class="enunciado-t"><b>Ejercicio 12.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula la suma de cuadrados de <span class="math">y=2x+1</span> para los datos <span class="math">(0;\,1)</span>, <span class="math">(1;\,4)</span>, <span class="math">(2;\,4)</span>, <span class="math">(3;\,8)</span> y compárala con la de <span class="math">y=2{,}5x+0{,}5</span>.</p></div><details class="pista"><summary>Pista</summary><p>Haz una tabla con el dato, el valor del modelo, el residuo y su cuadrado.</p></details><details class="solucion"><summary>Solución</summary><p>Para <span class="math">2x+1</span>: valores <span class="math">1,3,5,7</span>, residuos <span class="math">0,1,-1,1</span>, <span class="math">S=3</span>. Para <span class="math">2{,}5x+0{,}5</span>: valores <span class="math">0{,}5;\ 3;\ 5{,}5;\ 8</span>, residuos <span class="math">0{,}5;\ 1;\ -1{,}5;\ 0</span>, <span class="math">S=0{,}25+1+2{,}25+0=3{,}5</span>. La primera, con <span class="math">S=3</span>, es un poco mejor.</p></details><div class="ejercicio" id="c12-ejr-7"><p class="enunciado-t"><b>Ejercicio 12.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Una marea oscila entre <span class="math">0{,}6</span> m y <span class="math">3{,}2</span> m con periodo <span class="math">12{,}4</span> h y un máximo en <span class="math">t=2</span> h. Escribe <span class="math">h(t)=a\operatorname{sen}(bt+c)+d</span> y revisa que el máximo caiga donde debe.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">d</span> es el punto medio, <span class="math">a</span> la mitad de la diferencia, <span class="math">b=2\pi/12{,}4</span>. Para <span class="math">c</span>, el seno vale <span class="math">1</span> cuando su argumento es <span class="math">\pi/2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">d=1{,}9</span> m, <span class="math">a=1{,}3</span> m, <span class="math">b=2\pi/12{,}4\approx0{,}507</span>. Con <span class="math">b\cdot2+c=\pi/2</span>: <span class="math">c=1{,}571-1{,}013\approx0{,}557</span>. Entonces <span class="math">h(t)=1{,}3\operatorname{sen}(0{,}507\,t+0{,}557)+1{,}9</span>, y <span class="math">h(2)=1{,}3\cdot1+1{,}9=3{,}2</span>.</p></details><div class="ejercicio" id="c12-ejr-8"><p class="enunciado-t"><b>Ejercicio 12.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Halla la parábola que pasa exactamente por <span class="math">(0;\,1)</span>, <span class="math">(1;\,3)</span> y <span class="math">(2;\,4)</span>, y calcula su valor en <span class="math">x=10</span>. ¿Por qué <span class="math">S=0</span> no la hace un buen modelo si estos tres datos son, por ejemplo, el costo de un servicio?</p></div><details class="pista"><summary>Pista</summary><p>Plantea <span class="math">y=1+ax+bx^2</span> y resuelve con los dos puntos restantes.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a+b=2</span> y <span class="math">2a+4b=3</span> dan <span class="math">b=-1/2</span> y <span class="math">a=5/2</span>: <span class="math">y=1+2{,}5x-0{,}5x^2</span>, con <span class="math">S=0</span>. En <span class="math">x=10</span> vale <span class="math">1+25-50=-24</span>: un costo negativo, absurdo. Con tantos parámetros como datos el ajuste es perfecto sin explicar nada: se ajusta el ruido, y fuera de los datos el modelo no sirve.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Elegir la familia</h3></div><div class="code-copia"><pre><code>Voy a pegarte una tabla de datos (puede ser una que invente). No me digas la familia: pídeme que calcule diferencias, segundas diferencias y cocientes, y que decida si grafico en semilog o log-log. Después dime si mi elección fue razonable y qué sospecha tendrías de un modelo que ajusta «demasiado bien».</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mis unidades</h3></div><div class="code-copia"><pre><code>Te pasaré una fórmula de un fenómeno físico con sus variables y parámetros. Revisa si las unidades de los dos lados coinciden y si el argumento de las funciones seno, exponencial o logaritmo es un número puro. Si falla, no me des la fórmula correcta: dime qué término tiene la unidad equivocada.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Elegir bien la escala convierte una curva en una recta, y la recta delata la familia del modelo. La recta suma lo mismo en cada paso, la exponencial multiplica por lo mismo y la potencia cambia por factores; en las escalas semilog y log-log estas dos últimas son rectas. Con la familia elegida, los parámetros se ajustan midiendo el error con la suma de cuadrados de los residuos, y un modelo vale solo dentro del tramo en que se probó.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué unidad debe tener <span class="math">k</span> en <span class="math">e^{kt}</span> si <span class="math">t</span> está en segundos?</summary><p><span class="math">1/\text{s}</span>, para que <span class="math">kt</span> sea un número puro.</p></details><details><summary>Una fila de cocientes <span class="math">y_{i+1}/y_i</span> es casi constante. ¿Qué familia sugiere?</summary><p>Una exponencial <span class="math">C\,b^x</span>, con <span class="math">b^h</span> igual al cociente.</p></details><details><summary>Los puntos caen sobre una recta en log-log, con pendiente <span class="math">2</span>. ¿Qué modelo es?</summary><p>Una potencia <span class="math">y=C\,x^2</span>.</p></details><details><summary>¿Por qué los residuos se elevan al cuadrado?</summary><p>Para que no se cancelen los positivos con los negativos y para que los errores grandes pesen más.</p></details><details><summary>En un café, <span class="math">T</span> se curva en semilog pero <span class="math">T-20</span> no. ¿Qué significa el <span class="math">20</span>?</summary><p>La temperatura de equilibrio del cuarto: la diferencia con el equilibrio es la que decae de forma exponencial.</p></details><details><summary>¿Por qué un polinomio de grado <span class="math">n-1</span> que pasa por <span class="math">n</span> puntos no es un buen modelo?</summary><p>Porque ajusta el ruido (<span class="math">S=0</span>) y se dispara fuera de los datos.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué mide el coeficiente de determinación <span class="math">R^2</span> y por qué un <span class="math">R^2</span> alto no prueba que la familia sea la correcta?<small>Pista: busca «Anscombe's quartet» y «R squared misleading».</small></li><li>¿Por qué se minimiza la suma de cuadrados y no la de valores absolutos?<small>Pista: busca «least squares versus least absolute deviations».</small></li><li>¿Cómo se elige entre dos familias con distinto número de parámetros?<small>Pista: busca «AIC BIC model selection» y «cross-validation».</small></li><li>¿Cómo se linealiza el modelo <span class="math">y=ax/(b+x)</span>, el de Michaelis-Menten de la cinética enzimática?<small>Pista: busca «Lineweaver-Burk plot».</small></li><li>¿Qué tienen en común las leyes de potencia de las ciudades, los terremotos y las palabras?<small>Pista: busca «Zipf's law» y «Gutenberg-Richter law».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://data.worldbank.org/indicator/SP.POP.TOTL?locations=KE" target="_blank" rel="noopener">Población total de Kenia, Banco Mundial <small>la serie SP.POP.TOTL del capítulo, con gráfico y descarga</small></a><a class="vid" href="https://tidesandcurrents.noaa.gov/stationhome.html?id=8443970" target="_blank" rel="noopener">Estación de marea de Boston, NOAA <small>mareas y sus predicciones, en inglés</small></a><a class="vid" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/planet_table_ratio.html" target="_blank" rel="noopener">Planetary Fact Sheet, NASA <small>distancias y periodos de los planetas, en inglés</small></a><a class="vid" href="https://numpy.org/doc/stable/reference/generated/numpy.polyfit.html" target="_blank" rel="noopener">numpy.polyfit <small>la función de la práctica, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Dimensional_analysis" target="_blank" rel="noopener">Dimensional analysis <small>unidades, homogeneidad y el péndulo, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Kleiber%27s_law" target="_blank" rel="noopener">Kleiber's law <small>la ley de potencia del metabolismo, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,label}=window.Lab;
+  // dimensiones: [longitud, tiempo, masa, temperatura]
+  const U={'sin unidad':[0,0,0,0],'m':[1,0,0,0],'s':[0,1,0,0],'kg':[0,0,1,0],'°C':[0,0,0,1],'1/s':[0,-1,0,0],'m/s':[1,-1,0,0],'m/s²':[1,-2,0,0],'m²':[2,0,0,0],'s²':[0,2,0,0]};
+  const NM=['m','s','kg','°C'];
+  const sup=n=>String(n).replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).replace('-','⁻').replace('.5','');
+  function fmt(v){
+    const p=[];v.forEach((e,i)=>{if(Math.abs(e)<1e-9)return;const r=Math.abs(e-Math.round(e))<1e-9?String(Math.round(e)):(e===0.5?'½':e===-0.5?'−½':String(e));
+      p.push(NM[i]+(r==='1'?'':(r==='½'||r==='−½'?'^'+r:sup(r))));});
+    return p.length?p.join('·'):'sin unidad';
+  }
+  const eq=(a,b)=>a.every((x,i)=>Math.abs(x-b[i])<1e-9);
+  const f=(s,e)=>({s,e:e===undefined?1:e});
+  const fn=(n,...arg)=>({fn:n,arg});
+  // Cada modelo: símbolos (v = variable con unidad fija, p = parámetro), lado izquierdo y términos del lado derecho
+  const M={
+    cai:{izq:'h',sym:{h:{v:'m'},t:{v:'s'},h0:{p:1,n:'h₀'},g:{p:1}},
+      ok:'h = h₀ − ½·g·t²',mal:'h = h₀ − ½·g·t',
+      t:[['h₀',[f('h0')]],['½·g·t²',[f('g'),f('t',2)]]],
+      tm:[['h₀',[f('h0')]],['½·g·t',[f('g'),f('t')]]]},
+    enf:{izq:'D',sym:{D:{v:'°C'},t:{v:'s'},D0:{p:1,n:'D₀'},Th:{p:1,n:'T½'}},
+      ok:'D = D₀·2^(−t/T½)',mal:'D = D₀·2^(−t)',
+      t:[['D₀·2^(−t/T½)',[f('D0'),fn('2^',[f('t'),f('Th',-1)])]]],
+      tm:[['D₀·2^(−t)',[f('D0'),fn('2^',[f('t')])]]]},
+    pob:{izq:'N',sym:{N:{v:'sin unidad'},t:{v:'s'},N0:{p:1,n:'N₀'},k:{p:1}},
+      ok:'N = N₀·e^(k·t)',mal:'N = N₀·e^t',
+      t:[['N₀·e^(k·t)',[f('N0'),fn('e^',[f('k'),f('t')])]]],
+      tm:[['N₀·e^t',[f('N0'),fn('e^',[f('t')])]]]},
+    mar:{izq:'h',sym:{h:{v:'m'},t:{v:'s'},a:{p:1},w:{p:1,n:'ω'},phi:{p:1,n:'φ'},d:{p:1}},
+      ok:'h = a·sen(ω·t + φ) + d',mal:'h = a·sen(t + φ) + d',
+      t:[['a·sen(ω·t + φ)',[f('a'),fn('sen',[f('w'),f('t')],[f('phi')])]],['d',[f('d')]]],
+      tm:[['a·sen(t + φ)',[f('a'),fn('sen',[f('t')],[f('phi')])]],['d',[f('d')]]]},
+    pen:{izq:'P',sym:{P:{v:'s'},L:{v:'m'},g:{p:1}},
+      ok:'P = 2π·√(L/g)',mal:'P = 2π·√(L·g)',
+      t:[['2π·L^½·g^−½',[f('L',.5),f('g',-.5)]]],
+      tm:[['2π·L^½·g^½',[f('L',.5),f('g',.5)]]]}
+  };
+  const nom=(m,s)=>M[m].sym[s].n||s;
+  let sel={};
+  function montar(){
+    const m=$('#c12c-m').value,S=M[m].sym;sel={};
+    $('#c12c-fija').innerHTML='Variables: '+Object.keys(S).filter(s=>S[s].v).map(s=>nom(m,s)+' ['+S[s].v+']').join(' · ');
+    $('#c12c-par').innerHTML=Object.keys(S).filter(s=>S[s].p).map(s=>'<label>'+nom(m,s)+' <select id="c12c-u-'+s+'">'+Object.keys(U).map(u=>'<option>'+u+'</option>').join('')+'</select></label>').join('');
+    Object.keys(S).filter(s=>S[s].p).forEach(s=>{sel[s]='sin unidad';$('#c12c-u-'+s).addEventListener('change',e=>{sel[s]=e.target.value;leer();});});
+    leer();
+  }
+  const dimDe=(m,s)=>U[M[m].sym[s].v||sel[s]];
+  let estado=null;
+  function leer(){
+    const m=$('#c12c-m').value,mal=$('#c12c-err').checked,mod=M[m],terms=mal?mod.tm:mod.t;
+    const izq=dimDe(m,mod.izq);let todo=true;const filas=[],probs=[];
+    const dimFactores=fs=>{let d=[0,0,0,0];fs.forEach(x=>{
+      if(x.s){const e=dimDe(m,x.s);d=d.map((v,i)=>v+e[i]*x.e);}
+      else{x.arg.forEach(sumando=>{let a=[0,0,0,0];sumando.forEach(y=>{const e=dimDe(m,y.s);a=a.map((v,i)=>v+e[i]*y.e);});
+        if(!a.every(v=>Math.abs(v)<1e-9)){todo=false;probs.push('Dentro de '+x.fn+'( ) hay algo con unidad ('+fmt(a)+'): el argumento de '+x.fn+' debe ser un número puro.');}});}
+    });return d;};
+    const ds=[];
+    terms.forEach(t=>{const d=dimFactores(t[1]);ds.push(d);const ok=eq(d,izq);if(!ok)todo=false;filas.push({txt:t[0],d,ok});});
+    estado={izq,ds,todo};
+    let h='<span class="big">'+(mal?mod.mal:mod.ok)+'</span>';
+    h+='<table class="c12c-tab"><tr><th>lado</th><th>expresión</th><th>unidad que resulta</th></tr><tr><td>izquierdo</td><td>'+mod.izq+'</td><td>'+fmt(izq)+'</td></tr>'+
+      filas.map(r=>'<tr><td style="color:var(--'+(r.ok?'good':'warm')+')">derecho</td><td>'+r.txt+'</td><td style="color:var(--'+(r.ok?'good':'warm')+')">'+fmt(r.d)+(r.ok?' ✓':' ✗')+'</td></tr>').join('')+'</table>';
+    probs.forEach(p=>h+='<span class="warn">'+p+'</span>');
+    filas.forEach(r=>{if(!r.ok)h+='<span class="warn">El término «'+r.txt+'» queda en '+fmt(r.d)+' y debería quedar en '+fmt(izq)+': no se pueden igualar (ni sumar) cantidades de unidades distintas.</span>';});
+    h+=todo?'<span class="ok">Las unidades de los dos lados coinciden y los argumentos no tienen unidad: la fórmula es dimensionalmente consistente.'+(mal?' Atención: ésta es la versión con error y aun así pasa la prueba; que las unidades cuadren es necesario, no suficiente.':'')+'</span>'
+      :'<span>Cambia las unidades de los parámetros hasta que todo cuadre'+(mal?'; con la versión con error quizá no haya ninguna combinación que sirva: eso delata el error.':'.')+'</span>';
+    $('#c12c-out').innerHTML=h;dibujar();
+  }
+  const dibujar=canvasWidget($('#c12c-cv'),w=>w<520?.62:.34,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!estado)return;
+    const col=estado.todo?tok('--good'):tok('--warm'),cx=w/2,cy=h*.5,L=Math.min(w*.38,200);
+    const ang=estado.todo?0:(estado.ds.some(d=>d.reduce((a,v,i)=>a+Math.abs(v-estado.izq[i]),0)>0)?-0.16:0);
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(ang);
+    ctx.strokeStyle=col;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-L,0);ctx.lineTo(L,0);ctx.stroke();
+    ctx.lineWidth=2;[-L,L].forEach(x=>{ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,22);ctx.stroke();});
+    ctx.fillStyle=col;ctx.globalAlpha=.18;[-L,L].forEach(x=>ctx.fillRect(x-L*.42,22,L*.84,6));ctx.globalAlpha=1;
+    ctx.font='600 13px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=tok('--ink');
+    ctx.fillText(fmt(estado.izq),-L,-20);
+    estado.ds.forEach((d,i)=>ctx.fillText(fmt(d),L,-20-i*18));
+    ctx.restore();
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.fillText('izquierda',cx-L*Math.cos(ang),cy+84);ctx.fillText('derecha',cx+L*Math.cos(ang),cy+84);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx,cy+60);ctx.moveTo(cx-24,cy+60);ctx.lineTo(cx+24,cy+60);ctx.stroke();
+  });
+  $('#c12c-m').addEventListener('change',montar);$('#c12c-err').addEventListener('change',leer);
+  montar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  // miles con espacio fino (nunca con punto: choca con la coma decimal)
+  const miles=s=>s.replace(/\d+/,m=>m.replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009'));
+  const coma=n=>miles(Lab.short(n).replace('.',',').replace('-','−'));
+  const dec=(v,d)=>miles((Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace('.',',').replace('-','−'));
+  // Datos: se escriben una sola vez.
+  // Kenia: Banco Mundial, SP.POP.TOTL, millones de personas; x = años desde 1960.
+  // Café: sintético, 20 + 70·2^(−t/10) con una perturbación fija; x = minutos.
+  // Marea: predicción horaria de NOAA, estación 8443970 (Boston), 15 jun 2024; x = hora del día; y en metros.
+  const DS={
+    pob:{nom:'Población de Kenia',xl:'años desde 1960',yl:'millones de personas',u:'millones²',
+      x:[0,5,10,15,20,25,30,35,40,45,50,55,60],y:[7.70,9.34,11.37,13.51,16.02,19.20,22.89,26.60,30.64,35.80,41.60,47.09,52.22]},
+    caf:{nom:'Café que se enfría',xl:'minutos',yl:'temperatura (°C)',u:'°C²',
+      x:[0,5,10,15,20,25,30,35,40],y:[90.0,69.8,54.8,45.1,37.2,32.6,28.4,26.3,24.4]},
+    mar:{nom:'Marea en Boston',xl:'hora del día',yl:'altura (m)',u:'m²',
+      x:Array.from({length:24},(_,i)=>i),y:[0.648,0.894,1.269,1.735,2.219,2.544,2.598,2.397,2.021,1.553,1.057,0.658,0.535,0.72,1.083,1.55,2.086,2.537,2.738,2.654,2.348,1.903,1.389,0.896]}
+  };
+  const FAM={
+    rec:{f:(p,x)=>p[0]*x+p[1],nom:['m','n']},
+    pot:{f:(p,x)=>x<=0?0:p[0]*Math.pow(x,p[1]),nom:['a','p']},
+    exp:{f:(p,x)=>p[0]*Math.exp(p[1]*x)+(p[2]||0),nom:['C','k','d']},
+    log:{f:(p,x)=>p[0]*Math.log(x+1)+p[1],nom:['a','d']},
+    sen:{f:(p,x)=>p[0]*Math.sin(p[1]*x+p[2])+p[3],nom:['a','b','c','d']}
+  };
+  const NF={rec:'recta',pot:'potencia',exp:'exponencial',log:'logarítmica',sen:'sinusoide'};
+  const nombre=k=>NF[k]+(k==='exp'&&usad?' (con d)':'');
+  const cache={}; // la tabla no depende de los deslizadores: se calcula una vez por conjunto de datos y no se recalcula al moverlos
+  let usad=false; // la constante d de la exponencial es opcional y arranca apagada
+  const npar=fam=>fam==='exp'&&!usad?2:FAM[fam].nom.length;
+  function rangos(fam,d){
+    const xr=d.x[d.x.length-1]-d.x[0],ymin=Math.min(...d.y),ymax=Math.max(...d.y),ys=ymax-ymin,my=(ymin+ymax)/2;
+    const R={
+      rec:[[-2*ys/xr,2*ys/xr,0],[ymin-ys,ymax+ys,my]],
+      pot:[[0,2*ymax,my],[0.1,3,1]],
+      exp:[[-2*ymax,2*ymax,ymin],[-4/xr,4/xr,0],[ymin-ys,ymax,0]],
+      log:[[-ys,ys,0],[ymin-ys,ymax+ys,my]],
+      sen:[[0,ys,ys/4],[0.05,Math.min(3,6.28/(xr/8)),0.5],[-3.14,3.14,0],[ymin-ys,ymax+ys,my]]
+    };
+    return R[fam].slice(0,npar(fam)).map(r=>({min:r[0],max:r[1],ini:r[2]}));
+  }
+  const pasoDe=r=>{const raw=(r.max-r.min)/600,m=Math.pow(10,Math.floor(Math.log10(raw)));return (raw/m<1.5?1:raw/m<3.5?2:raw/m<7?5:10)*m;};
+  const fmtp=v=>{const a=Math.abs(v);return dec(v,a<0.1?4:a<10?3:2);};
+  const clamp=(v,r)=>Math.max(r.min,Math.min(r.max,v));
+  const S=(fam,d,p)=>{let s=0;for(let i=0;i<d.x.length;i++){const e=d.y[i]-FAM[fam].f(p,d.x[i]);s+=e*e;}return isFinite(s)?s:1e12;};
+  // Nelder-Mead, con los parámetros acotados a los rangos de los deslizadores
+  function afinar(fam,d,arranques){
+    const R=rangos(fam,d),n=R.length;let mejor=null;
+    const obj=p=>S(fam,d,p.map((v,i)=>clamp(v,R[i])));
+    arranques.forEach(p0=>{
+      let sim=[p0.slice()];
+      for(let i=0;i<n;i++){const q=p0.slice();q[i]+=(R[i].max-R[i].min)*0.08;sim.push(q);}
+      let val=sim.map(obj);
+      for(let it=0;it<600;it++){
+        const ord=sim.map((s,i)=>i).sort((a,b)=>val[a]-val[b]);sim=ord.map(i=>sim[i]);val=ord.map(i=>val[i]);
+        const c=Array(n).fill(0);for(let i=0;i<n;i++)for(let j=0;j<n;j++)c[j]+=sim[i][j]/n;
+        const pt=(t)=>c.map((v,j)=>v+t*(sim[n][j]-v));
+        const r=pt(-1),fr=obj(r);
+        if(fr<val[0]){const e=pt(-2),fe=obj(e);if(fe<fr){sim[n]=e;val[n]=fe;}else{sim[n]=r;val[n]=fr;}}
+        else if(fr<val[n-1]){sim[n]=r;val[n]=fr;}
+        else{const k=pt(fr<val[n]?-0.5:0.5),fk=obj(k);
+          if(fk<Math.min(fr,val[n])){sim[n]=k;val[n]=fk;}
+          else for(let i=1;i<=n;i++){sim[i]=sim[i].map((v,j)=>sim[0][j]+0.5*(v-sim[0][j]));val[i]=obj(sim[i]);}}
+      }
+      const b=val.indexOf(Math.min(...val));
+      if(!mejor||val[b]<mejor.s)mejor={s:val[b],p:sim[b].map((v,i)=>clamp(v,R[i]))};
+    });
+    return mejor;
+  }
+  function arranques(fam,d){
+    const R=rangos(fam,d),base=R.map(r=>r.ini),n=d.x.length;
+    if(fam==='sen'){const o=[];for(let k=0;k<12;k++){const b=R[1].min+(R[1].max-R[1].min)*k/11;for(const c of [-2,0,2])o.push([base[0],b,c,base[3]]);}return o;}
+    if(fam==='exp'){const o=[base];for(const k of [-.9,-.3,.3,.9]){const q=base.slice();q[1]=k*R[1].max;q[0]=Math.max(R[0].min,Math.min(R[0].max,d.y[0]));if(q.length>2)q[2]=0;o.push(q);}return o;}
+    if(fam==='pot'){ // para cada p, el a de mínimos cuadrados: a = Σ x^p·y / Σ x^(2p)
+      return [0.3,0.7,1,1.5,2,2.5].map(p=>{let sxy=0,sxx=0;for(let i=0;i<n;i++){const t=d.x[i]>0?Math.pow(d.x[i],p):0;sxy+=t*d.y[i];sxx+=t*t;}return [Math.max(R[0].min,Math.min(R[0].max,sxy/sxx)),p];});}
+    if(fam==='log'){ // recta de mínimos cuadrados contra ln(x+1)
+      const u=d.x.map(x=>Math.log(x+1)),mu=u.reduce((a,b)=>a+b)/n,my=d.y.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0;
+      for(let i=0;i<n;i++){sxy+=(u[i]-mu)*(d.y[i]-my);sxx+=(u[i]-mu)**2;}
+      const a=sxx>0?sxy/sxx:0;return [base,[Math.max(R[0].min,Math.min(R[0].max,a)),Math.max(R[1].min,Math.min(R[1].max,my-a*mu))]];}
+    return [base];
+  }
+  let ds='pob',fam='exp',P=[],R=[],Fr=null,mejorProp=Infinity;
+  function montar(){
+    const d=DS[ds];R=rangos(fam,d);P=R.map(r=>r.ini);mejorProp=Infinity;
+    $('#c12a-dl').style.display=fam==='exp'?'':'none';
+    $('#c12a-sl').innerHTML=R.map((r,i)=>'<label class="ctl">'+FAM[fam].nom[i]+' <output id="c12a-o'+i+'"></output><input id="c12a-p'+i+'" type="range" min="'+r.min+'" max="'+r.max+'" step="'+pasoDe(r)+'" value="'+r.ini+'"></label>').join('');
+    R.forEach((r,i)=>$('#c12a-p'+i).addEventListener('input',()=>{P[i]=+$('#c12a-p'+i).value;leer();}));
+    leer();
+  }
+  function poner(p){p.forEach((v,i)=>{P[i]=v;$('#c12a-p'+i).value=v;});}
+  const dibujar=canvasWidget($('#c12a-cv'),Lab.wide,(ctx,w,h)=>{
+    if(!R.length)return;
+    const d=DS[ds],f=x=>FAM[fam].f(P,x);
+    const xa=d.x[0],xb=d.x[d.x.length-1],ymax=Math.max(...d.y);
+    const ys=d.y.concat(d.x.map(f).filter(isFinite)).map(v=>Math.min(v,ymax*1.6));
+    const lo=Math.min(0,...ys),hi=Math.max(...ys)*1.08;
+    const F=frame(ctx,w,h,{x0:xa,x1:xb,y0:lo,y1:hi,etiqueta:coma});Fr=F;
+    if($('#c12a-res').checked){F.clip();ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;
+      d.x.forEach((x,i)=>{const m=f(x);if(!isFinite(m))return;ctx.beginPath();ctx.moveTo(F.X(x),F.Y(d.y[i]));ctx.lineTo(F.X(x),F.Y(m));ctx.stroke();});ctx.restore();}
+    curve(ctx,F,f,tok('--accent'),2.5);
+    d.x.forEach((x,i)=>dot(ctx,F.X(x),F.Y(d.y[i]),tok('--c-apl'),4));
+  });
+  function leer(){
+    const d=DS[ds];
+    R.forEach((r,i)=>$('#c12a-o'+i).textContent=fmtp(P[i]));
+    const s=S(fam,d,P);mejorProp=Math.min(mejorProp,s);
+    let h='<span class="big">Suma de cuadrados S = '+dec(s,s<10?3:1)+' '+d.u+'</span>';
+    h+='<span>'+d.nom+', modelo '+NF[fam]+' con '+FAM[fam].nom.map((n,i)=>isFinite(P[i])?n+' = '+fmtp(P[i]):'').filter(Boolean).join(', ')+'. Tu menor S con esta familia: '+dec(mejorProp,mejorProp<10?3:1)+'.</span>';
+    h+='<span>Eje horizontal: '+d.xl+'; vertical: '+d.yl+'.</span>';
+    if(fam==='exp'&&usad)h+='<span>Con la constante d la exponencial tiene tres parámetros y puede tender a un valor de equilibrio: ya no es la C·b^x del capítulo.</span>';
+    if(fam==='pot')h+='<span class="warn">La potencia no tiene término constante: en x = 0 vale 0, así que la primera medida queda sin ajustar si no es 0.</span>';
+    if($('#c12a-tod').checked){
+      const kc=ds+'|'+usad;
+      if(!cache[kc])cache[kc]=Object.keys(FAM).map(k=>({k,s:afinar(k,d,arranques(k,d)).s})).sort((a,b)=>a.s-b.s);
+      const filas=cache[kc];
+      h+='<table class="c12a-tab"><tr><th>familia</th><th>menor S que encuentra la búsqueda</th></tr>'+filas.map((o,i)=>'<tr'+(i===0?' class="c12a-mejor"':'')+'><td>'+nombre(o.k)+'</td><td>'+dec(o.s,o.s<10?4:2)+' '+d.u+'</td></tr>').join('')+'</table>';
+      h+='<span>Dentro de una misma familia, más parámetros siempre bajan el error o lo dejan igual; entre familias, la de más parámetros (la sinusoide tiene cuatro) gana ventaja sin ser mejor modelo. Cuenta los parámetros además del error.</span>';
+    }
+    $('#c12a-out').innerHTML=h;dibujar();
+  }
+  $('#c12a-d').addEventListener('change',()=>{ds=$('#c12a-d').value;montar();});
+  $('#c12a-f').addEventListener('change',()=>{fam=$('#c12a-f').value;montar();});
+  $('#c12a-res').addEventListener('change',leer);$('#c12a-tod').addEventListener('change',leer);
+  $('#c12a-d3').addEventListener('change',()=>{usad=$('#c12a-d3').checked;montar();});
+  $('#c12a-ini').addEventListener('click',montar);
+  $('#c12a-afi').addEventListener('click',()=>{const m=afinar(fam,DS[ds],arranques(fam,DS[ds]).concat([P.slice()]));poner(m.p);leer();});
+  montar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  // miles con espacio fino (nunca con punto: choca con la coma decimal)
+  const miles=s=>s.replace(/\d+/,m=>m.replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009'));
+  const coma=n=>miles(Lab.short(n).replace('.',',').replace('-','−'));
+  const dec=(v,d)=>miles((Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace('.',',').replace('-','−'));
+  // Datos escritos una sola vez. Fórmulas exactas, salvo Kenia (Banco Mundial, SP.POP.TOTL, millones) y el café (sintético).
+  const rango=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+  const DS={
+    lin:{x:rango(9,i=>i),f:x=>5+3*x},
+    cua:{x:rango(9,i=>i),f:x=>2+x*x},
+    exp:{x:rango(9,i=>i),f:x=>3*Math.pow(2,x)},
+    pot:{x:[1,2,4,8,16,32,64],f:x=>2*Math.pow(x,1.5),geo:true},
+    pob:{x:rango(13,i=>5*i),y:[7.70,9.34,11.37,13.51,16.02,19.20,22.89,26.60,30.64,35.80,41.60,47.09,52.22]},
+    caf:{x:rango(9,i=>5*i),y:[90.0,69.8,54.8,45.1,37.2,32.6,28.4,26.3,24.4]}
+  };
+  let filas=null;
+  const cv=[$('#c12d-c1'),$('#c12d-c2'),$('#c12d-c3')];
+  function calcular(){
+    const d=DS[$('#c12d-d').value],s=+$('#c12d-s').value;
+    const x=d.x,y=(d.y||x.map(d.f)).map(v=>v-s);
+    const dy=y.slice(1).map((v,i)=>v-y[i]),d2=dy.slice(1).map((v,i)=>v-dy[i]),q=y.slice(1).map((v,i)=>y[i]>0?v/y[i]:NaN);
+    const info=a=>{const v=a.filter(isFinite),n=v.length;if(!n)return{cv:Infinity,m:NaN};const m=v.reduce((p,c)=>p+c,0)/n,sd=Math.sqrt(v.reduce((p,c)=>p+(c-m)**2,0)/n);
+      const h=Math.floor(n/2),m1=v.slice(0,h).reduce((p,c)=>p+c,0)/Math.max(h,1),m2=v.slice(n-h).reduce((p,c)=>p+c,0)/Math.max(h,1);
+      return{m,cv:Math.abs(m)<1e-9?(sd<1e-9?0:Infinity):sd/Math.abs(m),a:v[0],z:v[n-1],deriva:Math.abs(m)>1e-9?Math.abs(m2-m1)/Math.abs(m):0};};
+    filas={x,y,dy,d2,q,geo:!!d.geo,s,I:[info(dy),info(d2),info(q)]};
+  }
+  const cte=i=>i.cv<0.05;
+  const hacer=(i,idx)=>canvasWidget(cv[idx],w=>w<520?.7:.62,(ctx,w,h)=>{
+    if(!filas)return;
+    const a=[filas.dy,filas.d2,filas.q][idx],x=filas.x.slice(1+(idx===1?1:0)),v=a;
+    const ok=v.map((u,k)=>isFinite(u)?k:-1).filter(k=>k>=0);if(!ok.length){ctx.clearRect(0,0,w,h);return;}
+    const lo=Math.min(0,...ok.map(k=>v[k])),hi=Math.max(...ok.map(k=>v[k]))*1.15||1;
+    const F=frame(ctx,w,h,{x0:x[0],x1:x[x.length-1],y0:lo,y1:hi,etiqueta:coma});
+    const I=filas.I[idx];
+    if(isFinite(I.m))curve(ctx,F,()=>I.m,tok('--muted'),1.5,[4,4]);
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=2;ctx.beginPath();ok.forEach((k,j)=>{const px=F.X(x[k]),py=F.Y(v[k]);j?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.stroke();
+    ok.forEach(k=>dot(ctx,F.X(x[k]),F.Y(v[k]),tok('--accent'),4));
+  });
+  const R=cv.map((c,i)=>hacer(null,i));
+  const NOMF=['Δy','Δ²y','y₊₁/y'];
+  function leer(){
+    calcular();const {x,y,dy,d2,q,geo,s,I}=filas;
+    $('#c12d-s-o').textContent=dec(s,0);
+    const fm=v=>isFinite(v)?(Math.abs(v-Math.round(v))<1e-9?dec(v,0):dec(v,Math.abs(v)<10?3:2)):'—';
+    const T=(nom,arr,pad,ci)=>'<tr'+(ci?' class="c12d-cte"':'')+'><th>'+nom+'</th>'+Array(pad).fill('<td></td>').join('')+arr.map(v=>'<td>'+fm(v)+'</td>').join('')+'</tr>';
+    // tabla: 1 columna por x
+    const ci=[cte(I[0]),cte(I[1])&&!(Math.abs(I[1].m)<1e-9&&cte(I[0])),cte(I[2])];
+    $('#c12d-tw').innerHTML='<table class="c12d-t"><tr><th>x</th>'+x.map(v=>'<td>'+dec(v,0)+'</td>').join('')+'</tr><tr><th>y'+(s?' − '+dec(s,0):'')+'</th>'+y.map(v=>'<td>'+fm(v)+'</td>').join('')+'</tr>'+
+      T('Δy',dy,0,ci[0])+T('Δ²y',d2,0,ci[1])+T('y₊₁/y',q,0,ci[2])+'</table>';
+    [0,1,2].forEach(k=>$('#c12d-b'+(k+1)).classList.toggle('c12d-cte',ci[k]));
+    let fam,porq;
+    if(ci[0]&&Math.abs(I[0].m)>1e-9){fam='recta';porq='Δy es constante, '+fm(I[0].m);}
+    else if(ci[1]&&Math.abs(I[1].m)>1e-9){fam='polinomio de grado 2 (una parábola)';porq='Δ²y es constante, '+fm(I[1].m);}
+    else if(ci[2]){fam=geo?'potencia (con x multiplicándose, el cociente constante es la huella de y = C·xᵖ)':'exponencial';porq='el cociente y₊₁/y es constante, '+fm(I[2].m);}
+    let h='';
+    if(fam){h+='<span class="big">La familia que sugiere la tabla: '+fam+'</span><span>'+porq+(geo&&ci[2]?', y vale 2^p con p = '+dec(Math.log(I[2].m)/Math.LN2,3)+' al duplicar x':'')+'.</span>';
+      if(ci[2]&&!geo&&I[2].m>0)h+='<span>Cada paso de x multiplica y por '+fm(I[2].m)+(I[2].m>1?'; el tiempo de duplicación es '+fm(Math.log(2)/Math.log(I[2].m))+' pasos':'; la vida media es '+fm(Math.log(2)/-Math.log(I[2].m))+' pasos')+'.</span>';
+      const dr=I[ci[0]?0:ci[1]?1:2];
+      if(dr.deriva>0.04)h+='<span class="warn">Pero la fila no es plana del todo: pasa de '+fm(dr.a)+' a '+fm(dr.z)+'. Hay una tendencia: el modelo describe un tramo, no toda la historia.</span>';
+    }else h+='<span class="big">Ninguna fila queda constante</span><span>Variación relativa: Δy '+dec(I[0].cv*100,0)+' %, Δ²y '+(isFinite(I[1].cv)?dec(I[1].cv*100,0)+' %':'sin sentido (promedio cercano a 0)')+', cociente '+dec(I[2].cv*100,0)+' %. Prueba otra familia o resta un valor de equilibrio (el deslizador).</span>';
+    h+='<span>Constante significa aquí que la fila varía menos del 5 % de su promedio: con datos medidos, nunca es exacta.</span>';
+    $('#c12d-out').innerHTML=h;R.forEach(r=>r());
+  }
+  ['#c12d-d','#c12d-s'].forEach(i=>$(i).addEventListener('input',leer));
+  $('#c12d-d').addEventListener('change',()=>{const d=DS[$('#c12d-d').value],mn=Math.min(...(d.y||d.x.map(d.f)));$('#c12d-s').max=Math.max(0,Math.floor(mn*0.999));$('#c12d-s').value=0;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  // miles con espacio fino (nunca con punto: choca con la coma decimal)
+  const miles=s=>s.replace(/\d+/,m=>m.replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009'));
+  const coma=n=>miles(Lab.short(n).replace('.',',').replace('-','−'));
+  const dec=(v,d)=>miles((Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace('.',',').replace('-','−'));
+  // Datos escritos una sola vez.
+  // Planetas: NASA, Planetary Fact Sheet (razones con la Tierra): x = distancia media al Sol (UA), y = periodo (años).
+  // Kenia: Banco Mundial SP.POP.TOTL, millones; x = años desde 1960. Café: sintético 20 + 70·2^(−t/10) con perturbación fija.
+  // Decibeles, caída y tarifa: fórmulas exactas.
+  const DS={
+    pla:{x:[0.387,0.723,1,1.52,5.20,9.57,19.17,30.18],y:[0.241,0.615,1,1.88,11.9,29.4,83.7,163.7],xl:'distancia a (UA)',yl:'periodo T (años)'},
+    pob:{x:[0,5,10,15,20,25,30,35,40,45,50,55,60],y:[7.70,9.34,11.37,13.51,16.02,19.20,22.89,26.60,30.64,35.80,41.60,47.09,52.22],xl:'años desde 1960',yl:'millones de personas'},
+    caf:{x:[0,5,10,15,20,25,30,35,40],y:[90.0,69.8,54.8,45.1,37.2,32.6,28.4,26.3,24.4],xl:'minutos',yl:'temperatura (°C)'},
+    dec:{x:[1,2,5,10,20,50,100,200,500,1000,10000,100000],y:[0,3.0103,6.9897,10,13.0103,16.9897,20,23.0103,26.9897,30,40,50],xl:'intensidad I/I₀',yl:'nivel (dB)'},
+    cai:{x:[0.5,1,1.5,2,2.5,3,3.5,4],y:[1.225,4.9,11.025,19.6,30.625,44.1,60.025,78.4],xl:'tiempo t (s)',yl:'altura caída h (m)'},
+    tar:{x:[0,1,2,3,4,5,6,7,8,9,10],y:[5,8,11,14,17,20,23,26,29,32,35],xl:'x',yl:'y'}
+  };
+  let Fr=null,datos=null;
+  const lg=Math.log10;
+  function preparar(){
+    const d=DS[$('#c12b-d').value],s=+$('#c12b-s').value;
+    const ex=$('#c12b-ex').value==='log',ey=$('#c12b-ey').value==='log';
+    const pts=[];let omit=0;
+    d.x.forEach((x,i)=>{const y=d.y[i]-s;if((ex&&x<=0)||(ey&&y<=0)){omit++;return;}pts.push({x,y,u:ex?lg(x):x,v:ey?lg(y):y});});
+    let aj=null;
+    if(pts.length>=3){
+      const n=pts.length,mx=pts.reduce((a,p)=>a+p.u,0)/n,my=pts.reduce((a,p)=>a+p.v,0)/n;
+      let sxy=0,sxx=0,syy=0;pts.forEach(p=>{sxy+=(p.u-mx)*(p.v-my);sxx+=(p.u-mx)**2;syy+=(p.v-my)**2;});
+      if(sxx>0){const m=sxy/sxx,q=my-m*mx;let sr=0;pts.forEach(p=>{sr+=(p.v-(q+m*p.u))**2;});aj={m,q,R2:syy>0?1-sr/syy:1};}
+    }
+    datos={d,s,ex,ey,pts,omit,aj};
+  }
+  const pot=k=>k>=4||k<=-3?'10'+String(k).replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).replace('-','⁻'):coma(Math.pow(10,k));
+  function rango(vals,log){
+    const lo=Math.min(...vals),hi=Math.max(...vals);
+    if(log){const a=Math.floor(lg(lo)),b=Math.max(a+1,Math.ceil(lg(hi)));return {a,b,paso:1};}
+    const raw=hi/5,mm=Math.pow(10,Math.floor(lg(raw))),nn=raw/mm,paso=(nn<1.5?1:nn<3?2:nn<7?5:10)*mm;
+    return {a:Math.min(0,Math.floor(lo/paso)*paso),b:Math.ceil(hi/paso)*paso*(1),paso};
+  }
+  const dibujar=canvasWidget($('#c12b-cv'),Lab.wide,(ctx,w,h)=>{
+    if(!datos)return;
+    const {pts,ex,ey,aj}=datos;
+    if(!pts.length){ctx.clearRect(0,0,w,h);return;}
+    const rx=rango(pts.map(p=>p.x),ex),ry=rango(pts.map(p=>p.y),ey);
+    const F=frame(ctx,w,h,{x0:ex?rx.a:rx.a,x1:rx.b,y0:ry.a,y1:ry.b,sx:rx.paso,sy:ry.paso,etiqueta:()=>''});Fr=F;
+    const eje=(log,r,hor)=>{
+      ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');
+      if(log){
+        ctx.strokeStyle=tok('--grid');ctx.lineWidth=.8;
+        for(let k=r.a;k<r.b;k++)for(let m=2;m<=9;m++){const u=F[hor?'X':'Y'](k+lg(m));ctx.beginPath();
+          if(hor){ctx.moveTo(u,F.p.t);ctx.lineTo(u,F.p.t+F.ph);}else{ctx.moveTo(F.p.l,u);ctx.lineTo(F.p.l+F.pw,u);}ctx.stroke();}
+        for(let k=r.a;k<=r.b;k++){if(hor){ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(pot(k),F.X(k),F.p.t+F.ph+5);}else{ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText(pot(k),F.p.l-5,F.Y(k));}}
+      }else{
+        for(let v=r.a;v<=r.b+1e-9;v+=r.paso){if(hor){ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(coma(Math.round(v*1000)/1000),F.X(v),F.p.t+F.ph+5);}else{ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText(coma(Math.round(v*1000)/1000),F.p.l-5,F.Y(v));}}
+      }
+    };
+    eje(ex,rx,true);eje(ey,ry,false);
+    if($('#c12b-aj').checked&&aj)curve(ctx,F,u=>aj.q+aj.m*u,tok('--accent'),2.5);
+    pts.forEach(p=>dot(ctx,F.X(p.u),F.Y(p.v),tok('--c-apl'),4.2));
+  });
+  function leer(){
+    preparar();
+    const {d,s,ex,ey,pts,omit,aj}=datos;
+    $('#c12b-s-o').textContent=dec(s,0);
+    let h='<span class="big">Eje horizontal '+(ex?'logarítmico':'lineal')+', eje vertical '+(ey?'logarítmico':'lineal')+'</span>';
+    h+='<span>Horizontal: '+d.xl+'. Vertical: '+d.yl+(s?' menos '+dec(s,0):'')+'.</span>';
+    if(omit)h+='<span class="warn">'+omit+(omit===1?' punto no se dibuja':' puntos no se dibujan')+': en una escala logarítmica no hay cero ni negativos.</span>';
+    if(aj&&pts.length>=3){
+      const ok=aj.R2>=0.999,nm=(!ex&&!ey)?'lineal':(!ex&&ey)?'exponencial':(ex&&ey)?'potencia':'logarítmica';
+      h+='<span>Recta ajustada en estos ejes: pendiente '+dec(aj.m,4)+', ordenada '+dec(aj.q,4)+'. Qué tan recta es: R² = '+dec(aj.R2,4)+'.</span>';
+      if(ok){
+        let f;
+        if(!ex&&!ey)f='y = '+dec(aj.m,3)+'·x '+(aj.q<0?'−':'+')+' '+dec(Math.abs(aj.q),3);
+        else if(!ex&&ey)f='y = '+dec(Math.pow(10,aj.q),3)+'·'+dec(Math.pow(10,aj.m),4)+'^x  (k = '+dec(aj.m*Math.LN10,4)+' en e^(k·x))';
+        else if(ex&&ey)f='y = '+dec(Math.pow(10,aj.q),3)+'·x^'+dec(aj.m,3)+'  (el exponente es la pendiente)';
+        else f='y = '+dec(aj.m/Math.LN10,3)+'·ln x '+(aj.q<0?'−':'+')+' '+dec(Math.abs(aj.q),3);
+        h+='<span class="ok">Con estos ejes los puntos caen casi sobre una recta: familia '+nm+'. Modelo: '+f+'.</span>';
+      }else h+='<span class="warn">Con estos ejes los puntos se curvan (R² = '+dec(aj.R2,4)+'): esta combinación de escalas no endereza estos datos.</span>';
+      h+='<span>Un R² alto no prueba la familia: revisa también que los puntos no se curven y que el resultado tenga sentido.</span>';
+    }else if(!aj)h+='<span>Con menos de tres puntos visibles no hay recta que ajustar.</span>';
+    if(ex||ey)h+='<span>En un eje logarítmico, la línea más marcada está en el valor 1 (su logaritmo es 0): no es un cero del eje.</span>';
+    $('#c12b-out').innerHTML=h;dibujar();
+  }
+  function cambiar(){
+    const d=DS[$('#c12b-d').value],sl=$('#c12b-s');
+    sl.max=Math.max(0,Math.floor(Math.min(...d.y)*0.999));sl.value=0;
+    ['#c12b-d'].forEach(()=>{});
+    leer();
+  }
+  $('#c12b-d').addEventListener('change',cambiar);
+  ['#c12b-ex','#c12b-ey','#c12b-s','#c12b-aj'].forEach(i=>$(i).addEventListener('input',leer));
+  cambiar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot,label}=window.Lab;
+  // miles con espacio fino (nunca con punto: choca con la coma decimal)
+  const miles=s=>s.replace(/\d+/,m=>m.replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009'));
+  const coma=n=>miles(Lab.short(n).replace('.',',').replace('-','−'));
+  const dec=(v,d)=>miles((Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace('.',',').replace('-','−'));
+  // Datos escritos una sola vez.
+  // Kenia: Banco Mundial SP.POP.TOTL, millones; x = años desde 1960. Planetas: NASA Planetary Fact Sheet, x = distancia (UA), y = periodo (años).
+  // Consumo: sintético, 5 + 3x más una perturbación fija de hasta 0,7.
+  const DS={
+    pob:{x:[0,5,10,15,20,25,30,35,40,45,50,55,60],y:[7.70,9.34,11.37,13.51,16.02,19.20,22.89,26.60,30.64,35.80,41.60,47.09,52.22],u:'millones²',xl:'años desde 1960'},
+    pla:{x:[0.387,0.723,1,1.52,5.20,9.57,19.17,30.18],y:[0.241,0.615,1,1.88,11.9,29.4,83.7,163.7],u:'años²',xl:'distancia (UA)'},
+    con:{x:[0,1,2,3,4,5,6,7,8,9,10],y:[5.4,7.4,11.5,13.7,17.7,19.5,23.2,25.6,29.6,31.3,35.3],u:'unidades²',xl:'x'}
+  };
+  const NF={rec:'recta',exp:'exponencial',pot:'potencia'};
+  let ds='pob',fam='rec',Fr=null,mejor=Infinity,drag=0;
+  const P={x1:0,y1:0,x2:0,y2:0};
+  const lim=()=>{const d=DS[ds];return {xa:d.x[0],xb:d.x[d.x.length-1],ya:0,yb:Math.max(...d.y)*1.15};};
+  function modelo(p,fa){
+    const {x1,y1,x2,y2}=p;
+    if(fa==='rec'){const m=(y2-y1)/(x2-x1);return x=>y1+m*(x-x1);}
+    if(fa==='exp'){if(y1<=0||y2<=0)return null;const r=Math.log(y2/y1)/(x2-x1);return x=>y1*Math.exp(r*(x-x1));}
+    if(x1<=0||x2<=0||y1<=0||y2<=0)return null;const q=Math.log(y2/y1)/Math.log(x2/x1);return x=>y1*Math.pow(x/x1,q);
+  }
+  const SS=(p,fa)=>{const f=modelo(p,fa);if(!f)return Infinity;const d=DS[ds];let s=0;d.x.forEach((x,i)=>{const e=d.y[i]-f(x);s+=e*e;});return isFinite(s)?s:Infinity;};
+  function inicio(){
+    const L=lim(),d=DS[ds],my=d.y.reduce((a,b)=>a+b)/d.y.length;
+    P.x1=L.xa+(L.xb-L.xa)*.2;P.x2=L.xa+(L.xb-L.xa)*.8;P.y1=my;P.y2=my;
+    if(fam==='pot'){const xp=d.x.filter(v=>v>0);P.x1=Math.max(P.x1,xp[0]);}
+    mejor=Infinity;ajustarSliders();leer();
+  }
+  function ajustarSliders(){
+    const L=lim();
+    [['x1',L.xa,L.xb],['x2',L.xa,L.xb],['y1',0.001,L.yb],['y2',0.001,L.yb]].forEach(([k,a,b])=>{const s=$('#c12e-'+k);s.min=a;s.max=b;s.value=P[k];});
+  }
+  const dibujar=canvasWidget($('#c12e-cv'),Lab.wide,(ctx,w,h)=>{
+    const d=DS[ds],L=lim();
+    const F=frame(ctx,w,h,{x0:L.xa,x1:L.xb,y0:L.ya,y1:L.yb,etiqueta:coma});Fr=F;
+    const f=modelo(P,fam);
+    if(f){F.clip();ctx.strokeStyle=tok('--c-tra');ctx.lineWidth=2;d.x.forEach((x,i)=>{const m=f(x);if(!isFinite(m))return;ctx.beginPath();ctx.moveTo(F.X(x),F.Y(d.y[i]));ctx.lineTo(F.X(x),F.Y(m));ctx.stroke();});ctx.restore();
+      curve(ctx,F,f,tok('--accent'),2.5);}
+    d.x.forEach((x,i)=>dot(ctx,F.X(x),F.Y(d.y[i]),tok('--c-apl'),4));
+    [[P.x1,P.y1,'1'],[P.x2,P.y2,'2']].forEach(([x,y,t])=>{dot(ctx,F.X(x),F.Y(y),tok('--warm'),7);label(ctx,t,F.X(x)+11,F.Y(y)-10,tok('--warm'));});
+  });
+  function leer(){
+    const d=DS[ds];
+    ['x1','y1','x2','y2'].forEach(k=>{$('#c12e-'+k).value=P[k];$('#c12e-'+k+'-o').textContent=dec(P[k],2);});
+    const s=SS(P,fam);let h;
+    if(!isFinite(s)){h='<span class="big">Suma de cuadrados: —</span><span class="warn">Con estos dos puntos la curva no está definida: los dos x deben ser distintos y, para la exponencial y la potencia, los dos puntos deben tener x e y positivos.</span>';}
+    else{mejor=Math.min(mejor,s);
+      h='<span class="big">Suma de cuadrados S = '+dec(s,s<10?3:1)+' '+d.u+'</span><span>Curva: '+NF[fam]+' por los puntos 1 ('+dec(P.x1,2)+'; '+dec(P.y1,2)+') y 2 ('+dec(P.x2,2)+'; '+dec(P.y2,2)+'). Tu menor S con esta familia y estos datos: '+dec(mejor,mejor<10?3:1)+'.</span>';
+      if($('#c12e-tab').checked){const f=modelo(P,fam);h+='<table class="c12e-tab"><tr><th>'+d.xl+'</th><th>dato</th><th>modelo</th><th>residuo</th><th>residuo²</th></tr>'+d.x.map((x,i)=>{const m=f(x),r=d.y[i]-m;return '<tr><td>'+dec(x,2)+'</td><td>'+dec(d.y[i],2)+'</td><td>'+dec(m,2)+'</td><td>'+dec(r,2)+'</td><td>'+dec(r*r,2)+'</td></tr>';}).join('')+'</table>';}
+    }
+    $('#c12e-out').innerHTML=h;dibujar();
+  }
+  // Nelder-Mead en (y1, y2), con x1 y x2 fijos: el mejor que se puede con estos dos x
+  function afinar(){
+    const L=lim(),obj=v=>{const y1=Math.max(0.001,Math.min(L.yb,v[0])),y2=Math.max(0.001,Math.min(L.yb,v[1]));return SS({x1:P.x1,x2:P.x2,y1,y2},fam);};
+    let sim=[[P.y1,P.y2],[P.y1*1.2+1,P.y2],[P.y1,P.y2*1.2+1]],val=sim.map(obj);
+    for(let it=0;it<500;it++){
+      const o=[0,1,2].sort((a,b)=>val[a]-val[b]);sim=o.map(i=>sim[i]);val=o.map(i=>val[i]);
+      const c=[0,1].map(j=>(sim[0][j]+sim[1][j])/2),pt=t=>c.map((v,j)=>v+t*(sim[2][j]-v));
+      const r=pt(-1),fr=obj(r);
+      if(fr<val[0]){const e=pt(-2),fe=obj(e);if(fe<fr){sim[2]=e;val[2]=fe;}else{sim[2]=r;val[2]=fr;}}
+      else if(fr<val[1]){sim[2]=r;val[2]=fr;}
+      else{const k=pt(fr<val[2]?-0.5:0.5),fk=obj(k);if(fk<Math.min(fr,val[2])){sim[2]=k;val[2]=fk;}else for(let i=1;i<3;i++){sim[i]=sim[i].map((v,j)=>sim[0][j]+0.5*(v-sim[0][j]));val[i]=obj(sim[i]);}}
+    }
+    const b=val.indexOf(Math.min(...val));
+    P.y1=Math.max(0.001,Math.min(L.yb,sim[b][0]));P.y2=Math.max(0.001,Math.min(L.yb,sim[b][1]));leer();
+  }
+  ['x1','y1','x2','y2'].forEach(k=>$('#c12e-'+k).addEventListener('input',()=>{P[k]=+$('#c12e-'+k).value;if(fam==='pot'&&k[0]==='x'&&P[k]<=0)P[k]=1e-3;leer();}));
+  $('#c12e-d').addEventListener('change',()=>{ds=$('#c12e-d').value;inicio();});
+  $('#c12e-f').addEventListener('change',()=>{fam=$('#c12e-f').value;inicio();});
+  $('#c12e-tab').addEventListener('change',leer);$('#c12e-ini').addEventListener('click',inicio);$('#c12e-afi').addEventListener('click',afinar);
+  const cv=$('#c12e-cv');cv.style.touchAction='none';
+  const pos=ev=>{const r=cv.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top];};
+  cv.addEventListener('pointerdown',ev=>{if(!Fr)return;const [px,py]=pos(ev),d1=Math.hypot(px-Fr.X(P.x1),py-Fr.Y(P.y1)),d2=Math.hypot(px-Fr.X(P.x2),py-Fr.Y(P.y2));
+    drag=Math.min(d1,d2)<26?(d1<=d2?1:2):0;if(drag){cv.setPointerCapture(ev.pointerId);}});
+  cv.addEventListener('pointermove',ev=>{if(!drag||!Fr)return;const [px,py]=pos(ev),L=lim();
+    let x=Math.max(L.xa,Math.min(L.xb,Fr.IX(px))),y=Math.max(0.001,Math.min(L.yb,Fr.IY(py)));
+    if(fam==='pot')x=Math.max(x,1e-3);
+    P['x'+drag]=x;P['y'+drag]=y;leer();});
+  const fin=()=>{drag=0;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  inicio();
+})();
+</script>
+</body>
+</html>

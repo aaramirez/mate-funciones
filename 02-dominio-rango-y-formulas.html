@@ -1,0 +1,1505 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dominio y fórmulas · Funciones · Funciones</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Las funciones reales y sus gráficas: dominio y rango, transformaciones, composición e inversa, polinomios, funciones racionales, exponencial y logaritmo, trigonométricas y sus inversas, ecuaciones resueltas con gráficas y modelos a partir de datos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="dominio-rango-y-formulas">
+<header class="topbar"><a class="brand" href="index.html"><b>Funciones</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 12</span><h1>Fórmulas, dominio y rango</h1><p class="lede">Una calculadora responde casi todo, pero hay entradas que rechaza: pruébale 1 ÷ 0 o la raíz de −4. Esas negativas no son un defecto: son el dominio de la fórmula, el conjunto de números con los que sí se puede trabajar. Este capítulo enseña a decidir ese conjunto mirando las operaciones, a encontrar el rango mirando la gráfica, a armar funciones por tramos, a despejar la fórmula inversa y a no perder la exactitud cuando calcula una computadora.</p><p class="descargas"><a href="02-dominio-rango-y-formulas.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Funciones definidas por una fórmula</h2><div class="prose"><p>Una fórmula es una receta: dice qué hacerle al número que entra. «Multiplícalo por dos y réstale uno» es la receta de <span class="math">2x-1</span>. Lo que la receta no dice es qué números pueden entrar. Eso hay que averiguarlo, y de eso trata el capítulo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una licuadora con una etiqueta que dice «frutas». La receta (licuar, agregar hielo) funciona con una mora, un mango o una banana, pero no con una piedra. El conjunto de lo que la máquina acepta es su dominio; el conjunto de lo que puede servir en el vaso es su rango.</p></div><div class="enunciado enunciado-definicion" id="c02-formula"><p class="enunciado-t"><b>Definición 2.1</b> <span class="nombre">(función dada por una fórmula)</span></p><p>Una <b>función dada por una fórmula</b> (<i>function defined by a formula</i>) es una expresión <span class="math">E(x)</span> junto con un conjunto <span class="math">A\subseteq\mathbb{R}</span> de entradas: <span class="math">f(x)=E(x)</span> para <span class="math">x\in A</span>. El conjunto <span class="math">A</span> es el <b>dominio</b> (<i>domain</i>), que se escribe <span class="math">\operatorname{dom}f</span>. Si no se dice cuál es, se toma el mayor conjunto de reales para el que <span class="math">E(x)</span> tiene sentido: el <b>dominio natural</b> (<i>natural domain</i>).</p></div><div class="prose"><p>El dominio no es un adorno: dos funciones son iguales cuando tienen el mismo dominio y la misma regla, como se vio en <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/07-funciones-como-conjuntos.html" target="_blank" rel="noopener">Lógica y conjuntos</a>. Con la misma fórmula <span class="math">x^2</span>, la función <span class="math">f\colon\mathbb{R}\to\mathbb{R}</span> y la función <span class="math">g\colon[0,\infty)\to\mathbb{R}</span> son distintas: <span class="math">f(-2)=f(2)</span>, así que <span class="math">f</span> repite valores, y <span class="math">g</span> no. Un contraejemplo más sutil: <span class="math">\dfrac{x^2}{x}</span> y <span class="math">x</span> se parecen, pero la primera no existe en <span class="math">0</span> y la segunda sí; son funciones distintas aunque las gráficas coincidan casi en todas partes.</p></div><figure class="fig fig-esquema" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:620px" role="img" aria-label="Una máquina que calcula 1 sobre x menos 2. A la izquierda, el conjunto de entradas permitidas, el dominio: 0, 1, 3 y 4 entran y salen menos un medio, menos uno, uno y un medio. Abajo a la izquierda, la entrada x igual a 2 choca con una barrera naranja porque divide entre cero. A la derecha, el conjunto de salidas, el rango: todos los números salvo el 0, que aparece punteado porque ninguna entrada lo produce.">
+<defs><marker id="m02-d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="24.0" y="56.0" width="216.0" height="252.0" rx="12" class="c-apl"/>
+<rect x="540.0" y="56.0" width="200.0" height="252.0" rx="12" class="c-tra"/>
+<text x="132.0" y="42.0" class="t t-b k-apl" text-anchor="middle">Dominio: x ≠ 2</text>
+<text x="640.0" y="42.0" class="t t-b k-tra" text-anchor="middle">Rango: y ≠ 0</text>
+<path d="M110.0 100.0 L632.0 100.0" class="ln" marker-end="url(#m02-d1-muted)"/>
+<path d="M110.0 150.0 L632.0 150.0" class="ln" marker-end="url(#m02-d1-muted)"/>
+<path d="M110.0 200.0 L632.0 200.0" class="ln" marker-end="url(#m02-d1-muted)"/>
+<path d="M110.0 250.0 L632.0 250.0" class="ln" marker-end="url(#m02-d1-muted)"/>
+<rect x="300.0" y="96.0" width="160.0" height="160.0" rx="12" class="caja"/>
+<text x="380.0" y="122.0" class="t t-xs t-b t-m" text-anchor="middle">MÁQUINA</text>
+<text x="380.0" y="172.0" class="t t-mono t-b" text-anchor="middle">f(x) = 1/(x − 2)</text>
+<text x="380.0" y="200.0" class="t t-s t-m" text-anchor="middle">cada entrada sale</text>
+<text x="380.0" y="216.0" class="t t-s t-m" text-anchor="middle">con un solo resultado</text>
+<circle cx="60.0" cy="100.0" r="6" style="fill:var(--accent)"/>
+<text x="76.0" y="104.0" class="t t-s t-mono">x = 0</text>
+<circle cx="660.0" cy="100.0" r="6" style="fill:var(--accent)"/>
+<text x="674.0" y="104.0" class="t t-s t-mono">y = −1/2</text>
+<circle cx="60.0" cy="150.0" r="6" style="fill:var(--accent)"/>
+<text x="76.0" y="154.0" class="t t-s t-mono">x = 1</text>
+<circle cx="660.0" cy="150.0" r="6" style="fill:var(--accent)"/>
+<text x="674.0" y="154.0" class="t t-s t-mono">y = −1</text>
+<circle cx="60.0" cy="200.0" r="6" style="fill:var(--accent)"/>
+<text x="76.0" y="204.0" class="t t-s t-mono">x = 3</text>
+<circle cx="660.0" cy="200.0" r="6" style="fill:var(--accent)"/>
+<text x="674.0" y="204.0" class="t t-s t-mono">y = 1</text>
+<circle cx="60.0" cy="250.0" r="6" style="fill:var(--accent)"/>
+<text x="76.0" y="254.0" class="t t-s t-mono">x = 4</text>
+<circle cx="660.0" cy="250.0" r="6" style="fill:var(--accent)"/>
+<text x="674.0" y="254.0" class="t t-s t-mono">y = 1/2</text>
+<path d="M112.0 286.0 L262.0 286.0" class="ln" style="stroke:var(--warm);stroke-width:2"/>
+<path d="M262.0 272.0 L262.0 300.0" class="ln" style="stroke:var(--warm);stroke-width:4"/>
+<circle cx="60.0" cy="286.0" r="6" style="fill:var(--card);stroke:var(--warm);stroke-width:2.2"/>
+<text x="76.0" y="290.0" class="t t-s t-mono">x = 2</text>
+<text x="272.0" y="276.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">÷ 0: se detiene</text>
+<circle cx="660.0" cy="286.0" r="6" style="fill:none;stroke:var(--c-tra);stroke-width:2;stroke-dasharray:3 3"/>
+<text x="674.0" y="290.0" class="t t-s t-mono">y = 0</text>
+<text x="560.0" y="282.0" class="t t-s t-m" text-anchor="start">nadie lo</text>
+<text x="560.0" y="296.0" class="t t-s t-m" text-anchor="start">produce</text>
+</svg></div><figcaption><b>La fórmula como máquina con filtro.</b> La función <span class="math">f(x)=1/(x-2)</span>. A la izquierda, el conjunto de entradas permitidas (el dominio, <span class="math">x\ne 2</span>) con <span class="math">x=0,1,3,4</span>; en medio, la máquina; a la derecha, las salidas <span class="math">-1/2</span>, <span class="math">-1</span>, <span class="math">1</span> y <span class="math">1/2</span> en el conjunto del rango. Abajo, la entrada <span class="math">x=2</span> choca con una barrera naranja («÷ 0: se detiene») y en la salida el <span class="math">y=0</span> aparece punteado: ninguna entrada lo produce.</figcaption></figure><div class="prose"><p>Una fórmula no es la única manera de dar una función: también sirven una tabla, una gráfica o un programa, y una misma función puede tener varias fórmulas. Aquí se trabaja con las que se escriben con las operaciones de siempre, porque son las que dejan su dominio a la vista.</p></div></section>
+<section><h2>El dominio natural: denominadores, raíces y logaritmos</h2><div class="prose"><p>Cada operación de una fórmula pone, por su cuenta, una condición sobre <span class="math">x</span>. Hay tres que prohíben valores: el denominador de un <b>cociente</b> (<i>quotient</i>), el radicando de una raíz de índice par y el argumento de un logaritmo.</p></div><figure class="fig fig-comparacion" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 328" style="min-width:640px" role="img" aria-label="Tres paneles, uno por cada operación que prohíbe valores. Primero, un cociente: la gráfica de 1 sobre x tiene una recta vertical prohibida naranja en x igual a 0, porque no se divide entre cero. Segundo, una raíz cuadrada: la gráfica de raíz de x solo existe para x mayor o igual que 0 y el lado izquierdo está sombreado. Tercero, un logaritmo: la gráfica de ln x solo existe para x mayor que 0, con el lado izquierdo sombreado.">
+<defs><marker id="m02-d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10.0" y="14.0" width="230.0" height="300.0" rx="12" class="caja"/>
+<text x="125.0" y="38.0" class="t t-b" text-anchor="middle">Cociente</text>
+<path d="M24.0 168.0 L224.0 168.0" class="ln" marker-end="url(#m02-d2-muted)"/>
+<path d="M125.0 262.0 L125.0 64.0" class="ln" marker-end="url(#m02-d2-muted)"/>
+<text x="228.0" y="172.0" class="t t-s t-m">x</text>
+<text x="131.0" y="72.0" class="t t-s t-m">y</text>
+<path d="M41.0 165.0 L41.0 171.0" class="ln"/>
+<text x="41.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<path d="M69.0 165.0 L69.0 171.0" class="ln"/>
+<text x="69.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M97.0 165.0 L97.0 171.0" class="ln"/>
+<text x="97.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M153.0 165.0 L153.0 171.0" class="ln"/>
+<text x="153.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M181.0 165.0 L181.0 171.0" class="ln"/>
+<text x="181.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M209.0 165.0 L209.0 171.0" class="ln"/>
+<text x="209.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M122.0 224.0 L128.0 224.0" class="ln"/>
+<path d="M122.0 196.0 L128.0 196.0" class="ln"/>
+<path d="M122.0 140.0 L128.0 140.0" class="ln"/>
+<path d="M122.0 112.0 L128.0 112.0" class="ln"/>
+<path d="M29.8 176.2 L30.5 176.3 L31.2 176.4 L32.0 176.4 L32.7 176.5 L33.4 176.6 L34.1 176.6 L34.9 176.7 L35.6 176.8 L36.3 176.8 L37.0 176.9 L37.8 177.0 L38.5 177.1 L39.2 177.1 L39.9 177.2 L40.7 177.3 L41.4 177.4 L42.1 177.5 L42.8 177.5 L43.5 177.6 L44.3 177.7 L45.0 177.8 L45.7 177.9 L46.4 178.0 L47.2 178.1 L47.9 178.2 L48.6 178.3 L49.3 178.4 L50.1 178.5 L50.8 178.6 L51.5 178.7 L52.2 178.8 L52.9 178.9 L53.7 179.0 L54.4 179.1 L55.1 179.2 L55.8 179.3 L56.6 179.5 L57.3 179.6 L58.0 179.7 L58.7 179.8 L59.5 180.0 L60.2 180.1 L60.9 180.2 L61.6 180.4 L62.4 180.5 L63.1 180.7 L63.8 180.8 L64.5 181.0 L65.2 181.1 L66.0 181.3 L66.7 181.4 L67.4 181.6 L68.1 181.8 L68.9 182.0 L69.6 182.1 L70.3 182.3 L71.0 182.5 L71.8 182.7 L72.5 182.9 L73.2 183.1 L73.9 183.3 L74.6 183.6 L75.4 183.8 L76.1 184.0 L76.8 184.3 L77.5 184.5 L78.3 184.8 L79.0 185.0 L79.7 185.3 L80.4 185.6 L81.2 185.9 L81.9 186.2 L82.6 186.5 L83.3 186.8 L84.1 187.1 L84.8 187.5 L85.5 187.8 L86.2 188.2 L86.9 188.6 L87.7 189.0 L88.4 189.4 L89.1 189.8 L89.8 190.3 L90.6 190.8 L91.3 191.3 L92.0 191.8 L92.7 192.3 L93.5 192.9 L94.2 193.4 L94.9 194.0 L95.6 194.7 L96.3 195.4 L97.1 196.1 L97.8 196.8 L98.5 197.6 L99.2 198.4 L100.0 199.3 L100.7 200.2 L101.4 201.2 L102.1 202.3 L102.9 203.4 L103.6 204.6 L104.3 205.9 L105.0 207.3 L105.8 208.7 L106.5 210.3 L107.2 212.0 L107.9 213.9 L108.6 215.9 L109.4 218.1 L110.1 220.6 L110.8 223.3 L111.5 226.2 L112.3 229.5 L113.0 233.2 L113.7 237.4 L114.4 242.2 L115.2 247.6 L115.9 253.9" class="" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M134.1 82.1 L134.8 88.4 L135.6 93.8 L136.3 98.6 L137.0 102.8 L137.7 106.5 L138.5 109.8 L139.2 112.7 L139.9 115.4 L140.6 117.9 L141.4 120.1 L142.1 122.1 L142.8 124.0 L143.5 125.7 L144.2 127.3 L145.0 128.7 L145.7 130.1 L146.4 131.4 L147.1 132.6 L147.9 133.7 L148.6 134.8 L149.3 135.8 L150.0 136.7 L150.8 137.6 L151.5 138.4 L152.2 139.2 L152.9 139.9 L153.7 140.6 L154.4 141.3 L155.1 142.0 L155.8 142.6 L156.5 143.1 L157.3 143.7 L158.0 144.2 L158.7 144.7 L159.4 145.2 L160.2 145.7 L160.9 146.2 L161.6 146.6 L162.3 147.0 L163.1 147.4 L163.8 147.8 L164.5 148.2 L165.2 148.5 L165.9 148.9 L166.7 149.2 L167.4 149.5 L168.1 149.8 L168.8 150.1 L169.6 150.4 L170.3 150.7 L171.0 151.0 L171.7 151.2 L172.5 151.5 L173.2 151.7 L173.9 152.0 L174.6 152.2 L175.4 152.4 L176.1 152.7 L176.8 152.9 L177.5 153.1 L178.2 153.3 L179.0 153.5 L179.7 153.7 L180.4 153.9 L181.1 154.0 L181.9 154.2 L182.6 154.4 L183.3 154.6 L184.0 154.7 L184.8 154.9 L185.5 155.0 L186.2 155.2 L186.9 155.3 L187.6 155.5 L188.4 155.6 L189.1 155.8 L189.8 155.9 L190.5 156.0 L191.3 156.2 L192.0 156.3 L192.7 156.4 L193.4 156.5 L194.2 156.7 L194.9 156.8 L195.6 156.9 L196.3 157.0 L197.1 157.1 L197.8 157.2 L198.5 157.3 L199.2 157.4 L199.9 157.5 L200.7 157.6 L201.4 157.7 L202.1 157.8 L202.8 157.9 L203.6 158.0 L204.3 158.1 L205.0 158.2 L205.7 158.3 L206.5 158.4 L207.2 158.5 L207.9 158.5 L208.6 158.6 L209.3 158.7 L210.1 158.8 L210.8 158.9 L211.5 158.9 L212.2 159.0 L213.0 159.1 L213.7 159.2 L214.4 159.2 L215.1 159.3 L215.9 159.4 L216.6 159.4 L217.3 159.5 L218.0 159.6 L218.8 159.6 L219.5 159.7 L220.2 159.8" class="" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M125.0 66.0 L125.0 260.0" class="ln" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:5 4"/>
+<text x="133.0" y="84.0" class="t t-s t-b" style="fill:var(--warm)">÷ 0</text>
+<text x="32.0" y="206.0" class="t t-s t-mono t-b" style="fill:var(--accent)">y = 1/x</text>
+<text x="125.0" y="288.0" class="t t-s" text-anchor="middle">El denominador no puede ser 0</text>
+<text x="125.0" y="306.0" class="t t-s t-mono t-b" text-anchor="middle">x ≠ 0</text>
+<rect x="265.0" y="14.0" width="230.0" height="300.0" rx="12" class="caja"/>
+<text x="380.0" y="38.0" class="t t-b" text-anchor="middle">Raíz cuadrada</text>
+<rect x="279.0" y="62.0" width="101.0" height="200.0" rx="0" class="" style="fill:var(--c-apl-s);stroke:none"/>
+<path d="M279.0 168.0 L479.0 168.0" class="ln" marker-end="url(#m02-d2-muted)"/>
+<path d="M380.0 262.0 L380.0 64.0" class="ln" marker-end="url(#m02-d2-muted)"/>
+<text x="483.0" y="172.0" class="t t-s t-m">x</text>
+<text x="386.0" y="72.0" class="t t-s t-m">y</text>
+<path d="M296.0 165.0 L296.0 171.0" class="ln"/>
+<text x="296.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<path d="M324.0 165.0 L324.0 171.0" class="ln"/>
+<text x="324.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M352.0 165.0 L352.0 171.0" class="ln"/>
+<text x="352.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M408.0 165.0 L408.0 171.0" class="ln"/>
+<text x="408.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M436.0 165.0 L436.0 171.0" class="ln"/>
+<text x="436.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M464.0 165.0 L464.0 171.0" class="ln"/>
+<text x="464.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M377.0 224.0 L383.0 224.0" class="ln"/>
+<path d="M377.0 196.0 L383.0 196.0" class="ln"/>
+<path d="M377.0 140.0 L383.0 140.0" class="ln"/>
+<path d="M377.0 112.0 L383.0 112.0" class="ln"/>
+<path d="M380.0 168.0 L380.8 163.3 L381.6 161.3 L382.4 159.8 L383.2 158.6 L384.0 157.5 L384.8 156.5 L385.6 155.5 L386.3 154.7 L387.1 153.9 L387.9 153.1 L388.7 152.4 L389.5 151.7 L390.3 151.0 L391.1 150.4 L391.9 149.7 L392.7 149.1 L393.5 148.6 L394.3 148.0 L395.1 147.5 L395.9 146.9 L396.7 146.4 L397.5 145.9 L398.2 145.4 L399.0 144.9 L399.8 144.4 L400.6 144.0 L401.4 143.5 L402.2 143.1 L403.0 142.6 L403.8 142.2 L404.6 141.8 L405.4 141.3 L406.2 140.9 L407.0 140.5 L407.8 140.1 L408.6 139.7 L409.4 139.3 L410.1 138.9 L410.9 138.6 L411.7 138.2 L412.5 137.8 L413.3 137.5 L414.1 137.1 L414.9 136.7 L415.7 136.4 L416.5 136.0 L417.3 135.7 L418.1 135.3 L418.9 135.0 L419.7 134.7 L420.5 134.3 L421.3 134.0 L422.0 133.7 L422.8 133.4 L423.6 133.0 L424.4 132.7 L425.2 132.4 L426.0 132.1 L426.8 131.8 L427.6 131.5 L428.4 131.2 L429.2 130.9 L430.0 130.6 L430.8 130.3 L431.6 130.0 L432.4 129.7 L433.2 129.4 L433.9 129.1 L434.7 128.9 L435.5 128.6 L436.3 128.3 L437.1 128.0 L437.9 127.7 L438.7 127.5 L439.5 127.2 L440.3 126.9 L441.1 126.6 L441.9 126.4 L442.7 126.1 L443.5 125.8 L444.3 125.6 L445.1 125.3 L445.8 125.1 L446.6 124.8 L447.4 124.5 L448.2 124.3 L449.0 124.0 L449.8 123.8 L450.6 123.5 L451.4 123.3 L452.2 123.0 L453.0 122.8 L453.8 122.5 L454.6 122.3 L455.4 122.1 L456.2 121.8 L457.0 121.6 L457.7 121.3 L458.5 121.1 L459.3 120.9 L460.1 120.6 L460.9 120.4 L461.7 120.2 L462.5 119.9 L463.3 119.7 L464.1 119.5 L464.9 119.2 L465.7 119.0 L466.5 118.8 L467.3 118.6 L468.1 118.3 L468.9 118.1 L469.6 117.9 L470.4 117.7 L471.2 117.5 L472.0 117.2 L472.8 117.0 L473.6 116.8 L474.4 116.6 L475.2 116.4" class="" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="380.0" cy="168.0" r="5" style="fill:var(--accent)"/>
+<text x="287.0" y="206.0" class="t t-s t-b" style="fill:var(--c-apl)">x &lt; 0 no</text>
+<text x="287.0" y="220.0" class="t t-s" style="fill:var(--c-apl)">tiene raíz real</text>
+<text x="390.0" y="99.6" class="t t-s t-mono t-b" style="fill:var(--accent)">y = √x</text>
+<text x="380.0" y="288.0" class="t t-s" text-anchor="middle">El radicando no puede ser negativo</text>
+<text x="380.0" y="306.0" class="t t-s t-mono t-b" text-anchor="middle">x ≥ 0</text>
+<rect x="520.0" y="14.0" width="230.0" height="300.0" rx="12" class="caja"/>
+<text x="635.0" y="38.0" class="t t-b" text-anchor="middle">Logaritmo</text>
+<rect x="534.0" y="62.0" width="101.0" height="200.0" rx="0" class="" style="fill:var(--c-tra-s);stroke:none"/>
+<path d="M534.0 168.0 L734.0 168.0" class="ln" marker-end="url(#m02-d2-muted)"/>
+<path d="M635.0 262.0 L635.0 64.0" class="ln" marker-end="url(#m02-d2-muted)"/>
+<text x="738.0" y="172.0" class="t t-s t-m">x</text>
+<text x="641.0" y="72.0" class="t t-s t-m">y</text>
+<path d="M551.0 165.0 L551.0 171.0" class="ln"/>
+<text x="551.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<path d="M579.0 165.0 L579.0 171.0" class="ln"/>
+<text x="579.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M607.0 165.0 L607.0 171.0" class="ln"/>
+<text x="607.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M663.0 165.0 L663.0 171.0" class="ln"/>
+<text x="663.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M691.0 165.0 L691.0 171.0" class="ln"/>
+<text x="691.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M719.0 165.0 L719.0 171.0" class="ln"/>
+<text x="719.0" y="184.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M632.0 224.0 L638.0 224.0" class="ln"/>
+<path d="M632.0 196.0 L638.0 196.0" class="ln"/>
+<path d="M632.0 140.0 L638.0 140.0" class="ln"/>
+<path d="M632.0 112.0 L638.0 112.0" class="ln"/>
+<path d="M636.3 254.8 L636.8 244.1 L637.4 236.4 L638.0 230.3 L638.6 225.4 L639.2 221.1 L639.8 217.5 L640.4 214.2 L641.0 211.3 L641.5 208.7 L642.1 206.3 L642.7 204.1 L643.3 202.0 L643.9 200.1 L644.5 198.3 L645.1 196.6 L645.7 195.1 L646.2 193.6 L646.8 192.1 L647.4 190.8 L648.0 189.5 L648.6 188.2 L649.2 187.1 L649.8 185.9 L650.4 184.8 L650.9 183.8 L651.5 182.8 L652.1 181.8 L652.7 180.8 L653.3 179.9 L653.9 179.0 L654.5 178.2 L655.0 177.4 L655.6 176.5 L656.2 175.8 L656.8 175.0 L657.4 174.3 L658.0 173.5 L658.6 172.8 L659.2 172.1 L659.7 171.5 L660.3 170.8 L660.9 170.2 L661.5 169.5 L662.1 168.9 L662.7 168.3 L663.3 167.7 L663.9 167.2 L664.4 166.6 L665.0 166.0 L665.6 165.5 L666.2 165.0 L666.8 164.4 L667.4 163.9 L668.0 163.4 L668.6 162.9 L669.1 162.4 L669.7 162.0 L670.3 161.5 L670.9 161.0 L671.5 160.6 L672.1 160.1 L672.7 159.7 L673.2 159.3 L673.8 158.8 L674.4 158.4 L675.0 158.0 L675.6 157.6 L676.2 157.2 L676.8 156.8 L677.4 156.4 L677.9 156.0 L678.5 155.6 L679.1 155.3 L679.7 154.9 L680.3 154.5 L680.9 154.2 L681.5 153.8 L682.1 153.5 L682.6 153.1 L683.2 152.8 L683.8 152.4 L684.4 152.1 L685.0 151.8 L685.6 151.4 L686.2 151.1 L686.8 150.8 L687.3 150.5 L687.9 150.2 L688.5 149.9 L689.1 149.6 L689.7 149.3 L690.3 149.0 L690.9 148.7 L691.4 148.4 L692.0 148.1 L692.6 147.8 L693.2 147.5 L693.8 147.2 L694.4 146.9 L695.0 146.7 L695.6 146.4 L696.1 146.1 L696.7 145.9 L697.3 145.6 L697.9 145.3 L698.5 145.1 L699.1 144.8 L699.7 144.6 L700.3 144.3 L700.8 144.1 L701.4 143.8 L702.0 143.6 L702.6 143.3 L703.2 143.1 L703.8 142.8 L704.4 142.6 L705.0 142.4 L705.5 142.1 L706.1 141.9 L706.7 141.7 L707.3 141.4 L707.9 141.2 L708.5 141.0 L709.1 140.8 L709.7 140.5 L710.2 140.3 L710.8 140.1 L711.4 139.9 L712.0 139.7 L712.6 139.5 L713.2 139.3 L713.8 139.0 L714.3 138.8 L714.9 138.6 L715.5 138.4 L716.1 138.2 L716.7 138.0 L717.3 137.8 L717.9 137.6 L718.5 137.4 L719.0 137.2 L719.6 137.0 L720.2 136.8 L720.8 136.6 L721.4 136.5 L722.0 136.3 L722.6 136.1 L723.2 135.9 L723.7 135.7 L724.3 135.5 L724.9 135.3 L725.5 135.2 L726.1 135.0 L726.7 134.8 L727.3 134.6 L727.9 134.4 L728.4 134.3 L729.0 134.1 L729.6 133.9 L730.2 133.7" class="" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M635.0 66.0 L635.0 260.0" class="ln" style="stroke:var(--c-tra);stroke-width:1.5;stroke-dasharray:5 4"/>
+<text x="542.0" y="206.0" class="t t-s t-b" style="fill:var(--c-tra)">x ≤ 0 no</text>
+<text x="542.0" y="220.0" class="t t-s" style="fill:var(--c-tra)">tiene logaritmo</text>
+<text x="645.0" y="100.8" class="t t-s t-mono t-b" style="fill:var(--accent)">y = ln x</text>
+<text x="635.0" y="288.0" class="t t-s" text-anchor="middle">El argumento tiene que ser positivo</text>
+<text x="635.0" y="306.0" class="t t-s t-mono t-b" text-anchor="middle">x > 0</text>
+</svg></div><figcaption><b>Tres operaciones que prohíben valores.</b> Tres paneles con su gráfica. <span class="math">y=1/x</span>: la vertical <span class="math">x=0</span> en naranja y la regla «el denominador no puede ser 0» (<span class="math">x\neq0</span>). <span class="math">y=\sqrt{x}</span>: la gráfica nace en el origen y el lado izquierdo está sombreado, porque la raíz de un negativo no es real (<span class="math">x\ge0</span>). <span class="math">y=\ln x</span>: la gráfica se pega al eje <span class="math">y</span> sin tocarlo y el lado izquierdo está sombreado (<span class="math">x&gt;0</span>).</figcaption></figure><div class="prose"><ul><li><b>Cociente:</b> <span class="math">\dfrac{a}{b}</span> exige <span class="math">b\neq 0</span>.</li><li><b>Raíz de índice par:</b> <span class="math">\sqrt[n]{a}</span> con <span class="math">n</span> par exige <span class="math">a\ge 0</span> (con <span class="math">n</span> impar, como <span class="math">\sqrt[3]{a}</span>, no hay condición).</li><li><b>Logaritmo:</b> <span class="math">\ln a</span> y <span class="math">\log_b a</span> exigen <span class="math">a&gt;0</span>.</li></ul><p>Hay más prohibiciones que aparecen con otras funciones: la tangente no existe donde el coseno vale <span class="math">0</span>, y una potencia con <span class="math">x</span> en el exponente, como <span class="math">x^x</span>, pide base positiva. Cada capítulo sobre una función nueva agrega la suya a esta lista.</p></div><div class="enunciado enunciado-proposicion" id="c02-dom-operaciones"><p class="enunciado-t"><b>Proposición 2.2</b> <span class="nombre">(dominio de una suma, un producto y un cociente)</span></p><p>Si <span class="math">f</span> y <span class="math">g</span> son funciones, entonces <span class="math">\operatorname{dom}(f+g)=\operatorname{dom}(f\cdot g)=\operatorname{dom}f\cap\operatorname{dom}g</span> y <span class="math">\operatorname{dom}(f/g)=\operatorname{dom}f\cap\operatorname{dom}g\cap\{x: g(x)\ne 0\}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-dom-operaciones">Proposición 2.2</a></summary><p>Para sumar, multiplicar o dividir los valores <span class="math">f(x)</span> y <span class="math">g(x)</span> hace falta que los dos existan, así que <span class="math">x</span> tiene que estar en los dos dominios. En el cociente, además, el divisor no puede ser <span class="math">0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El método sale de la proposición: se recorre la fórmula, se anota cada condición, se resuelve cada una y se <b>intersecan</b> (<i>intersect</i>: se toman los valores comunes a todas) las soluciones. Las condiciones del tipo «<span class="math">\ge 0</span>» o «<span class="math">&gt;0</span>» se resuelven con una <b>tabla de signos</b> (<i>sign table</i>): se marcan los puntos donde cada factor cambia de signo y se mira el signo en cada intervalo.</p></div><div class="enunciado enunciado-ejemplo" id="c02-ej-dominio"><p class="enunciado-t"><b>Ejemplo 2.3</b> <span class="nombre">(dominio de una raíz de un cociente)</span></p><p>Halla el dominio natural de <span class="math">f(x)=\sqrt{\dfrac{x+1}{x-2}}</span>. Hay dos operaciones: el cociente exige <span class="math">x\neq2</span> y la raíz exige <span class="math">\dfrac{x+1}{x-2}\ge0</span>. El numerador cambia de signo en <span class="math">-1</span> y el denominador en <span class="math">2</span>. En <span class="math">(-\infty,-1)</span> ambos son negativos y el cociente es positivo; en <span class="math">(-1,2)</span> el numerador es positivo y el denominador negativo, así que el cociente es negativo; en <span class="math">(2,\infty)</span> ambos son positivos. En <span class="math">x=-1</span> el cociente vale <span class="math">0</span> y <span class="math">\sqrt{0}=0</span> existe. Luego <span class="math">\operatorname{dom}f=(-\infty,-1]\cup(2,\infty)</span>.</p></div><figure class="fig fig-esquema" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 372" style="min-width:640px" role="img" aria-label="Tabla de signos de la raíz de x más 1 sobre x menos 2. Una recta con los puntos críticos menos 1 y 2 y tres intervalos. La fila de x más 1 es negativa, positiva, positiva; la de x menos 2 es negativa, negativa, positiva; el cociente es positivo, negativo, positivo, vale cero en menos 1 y no existe en 2. Como la raíz pide un cociente mayor o igual que cero, el dominio es de menos infinito a menos 1 cerrado, unido a 2 abierto hasta infinito.">
+<defs><marker id="m02-d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M140.0 64.0 L740.0 64.0" class="ln" marker-end="url(#m02-d3-muted)"/>
+<path d="M330.0 56.0 L330.0 72.0" class="ln"/>
+<text x="330.0" y="48.0" class="t t-mono t-b" text-anchor="middle">−1</text>
+<path d="M330.0 76.0 L330.0 300.0" class="ln ln-d"/>
+<path d="M570.0 56.0 L570.0 72.0" class="ln"/>
+<text x="570.0" y="48.0" class="t t-mono t-b" text-anchor="middle">2</text>
+<path d="M570.0 76.0 L570.0 300.0" class="ln ln-d"/>
+<text x="20.0" y="68.0" class="t t-b">x</text>
+<rect x="14.0" y="88.0" width="730.0" height="44.0" rx="8" class="caja" style="fill:none"/>
+<text x="22.0" y="116.0" class="t t-mono t-b">x + 1</text>
+<text x="235.0" y="118.0" class="t t-b" text-anchor="middle" style="font-size:24px;fill:var(--warm)">−</text>
+<text x="450.0" y="118.0" class="t t-b" text-anchor="middle" style="font-size:24px;fill:var(--good)">+</text>
+<text x="655.0" y="118.0" class="t t-b" text-anchor="middle" style="font-size:24px;fill:var(--good)">+</text>
+<text x="330.0" y="117.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px">0</text>
+<rect x="14.0" y="140.0" width="730.0" height="44.0" rx="8" class="caja" style="fill:none"/>
+<text x="22.0" y="168.0" class="t t-mono t-b">x − 2</text>
+<text x="235.0" y="170.0" class="t t-b" text-anchor="middle" style="font-size:24px;fill:var(--warm)">−</text>
+<text x="450.0" y="170.0" class="t t-b" text-anchor="middle" style="font-size:24px;fill:var(--warm)">−</text>
+<text x="655.0" y="170.0" class="t t-b" text-anchor="middle" style="font-size:24px;fill:var(--good)">+</text>
+<text x="570.0" y="169.0" class="t t-mono t-b" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">0</text>
+<rect x="14.0" y="192.0" width="730.0" height="44.0" rx="8" class="caja" style="fill:none"/>
+<text x="22.0" y="220.0" class="t t-mono t-b">(x + 1)/(x − 2)</text>
+<text x="235.0" y="222.0" class="t t-b" text-anchor="middle" style="font-size:24px;fill:var(--good)">+</text>
+<text x="450.0" y="222.0" class="t t-b" text-anchor="middle" style="font-size:24px;fill:var(--warm)">−</text>
+<text x="655.0" y="222.0" class="t t-b" text-anchor="middle" style="font-size:24px;fill:var(--good)">+</text>
+<text x="330.0" y="221.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px">0</text>
+<circle cx="570.0" cy="216.0" r="5" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="22.0" y="310.0" class="t t-b">¿Cociente ≥ 0?</text>
+<text x="22.0" y="326.0" class="t t-s t-m">(lo exige la raíz)</text>
+<path d="M140.0 316.0 L330.0 316.0" class="ln" style="stroke:var(--good);stroke-width:7"/>
+<path d="M330.0 316.0 L570.0 316.0" class="ln" style="stroke:var(--warm);stroke-width:3;stroke-dasharray:6 5"/>
+<path d="M570.0 316.0 L740.0 316.0" class="ln" style="stroke:var(--good);stroke-width:7"/>
+<circle cx="330.0" cy="316.0" r="7" style="fill:var(--good)"/>
+<circle cx="570.0" cy="316.0" r="7" style="fill:var(--card);stroke:var(--warm);stroke-width:2.2"/>
+<text x="235.0" y="346.0" class="t t-b k-enl" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="450.0" y="346.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<text x="655.0" y="346.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<text x="22.0" y="358.0" class="t t-mono t-b">dom f = (−∞, −1] ∪ (2, ∞)</text>
+</svg></div><figcaption><b>La tabla de signos de <span class="math">\sqrt{(x+1)/(x-2)}</span>.</b> Una recta con los puntos críticos <span class="math">-1</span> y <span class="math">2</span> y tres intervalos. Las filas <span class="math">x+1</span>, <span class="math">x-2</span> y el cociente muestran su signo en cada intervalo (verde para <span class="math">+</span>, naranja para <span class="math">-</span>), con un <span class="math">0</span> en el <span class="math">-1</span> y un círculo vacío donde el cociente no existe, en el <span class="math">2</span>. Debajo, la fila de la raíz: sí en <span class="math">(-\infty,-1]</span>, no en <span class="math">(-1,2)</span> y sí en <span class="math">(2,\infty)</span>, con punto lleno en <span class="math">-1</span> y círculo vacío en <span class="math">2</span>.</figcaption></figure><div class="prose"><p>Otro caso con tres condiciones a la vez: <span class="math">g(x)=\dfrac{\ln(x^2-1)}{x-3}</span>. El logaritmo pide <span class="math">x^2-1&gt;0</span>, es decir, <span class="math">x&lt;-1</span> o <span class="math">x&gt;1</span>. El denominador pide <span class="math">x\neq3</span>. La intersección es <span class="math">(-\infty,-1)\cup(1,3)\cup(3,\infty)</span>.</p></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Dominio en sombra: escribe una fórmula y mira qué parte del eje x queda prohibida y por qué</h3></div><p class="hint">Escribe una fórmula en <span class="math">x</span> o elige un ejemplo. Las franjas sobre el eje <span class="math">x</span> marcan lo prohibido y su color dice por qué: naranja, un denominador que vale <span class="math">0</span>; rosa, una raíz de un negativo; morado, un logaritmo de un número que no es positivo. La lectura da el dominio y explica cada condición. Arrastra el punto naranja del eje para probar valores: el laboratorio dice por qué uno está prohibido.</p><style>
+[id="02-lab-1"] .c2a-f{width:100%;box-sizing:border-box;font:600 1rem var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+[id="02-lab-1"] .c2a-f:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[id="02-lab-1"] .c2a-lin{display:block}
+[id="02-lab-1"] .c2a-lin b{font-family:var(--f-mono);font-weight:600}
+</style>
+<div class="opciones">
+  <label>Escribe f(x) =
+    <input id="c2a-f" class="c2a-f" type="text" value="sqrt((x+1)/(x-2))" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Fórmula de f en la variable x"></label>
+  <label>O elige un ejemplo
+    <select id="c2a-ej">
+      <option value="">(tu fórmula)</option>
+      <option value="1/(x-2)">1/(x − 2)</option>
+      <option value="sqrt(x+1)">√(x + 1)</option>
+      <option value="ln(x-1)">ln(x − 1)</option>
+      <option value="sqrt((x+1)/(x-2))" selected>√((x + 1)/(x − 2))</option>
+      <option value="sqrt(4-x^2)">√(4 − x²)</option>
+      <option value="ln(x^2-1)/(x-3)">ln(x² − 1)/(x − 3)</option>
+      <option value="1/(x^2+1)">1/(x² + 1)</option>
+      <option value="sqrt(x)/(x-1)">√x/(x − 1)</option>
+      <option value="sqrt(ln(x))">√(ln x)</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Valor para probar, x <output id="c2a-x-o"></output>
+    <input id="c2a-x" type="range" min="-6" max="6" step="0.05" value="3"></label>
+</div>
+<canvas id="c2a-cv" role="img" aria-label="Plano con la gráfica de la fórmula escrita. Las franjas de color sobre el eje x marcan los valores prohibidos: naranja por un denominador cero, rosa por una raíz de un negativo y morado por un logaritmo de un número que no es positivo. Un punto naranja sobre el eje x se puede arrastrar para probar un valor."></canvas>
+<p class="hint">Escribe con ^ para potencias y con sqrt(…), ln(…), log10(…), abs(…), exp(…), cbrt(…) para las funciones. Arrastra el punto naranja sobre el eje, o usa el deslizador, para probar un valor. El laboratorio analiza de −60 a 60.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>la gráfica de f</span><span><i style="background:var(--warm)"></i>prohibido: denominador 0</span><span><i style="background:var(--c-apl)"></i>prohibido: raíz de negativo</span><span><i style="background:var(--c-tra)"></i>prohibido: logaritmo de no positivo</span><span><i style="background:var(--good)"></i>borde del dominio</span></div>
+<div class="readout texto" id="c2a-out" aria-live="polite"></div></div><div class="prose"><p>El dominio se calcula <b>antes</b> de simplificar. La fórmula <span class="math">\dfrac{x^2-1}{x-1}</span> prohíbe <span class="math">x=1</span>, aunque se simplifique a <span class="math">x+1</span>, que no lo prohíbe; el hueco que queda en <span class="math">1</span> se estudia en el <a href="07-funciones-racionales.html">capítulo 7</a>. Y no hace falta saber de antemano qué valor da la fórmula en un punto prohibido: basta con que la operación no se pueda hacer.</p></div><div class="ml"><b>En la práctica</b><p><b>Dominios en el software.</b> Una hoja de cálculo avisa del dominio con códigos: <code>=1/0</code> muestra <code>#DIV/0!</code> y <code>=RAIZ(-4)</code> muestra <code>#NUM!</code>. En Python, <code>math.sqrt(-4)</code> lanza un error de dominio, mientras que NumPy devuelve <code>nan</code> («no es un número»). Quien programa una fórmula tiene que decidir qué hacer con esas entradas, y esa decisión es el dominio de la función.</p></div></section>
+<section><h2>El rango y cómo encontrarlo</h2><div class="prose"><p>El dominio se decide antes de calcular; el rango se descubre después. Es el conjunto de todo lo que la función puede devolver.</p></div><div class="enunciado enunciado-definicion" id="c02-rango"><p class="enunciado-t"><b>Definición 2.4</b> <span class="nombre">(rango)</span></p><p>El <b>rango</b> (<i>range</i>) de <span class="math">f</span> es el conjunto de sus valores: <span class="math">\operatorname{rango}f=\{f(x): x\in\operatorname{dom}f\}</span>. En Lógica y conjuntos se llama imagen de <span class="math">f</span>.</p></div><div class="prose"><p>El rango de <span class="math">x^2</span> es <span class="math">[0,\infty)</span>, no <span class="math">\mathbb{R}</span>: ningún cuadrado es negativo. El rango de <span class="math">2x+1</span> es <span class="math">\mathbb{R}</span>, porque cualquier número <span class="math">y</span> sale de <span class="math">x=(y-1)/2</span>. Que un valor esté en el rango se decide preguntando si alguna entrada lo produce.</p></div><div class="enunciado enunciado-proposicion" id="c02-recta-horizontal"><p class="enunciado-t"><b>Proposición 2.5</b> <span class="nombre">(criterio de la recta horizontal)</span></p><p>Un número <span class="math">k</span> pertenece a <span class="math">\operatorname{rango}f</span> si y solo si la ecuación <span class="math">f(x)=k</span> tiene al menos una solución <span class="math">x\in\operatorname{dom}f</span>, es decir, si y solo si la recta horizontal <span class="math">y=k</span> corta la gráfica de <span class="math">f</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-recta-horizontal">Proposición 2.5</a></summary><p>Es la definición reescrita: <span class="math">k=f(x)</span> para algún <span class="math">x</span> del dominio quiere decir que <span class="math">(x,k)</span> está en la gráfica, y ese punto está sobre la recta <span class="math">y=k</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Hay tres maneras de usar el criterio. <b>Con la gráfica</b>: se proyecta la curva sobre el eje <span class="math">y</span> y se lee qué altura cubre. <b>Acotando</b>: se reescribe la fórmula para ver que no baja de cierto número. Por ejemplo, <span class="math">x^2-2x+3=(x-1)^2+2\ge 2</span>, con igualdad en <span class="math">x=1</span>, y cualquier <span class="math">k\ge 2</span> sale de <span class="math">x=1\pm\sqrt{k-2}</span>; el rango es <span class="math">[2,\infty)</span>. <b>Despejando</b>: se intenta resolver <span class="math">f(x)=k</span> para <span class="math">x</span> y se mira qué <span class="math">k</span> lo impiden (la sección de despejar hace esto con cocientes).</p></div><figure class="fig fig-comparacion" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 350" style="min-width:640px" role="img" aria-label="Dos funciones con sus sombras sobre los ejes. A la izquierda, la mitad de arriba de un círculo de radio 2, raíz de 4 menos x al cuadrado: su sombra sobre el eje x es el intervalo cerrado de menos 2 a 2, el dominio, y su sombra sobre el eje y es el intervalo cerrado de 0 a 2, el rango. A la derecha, la curva 1 sobre x al cuadrado más 1: el dominio es todo el eje x y el rango es el intervalo de 0, abierto, a 1, cerrado, porque la curva se acerca al eje x sin tocarlo.">
+<defs><marker id="m02-d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="190.0" y="36.0" class="t t-mono t-b" text-anchor="middle">y = √(4 − x²)</text>
+<path d="M20.0 276.0 L360.0 276.0" class="ln" marker-end="url(#m02-d4-muted)"/>
+<path d="M190.0 300.0 L190.0 60.0" class="ln" marker-end="url(#m02-d4-muted)"/>
+<text x="364.0" y="280.0" class="t t-s t-m">x</text>
+<text x="196.0" y="68.0" class="t t-s t-m">y</text>
+<path d="M70.0 273.0 L70.0 279.0" class="ln"/>
+<text x="70.0" y="295.0" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M130.0 273.0 L130.0 279.0" class="ln"/>
+<text x="130.0" y="295.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M250.0 273.0 L250.0 279.0" class="ln"/>
+<text x="250.0" y="295.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M310.0 273.0 L310.0 279.0" class="ln"/>
+<text x="310.0" y="295.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M187.0 216.0 L193.0 216.0" class="ln"/>
+<text x="181.0" y="220.0" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<path d="M70.0 276.0 L71.5 257.1 L73.0 249.3 L74.5 243.4 L76.0 238.5 L77.5 234.2 L79.0 230.4 L80.5 226.9 L82.0 223.7 L83.5 220.7 L85.0 217.9 L86.5 215.3 L88.0 212.8 L89.5 210.4 L91.0 208.2 L92.5 206.0 L94.0 204.0 L95.5 202.0 L97.0 200.2 L98.5 198.4 L100.0 196.6 L101.5 195.0 L103.0 193.4 L104.5 191.8 L106.0 190.3 L107.5 188.9 L109.0 187.5 L110.5 186.1 L112.0 184.8 L113.5 183.5 L115.0 182.3 L116.5 181.1 L118.0 180.0 L119.5 178.9 L121.0 177.8 L122.5 176.8 L124.0 175.8 L125.5 174.8 L127.0 173.9 L128.5 173.0 L130.0 172.1 L131.5 171.2 L133.0 170.4 L134.5 169.6 L136.0 168.8 L137.5 168.1 L139.0 167.4 L140.5 166.7 L142.0 166.0 L143.5 165.4 L145.0 164.8 L146.5 164.2 L148.0 163.6 L149.5 163.0 L151.0 162.5 L152.5 162.0 L154.0 161.5 L155.5 161.1 L157.0 160.6 L158.5 160.2 L160.0 159.8 L161.5 159.4 L163.0 159.1 L164.5 158.7 L166.0 158.4 L167.5 158.1 L169.0 157.9 L170.5 157.6 L172.0 157.4 L173.5 157.1 L175.0 156.9 L176.5 156.8 L178.0 156.6 L179.5 156.5 L181.0 156.3 L182.5 156.2 L184.0 156.2 L185.5 156.1 L187.0 156.0 L188.5 156.0 L190.0 156.0 L191.5 156.0 L193.0 156.0 L194.5 156.1 L196.0 156.2 L197.5 156.2 L199.0 156.3 L200.5 156.5 L202.0 156.6 L203.5 156.8 L205.0 156.9 L206.5 157.1 L208.0 157.4 L209.5 157.6 L211.0 157.9 L212.5 158.1 L214.0 158.4 L215.5 158.7 L217.0 159.1 L218.5 159.4 L220.0 159.8 L221.5 160.2 L223.0 160.6 L224.5 161.1 L226.0 161.5 L227.5 162.0 L229.0 162.5 L230.5 163.0 L232.0 163.6 L233.5 164.2 L235.0 164.8 L236.5 165.4 L238.0 166.0 L239.5 166.7 L241.0 167.4 L242.5 168.1 L244.0 168.8 L245.5 169.6 L247.0 170.4 L248.5 171.2 L250.0 172.1 L251.5 173.0 L253.0 173.9 L254.5 174.8 L256.0 175.8 L257.5 176.8 L259.0 177.8 L260.5 178.9 L262.0 180.0 L263.5 181.1 L265.0 182.3 L266.5 183.5 L268.0 184.8 L269.5 186.1 L271.0 187.5 L272.5 188.9 L274.0 190.3 L275.5 191.8 L277.0 193.4 L278.5 195.0 L280.0 196.6 L281.5 198.4 L283.0 200.2 L284.5 202.0 L286.0 204.0 L287.5 206.0 L289.0 208.2 L290.5 210.4 L292.0 212.8 L293.5 215.3 L295.0 217.9 L296.5 220.7 L298.0 223.7 L299.5 226.9 L301.0 230.4 L302.5 234.2 L304.0 238.5 L305.5 243.4 L307.0 249.3 L308.5 257.1 L310.0 276.0" class="" style="stroke:var(--accent);stroke-width:2.8;fill:none"/>
+<path d="M250.0 172.1 L250.0 276.0" class="ln ln-d"/>
+<path d="M250.0 172.1 L190.0 172.1" class="ln ln-d"/>
+<circle cx="250.0" cy="172.1" r="5" style="fill:var(--warm)"/>
+<path d="M70.0 276.0 L310.0 276.0" class="ln" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<circle cx="70.0" cy="276.0" r="6.5" style="fill:var(--good)"/>
+<circle cx="310.0" cy="276.0" r="6.5" style="fill:var(--good)"/>
+<path d="M190.0 276.0 L190.0 156.0" class="ln" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<circle cx="190.0" cy="156.0" r="6.5" style="fill:var(--good)"/>
+<text x="190.0" y="318.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">dominio = [−2, 2]</text>
+<text x="174.0" y="186.0" class="t t-b" text-anchor="end" style="fill:var(--good)">rango</text>
+<text x="174.0" y="202.0" class="t t-b" text-anchor="end" style="fill:var(--good)">= [0, 2]</text>
+<text x="570.0" y="36.0" class="t t-mono t-b" text-anchor="middle">y = 1/(x² + 1)</text>
+<path d="M392.0 276.0 L750.0 276.0" class="ln" marker-end="url(#m02-d4-muted)"/>
+<path d="M570.0 300.0 L570.0 60.0" class="ln" marker-end="url(#m02-d4-muted)"/>
+<text x="754.0" y="280.0" class="t t-s t-m">x</text>
+<text x="576.0" y="68.0" class="t t-s t-m">y</text>
+<path d="M410.0 273.0 L410.0 279.0" class="ln"/>
+<text x="410.0" y="295.0" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M490.0 273.0 L490.0 279.0" class="ln"/>
+<text x="490.0" y="295.0" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M650.0 273.0 L650.0 279.0" class="ln"/>
+<text x="650.0" y="295.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M730.0 273.0 L730.0 279.0" class="ln"/>
+<text x="730.0" y="295.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M567.0 106.0 L573.0 106.0" class="ln"/>
+<text x="561.0" y="110.0" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<path d="M394.0 267.7 L395.8 267.5 L397.5 267.3 L399.3 267.2 L401.0 267.0 L402.8 266.8 L404.6 266.6 L406.3 266.4 L408.1 266.2 L409.8 266.0 L411.6 265.8 L413.4 265.6 L415.1 265.4 L416.9 265.1 L418.6 264.9 L420.4 264.7 L422.2 264.4 L423.9 264.1 L425.7 263.9 L427.4 263.6 L429.2 263.3 L431.0 263.0 L432.7 262.7 L434.5 262.4 L436.2 262.0 L438.0 261.7 L439.8 261.3 L441.5 261.0 L443.3 260.6 L445.0 260.2 L446.8 259.8 L448.6 259.4 L450.3 258.9 L452.1 258.5 L453.8 258.0 L455.6 257.5 L457.4 257.0 L459.1 256.4 L460.9 255.9 L462.6 255.3 L464.4 254.7 L466.2 254.0 L467.9 253.4 L469.7 252.7 L471.4 252.0 L473.2 251.2 L475.0 250.4 L476.7 249.6 L478.5 248.7 L480.2 247.8 L482.0 246.9 L483.8 245.9 L485.5 244.9 L487.3 243.8 L489.0 242.6 L490.8 241.4 L492.6 240.2 L494.3 238.9 L496.1 237.5 L497.8 236.0 L499.6 234.5 L501.4 232.9 L503.1 231.2 L504.9 229.4 L506.6 227.6 L508.4 225.6 L510.2 223.5 L511.9 221.3 L513.7 219.0 L515.4 216.6 L517.2 214.0 L519.0 211.3 L520.7 208.5 L522.5 205.5 L524.2 202.4 L526.0 199.1 L527.8 195.6 L529.5 192.0 L531.3 188.2 L533.0 184.3 L534.8 180.2 L536.6 175.9 L538.3 171.5 L540.1 167.0 L541.8 162.3 L543.6 157.6 L545.4 152.8 L547.1 147.9 L548.9 143.1 L550.6 138.3 L552.4 133.6 L554.2 129.0 L555.9 124.7 L557.7 120.7 L559.4 117.1 L561.2 113.8 L563.0 111.1 L564.7 108.9 L566.5 107.3 L568.2 106.3 L570.0 106.0 L571.8 106.3 L573.5 107.3 L575.3 108.9 L577.0 111.1 L578.8 113.8 L580.6 117.1 L582.3 120.7 L584.1 124.7 L585.8 129.0 L587.6 133.6 L589.4 138.3 L591.1 143.1 L592.9 147.9 L594.6 152.8 L596.4 157.6 L598.2 162.3 L599.9 167.0 L601.7 171.5 L603.4 175.9 L605.2 180.2 L607.0 184.3 L608.7 188.2 L610.5 192.0 L612.2 195.6 L614.0 199.1 L615.8 202.4 L617.5 205.5 L619.3 208.5 L621.0 211.3 L622.8 214.0 L624.6 216.6 L626.3 219.0 L628.1 221.3 L629.8 223.5 L631.6 225.6 L633.4 227.6 L635.1 229.4 L636.9 231.2 L638.6 232.9 L640.4 234.5 L642.2 236.0 L643.9 237.5 L645.7 238.9 L647.4 240.2 L649.2 241.4 L651.0 242.6 L652.7 243.8 L654.5 244.9 L656.2 245.9 L658.0 246.9 L659.8 247.8 L661.5 248.7 L663.3 249.6 L665.0 250.4 L666.8 251.2 L668.6 252.0 L670.3 252.7 L672.1 253.4 L673.8 254.0 L675.6 254.7 L677.4 255.3 L679.1 255.9 L680.9 256.4 L682.6 257.0 L684.4 257.5 L686.2 258.0 L687.9 258.5 L689.7 258.9 L691.4 259.4 L693.2 259.8 L695.0 260.2 L696.7 260.6 L698.5 261.0 L700.2 261.3 L702.0 261.7 L703.8 262.0 L705.5 262.4 L707.3 262.7 L709.0 263.0 L710.8 263.3 L712.6 263.6 L714.3 263.9 L716.1 264.1 L717.8 264.4 L719.6 264.7 L721.4 264.9 L723.1 265.1 L724.9 265.4 L726.6 265.6 L728.4 265.8 L730.2 266.0 L731.9 266.2 L733.7 266.4 L735.4 266.6 L737.2 266.8 L739.0 267.0 L740.7 267.2 L742.5 267.3 L744.2 267.5 L746.0 267.7" class="" style="stroke:var(--accent);stroke-width:2.8;fill:none"/>
+<path d="M630.0 223.7 L630.0 276.0" class="ln ln-d"/>
+<path d="M630.0 223.7 L570.0 223.7" class="ln ln-d"/>
+<circle cx="630.0" cy="223.7" r="5" style="fill:var(--warm)"/>
+<path d="M394.0 276.5 L746.0 276.5" class="ln" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<path d="M570.0 268.0 L570.0 106.0" class="ln" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<circle cx="570.0" cy="106.0" r="6.5" style="fill:var(--good)"/>
+<circle cx="570.0" cy="270.0" r="6.5" style="fill:var(--card);stroke:var(--good);stroke-width:2.2"/>
+<text x="570.0" y="318.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">dominio = ℝ</text>
+<text x="500.0" y="123.0" class="t t-b" text-anchor="end" style="fill:var(--good)">rango</text>
+<text x="500.0" y="139.0" class="t t-b" text-anchor="end" style="fill:var(--good)">= (0, 1]</text>
+<text x="670.0" y="191.0" class="t t-s t-m">se acerca al 0</text>
+<text x="670.0" y="205.0" class="t t-s t-m">sin tocarlo</text>
+</svg></div><figcaption><b>La sombra de la gráfica.</b> A la izquierda, <span class="math">y=\sqrt{4-x^2}</span> (media circunferencia): su sombra sobre el eje <span class="math">x</span> es <span class="math">[-2,2]</span> (el dominio, con los dos extremos llenos) y sobre el eje <span class="math">y</span>, <span class="math">[0,2]</span> (el rango). A la derecha, <span class="math">y=1/(x^2+1)</span>: el dominio es todo el eje <span class="math">x</span> y el rango es <span class="math">(0,1]</span>, con un círculo vacío en <span class="math">0</span> porque la curva se acerca al eje sin tocarlo y un punto lleno en <span class="math">1</span>. Los puntos naranjas y sus líneas punteadas muestran cómo cada punto de la curva se proyecta a los dos ejes.</figcaption></figure><div class="prose"><p>El segundo ejemplo muestra la diferencia entre <b>máximo</b> y <b>cota que no se alcanza</b>: <span class="math">1/(x^2+1)</span> llega a <span class="math">1</span> (en <span class="math">x=0</span>), pero nunca a <span class="math">0</span>, que es solo su ínfimo, como en el <a href="https://aaramirez.github.io/mate-numeros/07-supremo.html" target="_blank" rel="noopener">capítulo 7 de Sistemas numéricos</a>.</p></div><div class="enunciado enunciado-ejemplo" id="c02-ej-rango"><p class="enunciado-t"><b>Ejemplo 2.6</b> <span class="nombre">(rango de una raíz de un cociente)</span></p><p>La función del ejemplo anterior, <span class="math">f(x)=\sqrt{\frac{x+1}{x-2}}</span>, tiene dominio <span class="math">(-\infty,-1]\cup(2,\infty)</span>. Para su rango, se escribe el cociente como <span class="math">\dfrac{x+1}{x-2}=1+\dfrac{3}{x-2}</span> (se divide <span class="math">x+1</span> entre <span class="math">x-2</span>). Si <span class="math">x&gt;2</span>, el término <span class="math">\frac{3}{x-2}</span> recorre todos los positivos, así que el cociente recorre <span class="math">(1,\infty)</span>. Si <span class="math">x\le-1</span>, <span class="math">x-2</span> es negativo y menor o igual que <span class="math">-3</span>, así que <span class="math">\frac{3}{x-2}</span> recorre <span class="math">[-1,0)</span> y el cociente recorre <span class="math">[0,1)</span>. Al sacar la raíz, el rango es <span class="math">[0,1)\cup(1,\infty)</span>. El valor <span class="math">1</span> nunca sale: <span class="math">\frac{x+1}{x-2}=1</span> equivale a <span class="math">1=-2</span>.</p></div><div class="lab" id="02-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El rango con una recta horizontal: barre y = k y mira para qué valores de k corta la gráfica; esos k forman el rango</h3></div><p class="hint">Elige o escribe una función y mueve la recta <span class="math">y=k</span> (arrastrando sobre el plano, con el deslizador o con «Barrer»). Los puntos verdes son los cortes y la lectura cuenta las soluciones de <span class="math">f(x)=k</span>. Sobre el eje <span class="math">y</span>, una barra verde se pinta en los <span class="math">k</span> por los que ya pasaste y la recta cortó: esa barra es el rango. Para las funciones del menú, la lectura da además el rango exacto.</p><style>
+[id="02-lab-3"] .c2c-f{width:100%;box-sizing:border-box;font:600 1rem var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+[id="02-lab-3"] .c2c-f:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[id="02-lab-3"] .c2c-chk{display:flex!important;align-items:center;gap:8px;font:500 .9rem var(--f-display)!important;color:var(--ink)!important}
+</style>
+<div class="opciones">
+  <label>Escribe f(x) =
+    <input id="c2c-f" class="c2c-f" type="text" value="1/(x^2+1)" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Fórmula de f en la variable x"></label>
+  <label>O elige un ejemplo
+    <select id="c2c-ej">
+      <option value="">(tu fórmula)</option>
+      <option value="x^2">x²</option>
+      <option value="x^2-2x+3">x² − 2x + 3</option>
+      <option value="sqrt(4-x^2)">√(4 − x²)</option>
+      <option value="1/(x^2+1)" selected>1/(x² + 1)</option>
+      <option value="(2x+1)/(x-3)">(2x + 1)/(x − 3)</option>
+      <option value="x^3-3x">x³ − 3x</option>
+      <option value="1/x">1/x</option>
+      <option value="sqrt(x)">√x</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">La altura de la recta, k <output id="c2c-k-o"></output>
+    <input id="c2c-k" type="range" min="-4" max="4" step="0.05" value="0.5"></label>
+</div>
+<div class="btns"><button type="button" id="c2c-barre" class="primary">Barrer de −4 a 4</button><button type="button" id="c2c-reset">Olvidar lo recorrido</button></div>
+<label class="c2c-chk" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="c2c-todo"> Mostrar de una vez todos los k que cortan la gráfica</label>
+<canvas id="c2c-cv" role="img" aria-label="Plano con la gráfica de la fórmula escrita y una recta horizontal y igual a k, que se puede arrastrar hacia arriba y hacia abajo. Los puntos verdes son las intersecciones. Sobre el eje y, una barra verde se va pintando en los valores de k para los que la recta cortó la gráfica: esa barra es el rango."></canvas>
+<p class="hint">Arrastra sobre el plano para subir y bajar la recta, o usa el deslizador. La barra verde del eje y solo se pinta donde ya pasaste la recta, salvo que marques la casilla.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>la gráfica de f</span><span><i style="background:var(--muted)"></i>la recta y = k</span><span><i style="background:var(--good)"></i>cortes y rango</span></div>
+<div class="readout texto" id="c2c-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Dominio y rango con SymPy</h3></div><p>Vas a pedirle a SymPy (una biblioteca de Python para matemática simbólica, <i>symbolic mathematics</i>) el dominio y el rango de cinco funciones y a compararlos con lo que se lee en la gráfica. Necesitas Python 3.10 o más reciente. Las prácticas de Python del curso usan una misma carpeta, <code>funciones</code>: si ya la tienes, solo activa su entorno (las líneas <code>cd</code> y <code>activate</code>) e instala lo que falte (NumPy, la biblioteca de Python para calcular con listas de números, <i>numerical Python</i>, y las demás).</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy sympy matplotlib scipy</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy sympy matplotlib scipy</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>dominio.py</code> dentro de <code>funciones</code>. Para cada función, <code>continuous_domain</code> da el conjunto donde está definida y es continua, y <code>function_range</code> el conjunto de sus valores sobre ese dominio.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Dominio y rango de funciones con SymPy.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python dominio.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy import S, log, sqrt, symbols</span>
+<span class="ln">from sympy.calculus.util import continuous_domain, function_range</span>
+<span class="ln"></span>
+<span class="ln">x = symbols("x", real=True)</span>
+<span class="ln"></span>
+<span class="ln">casos = {</span>
+<span class="ln">    "sqrt(4 - x**2)": sqrt(4 - x**2),</span>
+<span class="ln">    "1/(x**2 + 1)": 1 / (x**2 + 1),</span>
+<span class="ln">    "(2*x + 1)/(x - 3)": (2 * x + 1) / (x - 3),</span>
+<span class="ln">    "sqrt((x + 1)/(x - 2))": sqrt((x + 1) / (x - 2)),</span>
+<span class="ln">    "log(x**2 - 1)": log(x**2 - 1),</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">for texto, f in casos.items():</span>
+<span class="ln">    dom = continuous_domain(f, x, S.Reals)</span>
+<span class="ln">    ran = function_range(f, x, dom)</span>
+<span class="ln">    print(f"f(x) = {texto}")</span>
+<span class="ln">    print("   dominio:", dom)</span>
+<span class="ln">    print("   rango:  ", ran)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 23 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python dominio.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 dominio.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">f(x) = sqrt(4 - x**2)</span>
+<span class="ln">   dominio: Interval(-2, 2)</span>
+<span class="ln">   rango:   Interval(0, 2)</span>
+<span class="ln">f(x) = 1/(x**2 + 1)</span>
+<span class="ln">   dominio: Reals</span>
+<span class="ln">   rango:   Interval.Lopen(0, 1)</span>
+<span class="ln">f(x) = (2*x + 1)/(x - 3)</span>
+<span class="ln">   dominio: Union(Interval.open(-oo, 3), Interval.open(3, oo))</span>
+<span class="ln">   rango:   Union(Interval.open(-oo, 2), Interval.open(2, oo))</span>
+<span class="ln">f(x) = sqrt((x + 1)/(x - 2))</span>
+<span class="ln">   dominio: Union(Interval(-oo, -1), Interval.open(2, oo))</span>
+<span class="ln">   rango:   Union(Interval.Ropen(0, 1), Interval.open(1, oo))</span>
+<span class="ln">f(x) = log(x**2 - 1)</span>
+<span class="ln">   dominio: Union(Interval.open(-oo, -1), Interval.open(1, oo))</span>
+<span class="ln">   rango:   Interval(-oo, oo)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> SymPy confirma lo calculado a mano: el dominio de la tercera es todo menos el <span class="math">3</span> y su rango, todo menos el <span class="math">2</span>; el de la cuarta tiene un extremo cerrado en <span class="math">-1</span> y uno abierto en <span class="math">2</span>, y su rango deja fuera el <span class="math">1</span>, como en el ejemplo. <code>Interval.Lopen(0, 1)</code> es <span class="math">(0,1]</span> y <code>Ropen</code>, <span class="math">[0,1)</span>. En los dominios, <code>continuous_domain</code> también excluye los puntos donde la función no es continua, que aquí coinciden con las prohibiciones de la fórmula.</p></div></section>
+<section><h2>Funciones a trozos</h2><div class="prose"><p>Muchos cobros no siguen una sola fórmula: hasta cierto consumo se paga un valor fijo, y desde ahí sube de otra manera. Una <b>función a trozos</b> (<i>piecewise function</i>) usa una fórmula distinta en cada tramo del dominio.</p></div><div class="enunciado enunciado-definicion" id="c02-trozos"><p class="enunciado-t"><b>Definición 2.7</b> <span class="nombre">(función a trozos)</span></p><p>Sean <span class="math">A_1,\dots,A_m</span> conjuntos de reales <b>disjuntos dos a dos</b> y <span class="math">f_1,\dots,f_m</span> fórmulas. La función a trozos</p><div class="math-display">f(x)=\begin{cases}f_1(x)&amp;\text{si }x\in A_1,\\ \ \vdots\\ f_m(x)&amp;\text{si }x\in A_m\end{cases}</div><p>tiene dominio <span class="math">A_1\cup\dots\cup A_m</span> y rango <span class="math">f_1(A_1)\cup\dots\cup f_m(A_m)</span>.</p></div><div class="prose"><p>Que los tramos no se solapen es esencial: si un <span class="math">x</span> estuviera en dos tramos con fórmulas que dan resultados distintos, tendría dos valores y <span class="math">f</span> no sería función. Por eso los extremos se reparten con cuidado: en cada punto de unión, la desigualdad con el «<span class="math">=</span>» decide a qué tramo pertenece.</p></div><div class="enunciado enunciado-ejemplo" id="c02-ej-tarifa"><p class="enunciado-t"><b>Ejemplo 2.8</b> <span class="nombre">(una tarifa por tramos)</span></p><p>Un plan de datos cobra, según los gigabytes <span class="math">x</span> consumidos, 12 dólares hasta 10 GB; si se pasa de 10, cambia a un plan de 15 dólares más 1,5 por cada GB sobre los 10, hasta los 30 GB; desde ahí, un tope de 45.</p><div class="math-display">T(x)=\begin{cases}12&amp;\text{si }0\le x\le 10,\\ 15+1{,}5\,(x-10)&amp;\text{si }10&lt;x\le 30,\\ 45&amp;\text{si }x&gt;30.\end{cases}</div><p>Se evalúa buscando el tramo: <span class="math">T(10)=12</span>, <span class="math">T(10{,}5)=15{,}75</span> y <span class="math">T(35)=45</span>. El dominio es <span class="math">[0,\infty)</span>. El rango es la unión de los de cada tramo: <span class="math">\{12\}\cup(15,45]\cup\{45\}=\{12\}\cup(15,45]</span>. Los valores entre <span class="math">12</span> y <span class="math">15</span> nunca se cobran, y la gráfica tiene un salto en <span class="math">x=10</span>.</p></div><figure class="fig fig-esquema" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 372" style="min-width:640px" role="img" aria-label="Gráfica de una tarifa por tramos: el consumo en gigabytes en el eje x y el cobro en el eje y. De 0 a 10 gigabytes el cobro es plano en 12; en 10 salta a 15 y sube en línea recta hasta 45 en el gigabyte 30; después se queda en 45. Un punto lleno al final del primer tramo y un círculo vacío al comienzo del segundo marcan el salto. Sobre el eje y, en verde, el rango: el valor 12 solo, y de 15, abierto, a 45, cerrado. Los valores entre 12 y 15 nunca se cobran.">
+<defs><marker id="m02-d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m02-d5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<path d="M60.0 304.0 L710.0 304.0" class="ln" marker-end="url(#m02-d5-muted)"/>
+<path d="M96.0 330.0 L96.0 34.0" class="ln" marker-end="url(#m02-d5-muted)"/>
+<text x="714.0" y="308.0" class="t t-s t-m">x (GB)</text>
+<text x="102.0" y="42.0" class="t t-s t-m">T</text>
+<path d="M241.0 301.0 L241.0 307.0" class="ln"/>
+<text x="241.0" y="323.0" class="t t-s t-mono t-m" text-anchor="middle">10</text>
+<path d="M386.0 301.0 L386.0 307.0" class="ln"/>
+<text x="386.0" y="323.0" class="t t-s t-mono t-m" text-anchor="middle">20</text>
+<path d="M531.0 301.0 L531.0 307.0" class="ln"/>
+<text x="531.0" y="323.0" class="t t-s t-mono t-m" text-anchor="middle">30</text>
+<path d="M676.0 301.0 L676.0 307.0" class="ln"/>
+<text x="676.0" y="323.0" class="t t-s t-mono t-m" text-anchor="middle">40</text>
+<text x="90.0" y="320.0" class="t t-s t-mono t-m" text-anchor="end">0</text>
+<path d="M93.0 241.6 L99.0 241.6" class="ln"/>
+<text x="86.0" y="245.6" class="t t-s t-mono t-m" text-anchor="end">12</text>
+<path d="M93.0 226.0 L99.0 226.0" class="ln"/>
+<text x="86.0" y="230.0" class="t t-s t-mono t-m" text-anchor="end">15</text>
+<path d="M93.0 70.0 L99.0 70.0" class="ln"/>
+<text x="86.0" y="74.0" class="t t-s t-mono t-m" text-anchor="end">45</text>
+<path d="M96.0 241.6 L241.0 241.6" class="ln" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<path d="M241.0 226.0 L531.0 70.0" class="ln" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<path d="M531.0 70.0 L676.0 70.0" class="ln" style="stroke:var(--accent);stroke-width:3;fill:none"/>
+<path d="M96.0 241.6 L241.0 241.6" class="ln ln-d"/>
+<path d="M96.0 226.0 L241.0 226.0" class="ln ln-d"/>
+<path d="M96.0 70.0 L531.0 70.0" class="ln ln-d"/>
+<circle cx="96.0" cy="241.6" r="5.5" style="fill:var(--accent)"/>
+<circle cx="241.0" cy="241.6" r="5.5" style="fill:var(--accent)"/>
+<circle cx="241.0" cy="226.0" r="5.5" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<circle cx="531.0" cy="70.0" r="5.5" style="fill:var(--accent)"/>
+<circle cx="96.0" cy="241.6" r="6.5" style="fill:var(--good)"/>
+<path d="M96.0 221.0 L96.0 70.0" class="ln" style="stroke:var(--good);stroke-width:6;fill:none"/>
+<circle cx="96.0" cy="226.0" r="6.5" style="fill:var(--card);stroke:var(--good);stroke-width:2.2"/>
+<circle cx="96.0" cy="70.0" r="6.5" style="fill:var(--good)"/>
+<text x="154.0" y="275.6" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">tramo 1</text>
+<text x="400.5" y="182.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">tramo 2</text>
+<text x="603.5" y="61.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">tramo 3</text>
+<text x="251.0" y="237.8" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">salto</text>
+<path d="M241.0 239.5 L241.0 228.1" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#m02-d5-warm)"/>
+<text x="328.0" y="272.8" class="t t-s t-m">los valores entre 12 y 15</text>
+<text x="328.0" y="286.8" class="t t-s t-m">nunca se cobran</text>
+<path d="M325.1 269.7 L104.0 233.3" class="ln ln-d" marker-end="url(#m02-d5-muted)"/>
+<text x="116.0" y="96.0" class="t t-s t-mono t-b">T(x) = 12</text>
+<text x="292.0" y="96.0" class="t t-s t-mono t-m">si 0 ≤ x ≤ 10</text>
+<text x="116.0" y="113.0" class="t t-s t-mono t-b">T(x) = 15 + 1,5(x − 10)</text>
+<text x="292.0" y="113.0" class="t t-s t-mono t-m">si 10 &lt; x ≤ 30</text>
+<text x="116.0" y="130.0" class="t t-s t-mono t-b">T(x) = 45</text>
+<text x="292.0" y="130.0" class="t t-s t-mono t-m">si x > 30</text>
+<text x="400.5" y="348.0" class="t t-mono t-b" text-anchor="middle" style="fill:var(--good)">dominio = [0, ∞)     rango = {12} ∪ (15, 45]</text>
+</svg></div><figcaption><b>La tarifa <span class="math">T(x)</span> con su salto.</b> Una gráfica con tres tramos: plano en <span class="math">12</span> de <span class="math">0</span> a <span class="math">10</span> GB, un salto a <span class="math">15</span> y una recta hasta <span class="math">45</span> en el GB <span class="math">30</span>, y plano en <span class="math">45</span> después. Un punto lleno al final del primer tramo y un círculo vacío al comienzo del segundo marcan el salto. Sobre el eje <span class="math">y</span>, en verde, el rango: el punto <span class="math">12</span> solo y la barra de <span class="math">15</span> (círculo vacío) a <span class="math">45</span> (punto lleno). Las líneas punteadas llevan cada valor clave al eje <span class="math">y</span>.</figcaption></figure><div class="prose"><p>Otro ejemplo conocido es el valor absoluto, que a trozos se escribe <span class="math">\lvert x\rvert=x</span> si <span class="math">x\ge0</span> y <span class="math">-x</span> si <span class="math">x&lt;0</span> (el <a href="05-potencias-y-raices.html">capítulo 5</a> lo estudia). En un programa, una función a trozos es una cadena de <code>if</code> y <code>elif</code>, y el orden de las preguntas hace de «extremo que pertenece».</p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Constructor de funciones a trozos: arma una tarifa por tramos y mira su gráfica</h3></div><p class="hint">Fija el límite de cada tramo (arrastra los dos puntos naranjas del eje <span class="math">x</span>) y, para cada uno, su valor inicial y su pendiente. Con «Sin saltos», cada tramo sigue donde acabó el anterior y la gráfica no se corta; con «Con saltos», cada uno parte de su valor inicial. La lectura escribe la fórmula por tramos, dice dónde la gráfica salta y da el dominio y el rango (la barra verde del eje <span class="math">y</span>). Prueba cargar la tarifa del ejemplo: valor inicial 12 sin pendiente, luego 15 con pendiente 1,5 y 45 sin pendiente.</p><div class="opciones">
+  <label>Cómo se enlazan los tramos
+    <select id="c2b-modo">
+      <option value="saltos" selected>Con saltos: cada tramo con su valor inicial</option>
+      <option value="continua">Sin saltos: sigue donde acabó el anterior</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Límite del tramo 1, hasta x = <output id="c2b-t1-o"></output><input id="c2b-t1" type="range" min="1" max="20" step="1" value="10"></label>
+  <label class="ctl">Límite del tramo 2, hasta x = <output id="c2b-t2-o"></output><input id="c2b-t2" type="range" min="2" max="35" step="1" value="30"></label>
+  <label class="ctl">Valor inicial del tramo 1 <output id="c2b-c1-o"></output><input id="c2b-c1" type="range" min="0" max="30" step="1" value="12"></label>
+  <label class="ctl">Pendiente del tramo 1 <output id="c2b-p1-o"></output><input id="c2b-p1" type="range" min="0" max="3" step="0.25" value="0"></label>
+  <label class="ctl">Valor inicial del tramo 2 <output id="c2b-c2-o"></output><input id="c2b-c2" type="range" min="0" max="60" step="1" value="15"></label>
+  <label class="ctl">Pendiente del tramo 2 <output id="c2b-p2-o"></output><input id="c2b-p2" type="range" min="0" max="3" step="0.25" value="1.5"></label>
+  <label class="ctl">Valor inicial del tramo 3 <output id="c2b-c3-o"></output><input id="c2b-c3" type="range" min="0" max="80" step="1" value="45"></label>
+  <label class="ctl">Pendiente del tramo 3 <output id="c2b-p3-o"></output><input id="c2b-p3" type="range" min="0" max="3" step="0.25" value="0"></label>
+  <label class="ctl">Consumo para probar, x <output id="c2b-x-o"></output><input id="c2b-x" type="range" min="0" max="40" step="0.5" value="20"></label>
+</div>
+<canvas id="c2b-cv" role="img" aria-label="Gráfica de una tarifa por tramos: el consumo en gigabytes en el eje x y el cobro en el eje y. Cada tramo es un segmento de recta; donde el cobro salta hay un punto lleno al final de un tramo y un círculo vacío al comienzo del siguiente. Dos puntos naranjas sobre el eje x, que se pueden arrastrar, fijan dónde cambia de tramo. Una barra verde sobre el eje y marca el rango."></canvas>
+<p class="hint">Arrastra los dos puntos naranjas del eje x para mover los límites de los tramos, o usa los deslizadores. La zona a la izquierda del 0 queda fuera del dominio: no existe un consumo negativo.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>la tarifa T(x)</span><span><i style="background:var(--warm)"></i>límites de los tramos (se arrastran)</span><span><i style="background:var(--good)"></i>el valor de T en el x de prueba y el rango, sobre el eje y</span></div>
+<div class="readout texto" id="c2b-out" aria-live="polite"></div></div></section>
+<section><h2>Manipular fórmulas y despejar: la fórmula inversa</h2><div class="prose"><p>Hay una manera de ver qué hace una fórmula: ponerla a andar al revés. Es lo que se hace al calcular en cuántos gigabytes se pasó alguien dado su cobro, o qué temperatura en grados Celsius corresponde a una lectura en Fahrenheit. Se parte de <span class="math">y=f(x)</span> y se <b>despeja</b> <span class="math">x</span>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Para salir de casa te pones las medias y luego los zapatos. Para deshacerlo, te quitas primero los zapatos y después las medias: los pasos se deshacen <b>en el orden contrario</b>, cada uno con su opuesto. Despejar una fórmula es exactamente eso.</p></div><div class="prose"><p>Con <span class="math">f(x)=\sqrt{2x+1}-3</span>: a <span class="math">x</span> se le hace <span class="math">\times2</span>, <span class="math">+1</span>, raíz, <span class="math">-3</span>. Para deshacer, se parte de <span class="math">y</span>: <span class="math">+3</span>, al cuadrado, <span class="math">-1</span>, <span class="math">\div2</span>. Resulta <span class="math">x=\dfrac{(y+3)^2-1}{2}</span>. Pero la fórmula solo vale para <span class="math">y\ge-3</span>: la raíz nunca da un negativo, así que <span class="math">y+3\ge0</span>. Esa condición es el rango de <span class="math">f</span>, y el dominio de la fórmula inversa.</p></div><figure class="fig fig-flujo" id="02-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 342" style="min-width:640px" role="img" aria-label="Una función es una cadena de pasos y su inversa los deshace en orden contrario. Arriba, f de x igual a raíz de 2x más 1, menos 3: se multiplica por 2, se suma 1, se saca la raíz y se resta 3; con x igual a 4 los valores son 4, 8, 9, 3 y 0. Abajo, la inversa: se suma 3, se eleva al cuadrado, se resta 1 y se divide entre 2, con los mismos valores en sentido contrario. Como la raíz nunca da un número negativo, solo sirven valores de y mayores o iguales que menos 3.">
+<defs><marker id="m02-d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20.0" y="30.0" class="t t-b k-apl">f: de x hacia y</text>
+<text x="20.0" y="284.0" class="t t-b k-tra">f⁻¹: deshacer cada paso, desde el último</text>
+<circle cx="40.0" cy="92.0" r="16" class="c-apl"/>
+<text x="40.0" y="97.0" class="t t-b" text-anchor="middle">x</text>
+<circle cx="700.0" cy="92.0" r="16" class="c-apl"/>
+<text x="700.0" y="97.0" class="t t-b" text-anchor="middle">y</text>
+<path d="M56.0 92.0 L72.0 92.0" class="ln" marker-end="url(#m02-d6-muted)"/>
+<rect x="74.0" y="70.0" width="92.0" height="44.0" rx="10" class="c-apl"/>
+<text x="120.0" y="98.0" class="t t-b t-mono" text-anchor="middle">× 2</text>
+<path d="M166.0 92.0 L212.0 92.0" class="ln" marker-end="url(#m02-d6-muted)"/>
+<rect x="214.0" y="70.0" width="92.0" height="44.0" rx="10" class="c-apl"/>
+<text x="260.0" y="98.0" class="t t-b t-mono" text-anchor="middle">+ 1</text>
+<path d="M306.0 92.0 L352.0 92.0" class="ln" marker-end="url(#m02-d6-muted)"/>
+<rect x="354.0" y="70.0" width="92.0" height="44.0" rx="10" class="c-apl"/>
+<text x="400.0" y="98.0" class="t t-b t-mono" text-anchor="middle">√</text>
+<path d="M446.0 92.0 L492.0 92.0" class="ln" marker-end="url(#m02-d6-muted)"/>
+<rect x="494.0" y="70.0" width="92.0" height="44.0" rx="10" class="c-apl"/>
+<text x="540.0" y="98.0" class="t t-b t-mono" text-anchor="middle">− 3</text>
+<path d="M586.0 92.0 L682.0 92.0" class="ln" marker-end="url(#m02-d6-muted)"/>
+<text x="84.0" y="60.0" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<text x="190.0" y="60.0" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--warm)">8</text>
+<text x="330.0" y="60.0" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--warm)">9</text>
+<text x="470.0" y="60.0" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="620.0" y="60.0" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--warm)">0</text>
+<circle cx="700.0" cy="214.0" r="16" class="c-tra"/>
+<text x="700.0" y="219.0" class="t t-b" text-anchor="middle">y</text>
+<circle cx="40.0" cy="214.0" r="16" class="c-tra"/>
+<text x="40.0" y="219.0" class="t t-b" text-anchor="middle">x</text>
+<path d="M684.0 214.0 L588.0 214.0" class="ln" marker-end="url(#m02-d6-muted)"/>
+<rect x="494.0" y="192.0" width="92.0" height="44.0" rx="10" class="c-tra"/>
+<text x="540.0" y="220.0" class="t t-b t-mono" text-anchor="middle">+ 3</text>
+<path d="M494.0 214.0 L448.0 214.0" class="ln" marker-end="url(#m02-d6-muted)"/>
+<rect x="354.0" y="192.0" width="92.0" height="44.0" rx="10" class="c-tra"/>
+<text x="400.0" y="220.0" class="t t-b t-mono" text-anchor="middle">( )²</text>
+<path d="M354.0 214.0 L308.0 214.0" class="ln" marker-end="url(#m02-d6-muted)"/>
+<rect x="214.0" y="192.0" width="92.0" height="44.0" rx="10" class="c-tra"/>
+<text x="260.0" y="220.0" class="t t-b t-mono" text-anchor="middle">− 1</text>
+<path d="M214.0 214.0 L168.0 214.0" class="ln" marker-end="url(#m02-d6-muted)"/>
+<rect x="74.0" y="192.0" width="92.0" height="44.0" rx="10" class="c-tra"/>
+<text x="120.0" y="220.0" class="t t-b t-mono" text-anchor="middle">÷ 2</text>
+<path d="M74.0 214.0 L58.0 214.0" class="ln" marker-end="url(#m02-d6-muted)"/>
+<text x="620.0" y="250.0" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--warm)">0</text>
+<text x="470.0" y="250.0" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="330.0" y="250.0" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--warm)">9</text>
+<text x="190.0" y="250.0" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--warm)">8</text>
+<text x="84.0" y="250.0" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--warm)">4</text>
+<path d="M120.0 116.0 L120.0 190.0" class="ln ln-d"/>
+<path d="M260.0 116.0 L260.0 190.0" class="ln ln-d"/>
+<path d="M400.0 116.0 L400.0 190.0" class="ln ln-d"/>
+<path d="M540.0 116.0 L540.0 190.0" class="ln ln-d"/>
+<text x="540.0" y="276.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">la raíz da siempre ≥ 0, así que</text>
+<text x="540.0" y="291.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">solo sirve y + 3 ≥ 0, es decir, y ≥ −3</text>
+<text x="190.0" y="322.0" class="t t-mono t-b" text-anchor="middle">f⁻¹(y) = ((y + 3)² − 1)/2   con y ≥ −3</text>
+</svg></div><figcaption><b>Deshacer en orden contrario.</b> Arriba, <span class="math">f(x)=\sqrt{2x+1}-3</span> como cadena de cuatro pasos (<span class="math">\times 2</span>, <span class="math">+1</span>, raíz, <span class="math">-3</span>) con los valores de <span class="math">x=4</span>: <span class="math">4,8,9,3,0</span>. Abajo, la inversa como cadena en sentido contrario (<span class="math">+3</span>, al cuadrado, <span class="math">-1</span>, <span class="math">\div 2</span>), con los mismos valores al revés. Líneas punteadas verticales unen cada paso con su opuesto. Una nota naranja bajo la raíz inversa dice que solo sirve <span class="math">y\ge-3</span>.</figcaption></figure><div class="enunciado enunciado-proposicion" id="c02-inversa-formula"><p class="enunciado-t"><b>Proposición 2.9</b> <span class="nombre">(la fórmula inversa y su dominio)</span></p><p>Sea <span class="math">f</span> con dominio <span class="math">A</span> y rango <span class="math">B</span>. Si para cada <span class="math">y\in B</span> la ecuación <span class="math">f(x)=y</span> tiene <b>una sola</b> solución <span class="math">x=g(y)</span> en <span class="math">A</span>, entonces la fórmula que se obtiene al despejar, <span class="math">g\colon B\to A</span> (la «fórmula inversa»), cumple <span class="math">g(f(x))=x</span> para <span class="math">x\in A</span> y <span class="math">f(g(y))=y</span> para <span class="math">y\in B</span>. El dominio de <span class="math">g</span> es el rango de <span class="math">f</span> y el rango de <span class="math">g</span> es el dominio de <span class="math">f</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-inversa-formula">Proposición 2.9</a></summary><p>Si <span class="math">x\in A</span> e <span class="math">y=f(x)\in B</span>, la única solución de <span class="math">f(t)=y</span> es <span class="math">x</span>, luego <span class="math">g(y)=x</span>. Y por definición de <span class="math">g(y)</span>, <span class="math">f(g(y))=y</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Aquí el despeje es una técnica de cálculo; la definición de <b>función inversa</b> y la condición exacta para que exista (la inyectividad) están en <a class="ref" href="04-composicion-e-inversa.html#c04-inversa">Definición 4.10</a>, en el <a href="04-composicion-e-inversa.html">capítulo 4</a>. Si la ecuación <span class="math">f(x)=y</span> tiene dos soluciones para algún <span class="math">y</span>, el despeje no da una sola fórmula: con <span class="math">y=x^2</span>, sale <span class="math">x=\pm\sqrt{y}</span>. Se arregla restringiendo el dominio, y el capítulo 4 explica cuándo se puede.</p><p>Despejar tiene trampas. Una operación que se puede deshacer sin riesgo es <b>equivalente</b>; otra puede <b>inventar</b> soluciones (las que se cuelan) o <b>perderlas</b>.</p></div><figure class="fig fig-comparacion" id="02-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 372" style="min-width:640px" role="img" aria-label="Dos columnas de operaciones al despejar. A la izquierda, tres que no pierden ni inventan soluciones: sumar o restar lo mismo, multiplicar o dividir por un número distinto de cero y aplicar una función inyectiva como el cubo. A la derecha, tres que sí: elevar al cuadrado inventa soluciones, multiplicar por una expresión con x inventa las que la anulan y dividir entre una expresión con x pierde las que la anulan.">
+<text x="20.0" y="28.0" class="t t-xs t-b" style="fill:var(--good)">EQUIVALENTES: no cambian las soluciones</text>
+<text x="392.0" y="28.0" class="t t-xs t-b" style="fill:var(--warm)">CON CUIDADO: pierden o inventan soluciones</text>
+<rect x="14.0" y="44.0" width="358.0" height="94.0" rx="10" class="" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="28.0" y="70.0" class="t t-b">Sumar o restar lo mismo</text>
+<text x="28.0" y="96.0" class="t t-mono t-b">x + 2 = 5   ⇔   x = 3</text>
+<text x="28.0" y="120.0" class="t t-s t-m">en los dos lados, sin condiciones</text>
+<rect x="14.0" y="150.0" width="358.0" height="94.0" rx="10" class="" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="28.0" y="176.0" class="t t-b">Multiplicar o dividir por un número ≠ 0</text>
+<text x="28.0" y="202.0" class="t t-mono t-b">2x = 6   ⇔   x = 3</text>
+<text x="28.0" y="226.0" class="t t-s t-m">el 0 es la única excepción</text>
+<rect x="14.0" y="256.0" width="358.0" height="94.0" rx="10" class="" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="28.0" y="282.0" class="t t-b">Aplicar una función inyectiva</text>
+<text x="28.0" y="308.0" class="t t-mono t-b">x³ = 8   ⇔   x = 2</text>
+<text x="28.0" y="332.0" class="t t-s t-m">el cubo no repite valores</text>
+<rect x="388.0" y="44.0" width="358.0" height="94.0" rx="10" class="" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="402.0" y="70.0" class="t t-b">Elevar al cuadrado: inventa</text>
+<text x="402.0" y="96.0" class="t t-mono t-b">x = 3   ⇒   x² = 9</text>
+<text x="402.0" y="120.0" class="t t-s t-m">y entra x = −3, que no era solución</text>
+<rect x="388.0" y="150.0" width="358.0" height="94.0" rx="10" class="" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="402.0" y="176.0" class="t t-b">Multiplicar por algo con x: inventa</text>
+<text x="402.0" y="202.0" class="t t-mono t-b t-s">x − 1 = 0   ⇒   (x − 1)(x − 4) = 0</text>
+<text x="402.0" y="226.0" class="t t-s t-m">y entra x = 4, que no era solución</text>
+<rect x="388.0" y="256.0" width="358.0" height="94.0" rx="10" class="" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="402.0" y="282.0" class="t t-b">Dividir entre algo con x: pierde</text>
+<text x="402.0" y="308.0" class="t t-mono t-b t-s">x(x − 2) = 3(x − 2)   ⇒   x = 3</text>
+<text x="402.0" y="332.0" class="t t-s t-m">y se pierde x = 2, que sí lo era</text>
+</svg></div><figcaption><b>Operaciones seguras y operaciones con cuidado.</b> Dos columnas de tarjetas. A la izquierda, en verde: sumar o restar lo mismo (<span class="math">x+2=5 \Leftrightarrow x=3</span>), multiplicar o dividir por un número distinto de cero (<span class="math">2x=6\Leftrightarrow x=3</span>) y aplicar una función inyectiva (<span class="math">x^3=8\Leftrightarrow x=2</span>). A la derecha, en naranja: elevar al cuadrado (inventa <span class="math">x=-3</span>), multiplicar por una expresión con <span class="math">x</span> (inventa lo que la anula) y dividir entre una expresión con <span class="math">x</span> (pierde lo que la anula).</figcaption></figure><div class="prose"><p>Por eso, al elevar al cuadrado hay que comprobar al final. Con <span class="math">\sqrt{x+2}=x</span>: elevar da <span class="math">x+2=x^2</span>, es decir, <span class="math">x=2</span> o <span class="math">x=-1</span>. Pero <span class="math">\sqrt{-1+2}=1\neq-1</span>: el <span class="math">-1</span> se coló. La solución es solo <span class="math">x=2</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c02-ej-despeje"><p class="enunciado-t"><b>Ejemplo 2.10</b> <span class="nombre">(despejar un cociente y ver el valor que se pierde)</span></p><p>Despejar <span class="math">x</span> de <span class="math">y=\dfrac{2x+1}{x-3}</span> (dominio <span class="math">x\neq3</span>). Se multiplica por <span class="math">(x-3)</span>, que no es cero: <span class="math">y(x-3)=2x+1</span>. Se reparte, <span class="math">xy-3y=2x+1</span>, se pasan los <span class="math">x</span> a un lado, <span class="math">xy-2x=1+3y</span>, y se saca factor común: <span class="math">x(y-2)=3y+1</span>. Para dividir por <span class="math">(y-2)</span> hace falta <span class="math">y\neq2</span>, y entonces <span class="math">x=\dfrac{3y+1}{y-2}</span>. El valor <span class="math">y=2</span> se <b>pierde</b>: ninguna <span class="math">x</span> lo produce, porque <span class="math">2(x-3)=2x+1</span> lleva a <span class="math">-6=1</span>. Es justo lo que falta en el rango: <span class="math">\operatorname{rango}f=\mathbb{R}\setminus\{2\}</span>, y la inversa es <span class="math">f^{-1}(x)=\dfrac{3x+1}{x-2}</span>, con dominio <span class="math">x\neq 2</span>.</p></div><div class="prose"><p>El valor que se pierde al despejar y el hueco en el rango son lo mismo. Despejar es otra forma de hallar rangos, y encontrar los <span class="math">y</span> para los que no se puede dividir, la manera de encontrar los que faltan.</p></div><div class="lab" id="02-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Despeja paso a paso: escribe y = (2x + 1)/(x − 3) y mira cada paso para despejar x, con el valor que se pierde</h3></div><p class="hint">Escribe un cociente de dos expresiones de primer grado, como <span class="math">(2x+1)/(x-3)</span>, o elige un ejemplo. Cada pulsación de «Siguiente paso» muestra una ecuación y por qué es legal. En el paso donde se divide aparece el valor que se pierde, que también marca la gráfica; al terminar se dibuja la inversa, reflejo de <span class="math">f</span> en la recta <span class="math">y=x</span>. Con <span class="math">(2x+4)/(x+2)</span> el despeje falla: es una constante con un hueco.</p><style>
+[id="02-lab-4"] .c2d-f{width:100%;box-sizing:border-box;font:600 1rem var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+[id="02-lab-4"] .c2d-f:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[id="02-lab-4"] .c2d-pasos{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+[id="02-lab-4"] .c2d-pasos li{display:grid;gap:2px;padding:8px 10px;border-radius:8px;background:var(--paper);border-left:4px solid var(--line)}
+[id="02-lab-4"] .c2d-pasos li.c2d-ult{border-left-color:var(--accent)}
+[id="02-lab-4"] .c2d-pasos li.c2d-perd{border-left-color:var(--warm)}
+[id="02-lab-4"] .c2d-eq{font-family:var(--f-mono);font-size:1rem;font-weight:600;overflow-x:auto;white-space:nowrap}
+[id="02-lab-4"] .c2d-n{font-size:.88rem;color:var(--muted)}
+</style>
+<div class="opciones">
+  <label>Escribe y =
+    <input id="c2d-f" class="c2d-f" type="text" value="(2x+1)/(x-3)" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Fórmula de la forma (a x + b) sobre (c x + d)"></label>
+  <label>O elige un ejemplo
+    <select id="c2d-ej">
+      <option value="">(tu fórmula)</option>
+      <option value="(2x+1)/(x-3)" selected>(2x + 1)/(x − 3)</option>
+      <option value="(x+2)/(3x-1)">(x + 2)/(3x − 1)</option>
+      <option value="1/x">1/x</option>
+      <option value="(x-1)/(x+1)">(x − 1)/(x + 1)</option>
+      <option value="3x-2">3x − 2</option>
+      <option value="(2x+4)/(x+2)">(2x + 4)/(x + 2)</option>
+    </select></label>
+</div>
+<div class="btns"><button type="button" id="c2d-sig" class="primary">Siguiente paso</button><button type="button" id="c2d-todo">Todos los pasos</button><button type="button" id="c2d-reset">Empezar de nuevo</button></div>
+<ol class="c2d-pasos" id="c2d-pasos" aria-live="polite"></ol>
+<canvas id="c2d-cv" role="img" aria-label="Plano con la gráfica de f en azul, la recta y igual a x en gris punteado y la gráfica de la fórmula inversa en otro color, reflejo de la primera en esa recta. Las rectas punteadas horizontal y vertical son las asíntotas de f; el valor que se pierde al despejar es la altura de la horizontal."></canvas>
+<p class="hint">La fórmula tiene que ser un cociente de dos expresiones de primer grado, como (2x + 1)/(x − 3), o una recta. La gráfica de la inversa aparece cuando el despeje termina.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>f</span><span><i style="background:var(--c-apl)"></i>la inversa (aparece al terminar)</span><span><i style="background:var(--muted)"></i>y = x y las rectas que f no cruza</span><span><i style="background:var(--good)"></i>el valor que se pierde</span></div>
+<div class="readout texto" id="c2d-out" aria-live="polite"></div></div></section>
+<section><h2>Calcular con calculadora y con computadora sin perder la exactitud</h2><div class="prose"><p>Una fórmula en el papel es exacta; una calculadora y una computadora la calculan con números que casi nunca lo son. La causa es sencilla: guardan cada número real con una cantidad fija de cifras. Casi todas las computadoras usan la <b>coma flotante</b> (<i>floating point</i>) de la norma <b>IEEE 754</b> (el estándar de la coma flotante) de doble precisión: 53 dígitos binarios, unas 16 cifras decimales. Es suficiente para casi todo y engañosa en lo demás.</p><p>El primer problema es que lo exacto en base 10 no lo es en base 2. El <span class="math">0{,}1</span> se guarda como el número más cercano que cabe, <span class="math">0{,}1000000000000000055\dots</span>, y <span class="math">0{,}1+0{,}2</span> da <span class="math">0{,}30000000000000004</span>, que no es el <span class="math">0{,}3</span> más cercano. Cada operación puede agregar un <b>error de redondeo</b> (<i>rounding error</i>). Y <span class="math">\sqrt{2}</span> no cabe en ninguna escritura decimal ni en una fracción: ningún sistema de cifras finitas lo escribe exacto, como se vio al hablar de <a href="https://aaramirez.github.io/mate-numeros/09-decimales-y-aproximacion.html" target="_blank" rel="noopener">decimales y aproximación</a>.</p></div><figure class="fig fig-mapa" id="02-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 450" style="min-width:660px" role="img" aria-label="Dos regletas. Arriba, la rejilla de la coma flotante cerca de 0,3: cuatro marcas separadas 5,55 por 10 a la menos 17. El número 0,3 exacto cae entre la segunda marca, que es lo que la computadora guarda para 0,3, y la tercera, que es el resultado de 0,1 más 0,2; por eso en la computadora 0,1 más 0,2 no es igual a 0,3. Abajo, la rejilla cerca de 10 a la 16: las marcas están separadas de 2 en 2, así que 10 a la 16 más 1 no existe y se redondea a 10 a la 16.">
+<defs><marker id="m02-d8-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m02-d8-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-enl">CERCA DE 0,3 LAS MARCAS DE LA REJILLA ESTÁN A 5,55 × 10⁻¹⁷</text>
+<path d="M60.0 112.0 L720.0 112.0" class="ln" marker-end="url(#m02-d8-muted)"/>
+<path d="M110.0 103.0 L110.0 121.0" class="ln" style="stroke:var(--muted);stroke-width:2.4"/>
+<circle cx="110.0" cy="112.0" r="5" style="fill:var(--muted)"/>
+<text x="110.0" y="142.0" class="t t-s t-mono" text-anchor="middle">0,29999999999999993339</text>
+<path d="M260.0 103.0 L260.0 121.0" class="ln" style="stroke:var(--accent);stroke-width:2.4"/>
+<circle cx="260.0" cy="112.0" r="5" style="fill:var(--accent)"/>
+<text x="260.0" y="158.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">0,29999999999999998890</text>
+<path d="M410.0 103.0 L410.0 121.0" class="ln" style="stroke:var(--warm);stroke-width:2.4"/>
+<circle cx="410.0" cy="112.0" r="5" style="fill:var(--warm)"/>
+<text x="410.0" y="142.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">0,30000000000000004441</text>
+<path d="M560.0 103.0 L560.0 121.0" class="ln" style="stroke:var(--muted);stroke-width:2.4"/>
+<circle cx="560.0" cy="112.0" r="5" style="fill:var(--muted)"/>
+<text x="560.0" y="158.0" class="t t-s t-mono" text-anchor="middle">0,30000000000000009992</text>
+<text x="260.0" y="196.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">lo que la computadora guarda para 0,3</text>
+<text x="410.0" y="212.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">el resultado de 0,1 + 0,2</text>
+<path d="M290.0 68.0 L290.0 121.0" class="ln" style="stroke:var(--good);stroke-width:2.6"/>
+<text x="290.0" y="60.0" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--good)">0,3 exacto = 0,30000000000000000000</text>
+<path d="M260.0 88.0 L410.0 88.0" class="ln" marker-end="url(#m02-d8-muted)" marker-start="url(#m02-d8-muted)"/>
+<text x="335.0" y="82.0" class="t t-s t-m" text-anchor="middle">un paso</text>
+<text x="20.0" y="270.0" class="t t-xs t-b k-red">CERCA DE 10¹⁶ LAS MARCAS ESTÁN SEPARADAS DE 2 EN 2</text>
+<path d="M60.0 356.0 L720.0 356.0" class="ln" marker-end="url(#m02-d8-muted)"/>
+<path d="M110.0 347.0 L110.0 365.0" class="ln" style="stroke:var(--accent);stroke-width:2.4"/>
+<circle cx="110.0" cy="356.0" r="5" style="fill:var(--accent)"/>
+<text x="110.0" y="386.0" class="t t-s t-mono" text-anchor="middle">10¹⁶</text>
+<path d="M260.0 347.0 L260.0 365.0" class="ln" style="stroke:var(--accent);stroke-width:2.4"/>
+<circle cx="260.0" cy="356.0" r="5" style="fill:var(--accent)"/>
+<text x="260.0" y="386.0" class="t t-s t-mono" text-anchor="middle">10¹⁶ + 2</text>
+<path d="M410.0 347.0 L410.0 365.0" class="ln" style="stroke:var(--accent);stroke-width:2.4"/>
+<circle cx="410.0" cy="356.0" r="5" style="fill:var(--accent)"/>
+<text x="410.0" y="386.0" class="t t-s t-mono" text-anchor="middle">10¹⁶ + 4</text>
+<path d="M560.0 347.0 L560.0 365.0" class="ln" style="stroke:var(--accent);stroke-width:2.4"/>
+<circle cx="560.0" cy="356.0" r="5" style="fill:var(--accent)"/>
+<text x="560.0" y="386.0" class="t t-s t-mono" text-anchor="middle">10¹⁶ + 6</text>
+<path d="M185.0 308.0 L185.0 365.0" class="ln" style="stroke:var(--good);stroke-width:2.6"/>
+<text x="185.0" y="300.0" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--good)">10¹⁶ + 1 exacto</text>
+<path d="M185 330 L116 330" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#m02-d8-warm)"/>
+<text x="300.0" y="296.0" class="t t-s" style="fill:var(--warm)">no hay marca en esa posición:</text>
+<text x="300.0" y="311.0" class="t t-s" style="fill:var(--warm)">se redondea a la más cercana, 10¹⁶</text>
+<text x="380.0" y="424.0" class="t t-s t-b" text-anchor="middle">Por eso √(10¹⁶ + 1) − √(10¹⁶) da 0 en la computadora, y el valor verdadero es 5 × 10⁻⁹.</text>
+</svg></div><figcaption><b>La rejilla de la coma flotante.</b> Arriba, una regleta alrededor de <span class="math">0{,}3</span> con cuatro marcas separadas <span class="math">5{,}55\times10^{-17}</span>: la segunda es lo que la computadora guarda como <span class="math">0{,}3</span> y la tercera es el resultado de <span class="math">0{,}1+0{,}2</span>. El <span class="math">0{,}3</span> exacto cae entre las dos. Abajo, la rejilla cerca de <span class="math">10^{16}</span>, con las marcas de <span class="math">2</span> en <span class="math">2</span>: <span class="math">10^{16}+1</span> no tiene marca y se redondea a <span class="math">10^{16}</span>.</figcaption></figure><div class="prose"><p>Tres lugares donde el error aparece, y cómo evitarlo:</p><ul><li><b>Comparar con <code>==</code>.</b> <code>0.1 + 0.2 == 0.3</code> es falso. Se compara con tolerancia (<code>math.isclose</code>) o se calcula en exacto.</li><li><b>Restar números casi iguales.</b> Es la <b>cancelación catastrófica</b> (<i>catastrophic cancellation</i>): las cifras buenas se anulan y solo quedan las malas. Con <span class="math">x=10^{16}</span>, <span class="math">\sqrt{x+1}-\sqrt{x}</span> da <span class="math">0</span> en la computadora, porque <span class="math">x+1</span> se redondea a <span class="math">x</span>; el valor verdadero es <span class="math">5\times10^{-9}</span>. Se arregla reescribiendo con el conjugado: <span class="math">\sqrt{x+1}-\sqrt{x}=\dfrac{1}{\sqrt{x+1}+\sqrt{x}}</span>, que suma números positivos y no cancela.</li><li><b>Los bordes del dominio.</b> Al evaluar <span class="math">\sqrt{x^2-2}</span> en <span class="math">x=\sqrt{2}</span>, el cálculo en coma flotante da <span class="math">x^2-2\approx4{,}4\times10^{-16}</span> en vez de <span class="math">0</span>, y la raíz amplifica ese error a <span class="math">2\times10^{-8}</span>. Un error pequeño dentro de una raíz se vuelve mucho mayor.</li></ul><p>Cuando se necesita exactitud hay dos caminos: <b>fracciones</b> de enteros (en Python, <code>fractions.Fraction</code>, con enteros sin tope; los números decimales comunes de Python se llaman <code>float</code>, de <i>floating point</i>) y <b>cálculo simbólico</b> (<i>symbolic computation</i>), donde <span class="math">\sqrt{2}</span> es un objeto que sabe que <span class="math">(\sqrt2)^2=2</span> (en Python, la biblioteca SymPy, de <i>symbolic Python</i>). Cuestan más tiempo, pero no pierden nada.</p></div><div class="lab" id="02-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Exacto frente a decimal: calcula (√2)² − 2 y (1/3)·3 en aritmética decimal y en exacta y mira dónde aparece el error</h3></div><p class="hint">Elige un cálculo y, si hace falta, el número <span class="math">n</span>. La tabla corre cada paso de tres maneras: con fracciones exactas de enteros grandes (y con números <span class="math">a+b\sqrt{n}</span> para las raíces), con una calculadora decimal de las cifras que elijas y con la coma flotante real de tu navegador. Las celdas naranjas son los pasos con error. Prueba <span class="math">n=4</span>: la raíz es exacta y los errores desaparecen.</p><style>
+[id="02-lab-5"] .c2e-t{border-collapse:collapse;width:100%;min-width:560px;font-size:.88rem}
+[id="02-lab-5"] .c2e-t th,[id="02-lab-5"] .c2e-t td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+[id="02-lab-5"] .c2e-t td.v{font-family:var(--f-mono);font-variant-numeric:tabular-nums;word-break:break-all}
+[id="02-lab-5"] .c2e-t td.v small{display:block;font:500 .74rem var(--f-display);color:var(--muted);word-break:normal}
+[id="02-lab-5"] .c2e-t td.mal{background:var(--warm-soft)}
+[id="02-lab-5"] .c2e-t td.mal small{color:var(--warm);font-weight:600}
+[id="02-lab-5"] .c2e-t td.bien small{color:var(--good)}
+</style>
+<div class="opciones">
+  <label>Qué calcular
+    <select id="c2e-op">
+      <option value="sqr" selected>(√n)² − n</option>
+      <option value="tercio">(1/3) · 3</option>
+      <option value="suma">0,1 + 0,2 − 0,3</option>
+      <option value="inv">(1/n) · n</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">El número n <output id="c2e-n-o"></output><input id="c2e-n" type="range" min="2" max="60" step="1" value="2"></label>
+  <label class="ctl">Cifras de la calculadora decimal <output id="c2e-k-o"></output><input id="c2e-k" type="range" min="3" max="16" step="1" value="8"></label>
+</div>
+<div class="tbl"><table class="c2e-t" id="c2e-tabla"><thead><tr><th scope="col">Paso</th><th scope="col">Exacta (fracciones)</th><th scope="col" id="c2e-hd">Decimal</th><th scope="col">Coma flotante (la de la computadora)</th></tr></thead><tbody></tbody></table></div>
+<canvas id="c2e-cv" role="img" aria-label="Gráfico del error de cada paso en escala logarítmica, de 10 a la menos 17 hasta 1. Un punto por paso para la calculadora decimal y otro para la coma flotante; los errores iguales a cero se dibujan en la franja de abajo, rotulada cero."></canvas>
+<p class="hint">Cambia el cálculo, el número n o las cifras de la calculadora decimal. La columna exacta usa fracciones de enteros grandes y, para una raíz, números de la forma a + b√n. Las celdas naranjas son los pasos donde ya hay error.</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>decimal con las cifras elegidas</span><span><i style="background:var(--accent)"></i>coma flotante de la máquina</span><span><i style="background:var(--warm)"></i>paso con error</span></div>
+<div class="readout texto" id="c2e-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Lo mismo con float, Fraction y SymPy</h3></div><p>Vas a repetir en Python los cálculos del laboratorio con tres herramientas: <code>float</code> (la coma flotante), <code>Fraction</code> (fracciones exactas) y SymPy (símbolos exactos). Usas la misma carpeta <code>funciones</code> de la práctica anterior, con su entorno activado.</p><ol class="steps"><li><span>Guarda este programa como <code>exacto.py</code> dentro de <code>funciones</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Exacto frente a decimal: los mismos cálculos con float, Fraction y SymPy.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python exacto.py</span>
+<span class="ln">"""</span>
+<span class="ln">import math</span>
+<span class="ln">from fractions import Fraction</span>
+<span class="ln"></span>
+<span class="ln">import sympy as sp</span>
+<span class="ln"></span>
+<span class="ln">print("0,1 + 0,2 == 0,3 con float:   ", 0.1 + 0.2 == 0.3)</span>
+<span class="ln">print("0,1 + 0,2 - 0,3 con float:    ", 0.1 + 0.2 - 0.3)</span>
+<span class="ln">print("0,1 + 0,2 == 0,3 con Fraction:", Fraction(1, 10) + Fraction(2, 10) == Fraction(3, 10))</span>
+<span class="ln">print("(1/49) * 49 con float:        ", (1 / 49) * 49)</span>
+<span class="ln">print("(1/49) * 49 con Fraction:     ", Fraction(1, 49) * 49)</span>
+<span class="ln"></span>
+<span class="ln">print("(raiz de 2)^2 - 2 con float:  ", math.sqrt(2) ** 2 - 2)</span>
+<span class="ln">print("(raiz de 2)^2 - 2 con SymPy:  ", sp.sqrt(2) ** 2 - 2)</span>
+<span class="ln"></span>
+<span class="ln">x = 1e16</span>
+<span class="ln">print("raiz(x+1) - raiz(x), x = 1e16:", math.sqrt(x + 1) - math.sqrt(x))</span>
+<span class="ln">print("1 / (raiz(x+1) + raiz(x)):    ", 1 / (math.sqrt(x + 1) + math.sqrt(x)))</span>
+<span class="ln"></span>
+<span class="ln">print("isclose(0.1 + 0.2, 0.3):      ", math.isclose(0.1 + 0.2, 0.3))</span>
+<span class="ln">print("raiz de un error diminuto:    ", math.sqrt(math.sqrt(2) ** 2 - 2))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 24 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python exacto.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 exacto.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">0,1 + 0,2 == 0,3 con float:    False</span>
+<span class="ln">0,1 + 0,2 - 0,3 con float:     5.551115123125783e-17</span>
+<span class="ln">0,1 + 0,2 == 0,3 con Fraction: True</span>
+<span class="ln">(1/49) * 49 con float:         0.9999999999999999</span>
+<span class="ln">(1/49) * 49 con Fraction:      1</span>
+<span class="ln">(raiz de 2)^2 - 2 con float:   4.440892098500626e-16</span>
+<span class="ln">(raiz de 2)^2 - 2 con SymPy:   0</span>
+<span class="ln">raiz(x+1) - raiz(x), x = 1e16: 0.0</span>
+<span class="ln">1 / (raiz(x+1) + raiz(x)):     5e-09</span>
+<span class="ln">isclose(0.1 + 0.2, 0.3):       True</span>
+<span class="ln">raiz de un error diminuto:     2.1073424255447017e-08</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> los números de Python se escriben con punto decimal, no con coma. <code>Fraction</code> y SymPy dan exactamente <span class="math">0</span> y <span class="math">1</span> donde <code>float</code> deja restos de <span class="math">10^{-16}</span>. La resta <span class="math">\sqrt{x+1}-\sqrt{x}</span> da <code>0.0</code>, y la forma con el conjugado, <span class="math">5\times10^{-9}</span>, que es el valor verdadero. La última línea muestra el error de <span class="math">4{,}4\times10^{-16}</span> convertido en <span class="math">2{,}1\times10^{-8}</span> por una raíz.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c02-ejr-1"><p class="enunciado-t"><b>Ejercicio 2.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Halla el dominio natural de <span class="math">f(x)=\dfrac{\sqrt{x+4}}{x-1}</span>.</p></div><details class="pista"><summary>Pista</summary><p>La raíz pide <span class="math">x+4\ge0</span> y el denominador pide <span class="math">x\neq1</span>. Interseca.</p></details><details class="solucion"><summary>Solución</summary><p>De la raíz, <span class="math">x\ge-4</span>; del denominador, <span class="math">x\ne1</span>. El dominio es <span class="math">[-4,1)\cup(1,\infty)</span>.</p></details><div class="ejercicio" id="c02-ejr-2"><p class="enunciado-t"><b>Ejercicio 2.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Halla el dominio de <span class="math">g(x)=\ln(5-x)</span> y de <span class="math">h(x)=\sqrt{x^2-9}</span>.</p></div><details class="pista"><summary>Pista</summary><p>El logaritmo pide <span class="math">5-x&gt;0</span>. Para la raíz, factoriza <span class="math">x^2-9=(x-3)(x+3)</span> y haz una tabla de signos.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">g</span>: <span class="math">5-x&gt;0</span> da <span class="math">x&lt;5</span>, así que <span class="math">\operatorname{dom}g=(-\infty,5)</span>. <span class="math">h</span>: <span class="math">(x-3)(x+3)\ge0</span> se cumple si <span class="math">x\le-3</span> o <span class="math">x\ge3</span>, así que <span class="math">\operatorname{dom}h=(-\infty,-3]\cup[3,\infty)</span>.</p></details><div class="ejercicio" id="c02-ejr-3"><p class="enunciado-t"><b>Ejercicio 2.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Halla el dominio de <span class="math">f(x)=\dfrac{\ln(x+2)}{\sqrt{4-x^2}}</span>.</p></div><details class="pista"><summary>Pista</summary><p>La raíz está en el denominador: no solo tiene que ser <span class="math">\ge0</span>, tampoco puede ser <span class="math">0</span>.</p></details><details class="solucion"><summary>Solución</summary><p>El logaritmo exige <span class="math">x+2&gt;0</span>, es decir, <span class="math">x&gt;-2</span>. La raíz pide <span class="math">4-x^2\ge0</span> y, por estar en un denominador, <span class="math">4-x^2\ne0</span>: queda <span class="math">4-x^2&gt;0</span>, o sea <span class="math">-2&lt;x&lt;2</span>. La intersección es <span class="math">(-2,2)</span>.</p></details><div class="ejercicio" id="c02-ejr-4"><p class="enunciado-t"><b>Ejercicio 2.4</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Halla el rango de <span class="math">f(x)=x^2-4x+7</span>.</p></div><details class="pista"><summary>Pista</summary><p>Completa el cuadrado: <span class="math">x^2-4x+7=(x-2)^2+\dots</span></p></details><details class="solucion"><summary>Solución</summary><p><span class="math">x^2-4x+7=(x-2)^2+3\ge3</span>, con igualdad en <span class="math">x=2</span>. Y cada <span class="math">k\ge3</span> sale de <span class="math">x=2\pm\sqrt{k-3}</span>. El rango es <span class="math">[3,\infty)</span>.</p></details><div class="ejercicio" id="c02-ejr-5"><p class="enunciado-t"><b>Ejercicio 2.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Para <span class="math">f(x)=\dfrac{3x}{x+1}</span>, halla el dominio, despeja <span class="math">x</span> para obtener la fórmula inversa y deduce el rango.</p></div><details class="pista"><summary>Pista</summary><p>De <span class="math">y(x+1)=3x</span> pasa los términos con <span class="math">x</span> a un lado y saca <span class="math">x</span> como factor común. Fíjate en qué <span class="math">y</span> impide dividir.</p></details><details class="solucion"><summary>Solución</summary><p>El dominio es <span class="math">x\ne-1</span>. De <span class="math">y(x+1)=3x</span> sale <span class="math">xy+y=3x</span>, luego <span class="math">x(y-3)=-y</span> y <span class="math">x=\dfrac{-y}{y-3}=\dfrac{y}{3-y}</span>, válido si <span class="math">y\ne3</span>. El valor <span class="math">y=3</span> se pierde: <span class="math">3(x+1)=3x</span> lleva a <span class="math">3=0</span>. El rango es <span class="math">\mathbb{R}\setminus\{3\}</span> y <span class="math">f^{-1}(x)=\dfrac{x}{3-x}</span>.</p></details><div class="ejercicio" id="c02-ejr-6"><p class="enunciado-t"><b>Ejercicio 2.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un envío cuesta 5 si el paquete pesa <span class="math">p</span> kg con <span class="math">0&lt;p\le2</span>, y desde ahí 5 más 3 por cada kg sobre los 2, hasta un máximo de 10 kg. Escribe <span class="math">C(p)</span> a trozos, da su dominio y su rango y di si la gráfica salta en <span class="math">p=2</span>.</p></div><details class="pista"><summary>Pista</summary><p>El segundo tramo es <span class="math">5+3(p-2)</span> para <span class="math">2&lt;p\le10</span>. Calcula su valor en los dos extremos.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">C(p)=5</span> si <span class="math">0&lt;p\le2</span>, y <span class="math">C(p)=5+3(p-2)</span> si <span class="math">2&lt;p\le10</span>. El dominio es <span class="math">(0,10]</span>. En el segundo tramo, <span class="math">C</span> crece de <span class="math">5</span> (sin alcanzarlo) a <span class="math">5+24=29</span>, así que el rango es <span class="math">\{5\}\cup(5,29]=[5,29]</span>. No salta en <span class="math">p=2</span>: el primer tramo termina en <span class="math">5</span> y el segundo parte de <span class="math">5</span>.</p></details><div class="ejercicio" id="c02-ejr-7"><p class="enunciado-t"><b>Ejercicio 2.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Resuelve <span class="math">\sqrt{x+2}=x</span> elevando al cuadrado y comprueba. ¿En qué paso entró la solución falsa?</p></div><details class="pista"><summary>Pista</summary><p>Después de elevar, resuelve la cuadrática y sustituye cada raíz en la ecuación original.</p></details><details class="solucion"><summary>Solución</summary><p>Al elevar, <span class="math">x+2=x^2</span>, es decir, <span class="math">x^2-x-2=0</span>, con <span class="math">x=2</span> o <span class="math">x=-1</span>. Con <span class="math">x=2</span>: <span class="math">\sqrt4=2</span>, sirve. Con <span class="math">x=-1</span>: <span class="math">\sqrt1=1\ne-1</span>, no sirve. La falsa entró al elevar al cuadrado: <span class="math">x=-1</span> cumple <span class="math">x^2=x+2</span> pero no la ecuación original, porque la raíz es siempre positiva. La única solución es <span class="math">x=2</span>.</p></details><div class="ejercicio" id="c02-ejr-8"><p class="enunciado-t"><b>Ejercicio 2.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>(a) Sin ejecutarlo, ¿qué da <code>0.1 * 3 == 0.3</code> en Python y por qué? (b) Reescribe <span class="math">\sqrt{x+1}-\sqrt{x}</span> para <span class="math">x</span> grande de modo que no haya cancelación y justifica el arreglo.</p></div><details class="pista"><summary>Pista</summary><p>Para (b), multiplica y divide por <span class="math">\sqrt{x+1}+\sqrt{x}</span> y usa <span class="math">(a-b)(a+b)=a^2-b^2</span>.</p></details><details class="solucion"><summary>Solución</summary><p>(a) Da <code>False</code>: <span class="math">0{,}1</span> no es exacto en binario y <span class="math">0{,}1\cdot3</span> da <span class="math">0{,}30000000000000004</span>, que no es el mismo número que el <span class="math">0{,}3</span> más cercano. (b) <span class="math">\sqrt{x+1}-\sqrt{x}=\dfrac{(x+1)-x}{\sqrt{x+1}+\sqrt{x}}=\dfrac{1}{\sqrt{x+1}+\sqrt{x}}</span>. La suma del denominador es de dos números positivos, que no se anulan entre sí, así que conserva todas las cifras buenas.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Practica el dominio</h3></div><div class="code-copia"><pre><code>Dame cinco fórmulas con un cociente, una raíz o un logaritmo, de dificultad creciente, y no me des las respuestas. Yo te digo el dominio de cada una escrito con intervalos. Después de cada respuesta dime si es correcta y, si no, qué condición se me pasó, pero sin darme el dominio hasta que lo intente de nuevo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi despeje</h3></div><div class="code-copia"><pre><code>Voy a pegar los pasos con los que despejé $x$ en una fórmula para hallar su inversa. Revisa cada paso y dime si es equivalente o si pudo inventar o perder soluciones (por ejemplo, multiplicar por una expresión con $x$ o elevar al cuadrado). Luego dame un número de prueba para comprobar mi inversa: $f(f^{-1}(y))=y$.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>El dominio lo deciden las operaciones de la fórmula: cada cociente, raíz par o logaritmo pone una condición, y el dominio natural es la intersección de todas. El rango lo decide la gráfica: un valor <span class="math">k</span> está en él cuando la recta horizontal <span class="math">y=k</span> corta la curva, y por eso se encuentra proyectando, acotando o despejando. Una función a trozos pega fórmulas sobre tramos que no se solapan, y su dominio y su rango son la unión de los de cada tramo. Despejar es deshacer los pasos de atrás hacia adelante; el valor que impide dividir es el que falta en el rango y también el que prohíbe la inversa. Y calcular con una computadora no es calcular a mano: la coma flotante redondea, y a veces conviene reescribir la fórmula o usar aritmética exacta.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué tres operaciones prohíben valores en una fórmula?</summary><p>El denominador (no puede ser <span class="math">0</span>), la raíz de índice par (el radicando no puede ser negativo) y el logaritmo (el argumento tiene que ser positivo).</p></details><details><summary>¿Es igual <span class="math">\dfrac{x^2}{x}</span> que <span class="math">x</span>?</summary><p>No: tienen reglas que coinciden donde ambas existen, pero la primera no existe en <span class="math">x=0</span>, así que sus dominios son distintos.</p></details><details><summary>¿Cuál es el rango de <span class="math">1/(x^2+1)</span>?</summary><p><span class="math">(0,1]</span>: llega a <span class="math">1</span> en <span class="math">x=0</span> y se acerca a <span class="math">0</span> sin alcanzarlo.</p></details><details><summary>¿Por qué los tramos de una función a trozos no pueden solaparse?</summary><p>Porque un <span class="math">x</span> en dos tramos con fórmulas distintas tendría dos valores, y una función da uno solo.</p></details><details><summary>Al despejar <span class="math">x</span> de <span class="math">y=\dfrac{2x+1}{x-3}</span> no se puede dividir cuando <span class="math">y=2</span>. ¿Qué significa?</summary><p>Que <span class="math">2</span> no está en el rango de <span class="math">f</span>: ninguna <span class="math">x</span> da <span class="math">y=2</span>.</p></details><details><summary>¿Por qué <span class="math">0{,}1+0{,}2\neq0{,}3</span> en una computadora?</summary><p>Porque guarda el <span class="math">0{,}1</span>, el <span class="math">0{,}2</span> y el <span class="math">0{,}3</span> en binario con un redondeo, y el resultado de la suma no cae en el mismo número que el <span class="math">0{,}3</span> más cercano.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el épsilon de la máquina y qué dice sobre la precisión de la coma flotante de doble precisión?<small>Pista: busca «machine epsilon IEEE 754 double».</small></li><li>¿Qué son los números subnormales y por qué la coma flotante los incluye cerca del cero?<small>Pista: busca «IEEE 754 subnormal numbers».</small></li><li>¿Qué es la aritmética de intervalos y cómo logra dar resultados con garantía?<small>Pista: busca «interval arithmetic».</small></li><li>¿Por qué se usa el módulo <code>decimal</code> de Python, y no <code>float</code>, para cuentas con dinero?<small>Pista: busca «Python decimal module money».</small></li><li>¿Qué significa que una función a trozos sea continua en el punto donde se unen sus tramos?<small>Pista: busca «piecewise function continuity» (se estudia en Cálculo en una variable).</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.python.org/3/tutorial/floatingpoint.html" target="_blank" rel="noopener">Floating Point Arithmetic: Issues and Limitations <small>el capítulo del tutorial de Python sobre por qué <span class="math">0{,}1</span> no es exacto, en inglés</small></a><a class="vid" href="https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html" target="_blank" rel="noopener">What Every Computer Scientist Should Know About Floating-Point Arithmetic <small>el artículo clásico de David Goldberg sobre errores de redondeo y cancelación, en inglés</small></a><a class="vid" href="https://floating-point-gui.de/" target="_blank" rel="noopener">The Floating-Point Guide <small>una guía corta con los errores más comunes y cómo evitarlos, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/calculus/index.html" target="_blank" rel="noopener">SymPy: calculus.util <small>la documentación del módulo de cálculo de SymPy, donde están <code>continuous_domain</code> y <code>function_range</code>, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Domain_of_a_function" target="_blank" rel="noopener">Domain of a function <small>dominio, codominio e imagen con ejemplos, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot,ring,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  /* ---- analizador de fórmulas: x, números (coma o punto), + - * / ^, multiplicación implícita, funciones ---- */
+  const FN=['sqrt','raiz','ln','log10','log2','exp','abs','sen','sin','cos','tan','cbrt','floor'];
+  const CONST={pi:Math.PI,e:Math.E};
+  function parse(raw){
+    const src=String(raw).replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,' ').trim();
+    if(!src)throw new Error('Escribe una fórmula en x.');
+    let i=0;
+    const ws=()=>{while(src[i]===' ')i++;};
+    const sub=f=>{ws();const st=i;const n=f();n.s=src.slice(st,i).trim();return n;};
+    const empieza=c=>c!==undefined&&/[0-9.,(√a-zA-Z]/.test(c);
+    const expr=()=>sub(()=>{let a=term();for(;;){ws();const c=src[i];if(c==='+'||c==='-'){i++;a={t:'bin',o:c,a,b:term()};}else return a;}});
+    const term=()=>sub(()=>{let a=unary();for(;;){ws();const c=src[i];
+      if(c==='*'||c==='/'){i++;a={t:'bin',o:c,a,b:unary()};}
+      else if(empieza(c)){a={t:'bin',o:'*',a,b:unary()};}
+      else return a;}});
+    const unary=()=>sub(()=>{ws();const c=src[i];if(c==='-'){i++;return {t:'neg',a:unary()};}if(c==='+'){i++;return unary();}return power();});
+    const power=()=>sub(()=>{const b=atom();ws();if(src[i]==='^'){i++;return {t:'pow',a:b,b:unary()};}return b;});
+    const atom=()=>sub(()=>{ws();const c=src[i];
+      if(c==='('){i++;const e=expr();ws();if(src[i]!==')')throw new Error('Falta cerrar un paréntesis.');i++;return e;}
+      if(c==='√'){i++;return {t:'call',f:'sqrt',a:atom()};}
+      const m=/^(\d+([.,]\d*)?|[.,]\d+)/.exec(src.slice(i));
+      if(m){i+=m[0].length;return {t:'num',v:parseFloat(m[0].replace(',','.'))};}
+      const w=/^[a-zA-Z]+/.exec(src.slice(i));
+      if(w){const nom=w[0].toLowerCase();i+=w[0].length;
+        if(nom==='x')return {t:'var'};
+        if(CONST[nom]!==undefined)return {t:'num',v:CONST[nom],c:true};
+        if(FN.includes(nom)){ws();if(src[i]!=='(')throw new Error('Escribe '+nom+' con paréntesis: '+nom+'(…).');i++;const e=expr();ws();if(src[i]!==')')throw new Error('Falta cerrar un paréntesis.');i++;return {t:'call',f:nom==='raiz'?'sqrt':nom==='sin'?'sen':nom,a:e};}
+        throw new Error('No conozco «'+w[0]+'». Usa x, pi, e o funciones como sqrt, ln, abs.');}
+      throw new Error(c===undefined?'La fórmula termina antes de tiempo.':'No entiendo el símbolo «'+c+'».');});
+    const r=expr();ws();if(i<src.length)throw new Error('Sobra «'+src.slice(i)+'» al final.');
+    return r;
+  }
+  function ratQ(e){for(let q=1;q<=99;q++){const p=e*q;if(Math.abs(p-Math.round(p))<1e-9)return q;}return 0;}
+  function powR(b,e){
+    if(b>0)return Math.pow(b,e);
+    if(b===0)return e>0?0:NaN;
+    if(Number.isInteger(e))return Math.pow(b,e);
+    const q=ratQ(e);if(q&&q%2===1){const p=Math.round(e*q);return (p%2?-1:1)*Math.pow(-b,e);}
+    return NaN;
+  }
+  function comp(n){
+    switch(n.t){
+      case 'num':{const v=n.v;return ()=>v;}
+      case 'var':return x=>x;
+      case 'neg':{const a=comp(n.a);return x=>-a(x);}
+      case 'bin':{const a=comp(n.a),b=comp(n.b);
+        if(n.o==='+')return x=>a(x)+b(x);
+        if(n.o==='-')return x=>a(x)-b(x);
+        if(n.o==='*')return x=>a(x)*b(x);
+        return x=>{const d=b(x);return d===0?NaN:a(x)/d;};}
+      case 'pow':{const a=comp(n.a),b=comp(n.b);return x=>powR(a(x),b(x));}
+      case 'call':{const a=comp(n.a);const f=n.f;
+        if(f==='sqrt')return x=>{const v=a(x);return v<0?NaN:Math.sqrt(v);};
+        if(f==='ln')return x=>{const v=a(x);return v>0?Math.log(v):NaN;};
+        if(f==='log10')return x=>{const v=a(x);return v>0?Math.log10(v):NaN;};
+        if(f==='log2')return x=>{const v=a(x);return v>0?Math.log2(v):NaN;};
+        if(f==='exp')return x=>Math.exp(a(x));
+        if(f==='abs')return x=>Math.abs(a(x));
+        if(f==='sen')return x=>Math.sin(a(x));
+        if(f==='cos')return x=>Math.cos(a(x));
+        if(f==='tan')return x=>{const v=a(x);return Math.abs(Math.cos(v))<1e-12?NaN:Math.tan(v);};
+        if(f==='cbrt')return x=>Math.cbrt(a(x));
+        return x=>Math.floor(a(x));}
+    }
+  }
+  const tieneX=n=>n.t==='var'||(n.a&&tieneX(n.a))||(n.b&&tieneX(n.b));
+  /* ---- condiciones del dominio natural ---- */
+  function condiciones(n,out){
+    out=out||[];
+    if(n.a)condiciones(n.a,out);if(n.b)condiciones(n.b,out);
+    if(n.t==='bin'&&n.o==='/')out.push({k:'den',n:n.b});
+    if(n.t==='call'){
+      if(n.f==='sqrt')out.push({k:'rad',n:n.a});
+      if(n.f==='ln'||n.f==='log10'||n.f==='log2')out.push({k:'log',n:n.a});
+      if(n.f==='tan')out.push({k:'tan',n:n.a});
+    }
+    if(n.t==='pow'){
+      if(tieneX(n.b))out.push({k:'log',n:n.a});
+      else{const e=comp(n.b)(0);
+        if(e<0)out.push({k:'den',n:n.a});
+        if(!Number.isInteger(e)){const q=ratQ(e);if(q===0||q%2===0)out.push({k:'rad',n:n.a});}}
+    }
+    return out;
+  }
+  const LO=-60,HI=60,NS=6000;
+  function biseca(pred,a,b){ // pred(a) falso, pred(b) verdadero (o al revés): devuelve la frontera
+    const pa=pred(a);for(let k=0;k<60;k++){const m=(a+b)/2;if(pred(m)===pa)a=m;else b=m;}return (a+b)/2;
+  }
+  function prohibido(c,g){ // intervalos prohibidos por una condición: {a,b,ia,ib}
+    const xs=[],v=[];for(let i=0;i<=NS;i++){const x=LO+(HI-LO)*i/NS;xs.push(x);v.push(g(x));}
+    const res=[];
+    if(c.k==='den'||c.k==='tan'){
+      const raices=[];
+      for(let i=0;i<=NS;i++){
+        if(v[i]===0){raices.push(xs[i]);continue;}
+        if(i>0&&isFinite(v[i])&&isFinite(v[i-1])&&v[i]*v[i-1]<0){
+          const r=biseca(x=>g(x)>0,xs[i-1],xs[i]);if(Math.abs(g(r))<1e-6)raices.push(r);
+        }else if(i>0&&i<NS&&isFinite(v[i])&&Math.abs(v[i])<.05&&Math.abs(v[i])<=Math.abs(v[i-1])&&Math.abs(v[i])<=Math.abs(v[i+1])&&v[i]*v[i-1]>0){
+          let a=xs[i-1],b=xs[i+1];for(let k=0;k<80;k++){const m1=a+(b-a)/3,m2=b-(b-a)/3;if(Math.abs(g(m1))<Math.abs(g(m2)))b=m2;else a=m1;}
+          if(Math.abs(g((a+b)/2))<1e-9)raices.push((a+b)/2);
+        }
+      }
+      raices.sort((p,q)=>p-q);
+      raices.forEach(r=>{if(!res.length||r-res[res.length-1].a>1e-6)res.push({a:r,b:r,ia:true,ib:true});});
+    }else{
+      const mal=y=>c.k==='rad'?y<0:y<=0; // NaN no cuenta: otra condición se ocupa
+      const bad=v.map(mal);
+      for(let i=0;i<=NS;i++){
+        if(!bad[i])continue;let j=i;while(j<NS&&bad[j+1])j++;
+        const pred=x=>mal(g(x));
+        const a=i===0?-Infinity:biseca(pred,xs[i-1],xs[i]);
+        const b=j===NS?Infinity:biseca(pred,xs[j],xs[j+1]);
+        const cerrado=c.k==='log';
+        res.push({a,b,ia:i===0?false:cerrado,ib:j===NS?false:cerrado});
+        i=j;
+      }
+    }
+    return res;
+  }
+  function permitido(F){ // complemento de la unión de prohibidos
+    const o=[];let cur={v:-Infinity,c:false};
+    F.forEach(f=>{
+      const igual=cur.v===f.a||Math.abs(cur.v-f.a)<=EPS;const vacio=igual?!(cur.c&&!f.ia):cur.v>f.a;
+      if(!vacio)o.push({a:cur.v,b:f.a,ia:cur.c,ib:!f.ia});
+      cur={v:f.b,c:!f.ib};});
+    if(cur.v<Infinity)o.push({a:cur.v,b:Infinity,ia:cur.c,ib:false});
+    return o;
+  }
+  /* ---- uniones de intervalos y escritura de números con coma decimal ---- */
+  const EPS=1e-7;
+  function unir(L){
+    L=L.slice().sort((p,q)=>p.a-q.a||(q.ia?1:0)-(p.ia?1:0));const o=[];
+    L.forEach(f=>{const c=o[o.length-1];
+      if(c&&(f.a<c.b-EPS||(Math.abs(f.a-c.b)<=EPS&&(c.ib||f.ia)))){
+        if(f.b>c.b+EPS){c.b=f.b;c.ib=f.ib;}else if(Math.abs(f.b-c.b)<=EPS)c.ib=c.ib||f.ib;
+      }else o.push({a:f.a,b:f.b,ia:f.ia,ib:f.ib});});
+    return o;
+  }
+  const num=v=>{if(v===Infinity)return '∞';if(v===-Infinity)return '−∞';let r=Math.round(v*1e6)/1e6;if(Object.is(r,-0))r=0;return String(r).replace('.',',').replace('-','−');};
+  const enteros=L=>L.every(f=>[f.a,f.b].every(v=>!isFinite(v)||Number.isInteger(Math.round(v*1e6)/1e6)));
+  function textoInt(L){
+    if(!L.length)return '∅';
+    if(L.length===1&&L[0].a===-Infinity&&L[0].b===Infinity)return 'ℝ';
+    const sep=enteros(L)?', ':'; ';
+    let mas='';if(L.length>8){L=L.filter(f=>f.b>=-7&&f.a<=7);mas=' ∪ …';}
+    return L.map(f=>Math.abs(f.a-f.b)<=EPS?'{'+num(f.a)+'}':(f.ia&&isFinite(f.a)?'[':'(')+num(f.a)+sep+num(f.b)+(f.ib&&isFinite(f.b)?']':')')).join(' ∪ ')+mas;
+  }
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const vis=s=>esc(s.replace(/-/g,'−').replace(/\*/g,'·').replace(/\./g,','));
+  const COL={den:'--warm',tan:'--warm',rad:'--c-apl',log:'--c-tra'};
+  let E=null,Fx=null;
+  const TXT={
+    den:s=>'El denominador «'+vis(s)+'» no puede valer 0.',
+    tan:s=>'La tangente no existe donde cos('+vis(s)+') vale 0.',
+    rad:s=>'Dentro de una raíz, «'+vis(s)+'» tiene que ser mayor o igual que 0.',
+    log:s=>'Dentro de un logaritmo (o en la base de una potencia con x en el exponente), «'+vis(s)+'» tiene que ser mayor que 0.'
+  };
+  function analizar(){
+    const t=$('#c2a-f').value;
+    let ast;try{ast=parse(t);}catch(e){E={error:e.message};return;}
+    const f=comp(ast),conds=[];let todo=[];
+    condiciones(ast).filter(c=>tieneX(c.n)).forEach(c=>{
+      const gi=comp(c.n),g=c.k==='tan'?(x=>Math.cos(gi(x))):gi;
+      const forb=unir(prohibido(c,g));conds.push({k:c.k,s:c.n.s,g,gi,forb});todo=todo.concat(forb);
+    });
+    const perm=permitido(unir(todo));
+    E={f,conds,perm,todo:unir(todo)};
+  }
+  function enPerm(x){return E.perm.some(p=>(x>p.a||(p.ia&&x===p.a))&&(x<p.b||(p.ib&&x===p.b)));}
+  const dibujar=canvasWidget($('#c2a-cv'),Lab.wide,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:-6,x1:6,y0:-4,y1:4,etiqueta:coma});Fx=F;
+    if(!E)return;
+    if(E.error){ctx.fillStyle=tok('--warm');ctx.font='600 14px '+tok('--f-body');ctx.textAlign='center';ctx.fillText('La fórmula todavía no se entiende',w/2,h/2);return;}
+    const top=F.p.t,alto=F.ph;
+    E.conds.forEach(c=>{
+      const col=tok(COL[c.k]),[r,g,b]=hexRgb(col);
+      c.forb.forEach(f=>{
+        const a=Math.max(f.a,F.x0),bb=Math.min(f.b,F.x1);if(bb<a)return;
+        if(Math.abs(f.a-f.b)<=EPS){ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(F.X(a),top);ctx.lineTo(F.X(a),top+alto);ctx.stroke();ctx.setLineDash([]);return;}
+        ctx.fillStyle='rgba('+r+','+g+','+b+',.16)';ctx.fillRect(F.X(a),top,F.X(bb)-F.X(a),alto);
+        ctx.fillStyle='rgba('+r+','+g+','+b+',.85)';ctx.fillRect(F.X(a),F.Y(0)-3,F.X(bb)-F.X(a),6);
+      });
+    });
+    curve(ctx,F,E.f,tok('--accent'),2.5);
+    E.perm.forEach(p=>{[[p.a,p.ia],[p.b,p.ib]].forEach(([v,cer])=>{
+      if(!isFinite(v)||v<F.x0||v>F.x1)return;
+      if(cer)dot(ctx,F.X(v),F.Y(0),tok('--good'),5.5);else ring(ctx,F.X(v),F.Y(0),tok('--good'),tok('--card'));});});
+    const x=+$('#c2a-x').value,y=E.f(x);
+    if(isFinite(y)&&y>=F.y0&&y<=F.y1){ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(F.X(x),F.Y(0));ctx.lineTo(F.X(x),F.Y(y));ctx.stroke();ctx.setLineDash([]);dot(ctx,F.X(x),F.Y(y),tok('--good'),5.5);}
+    dot(ctx,F.X(x),F.Y(0),tok('--warm'),7);
+  });
+  function leer(){
+    const x=+$('#c2a-x').value;$('#c2a-x-o').textContent=coma(x);
+    if(E.error){$('#c2a-out').innerHTML='<span class="warn">'+esc(E.error)+'</span>';dibujar();return;}
+    let s='';
+    const dom=textoInt(E.perm);
+    s+='<span class="big">Dominio natural: '+dom+'</span>';
+    if(dom==='∅')s+='<span>Ningún x del intervalo [−60, 60] sirve. Si esperabas un dominio lejos del origen, este laboratorio no llega hasta allá.</span>';
+    if(!E.conds.length)s+='<span>La fórmula no tiene denominadores, raíces ni logaritmos con x: ninguna operación prohíbe nada.</span>';
+    E.conds.forEach(c=>{
+      const q=textoInt(c.forb);let res;
+      if(!c.forb.length)res='Nunca ocurre: no prohíbe nada.';
+      else if(c.k==='den'||c.k==='tan')res=(c.forb.length>6?'Ocurre en '+c.forb.length+' puntos de [−60, 60].':'Prohíbe '+c.forb.map(f=>'x = '+num(f.a)).join(', ')+'.');
+      else res='Prohíbe '+q+'.';
+      s+='<span class="c2a-lin"><b>'+TXT[c.k](c.s)+'</b> '+res+'</span>';
+    });
+    const x1=+x.toFixed(2);
+    if(enPerm(x)){const y=E.f(x);s+='<span class="ok">x = '+coma(x)+' está en el dominio: f('+coma(x)+') = '+(isFinite(y)?num(Math.round(y*1e4)/1e4):'un número fuera de la escala')+'.</span>';}
+    else{
+      const por=E.conds.filter(c=>{const g=c.g(x);return c.k==='rad'?g<0:c.k==='log'?g<=0:g===0||Math.abs(g)<1e-9;}).map(c=>{const v=c.k==='tan'?c.gi(x):c.gi(x);
+        return c.k==='den'?'el denominador «'+vis(c.s)+'» vale 0':c.k==='tan'?'cos('+vis(c.s)+') vale 0':c.k==='rad'?'«'+vis(c.s)+'» vale '+num(Math.round(v*1e4)/1e4)+', negativo, dentro de una raíz':'«'+vis(c.s)+'» vale '+num(Math.round(v*1e4)/1e4)+', y un logaritmo pide un número positivo';});
+      s+='<span class="warn">x = '+coma(x)+' está prohibido'+(por.length?': '+por.join('; '):'')+'.</span>';
+    }
+    $('#c2a-out').innerHTML=s;dibujar();
+  }
+  function todo(){analizar();leer();}
+  $('#c2a-f').addEventListener('input',()=>{$('#c2a-ej').value='';todo();});
+  $('#c2a-ej').addEventListener('change',ev=>{if(ev.target.value){$('#c2a-f').value=ev.target.value;todo();}});
+  $('#c2a-x').addEventListener('input',leer);
+  let arr=false;
+  const mover=ev=>{if(!Fx)return;const r=$('#c2a-cv').getBoundingClientRect();let x=Math.round(Fx.IX(ev.clientX-r.left)*20)/20;x=Math.max(-6,Math.min(6,x));$('#c2a-x').value=x;leer();};
+  const cv=$('#c2a-cv');cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{arr=true;cv.setPointerCapture(ev.pointerId);mover(ev);});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  cv.addEventListener('pointerup',()=>{arr=false;});
+  cv.addEventListener('pointercancel',()=>{arr=false;});
+  analizar();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  /* ---- analizador de fórmulas: x, números (coma o punto), + - * / ^, multiplicación implícita, funciones ---- */
+  const FN=['sqrt','raiz','ln','log10','log2','exp','abs','sen','sin','cos','tan','cbrt','floor'];
+  const CONST={pi:Math.PI,e:Math.E};
+  function parse(raw){
+    const src=String(raw).replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,' ').trim();
+    if(!src)throw new Error('Escribe una fórmula en x.');
+    let i=0;
+    const ws=()=>{while(src[i]===' ')i++;};
+    const sub=f=>{ws();const st=i;const n=f();n.s=src.slice(st,i).trim();return n;};
+    const empieza=c=>c!==undefined&&/[0-9.,(√a-zA-Z]/.test(c);
+    const expr=()=>sub(()=>{let a=term();for(;;){ws();const c=src[i];if(c==='+'||c==='-'){i++;a={t:'bin',o:c,a,b:term()};}else return a;}});
+    const term=()=>sub(()=>{let a=unary();for(;;){ws();const c=src[i];
+      if(c==='*'||c==='/'){i++;a={t:'bin',o:c,a,b:unary()};}
+      else if(empieza(c)){a={t:'bin',o:'*',a,b:unary()};}
+      else return a;}});
+    const unary=()=>sub(()=>{ws();const c=src[i];if(c==='-'){i++;return {t:'neg',a:unary()};}if(c==='+'){i++;return unary();}return power();});
+    const power=()=>sub(()=>{const b=atom();ws();if(src[i]==='^'){i++;return {t:'pow',a:b,b:unary()};}return b;});
+    const atom=()=>sub(()=>{ws();const c=src[i];
+      if(c==='('){i++;const e=expr();ws();if(src[i]!==')')throw new Error('Falta cerrar un paréntesis.');i++;return e;}
+      if(c==='√'){i++;return {t:'call',f:'sqrt',a:atom()};}
+      const m=/^(\d+([.,]\d*)?|[.,]\d+)/.exec(src.slice(i));
+      if(m){i+=m[0].length;return {t:'num',v:parseFloat(m[0].replace(',','.'))};}
+      const w=/^[a-zA-Z]+/.exec(src.slice(i));
+      if(w){const nom=w[0].toLowerCase();i+=w[0].length;
+        if(nom==='x')return {t:'var'};
+        if(CONST[nom]!==undefined)return {t:'num',v:CONST[nom],c:true};
+        if(FN.includes(nom)){ws();if(src[i]!=='(')throw new Error('Escribe '+nom+' con paréntesis: '+nom+'(…).');i++;const e=expr();ws();if(src[i]!==')')throw new Error('Falta cerrar un paréntesis.');i++;return {t:'call',f:nom==='raiz'?'sqrt':nom==='sin'?'sen':nom,a:e};}
+        throw new Error('No conozco «'+w[0]+'». Usa x, pi, e o funciones como sqrt, ln, abs.');}
+      throw new Error(c===undefined?'La fórmula termina antes de tiempo.':'No entiendo el símbolo «'+c+'».');});
+    const r=expr();ws();if(i<src.length)throw new Error('Sobra «'+src.slice(i)+'» al final.');
+    return r;
+  }
+  function ratQ(e){for(let q=1;q<=99;q++){const p=e*q;if(Math.abs(p-Math.round(p))<1e-9)return q;}return 0;}
+  function powR(b,e){
+    if(b>0)return Math.pow(b,e);
+    if(b===0)return e>0?0:NaN;
+    if(Number.isInteger(e))return Math.pow(b,e);
+    const q=ratQ(e);if(q&&q%2===1){const p=Math.round(e*q);return (p%2?-1:1)*Math.pow(-b,e);}
+    return NaN;
+  }
+  function comp(n){
+    switch(n.t){
+      case 'num':{const v=n.v;return ()=>v;}
+      case 'var':return x=>x;
+      case 'neg':{const a=comp(n.a);return x=>-a(x);}
+      case 'bin':{const a=comp(n.a),b=comp(n.b);
+        if(n.o==='+')return x=>a(x)+b(x);
+        if(n.o==='-')return x=>a(x)-b(x);
+        if(n.o==='*')return x=>a(x)*b(x);
+        return x=>{const d=b(x);return d===0?NaN:a(x)/d;};}
+      case 'pow':{const a=comp(n.a),b=comp(n.b);return x=>powR(a(x),b(x));}
+      case 'call':{const a=comp(n.a);const f=n.f;
+        if(f==='sqrt')return x=>{const v=a(x);return v<0?NaN:Math.sqrt(v);};
+        if(f==='ln')return x=>{const v=a(x);return v>0?Math.log(v):NaN;};
+        if(f==='log10')return x=>{const v=a(x);return v>0?Math.log10(v):NaN;};
+        if(f==='log2')return x=>{const v=a(x);return v>0?Math.log2(v):NaN;};
+        if(f==='exp')return x=>Math.exp(a(x));
+        if(f==='abs')return x=>Math.abs(a(x));
+        if(f==='sen')return x=>Math.sin(a(x));
+        if(f==='cos')return x=>Math.cos(a(x));
+        if(f==='tan')return x=>{const v=a(x);return Math.abs(Math.cos(v))<1e-12?NaN:Math.tan(v);};
+        if(f==='cbrt')return x=>Math.cbrt(a(x));
+        return x=>Math.floor(a(x));}
+    }
+  }
+  const tieneX=n=>n.t==='var'||(n.a&&tieneX(n.a))||(n.b&&tieneX(n.b));
+  /* ---- uniones de intervalos y escritura de números con coma decimal ---- */
+  const EPS=1e-7;
+  function unir(L){
+    L=L.slice().sort((p,q)=>p.a-q.a||(q.ia?1:0)-(p.ia?1:0));const o=[];
+    L.forEach(f=>{const c=o[o.length-1];
+      if(c&&(f.a<c.b-EPS||(Math.abs(f.a-c.b)<=EPS&&(c.ib||f.ia)))){
+        if(f.b>c.b+EPS){c.b=f.b;c.ib=f.ib;}else if(Math.abs(f.b-c.b)<=EPS)c.ib=c.ib||f.ib;
+      }else o.push({a:f.a,b:f.b,ia:f.ia,ib:f.ib});});
+    return o;
+  }
+  const num=v=>{if(v===Infinity)return '∞';if(v===-Infinity)return '−∞';let r=Math.round(v*1e6)/1e6;if(Object.is(r,-0))r=0;return String(r).replace('.',',').replace('-','−');};
+  const enteros=L=>L.every(f=>[f.a,f.b].every(v=>!isFinite(v)||Number.isInteger(Math.round(v*1e6)/1e6)));
+  function textoInt(L){
+    if(!L.length)return '∅';
+    if(L.length===1&&L[0].a===-Infinity&&L[0].b===Infinity)return 'ℝ';
+    const sep=enteros(L)?', ':'; ';
+    let mas='';if(L.length>8){L=L.filter(f=>f.b>=-7&&f.a<=7);mas=' ∪ …';}
+    return L.map(f=>Math.abs(f.a-f.b)<=EPS?'{'+num(f.a)+'}':(f.ia&&isFinite(f.a)?'[':'(')+num(f.a)+sep+num(f.b)+(f.ib&&isFinite(f.b)?']':')')).join(' ∪ ')+mas;
+  }
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const vis=s=>esc(s.replace(/-/g,'−').replace(/\*/g,'·').replace(/\./g,','));
+  const EXACTO={
+    'x^2':['[0, ∞)','Ningún cuadrado es negativo y todo número no negativo es el cuadrado de su raíz.'],
+    'x^2-2x+3':['[2, ∞)','Como x² − 2x + 3 = (x − 1)² + 2, el valor más chico es 2, en x = 1.'],
+    'sqrt(4-x^2)':['[0, 2]','Es la mitad de arriba de un círculo de radio 2.'],
+    '1/(x^2+1)':['(0, 1]','El máximo es 1, en x = 0; hacia los lados la gráfica baja y se acerca a 0 sin llegar.'],
+    '(2x+1)/(x-3)':['(−∞, 2) ∪ (2, ∞)','La gráfica se acerca a la recta y = 2 sin tocarla: el 2 es el único valor que nunca se alcanza.'],
+    'x^3-3x':['ℝ','Una curva cúbica sube desde −∞ hasta +∞ y no deja huecos.'],
+    '1/x':['(−∞, 0) ∪ (0, ∞)','Ningún número es igual a 1/x con cero en el numerador: el 0 no se alcanza.'],
+    'sqrt(x)':['[0, ∞)','Las raíces no son negativas y crecen sin tope.']
+  };
+  let f=null,err=null,S=null,Fx=null,recor=null,anim=null;
+  const salto=(a,b)=>!isFinite(a)||!isFinite(b)||Math.abs(b-a)>1+.5*Math.max(Math.abs(a),Math.abs(b));
+  function muestras(){
+    const xs=[];for(let i=0;i<=2400;i++)xs.push(-6+12*i/2400);
+    for(let i=1;i<=600;i++){const m=6*Math.pow(10,6*i/600);xs.push(m);xs.push(-m);}
+    xs.sort((p,q)=>p-q);
+    const ys=xs.map(f);
+    const pares=[];for(let i=0;i<xs.length-1;i++)if(!salto(ys[i],ys[i+1]))pares.push(i);
+    // cobertura: unión de los intervalos entre muestras consecutivas
+    const cob=unir(pares.map(i=>({a:Math.min(ys[i],ys[i+1]),b:Math.max(ys[i],ys[i+1]),ia:true,ib:true})).concat(ys.filter(isFinite).map(y=>({a:y,b:y,ia:true,ib:true}))));
+    // extremos locales: un k igual al valor extremo toca la gráfica sin cruzarla
+    const ext=[];
+    for(let i=1;i<xs.length-1;i++){const a=ys[i-1],b=ys[i],c=ys[i+1];
+      if(!isFinite(a)||!isFinite(b)||!isFinite(c)||salto(a,b)||salto(b,c))continue;
+      if((b<a&&b<=c)||(b>a&&b>=c)){const mn=b<a;let lo=xs[i-1],hi=xs[i+1];
+        for(let k=0;k<80;k++){const m1=lo+(hi-lo)/3,m2=hi-(hi-lo)/3;if((f(m1)<f(m2))===mn)hi=m2;else lo=m1;}
+        const xe=(lo+hi)/2;if(isFinite(f(xe))&&(!ext.length||Math.abs(ext[ext.length-1].x-xe)>1e-6))ext.push({x:xe,y:f(xe)});}}
+    S={xs,ys,pares,cob,ext};
+  }
+  function cortes(k){
+    const r=[];
+    S.pares.forEach(i=>{const a=S.ys[i]-k,b=S.ys[i+1]-k;
+      if(a===0)r.push(S.xs[i]);
+      else if(a*b<0){let lo=S.xs[i],hi=S.xs[i+1];for(let j=0;j<60;j++){const m=(lo+hi)/2;if((f(m)-k)*a>0)lo=m;else hi=m;}r.push((lo+hi)/2);}});
+    S.ext.forEach(e=>{if(Math.abs(e.y-k)<1e-9&&!r.some(x=>Math.abs(x-e.x)<1e-4))r.push(e.x);});
+    return r.sort((p,q)=>p-q);
+  }
+  function analizar(){
+    err=null;
+    try{const c=comp(parse($('#c2c-f').value));f=x=>{const y=c(x);return isFinite(y)?y:NaN;};muestras();}catch(e){err=e.message;f=null;S=null;}
+    recor=null;
+  }
+  const kk=()=>+$('#c2c-k').value;
+  function visto(){return $('#c2c-todo').checked?{a:-4,b:4}:recor;}
+  const dibujar=canvasWidget($('#c2c-cv'),Lab.wide,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:-6,x1:6,y0:-4,y1:4,etiqueta:coma});Fx=F;
+    if(!f)return;
+    const verde=tok('--good'),[r,g,b]=hexRgb(verde),v=visto();
+    if(v)S.cob.forEach(q=>{const a=Math.max(q.a,v.a,F.y0),bb=Math.min(q.b,v.b,F.y1);if(bb<a)return;
+      ctx.fillStyle='rgba('+r+','+g+','+b+',.85)';if(bb-a<1e-9)dot(ctx,F.X(0),F.Y(a),verde,4);else ctx.fillRect(F.X(0)-3,F.Y(bb),6,F.Y(a)-F.Y(bb));});
+    curve(ctx,F,f,tok('--accent'),2.5);
+    const k=kk();
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(F.p.l,F.Y(k));ctx.lineTo(F.p.l+F.pw,F.Y(k));ctx.stroke();ctx.setLineDash([]);
+    cortes(k).forEach(x=>{if(x>=F.x0&&x<=F.x1)dot(ctx,F.X(x),F.Y(k),verde,6);});
+    dot(ctx,F.X(5.3),F.Y(k),tok('--warm'),7);
+    ctx.fillStyle=tok('--muted');ctx.font='600 12px '+tok('--f-mono');ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('y = '+coma(k),F.X(5.3)-14,F.Y(k)-5);
+  });
+  function leer(){
+    $('#c2c-k-o').textContent=coma(kk());
+    if(err){$('#c2c-out').innerHTML='<span class="warn">'+esc(err)+'</span>';dibujar();return;}
+    const k=kk();
+    if(!recor)recor={a:k,b:k};else{recor.a=Math.min(recor.a,k);recor.b=Math.max(recor.b,k);}
+    const xs=cortes(k);let s='';
+    if(xs.length){
+      const lista=xs.slice(0,4).map(x=>'x = '+num(Math.round(x*1e4)/1e4)).join(', ')+(xs.length>4?', …':'');
+      s+='<span class="ok">y = '+coma(k)+' corta la gráfica en '+xs.length+(xs.length===1?' punto':' puntos')+' ('+lista+'): f(x) = '+coma(k)+' tiene solución, así que '+coma(k)+' está en el rango.</span>';
+      if(xs.some(x=>Math.abs(x)>6))s+='<span>Alguna solución cae fuera de la ventana horizontal: el laboratorio la busca de −6 a 6 y, más allá, hasta millones.</span>';
+    }else s+='<span class="warn">y = '+coma(k)+' no corta la gráfica en ningún punto: f(x) = '+coma(k)+' no tiene solución, así que '+coma(k)+' no está en el rango.</span>';
+    const v=visto();
+    const q=unir(S.cob.map(c=>({a:Math.max(c.a,-4),b:Math.min(c.b,4),ia:c.ia,ib:c.ib})).filter(c=>c.b>=c.a));
+    const huecos=[],m=[];
+    q.forEach(c=>{const u=m[m.length-1];if(u&&c.a-u.b<.03){if(c.a>u.b+1e-9)huecos.push(num(Math.round((u.b+c.a)/2*100)/100));u.b=Math.max(u.b,c.b);}else m.push({a:c.a,b:c.b,ia:true,ib:true});});
+    /* un extremo se pinta cerrado solo si se alcanza de verdad dentro de la ventana; si solo es el mínimo o el máximo de la muestra (un valor al que la gráfica se acerca), queda abierto */
+    const alcanza=v=>cortes(v).some(x=>Math.abs(x)<=6);
+    m.forEach(c=>{c.ia=alcanza(c.a);c.ib=alcanza(c.b);});
+    m.forEach(c=>{c.a=Math.round(c.a*100)/100;c.b=Math.round(c.b*100)/100;});
+    const ej=EXACTO[$('#c2c-f').value.replace(/\s+/g,'')];
+    if($('#c2c-todo').checked)s+='<span>Con k entre −4 y 4, los k que cortan la gráfica forman '+textoInt(m)+(huecos.length?' (salvo k ≈ '+huecos.join(', ')+')':'')+'.</span>';
+    else s+='<span>Has pasado la recta de k = '+coma(v.a)+' a k = '+coma(v.b)+'. Barre toda la altura, o marca la casilla, para ver el rango completo.</span>';
+    if(ej)s+='<span class="big">Rango exacto: '+ej[0]+'</span><span>'+ej[1]+'</span>';
+    else s+='<span>El rango exacto de una fórmula nueva lo decide la gráfica entera: este laboratorio solo mira los k entre −4 y 4.</span>';
+    $('#c2c-out').innerHTML=s;dibujar();
+  }
+  function todo(){analizar();if(f&&$('#c2c-barre').dataset.on==='1')parar();leer();}
+  $('#c2c-f').addEventListener('input',()=>{$('#c2c-ej').value='';todo();});
+  $('#c2c-ej').addEventListener('change',ev=>{if(ev.target.value){$('#c2c-f').value=ev.target.value;todo();}});
+  $('#c2c-k').addEventListener('input',leer);
+  $('#c2c-todo').addEventListener('change',leer);
+  $('#c2c-reset').addEventListener('click',()=>{recor=null;leer();});
+  const bt=$('#c2c-barre');
+  function parar(){if(anim)cancelAnimationFrame(anim);anim=null;bt.dataset.on='0';bt.textContent='Barrer de −4 a 4';}
+  bt.addEventListener('click',()=>{
+    if(anim){parar();return;}
+    bt.dataset.on='1';bt.textContent='Detener';recor=null;$('#c2c-k').value=-4;
+    const t0=performance.now();
+    const paso=t=>{const u=Math.min(1,(t-t0)/9000);$('#c2c-k').value=Math.round((-4+8*u)*20)/20;leer();if(u<1)anim=requestAnimationFrame(paso);else parar();};
+    anim=requestAnimationFrame(paso);
+  });
+  const cv=$('#c2c-cv');cv.style.touchAction='none';let arr=false;
+  const mover=ev=>{if(!Fx)return;if(anim)parar();const r=cv.getBoundingClientRect();let k=Math.round(Fx.IY(ev.clientY-r.top)*20)/20;k=Math.max(-4,Math.min(4,k));$('#c2c-k').value=k;leer();};
+  cv.addEventListener('pointerdown',ev=>{arr=true;cv.setPointerCapture(ev.pointerId);mover(ev);});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  cv.addEventListener('pointerup',()=>{arr=false;});cv.addEventListener('pointercancel',()=>{arr=false;});
+  analizar();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,seg,dot,ring,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  /* ---- uniones de intervalos y escritura de números con coma decimal ---- */
+  const EPS=1e-7;
+  function unir(L){
+    L=L.slice().sort((p,q)=>p.a-q.a||(q.ia?1:0)-(p.ia?1:0));const o=[];
+    L.forEach(f=>{const c=o[o.length-1];
+      if(c&&(f.a<c.b-EPS||(Math.abs(f.a-c.b)<=EPS&&(c.ib||f.ia)))){
+        if(f.b>c.b+EPS){c.b=f.b;c.ib=f.ib;}else if(Math.abs(f.b-c.b)<=EPS)c.ib=c.ib||f.ib;
+      }else o.push({a:f.a,b:f.b,ia:f.ia,ib:f.ib});});
+    return o;
+  }
+  const num=v=>{if(v===Infinity)return '∞';if(v===-Infinity)return '−∞';let r=Math.round(v*1e6)/1e6;if(Object.is(r,-0))r=0;return String(r).replace('.',',').replace('-','−');};
+  const enteros=L=>L.every(f=>[f.a,f.b].every(v=>!isFinite(v)||Number.isInteger(Math.round(v*1e6)/1e6)));
+  function textoInt(L){
+    if(!L.length)return '∅';
+    if(L.length===1&&L[0].a===-Infinity&&L[0].b===Infinity)return 'ℝ';
+    const sep=enteros(L)?', ':'; ';
+    let mas='';if(L.length>8){L=L.filter(f=>f.b>=-7&&f.a<=7);mas=' ∪ …';}
+    return L.map(f=>Math.abs(f.a-f.b)<=EPS?'{'+num(f.a)+'}':(f.ia&&isFinite(f.a)?'[':'(')+num(f.a)+sep+num(f.b)+(f.ib&&isFinite(f.b)?']':')')).join(' ∪ ')+mas;
+  }
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const vis=s=>esc(s.replace(/-/g,'−').replace(/\*/g,'·').replace(/\./g,','));
+  const XM=40;
+  const g=id=>+$('#c2b-'+id).value;
+  let Fx=null;
+  function modelo(){
+    const t1=g('t1'),t2=g('t2'),p=[g('p1'),g('p2'),g('p3')],cont=$('#c2b-modo').value==='continua';
+    const c1=g('c1');
+    const c2=cont?c1+p[0]*t1:g('c2');
+    const c3=cont?c2+p[1]*(t2-t1):g('c3');
+    const T=[{a:0,b:t1,c:c1,p:p[0],ia:true,ib:true},{a:t1,b:t2,c:c2,p:p[1],ia:false,ib:true},{a:t2,b:Infinity,c:c3,p:p[2],ia:false,ib:false}];
+    T.forEach(r=>r.f=x=>r.c+r.p*(x-r.a));
+    T[0].f=x=>T[0].c+T[0].p*x;
+    return {T,t1,t2,c:[c1,c2,c3]};
+  }
+  function valor(M,x){const r=M.T.find(r=>x<=r.b&&(x>r.a||(r.ia&&x===r.a)))||M.T[2];return {r,v:r.f(x),i:M.T.indexOf(r)};}
+  function rango(M){
+    return M.T.map(r=>{const va=r.f(r.a===0?0:r.a);
+      if(r.p===0)return {a:va,b:va,ia:true,ib:true};
+      const vb=isFinite(r.b)?r.f(r.b):Infinity;
+      return {a:va,b:vb,ia:r.ia,ib:r.ib&&isFinite(r.b)};});
+  }
+  const dibujar=canvasWidget($('#c2b-cv'),Lab.wide,(ctx,w,h)=>{
+    const M=modelo();
+    const ymax=Math.max(10,...[0,M.t1,M.t2,XM].map(x=>valor(M,x).v),...M.c)*1.1;
+    const F=frame(ctx,w,h,{x0:-3,x1:XM,y0:-ymax*.08,y1:ymax,etiqueta:coma});Fx=F;
+    const [r0,g0,b0]=hexRgb(tok('--warm'));
+    ctx.fillStyle='rgba('+r0+','+g0+','+b0+',.13)';ctx.fillRect(F.p.l,F.p.t,F.X(0)-F.p.l,F.ph);
+    const ac=tok('--accent');
+    M.T.forEach(r=>seg(ctx,F,r===M.T[0]?(x=>r.c+r.p*x):r.f,r.a,Math.min(r.b,XM),ac,3));
+    dot(ctx,F.X(0),F.Y(M.T[0].f(0)),ac,5.5);
+    [[0,1],[1,2]].forEach(([i,j])=>{const A=M.T[i],B=M.T[j],t=A.b,va=A.f(t),vb=B.f(t);
+      dot(ctx,F.X(t),F.Y(va),ac,5.5);
+      if(Math.abs(va-vb)>1e-9)ring(ctx,F.X(t),F.Y(vb),ac,tok('--card'));});
+    const bg=tok('--good'),[rg,gg,bb]=hexRgb(bg);
+    rango(M).forEach(q=>{const a=Math.max(q.a,F.y0),b=Math.min(q.b,F.y1);ctx.fillStyle='rgba('+rg+','+gg+','+bb+',.85)';
+      if(Math.abs(q.a-q.b)<=EPS)dot(ctx,F.X(0),F.Y(q.a),bg,5);else ctx.fillRect(F.X(0)-3,F.Y(b),6,F.Y(a)-F.Y(b));});
+    const x=g('x'),{v}=valor(M,x);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(F.X(x),F.Y(0));ctx.lineTo(F.X(x),F.Y(v));ctx.lineTo(F.X(0),F.Y(v));ctx.stroke();ctx.setLineDash([]);
+    dot(ctx,F.X(x),F.Y(v),bg,5.5);
+    dot(ctx,F.X(M.t1),F.Y(0),tok('--warm'),7);dot(ctx,F.X(M.t2),F.Y(0),tok('--warm'),7);
+  });
+  const fa=n=>coma(Math.round(n*100)/100);
+  function pieza(r,i,M){
+    const lim=(i===0?'0 ≤ x ≤ '+M.t1:i===1?M.t1+' < x ≤ '+M.t2:'x > '+M.t2);
+    const base=i===0?'x':'(x − '+(i===1?M.t1:M.t2)+')';
+    const f=r.p===0?fa(r.c):fa(r.c)+' + '+fa(r.p)+(i===0?'x':base);
+    return '<span><b>'+lim+':</b> T(x) = '+f+'</span>';
+  }
+  function leer(){
+    if(+$('#c2b-t2').value<=+$('#c2b-t1').value)$('#c2b-t2').value=+$('#c2b-t1').value+1;
+    const cont=$('#c2b-modo').value==='continua';
+    ['c2','c3'].forEach(k=>{$('#c2b-'+k).disabled=cont;});
+    const M=modelo();
+    if(cont){$('#c2b-c2').value=M.c[1];$('#c2b-c3').value=M.c[2];}
+    ['t1','t2','c1','p1','c2','p2','c3','p3'].forEach(k=>{$('#c2b-'+k+'-o').textContent=k[0]==='p'?coma(g(k)):cont&&(k==='c2'||k==='c3')?fa(M.c[+k[1]-1])+' (sale del anterior)':coma(g(k));});
+    $('#c2b-x-o').textContent=coma(g('x'));
+    const x=g('x'),V=valor(M,x);
+    let s='<span class="big">T(x) con '+M.T.length+' tramos</span>'+M.T.map((r,i)=>pieza(r,i,M)).join('');
+    s+='<span class="ok">x = '+coma(x)+' cae en el tramo '+(V.i+1)+': T('+coma(x)+') = '+fa(V.v)+'.</span>';
+    [0,1].forEach(i=>{const A=M.T[i],B=M.T[i+1],t=A.b,va=A.f(t),vb=B.f(t);
+      s+=Math.abs(va-vb)<1e-9?'<span>En x = '+t+' los dos tramos coinciden: la gráfica no se corta.</span>':'<span class="warn">En x = '+t+' la gráfica salta de '+fa(va)+' a '+fa(vb)+': T('+t+') = '+fa(va)+' porque el tramo '+(i+1)+' incluye su extremo.</span>';});
+    s+='<span>Dominio: [0, ∞). Rango: '+textoInt(unir(rango(M)))+'.</span>';
+    $('#c2b-out').innerHTML=s;dibujar();
+  }
+  ['modo','t1','t2','c1','p1','c2','p2','c3','p3','x'].forEach(k=>$('#c2b-'+k).addEventListener('input',leer));
+  $('#c2b-modo').addEventListener('change',leer);
+  let arr=null;
+  const cv=$('#c2b-cv');cv.style.touchAction='none';
+  const xDe=ev=>{const r=cv.getBoundingClientRect();return Fx.IX(ev.clientX-r.left);};
+  cv.addEventListener('pointerdown',ev=>{if(!Fx)return;const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;
+    const d1=Math.hypot(px-Fx.X(g('t1')),py-Fx.Y(0)),d2=Math.hypot(px-Fx.X(g('t2')),py-Fx.Y(0));
+    if(Math.min(d1,d2)<22){arr=d1<=d2?'t1':'t2';cv.setPointerCapture(ev.pointerId);}});
+  cv.addEventListener('pointermove',ev=>{if(!arr)return;let x=Math.round(xDe(ev));const el=$('#c2b-'+arr);x=Math.max(+el.min,Math.min(+el.max,x));
+    el.value=x;leer();});
+  cv.addEventListener('pointerup',()=>{arr=null;});cv.addEventListener('pointercancel',()=>{arr=null;});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,ring,label}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  /* ---- analizador de fórmulas: x, números (coma o punto), + - * / ^, multiplicación implícita, funciones ---- */
+  const FN=['sqrt','raiz','ln','log10','log2','exp','abs','sen','sin','cos','tan','cbrt','floor'];
+  const CONST={pi:Math.PI,e:Math.E};
+  function parse(raw){
+    const src=String(raw).replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,' ').trim();
+    if(!src)throw new Error('Escribe una fórmula en x.');
+    let i=0;
+    const ws=()=>{while(src[i]===' ')i++;};
+    const sub=f=>{ws();const st=i;const n=f();n.s=src.slice(st,i).trim();return n;};
+    const empieza=c=>c!==undefined&&/[0-9.,(√a-zA-Z]/.test(c);
+    const expr=()=>sub(()=>{let a=term();for(;;){ws();const c=src[i];if(c==='+'||c==='-'){i++;a={t:'bin',o:c,a,b:term()};}else return a;}});
+    const term=()=>sub(()=>{let a=unary();for(;;){ws();const c=src[i];
+      if(c==='*'||c==='/'){i++;a={t:'bin',o:c,a,b:unary()};}
+      else if(empieza(c)){a={t:'bin',o:'*',a,b:unary()};}
+      else return a;}});
+    const unary=()=>sub(()=>{ws();const c=src[i];if(c==='-'){i++;return {t:'neg',a:unary()};}if(c==='+'){i++;return unary();}return power();});
+    const power=()=>sub(()=>{const b=atom();ws();if(src[i]==='^'){i++;return {t:'pow',a:b,b:unary()};}return b;});
+    const atom=()=>sub(()=>{ws();const c=src[i];
+      if(c==='('){i++;const e=expr();ws();if(src[i]!==')')throw new Error('Falta cerrar un paréntesis.');i++;return e;}
+      if(c==='√'){i++;return {t:'call',f:'sqrt',a:atom()};}
+      const m=/^(\d+([.,]\d*)?|[.,]\d+)/.exec(src.slice(i));
+      if(m){i+=m[0].length;return {t:'num',v:parseFloat(m[0].replace(',','.'))};}
+      const w=/^[a-zA-Z]+/.exec(src.slice(i));
+      if(w){const nom=w[0].toLowerCase();i+=w[0].length;
+        if(nom==='x')return {t:'var'};
+        if(CONST[nom]!==undefined)return {t:'num',v:CONST[nom],c:true};
+        if(FN.includes(nom)){ws();if(src[i]!=='(')throw new Error('Escribe '+nom+' con paréntesis: '+nom+'(…).');i++;const e=expr();ws();if(src[i]!==')')throw new Error('Falta cerrar un paréntesis.');i++;return {t:'call',f:nom==='raiz'?'sqrt':nom==='sin'?'sen':nom,a:e};}
+        throw new Error('No conozco «'+w[0]+'». Usa x, pi, e o funciones como sqrt, ln, abs.');}
+      throw new Error(c===undefined?'La fórmula termina antes de tiempo.':'No entiendo el símbolo «'+c+'».');});
+    const r=expr();ws();if(i<src.length)throw new Error('Sobra «'+src.slice(i)+'» al final.');
+    return r;
+  }
+  function ratQ(e){for(let q=1;q<=99;q++){const p=e*q;if(Math.abs(p-Math.round(p))<1e-9)return q;}return 0;}
+  function powR(b,e){
+    if(b>0)return Math.pow(b,e);
+    if(b===0)return e>0?0:NaN;
+    if(Number.isInteger(e))return Math.pow(b,e);
+    const q=ratQ(e);if(q&&q%2===1){const p=Math.round(e*q);return (p%2?-1:1)*Math.pow(-b,e);}
+    return NaN;
+  }
+  function comp(n){
+    switch(n.t){
+      case 'num':{const v=n.v;return ()=>v;}
+      case 'var':return x=>x;
+      case 'neg':{const a=comp(n.a);return x=>-a(x);}
+      case 'bin':{const a=comp(n.a),b=comp(n.b);
+        if(n.o==='+')return x=>a(x)+b(x);
+        if(n.o==='-')return x=>a(x)-b(x);
+        if(n.o==='*')return x=>a(x)*b(x);
+        return x=>{const d=b(x);return d===0?NaN:a(x)/d;};}
+      case 'pow':{const a=comp(n.a),b=comp(n.b);return x=>powR(a(x),b(x));}
+      case 'call':{const a=comp(n.a);const f=n.f;
+        if(f==='sqrt')return x=>{const v=a(x);return v<0?NaN:Math.sqrt(v);};
+        if(f==='ln')return x=>{const v=a(x);return v>0?Math.log(v):NaN;};
+        if(f==='log10')return x=>{const v=a(x);return v>0?Math.log10(v):NaN;};
+        if(f==='log2')return x=>{const v=a(x);return v>0?Math.log2(v):NaN;};
+        if(f==='exp')return x=>Math.exp(a(x));
+        if(f==='abs')return x=>Math.abs(a(x));
+        if(f==='sen')return x=>Math.sin(a(x));
+        if(f==='cos')return x=>Math.cos(a(x));
+        if(f==='tan')return x=>{const v=a(x);return Math.abs(Math.cos(v))<1e-12?NaN:Math.tan(v);};
+        if(f==='cbrt')return x=>Math.cbrt(a(x));
+        return x=>Math.floor(a(x));}
+    }
+  }
+  const tieneX=n=>n.t==='var'||(n.a&&tieneX(n.a))||(n.b&&tieneX(n.b));
+  /* ---- uniones de intervalos y escritura de números con coma decimal ---- */
+  const EPS=1e-7;
+  function unir(L){
+    L=L.slice().sort((p,q)=>p.a-q.a||(q.ia?1:0)-(p.ia?1:0));const o=[];
+    L.forEach(f=>{const c=o[o.length-1];
+      if(c&&(f.a<c.b-EPS||(Math.abs(f.a-c.b)<=EPS&&(c.ib||f.ia)))){
+        if(f.b>c.b+EPS){c.b=f.b;c.ib=f.ib;}else if(Math.abs(f.b-c.b)<=EPS)c.ib=c.ib||f.ib;
+      }else o.push({a:f.a,b:f.b,ia:f.ia,ib:f.ib});});
+    return o;
+  }
+  const num=v=>{if(v===Infinity)return '∞';if(v===-Infinity)return '−∞';let r=Math.round(v*1e6)/1e6;if(Object.is(r,-0))r=0;return String(r).replace('.',',').replace('-','−');};
+  const enteros=L=>L.every(f=>[f.a,f.b].every(v=>!isFinite(v)||Number.isInteger(Math.round(v*1e6)/1e6)));
+  function textoInt(L){
+    if(!L.length)return '∅';
+    if(L.length===1&&L[0].a===-Infinity&&L[0].b===Infinity)return 'ℝ';
+    const sep=enteros(L)?', ':'; ';
+    let mas='';if(L.length>8){L=L.filter(f=>f.b>=-7&&f.a<=7);mas=' ∪ …';}
+    return L.map(f=>Math.abs(f.a-f.b)<=EPS?'{'+num(f.a)+'}':(f.ia&&isFinite(f.a)?'[':'(')+num(f.a)+sep+num(f.b)+(f.ib&&isFinite(f.b)?']':')')).join(' ∪ ')+mas;
+  }
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const vis=s=>esc(s.replace(/-/g,'−').replace(/\*/g,'·').replace(/\./g,','));
+  const nf=v=>num(Math.round(v*1e4)/1e4);
+  function poly(L){let s='';L.forEach(([c,sy])=>{if(Math.abs(c)<1e-12)return;const neg=c<0,ab=Math.abs(c);const t=(Math.abs(ab-1)<1e-12&&sy)?sy:nf(ab)+sy;s+=s?(neg?' − ':' + ')+t:(neg?'−':'')+t;});return s||'0';}
+  const par=s=>'('+s+')';
+  let M=null,pasos=[],k=0,Fx=null;
+  function lineal(g,nombre){
+    const v=[g(0),g(1),g(2),g(-1)];if(v.some(t=>!isFinite(t)))throw new Error('El '+nombre+' no es de primer grado en x.');
+    const A=v[1]-v[0],B=v[0];
+    if(Math.abs(v[2]-(2*A+B))>1e-9||Math.abs(v[3]-(-A+B))>1e-9)throw new Error('El '+nombre+' tiene que ser de primer grado: a x + b.');
+    return [A,B];
+  }
+  function leerFormula(){
+    const t=$('#c2d-f').value.replace(/^\s*(y|f\(x\))\s*=\s*/i,'');
+    const ast=parse(t);let N,D;
+    if(ast.t==='bin'&&ast.o==='/'){N=comp(ast.a);D=comp(ast.b);}else{N=comp(ast);D=()=>1;}
+    const [a,b]=lineal(N,'numerador'),[c,d]=lineal(D,'denominador');
+    if(Math.abs(c)<1e-12&&Math.abs(d)<1e-12)throw new Error('El denominador vale 0 siempre: no es una función.');
+    return {a,b,c,d};
+  }
+  function construir(){
+    const {a,b,c,d}=M,pas=[];
+    const Nx=poly([[a,'x'],[b,'']]),Dx=poly([[c,'x'],[d,'']]);
+    const det=a*d-b*c;
+    M.tipo='mobius';
+    if(Math.abs(c)<1e-12){
+      if(Math.abs(a)<1e-12){M.tipo='const';M.vc=b/d;return [{eq:'y = '+nf(b/d),n:'Es una constante: todos los x dan el mismo y. Una función constante no es inyectiva y no tiene inversa.',fin:true}];}
+      M.tipo='lineal';
+      pas.push({eq:'y = ('+Nx+')/'+nf(d),n:'No hay x en el denominador: el dominio es todo ℝ.'});
+      pas.push({eq:nf(d)+'·y = '+Nx,n:'Multiplica los dos lados por '+nf(d)+', que no es cero.'});
+      pas.push({eq:poly([[a,'x']])+' = '+poly([[d,'y'],[-b,'']]),n:'Deja el término con x solo de un lado.'});
+      pas.push({eq:'x = ('+poly([[d,'y'],[-b,'']])+')/'+nf(a),n:'Divide entre '+nf(a)+', que no es cero. No se pierde ningún valor: el rango es todo ℝ.'});
+      pas.push({eq:'f⁻¹(x) = ('+poly([[d,'x'],[-b,'']])+')/'+nf(a),n:'Es la fórmula inversa, con la letra x de siempre. Dominio y rango: ℝ.',fin:true});
+      return pas;
+    }
+    const hole=-d/c,perd=a/c;
+    pas.push({eq:'y = ('+Nx+')/('+Dx+')',n:'Para que f exista, '+Dx+' no puede ser 0: x ≠ '+nf(hole)+'.'});
+    pas.push({eq:'y·('+Dx+') = '+Nx,n:'Multiplica los dos lados por ('+Dx+'): es legal porque no es cero.'});
+    pas.push({eq:poly([[c,'xy'],[d,'y']])+' = '+Nx,n:'Reparte la y.'});
+    pas.push({eq:poly([[c,'xy'],[-a,'x']])+' = '+poly([[b,''],[-d,'y']]),n:'Pasa a la izquierda lo que lleva x y a la derecha lo demás.'});
+    pas.push({eq:'x·('+poly([[c,'y'],[-a,'']])+') = '+poly([[b,''],[-d,'y']]),n:'Saca x como factor común.'});
+    if(Math.abs(det)<1e-9){
+      M.tipo='degenerada';
+      pas.push({eq:'0 = 0 en y = '+nf(perd),n:'Aquí a·d − b·c = 0: el numerador es un múltiplo del denominador, así que f(x) = '+nf(perd)+' para todo x ≠ '+nf(hole)+'. Es una constante con un hueco: no hay inversa, porque todos los x dan el mismo y.',fin:true});
+      return pas;
+    }
+    pas.push({eq:'x = ('+poly([[b,''],[-d,'y']])+')/('+poly([[c,'y'],[-a,'']])+')',n:'Divide entre ('+poly([[c,'y'],[-a,'']])+'). Pero eso solo se puede si no es cero, o sea si y ≠ '+nf(perd)+'. Para y = '+nf(perd)+' no existe ningún x: ese valor se perdió.',perd:true});
+    pas.push({eq:'f⁻¹(x) = ('+poly([[b,''],[-d,'x']])+')/('+poly([[c,'x'],[-a,'']])+')',n:'Es la fórmula inversa, con la letra x de siempre. Su dominio es el rango de f (x ≠ '+nf(perd)+') y su rango es el dominio de f (y ≠ '+nf(hole)+').',fin:true});
+    return pas;
+  }
+  function analizar(){
+    try{M=leerFormula();pasos=construir();M.err=null;}catch(e){M={err:e.message};pasos=[];}
+    k=0;
+  }
+  const f=x=>{if(!M||M.err)return NaN;const D=M.c*x+M.d;return D===0?NaN:(M.a*x+M.b)/D;};
+  const g=x=>{if(!M||M.err)return NaN;if(M.tipo==='lineal')return (M.d*x-M.b)/M.a;const D=M.c*x-M.a;return D===0?NaN:(M.b-M.d*x)/D;};
+  const hayInv=()=>M&&!M.err&&(M.tipo==='mobius'||M.tipo==='lineal');
+  const terminado=()=>pasos.length&&k>=pasos.length&&pasos[pasos.length-1].fin;
+  const dibujar=canvasWidget($('#c2d-cv'),w=>w<520?.9:.6,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:-8,x1:8,equal:true,etiqueta:coma});Fx=F;
+    if(!M||M.err)return;
+    const mut=tok('--muted');
+    ctx.save();ctx.strokeStyle=mut;ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
+    const rec=(x0,y0,x1,y1)=>{ctx.beginPath();ctx.moveTo(F.X(x0),F.Y(y0));ctx.lineTo(F.X(x1),F.Y(y1));ctx.stroke();};
+    rec(F.x0,F.x0,F.x1,F.x1);
+    if(M.tipo==='mobius'||M.tipo==='degenerada'){rec(-M.d/M.c,F.y0,-M.d/M.c,F.y1);rec(F.x0,M.a/M.c,F.x1,M.a/M.c);}
+    ctx.restore();
+    curve(ctx,F,f,tok('--accent'),2.5);
+    if(M.tipo==='degenerada'){ring(ctx,F.X(-M.d/M.c),F.Y(M.a/M.c),tok('--accent'),tok('--card'));}
+    if(hayInv()&&terminado())curve(ctx,F,g,tok('--c-apl'),2.5);
+    if(M.tipo==='mobius'&&k>=6){
+      const py=F.Y(M.a/M.c);ring(ctx,F.X(0),py,tok('--good'),tok('--card'));
+      label(ctx,'y = '+coma(Math.round(M.a/M.c*100)/100)+' se pierde',F.X(0)+10,py-12,tok('--good'));
+    }
+  });
+  function pintar(){
+    const ol=$('#c2d-pasos');ol.innerHTML='';
+    if(!M||M.err){$('#c2d-out').innerHTML='<span class="warn">'+esc(M?M.err:'')+'</span>';dibujar();return;}
+    pasos.slice(0,k).forEach((p,i)=>{const li=document.createElement('li');
+      if(i===k-1)li.className='c2d-ult'+(p.perd?' c2d-perd':'');else if(p.perd)li.className='c2d-perd';
+      li.innerHTML='<span class="c2d-eq">'+(i+1)+'. '+esc(p.eq)+'</span><span class="c2d-n">'+esc(p.n)+'</span>';ol.appendChild(li);});
+    $('#c2d-sig').disabled=k>=pasos.length;
+    let s='';
+    if(k===0)s='<span>Pulsa «Siguiente paso»: cada paso muestra la ecuación y por qué es legal.</span>';
+    else if(M.tipo==='mobius'){
+      if(k<6)s='<span>Despejando… hasta aquí no se ha perdido nada.</span>';
+      else if(k===6)s='<span class="warn">Se perdió el valor y = '+nf(M.a/M.c)+': ninguna x lo produce. Así que '+nf(M.a/M.c)+' no está en el rango de f.</span>';
+      else s='<span class="ok">Despejado. El dominio de f era x ≠ '+nf(-M.d/M.c)+'; su rango es y ≠ '+nf(M.a/M.c)+'. En la inversa los papeles se cambian: la recta punteada vertical de f se vuelve la horizontal de f⁻¹, y al revés.</span>';
+    }else if(terminado()){
+      s=M.tipo==='lineal'?'<span class="ok">Despejado sin perder nada: una recta tiene inversa siempre que su pendiente no sea 0.</span>':'<span class="warn">Sin inversa.</span>';
+    }
+    $('#c2d-out').innerHTML=s;dibujar();
+  }
+  function todo(){analizar();pintar();}
+  $('#c2d-f').addEventListener('input',()=>{$('#c2d-ej').value='';todo();});
+  $('#c2d-ej').addEventListener('change',ev=>{if(ev.target.value){$('#c2d-f').value=ev.target.value;todo();}});
+  $('#c2d-sig').addEventListener('click',()=>{if(k<pasos.length){k++;pintar();}});
+  $('#c2d-todo').addEventListener('click',()=>{k=pasos.length;pintar();});
+  $('#c2d-reset').addEventListener('click',()=>{k=0;pintar();});
+  todo();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const B=BigInt,abs=a=>a<0n?-a:a;
+  const gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){[a,b]=[b,a%b];}return a;};
+  const isqrt=n=>{if(n<2n)return n;let x=1n<<B((n.toString(2).length+1)>>1),y=(x+n/x)/2n;while(y<x){x=y;y=(x+n/x)/2n;}return x;};
+  /* racionales exactos */
+  const Q=(p,q=1n)=>{if(q<0n){p=-p;q=-q;}const g=gcd(p,q)||1n;return {p:p/g,q:q/g};};
+  const qadd=(x,y)=>Q(x.p*y.q+y.p*x.q,x.q*y.q),qsub=(x,y)=>Q(x.p*y.q-y.p*x.q,x.q*y.q),qmul=(x,y)=>Q(x.p*y.p,x.q*y.q),qdiv=(x,y)=>Q(x.p*y.q,x.q*y.p);
+  const q0=Q(0n),q1=Q(1n),qz=x=>x.p===0n;
+  /* exactos: r + i·√n (i = 0 si es racional) */
+  const X=(r,i=q0,n=0n)=>({r,i,n});
+  const EX={
+    int:v=>X(Q(B(v))),
+    add:(x,y)=>X(qadd(x.r,y.r),qadd(x.i,y.i),x.n||y.n),
+    sub:(x,y)=>X(qsub(x.r,y.r),qsub(x.i,y.i),x.n||y.n),
+    mul:(x,y)=>{const n=x.n||y.n;return X(qadd(qmul(x.r,y.r),qmul(qmul(x.i,y.i),Q(n))),qadd(qmul(x.r,y.i),qmul(x.i,y.r)),n);},
+    div:(x,y)=>{const n=x.n||y.n;const conj=X(y.r,qsub(q0,y.i),n);const num=EX.mul(x,conj);
+      const den=qsub(qmul(y.r,y.r),qmul(qmul(y.i,y.i),Q(n)));return X(qdiv(num.r,den),qdiv(num.i,den),n);},
+    sqrt:x=>{const m=x.r.p*x.r.q,s=isqrt(m);return s*s===m?X(Q(s,x.r.q)):X(q0,Q(1n,x.r.q),m);}
+  };
+  const raizAprox=n=>Q(isqrt(n*10n**120n),10n**60n);
+  const aproxQ=x=>qz(x.i)?x.r:qadd(x.r,qmul(x.i,raizAprox(x.n)));
+  /* decimales de k cifras significativas: m·10^e, redondeo al más cercano */
+  const nd=m=>m===0n?1:abs(m).toString().length;
+  const dred=(m,e,k)=>{const d=nd(m);if(d<=k)return {m,e};const p=10n**B(d-k);let q=m/p;const r=m%p;if(abs(r)*2n>=p)q+=m<0n?-1n:1n;let ee=e+(d-k);if(nd(q)>k){q/=10n;ee+=1;}return {m:q,e:ee};};
+  const DE=k=>({
+    int:v=>dred(B(v),0,k),
+    add:(x,y)=>{const e=Math.min(x.e,y.e);return dred(x.m*10n**B(x.e-e)+y.m*10n**B(y.e-e),e,k);},
+    sub:(x,y)=>DE(k).add(x,{m:-y.m,e:y.e}),
+    mul:(x,y)=>dred(x.m*y.m,x.e+y.e,k),
+    div:(x,y)=>{const s=k+3+nd(y.m),num=x.m*10n**B(s);let q=num/y.m;const r=num%y.m;
+      const neg=(x.m<0n)!==(y.m<0n);q=q*10n+(r!==0n?(neg?-1n:1n):0n);return dred(q,x.e-y.e-s-1,k);},
+    sqrt:x=>{let m=x.m,e=x.e;if(e%2!==0){m*=10n;e-=1;}const t=Math.max(0,Math.ceil((2*(k+3)-nd(m))/2));
+      const M=m*10n**B(2*t),r=isqrt(M);const ex=r*r===M;return dred(ex?r:r*10n+1n,(e-2*t)/2-(ex?0:1),k);}
+  });
+  const FL={int:v=>v,add:(x,y)=>x+y,sub:(x,y)=>x-y,mul:(x,y)=>x*y,div:(x,y)=>x/y,sqrt:Math.sqrt};
+  const deQ=d=>d.e>=0?Q(d.m*10n**B(d.e)):Q(d.m,10n**B(-d.e));
+  const flQ=x=>{if(x===0)return q0;const dv=new DataView(new ArrayBuffer(8));dv.setFloat64(0,x);const hi=dv.getUint32(0),lo=dv.getUint32(4);
+    const sg=hi>>>31?-1n:1n,ex=(hi>>>20)&0x7ff;let man=(B(hi&0xfffff)<<32n)|B(lo),e;
+    if(ex===0)e=-1074;else{man|=1n<<52n;e=ex-1075;}
+    return e>=0?Q(sg*man*(1n<<B(e))):Q(sg*man,1n<<B(-e));};
+  /* escritura con coma decimal */
+  const neg=s=>s.replace(/-/g,'−');
+  const sup=s=>s.replace(/[0-9−]/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹⁻'['0123456789−'.indexOf(c)]);
+  const sci=q=>{if(qz(q))return '0';const v=Number(q.p)/Number(q.q);const [m,e]=Math.abs(v).toExponential(2).split('e');return (v<0?'−':'')+m.replace('.',',')+' × 10'+sup(neg(String(+e)));};
+  const fq=q=>q.q===1n?neg(String(q.p)):neg(String(q.p))+'/'+String(q.q);
+  const fE=x=>{if(qz(x.i))return fq(x.r);
+    const c=qz(qsub(abs1(x.i),q1))?'√'+x.n:'('+fq(abs1(x.i))+')√'+x.n,sg=x.i.p<0n;
+    return qz(x.r)?(sg?'−':'')+c:fq(x.r)+(sg?' − ':' + ')+c;};
+  const abs1=q=>Q(abs(q.p),q.q);
+  const dtxt=d=>{if(d.m===0n)return '0';const s=abs(d.m).toString();let t;
+    if(d.e>=0)t=s+'0'.repeat(d.e);else{const n=-d.e;const p=s.padStart(n+1,'0');t=p.slice(0,p.length-n)+','+p.slice(p.length-n);t=t.replace(/0+$/,'').replace(/,$/,'');}
+    return (d.m<0n?'−':'')+t;};
+  const ftxt=x=>neg(String(x).replace('.',',')).replace(/e(−?)/,' × 10$1').replace(/× 10(−?)(\d+)/,(m,s,d)=>'× 10'+sup((s?'−':'')+d));
+  /* los cálculos: una sola receta que corre en las tres aritméticas */
+  const PROG={
+    sqr:(A,n)=>{const a=A.sqrt(A.int(n)),b=A.mul(a,a),c=A.sub(b,A.int(n));return [['a = √'+n,a],['b = a · a',b],['c = b − '+n,c]];},
+    tercio:A=>{const a=A.div(A.int(1),A.int(3)),b=A.mul(a,A.int(3));return [['a = 1/3',a],['b = a · 3',b]];},
+    suma:A=>{const a=A.div(A.int(1),A.int(10)),b=A.div(A.int(2),A.int(10)),c=A.add(a,b),d=A.div(A.int(3),A.int(10)),e=A.sub(c,d);
+      return [['a = 0,1',a],['b = 0,2',b],['c = a + b',c],['d = 0,3',d],['e = c − d',e]];},
+    inv:(A,n)=>{const a=A.div(A.int(1),A.int(n)),b=A.mul(a,A.int(n));return [['a = 1/'+n,a],['b = a · '+n,b]];}
+  };
+  const NOTA={
+    sqr:'La raíz de n, si n no es un cuadrado perfecto, no cabe en ningún decimal ni en ninguna fracción: toda calculadora la corta. Al elevar al cuadrado, ese corte regresa como error. La columna exacta no corta nada: sabe que (√n)² = n. Prueba n = 4 o n = 9: la raíz es exacta y el error desaparece.',
+    tercio:'En decimal, 1/3 tiene infinitas cifras, así que la calculadora de pocas cifras da 0,333… y al multiplicar por 3 queda 0,999…. La coma flotante guarda 1/3 en binario con un redondeo que, al multiplicar por 3 y redondear otra vez, justo regresa a 1: es suerte del redondeo, no una garantía. Cambia al cálculo (1/n) · n y prueba n = 49.',
+    suma:'Los decimales 0,1, 0,2 y 0,3 son exactos en base 10 pero infinitos en base 2, que es la que usa la computadora. La calculadora decimal los guarda sin error; la coma flotante guarda el más cercano que cabe, y la suma deja un resto minúsculo en vez de 0.',
+    inv:'Para casi todos los n, (1/n) · n da 1 en coma flotante, pero no para todos: con n = 49 da 0,9999999999999999. Con pocas cifras decimales falla mucho más seguido.'
+  };
+  let R=null;
+  const dibujar=canvasWidget($('#c2e-cv'),w=>w<520?.7:.4,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!R)return;
+    const pl=52,pr=14,pt=14,pb=26,pw=w-pl-pr,ph=h-pt-pb,S=R.length;
+    const Y=l=>pt+(0-l)/(19)*ph; // l = log10 del error entre 0 y −17; −18.5 = cero
+    const Yv=v=>v===null?Y(-18):Y(Math.max(-17,Math.min(0,v)));
+    const Xp=i=>pl+(S===1?pw/2:(i+.5)/S*pw);
+    ctx.font='11px '+tok('--f-mono');ctx.textBaseline='middle';ctx.textAlign='right';
+    [0,-4,-8,-12,-16].forEach(l=>{ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pl,Y(l));ctx.lineTo(pl+pw,Y(l));ctx.stroke();ctx.fillStyle=tok('--muted');ctx.fillText('10'+sup(neg(String(l))),pl-6,Y(l));});
+    ctx.strokeStyle=tok('--muted');ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(pl,Y(-18));ctx.lineTo(pl+pw,Y(-18));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=tok('--muted');ctx.fillText('cero',pl-6,Y(-18));
+    ctx.textAlign='center';ctx.textBaseline='top';R.forEach((r,i)=>ctx.fillText(r.nom.split(' ')[0],Xp(i),h-pb+6));
+    [['dec','--c-apl',-4],['fl','--accent',4]].forEach(([k,col,dx])=>{
+      ctx.strokeStyle=tok(col);ctx.fillStyle=tok(col);ctx.lineWidth=2;ctx.beginPath();
+      R.forEach((r,i)=>{const y=Yv(r[k].l);i?ctx.lineTo(Xp(i)+dx,y):ctx.moveTo(Xp(i)+dx,y);});ctx.stroke();
+      R.forEach((r,i)=>{ctx.beginPath();ctx.arc(Xp(i)+dx,Yv(r[k].l),5,0,7);ctx.fill();});});
+  });
+  function calcular(){
+    const op=$('#c2e-op').value,n=+$('#c2e-n').value,k=+$('#c2e-k').value;
+    const usaN=op==='sqr'||op==='inv';$('#c2e-n').disabled=!usaN;
+    $('#c2e-n-o').textContent=usaN?String(n):'no se usa';$('#c2e-k-o').textContent=String(k);
+    $('#c2e-hd').textContent='Decimal con '+k+' cifras';
+    const e=PROG[op](EX,n),d=PROG[op](DE(k),n),f=PROG[op](FL,n);
+    R=e.map(([nom,ve],i)=>{
+      const a=aproxQ(ve),dq=deQ(d[i][1]),fq2=flQ(f[i][1]);
+      const ed=qsub(dq,a),ef=qsub(fq2,a);
+      const L=q=>qz(q)?null:Math.log10(Math.abs(Number(q.p)/Number(q.q)));
+      const irr=!qz(ve.i);
+      return {nom,e:ve,irr,ap:a,dec:{v:d[i][1],err:ed,l:L(ed)},fl:{v:f[i][1],err:ef,l:L(ef)}};});
+    const tb=$('#c2e-tabla tbody');tb.innerHTML='';
+    R.forEach(r=>{
+      const tr=document.createElement('tr');
+      const celda=(txt,sub,mal)=>{const td=document.createElement('td');td.className='v '+(mal===undefined?'':mal?'mal':'bien');td.appendChild(document.createTextNode(txt));const s=document.createElement('small');s.textContent=sub;td.appendChild(s);return td;};
+      const th=document.createElement('th');th.scope='row';th.textContent=r.nom;tr.appendChild(th);
+      const ap=Number(r.ap.p)/Number(r.ap.q);
+      tr.appendChild(celda(fE(r.e),r.irr?'no tiene fin: ≈ '+neg(String(Math.round(ap*1e9)/1e9)).replace('.',',')+'…':'exacta',undefined));
+      tr.appendChild(celda(dtxt(r.dec.v),qz(r.dec.err)?'error: 0':'error: '+sci(r.dec.err),!qz(r.dec.err)));
+      tr.appendChild(celda(ftxt(r.fl.v),qz(r.fl.err)?'error: 0':'error: '+sci(r.fl.err),!qz(r.fl.err)));
+      tb.appendChild(tr);});
+    const U=R[R.length-1];
+    const pd=R.findIndex(r=>!qz(r.dec.err)),pf=R.findIndex(r=>!qz(r.fl.err));
+    let s='<span class="big">Resultado exacto: '+fE(U.e)+'</span>';
+    s+='<span>Decimal con '+k+' cifras: '+dtxt(U.dec.v)+(qz(U.dec.err)?' (sin error)':', con error '+sci(U.dec.err))+(pd>=0?'. El error aparece en el paso «'+R[pd].nom+'».':'.')+'</span>';
+    s+='<span>Coma flotante: '+ftxt(U.fl.v)+(qz(U.fl.err)?' (sin error)':', con error '+sci(U.fl.err))+(pf>=0?'. El error aparece en el paso «'+R[pf].nom+'».':'.')+'</span>';
+    if(op==='sqr'&&qz(U.e.i)===true&&U.irr===false&&Math.sqrt(n)%1===0)s+='<span class="ok">n = '+n+' es un cuadrado perfecto: su raíz es exacta en las tres aritméticas.</span>';
+    s+='<span>'+NOTA[op]+'</span>';
+    $('#c2e-out').innerHTML=s;dibujar();
+  }
+  ['op','n','k'].forEach(i=>$('#c2e-'+i).addEventListener('input',calcular));
+  calcular();
+})();
+</script>
+</body>
+</html>

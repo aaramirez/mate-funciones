@@ -32,11 +32,13 @@ function frame(ctx,w,h,v){
   ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
   if(y0<=0&&y1>=0){ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.stroke();}
   if(x0<=0&&x1>=0){ctx.beginPath();ctx.moveTo(X(0),p.t);ctx.lineTo(X(0),p.t+ph);ctx.stroke();}
+  // v.etiqueta: formato de las marcas de los ejes (coma decimal, múltiplos de π…); sin ella, short
+  const et=v.etiqueta||short;
   ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');
   ctx.textAlign='center';ctx.textBaseline='top';
-  for(let x=Math.ceil(x0/sx)*sx;x<=x1+1e-9;x+=sx)ctx.fillText(short(x),X(x),p.t+ph+5);
+  for(let x=Math.ceil(x0/sx)*sx;x<=x1+1e-9;x+=sx)ctx.fillText(et(x),X(x),p.t+ph+5);
   ctx.textAlign='right';ctx.textBaseline='middle';
-  for(let y=Math.ceil(y0/sy)*sy;y<=y1+1e-9;y+=sy)ctx.fillText(short(y),p.l-5,Y(y));
+  for(let y=Math.ceil(y0/sy)*sy;y<=y1+1e-9;y+=sy)ctx.fillText(et(y),p.l-5,Y(y));
   return {X,Y,IX,IY,x0,x1,y0,y1,p,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(p.l,p.t,pw,ph);ctx.clip();}};
 }
 function curve(ctx,F,f,color,lw,dash){
@@ -70,7 +72,7 @@ function ring(ctx,x,y,color,fill){ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx
 /* ---------- Navegación entre páginas y avance ---------- */
 // Datos del curso: los escribe el motor al generar el sitio
 const CURSO={"prefijo": "fun-"};
-const PAGES=[["index", "index.html", "", "Inicio", 0, 0], ["temario", "temario.html", "", "Tabla de contenido", 0, "temario"], ["plano-y-graficas", "01-plano-y-graficas.html", "01", "Plano y gráficas", 1, 1], ["dominio-rango-y-formulas", "02-dominio-rango-y-formulas.html", "02", "Dominio y fórmulas", 1, 1], ["transformaciones-de-graficas", "03-transformaciones-de-graficas.html", "03", "Transformaciones", 1, 1], ["composicion-e-inversa", "04-composicion-e-inversa.html", "04", "Composición e inversa", 1, 1], ["potencias-y-raices", "05-potencias-y-raices.html", "05", "Potencias y raíces", 1, 2], ["polinomios", "06-polinomios.html", "06", "Polinomios", 1, 2], ["funciones-racionales", "07-funciones-racionales.html", "07", "Funciones racionales", 1, 2], ["exponencial-y-logaritmo", "08-exponencial-y-logaritmo.html", "08", "Exponencial y logaritmo", 1, 3], ["trigonometricas", "09-trigonometricas.html", "09", "Trigonométricas", 1, 3], ["trigonometricas-inversas", "10-trigonometricas-inversas.html", "10", "Trigonométricas inversas", 1, 3], ["ecuaciones-con-graficas", "11-ecuaciones-con-graficas.html", "11", "Ecuaciones con gráficas", 1, 4], ["modelar-con-funciones", "12-modelar-con-funciones.html", "12", "Modelar", 1, 4]];
+const PAGES=[["index", "index.html", "", "Inicio", 0, 0], ["temario", "temario.html", "", "Tabla de contenido", 0, "temario"], ["plano-y-graficas", "01-plano-y-graficas.html", "01", "Plano y gráficas", 0, 1], ["dominio-rango-y-formulas", "02-dominio-rango-y-formulas.html", "02", "Dominio y fórmulas", 0, 1], ["transformaciones-de-graficas", "03-transformaciones-de-graficas.html", "03", "Transformaciones", 0, 1], ["composicion-e-inversa", "04-composicion-e-inversa.html", "04", "Composición e inversa", 0, 1], ["potencias-y-raices", "05-potencias-y-raices.html", "05", "Potencias y raíces", 0, 2], ["polinomios", "06-polinomios.html", "06", "Polinomios", 0, 2], ["funciones-racionales", "07-funciones-racionales.html", "07", "Funciones racionales", 0, 2], ["exponencial-y-logaritmo", "08-exponencial-y-logaritmo.html", "08", "Exponencial y logaritmo", 0, 3], ["trigonometricas", "09-trigonometricas.html", "09", "Trigonométricas", 0, 3], ["trigonometricas-inversas", "10-trigonometricas-inversas.html", "10", "Trigonométricas inversas", 0, 3], ["ecuaciones-con-graficas", "11-ecuaciones-con-graficas.html", "11", "Ecuaciones con gráficas", 0, 4], ["modelar-con-funciones", "12-modelar-con-funciones.html", "12", "Modelar", 0, 4]];
 const ETAPAS=[["temario", "Tabla de contenido"], [1, "Parte 1 · El lenguaje de las gráficas"], [2, "Parte 2 · Las funciones algebraicas"], [3, "Parte 3 · Las funciones trascendentes"], [4, "Parte 4 · Resolver y modelar con funciones"]];
 const PREF=CURSO.prefijo;
 const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};

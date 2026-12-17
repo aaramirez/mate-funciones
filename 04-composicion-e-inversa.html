@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Composición e inversa · Funciones · Funciones</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Las funciones reales y sus gráficas: dominio y rango, transformaciones, composición e inversa, polinomios, funciones racionales, exponencial y logaritmo, trigonométricas y sus inversas, ecuaciones resueltas con gráficas y modelos a partir de datos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="composicion-e-inversa">
+<header class="topbar"><a class="brand" href="index.html"><b>Funciones</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 12</span><h1>Composición y función inversa</h1><p class="lede">Casi toda fórmula complicada es una cadena de funciones simples: una recibe a x y le entrega su resultado a la siguiente. Saber encadenar, saber en qué parte del eje la cadena funciona y saber descomponer una fórmula en sus piezas es la mitad de dibujar gráficas. La otra mitad es deshacer la cadena: una función estrictamente monótona se puede invertir, y su gráfica es el reflejo de la original en la recta y = x.</p><p class="descargas"><a href="04-composicion-e-inversa.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Componer: la salida de una es la entrada de otra</h2><div class="prose"><p>Una tienda anuncia un precio de 100. En la caja pasan dos cosas: se resta un descuento de 5 y se suma un recargo del 10 %. Si primero se descuenta y luego se recarga, se paga <span class="math">(100-5)\cdot1{,}1=104{,}5</span>. Si primero se recarga y luego se descuenta, se paga <span class="math">100\cdot1{,}1-5=105</span>. Las dos máquinas son las mismas; lo que cambia es el orden, y con él el resultado.</p><p>Eso es <b>componer</b> funciones: conectar la salida de una con la entrada de otra.</p></div><div class="enunciado enunciado-definicion" id="c04-composicion"><p class="enunciado-t"><b>Definición 4.1</b> <span class="nombre">(composición)</span></p><p>Dadas dos funciones <span class="math">f</span> y <span class="math">g</span>, la <b>composición</b> (<i>composition</i>) de <span class="math">g</span> con <span class="math">f</span> es la función <span class="math">g\circ f</span> definida por</p><div class="math-display">(g\circ f)(x)=g\bigl(f(x)\bigr).</div><p>Se lee «<span class="math">g</span> después de <span class="math">f</span>»: primero actúa <span class="math">f</span>, que es la máquina más cercana a <span class="math">x</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c04-ej-orden"><p class="enunciado-t"><b>Ejemplo 4.2</b> <span class="nombre">(el orden importa)</span></p><p>Sean <span class="math">f(x)=x+3</span> y <span class="math">g(x)=x^2</span>. Entonces <span class="math">(g\circ f)(x)=(x+3)^2</span> y <span class="math">(f\circ g)(x)=x^2+3</span>. Con <span class="math">x=2</span> la primera da <span class="math">25</span> y la segunda <span class="math">7</span>. La composición <b>no</b> es conmutativa, y tampoco es el producto: <span class="math">g(f(x))</span> no es <span class="math">g(x)\cdot f(x)</span>.</p></div><figure class="fig fig-esquema" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 800 308" style="min-width:640px" role="img" aria-label="Dos filas de máquinas en cadena. Primera fila, g después de f: entra x igual a 2, la máquina f suma 3 y sale 5, la máquina g eleva al cuadrado y sale 25. Segunda fila, f después de g: entra el mismo 2, la máquina g eleva al cuadrado y sale 4, la máquina f suma 3 y sale 7. El orden cambia el resultado: 25 frente a 7.">
+<defs><marker id="m04-d1-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-tra">DOS MÁQUINAS EN CADENA: EL ORDEN CAMBIA EL RESULTADO</text>
+<text x="20" y="52" class="t t-b t-mono k-tra">g ∘ f</text>
+<circle cx="62" cy="94" r="32" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="62" y="99" class="t t-b t-mono" text-anchor="middle">x = 2</text>
+<path d="M96 94 L150 94" class="ln" marker-end="url(#m04-d1-mut)"/>
+<rect x="152" y="66" width="150" height="56" rx="10" class="c-tra"/>
+<text x="227" y="88" class="t t-b" text-anchor="middle">f: sumar 3</text>
+<text x="227" y="108" class="t t-s t-mono" text-anchor="middle">x + 3</text>
+<path d="M304 94 L372 94" class="ln" marker-end="url(#m04-d1-mut)"/>
+<circle cx="400" cy="94" r="26" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="400" y="99" class="t t-b t-mono" text-anchor="middle">5</text>
+<path d="M428 94 L496 94" class="ln" marker-end="url(#m04-d1-mut)"/>
+<rect x="498" y="66" width="150" height="56" rx="10" class="c-apl"/>
+<text x="573" y="88" class="t t-b" text-anchor="middle">g: elevar al cuadrado</text>
+<text x="573" y="108" class="t t-s t-mono" text-anchor="middle">u²</text>
+<path d="M650 94 L710 94" class="ln" marker-end="url(#m04-d1-mut)"/>
+<circle cx="738" cy="94" r="26" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="738" y="99" class="t t-b t-mono" text-anchor="middle">25</text>
+<text x="20" y="162" class="t t-b t-mono k-tra">f ∘ g</text>
+<circle cx="62" cy="204" r="32" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="62" y="209" class="t t-b t-mono" text-anchor="middle">x = 2</text>
+<path d="M96 204 L150 204" class="ln" marker-end="url(#m04-d1-mut)"/>
+<rect x="152" y="176" width="150" height="56" rx="10" class="c-tra"/>
+<text x="227" y="198" class="t t-b" text-anchor="middle">g: elevar al cuadrado</text>
+<text x="227" y="218" class="t t-s t-mono" text-anchor="middle">x²</text>
+<path d="M304 204 L372 204" class="ln" marker-end="url(#m04-d1-mut)"/>
+<circle cx="400" cy="204" r="26" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="400" y="209" class="t t-b t-mono" text-anchor="middle">4</text>
+<path d="M428 204 L496 204" class="ln" marker-end="url(#m04-d1-mut)"/>
+<rect x="498" y="176" width="150" height="56" rx="10" class="c-apl"/>
+<text x="573" y="198" class="t t-b" text-anchor="middle">f: sumar 3</text>
+<text x="573" y="218" class="t t-s t-mono" text-anchor="middle">u + 3</text>
+<path d="M650 204 L710 204" class="ln" marker-end="url(#m04-d1-mut)"/>
+<circle cx="738" cy="204" r="26" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="738" y="209" class="t t-b t-mono" text-anchor="middle">7</text>
+<text x="400" y="150" class="t t-s t-mono k-enl" text-anchor="middle">(g ∘ f)(2) = g(f(2)) = (2 + 3)² = 25</text>
+<text x="400" y="260" class="t t-s t-mono k-enl" text-anchor="middle">(f ∘ g)(2) = f(g(2)) = 2² + 3 = 7</text>
+<text x="400" y="292" class="t t-s t-m" text-anchor="middle">Se lee de derecha a izquierda: en g ∘ f, la primera máquina es f.</text>
+</svg></div><figcaption><b>Las mismas dos máquinas, en los dos órdenes.</b> En la fila de arriba entra <span class="math">x=2</span>, la máquina <span class="math">f</span> suma 3 y sale 5, la máquina <span class="math">g</span> eleva al cuadrado y sale 25. En la de abajo el mismo 2 pasa primero por <span class="math">g</span> (sale 4) y luego por <span class="math">f</span> (sale 7).</figcaption></figure><div class="prose"><p>Lo que sí cumple la composición es la <b>asociatividad</b> (<i>associativity</i>), <span class="math">h\circ(g\circ f)=(h\circ g)\circ f</span>, y que la <b>función identidad</b> (<i>identity function</i>) <span class="math">\operatorname{id}(x)=x</span> no cambia nada: <span class="math">f\circ\operatorname{id}=f=\operatorname{id}\circ f</span>. Ambas se demuestran para funciones cualesquiera en el <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/07-funciones-como-conjuntos.html" target="_blank" rel="noopener">capítulo de funciones de Lógica y conjuntos</a>, junto con la composición de relaciones. Aquí interesa lo que ese capítulo no mira: la gráfica y la fórmula de la función compuesta.</p></div><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La cadena de máquinas: conecta dos o tres funciones y sigue un punto por la cadena hasta la gráfica final</h3></div><p class="hint">Elige hasta tres máquinas, en orden, y mueve la entrada <span class="math">x</span>. La cadena muestra el valor que sale de cada máquina y la gráfica dibuja la composición completa con el punto que sigues; la primera máquina queda en guiones grises. Si una máquina recibe un valor que no acepta, la cadena se corta y el punto se apaga. Cambia el orden de dos máquinas y compara las gráficas.</p><style>
+[id="04-lab-1"] .c4a-cadena{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;background:var(--paper);border-radius:10px;padding:10px 12px}
+[id="04-lab-1"] .c4a-v{font-family:var(--f-mono);font-size:.92rem;font-weight:600;border:1.5px solid var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 12px;min-width:3.2em;text-align:center}
+[id="04-lab-1"] .c4a-v.c4a-mal{border-color:var(--c-apl);background:var(--card);color:var(--c-apl)}
+[id="04-lab-1"] .c4a-v.c4a-fin{border-color:var(--good);background:var(--good-soft)}
+[id="04-lab-1"] .c4a-v.c4a-sin{border-style:dashed;color:var(--muted);background:transparent;border-color:var(--line)}
+[id="04-lab-1"] .c4a-m{font-size:.84rem;border:1.5px solid var(--c-tra);background:var(--card);border-radius:8px;padding:4px 10px;text-align:center;line-height:1.25}
+[id="04-lab-1"] .c4a-m b{display:block;font-family:var(--f-mono);font-size:.9rem}
+[id="04-lab-1"] .c4a-m.c4a-sin{opacity:.45}
+[id="04-lab-1"] .c4a-a{color:var(--muted)}
+</style>
+<div class="opciones">
+  <label>Primera máquina f <select id="c4a-f"></select></label>
+  <label>Segunda máquina g <select id="c4a-g"></select></label>
+  <label>Tercera máquina h <select id="c4a-h"></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Entrada x <output id="c4a-x-o"></output>
+    <input id="c4a-x" type="range" min="-400" max="400" step="1" value="350"></label>
+</div>
+<div class="c4a-cadena" id="c4a-cadena" aria-live="polite"></div>
+<canvas id="c4a-cv" role="img" aria-label="Gráfica de la composición de las máquinas elegidas, con la primera máquina en guiones grises y un punto naranja sobre la curva compuesta en la entrada x elegida; líneas punteadas lo unen con los ejes"></canvas>
+<p class="hint">Arrastra el punto naranja a lo largo de la gráfica, o usa el deslizador (con el teclado, de a una centésima). Si x cae donde una máquina no funciona, el punto se apaga.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>la cadena completa</span><span><i style="background:var(--muted)"></i>solo la primera máquina f</span><span><i style="background:var(--warm)"></i>la entrada x que sigues</span></div>
+<div class="readout texto" id="c4a-out" aria-live="polite"></div></div></section>
+<section><h2>Dominio de una composición</h2><div class="prose"><p>En la caja de la tienda cualquier precio sirve. Con las funciones pasa otra cosa: cada máquina acepta solo ciertos números. Para que <span class="math">g(f(x))</span> exista hacen falta dos cosas: que <span class="math">f</span> acepte a <span class="math">x</span> y que <span class="math">g</span> acepte el valor <span class="math">f(x)</span> que le llega.</p></div><div class="enunciado enunciado-proposicion" id="c04-dominio"><p class="enunciado-t"><b>Proposición 4.3</b> <span class="nombre">(dominio de la composición)</span></p><p><span class="math">\operatorname{dom}(g\circ f)=\{x\in\operatorname{dom}f : f(x)\in\operatorname{dom}g\}.</span></p></div><div class="prose"><p>La proposición es la definición leída con cuidado. Se ve mejor con números: con <span class="math">f(x)=x-3</span> y <span class="math">g(u)=\sqrt{u}</span>, los valores <span class="math">x=1</span> y <span class="math">x=2</span> dan <span class="math">f(x)=-2</span> y <span class="math">-1</span>, que la raíz no recibe. Solo sobreviven los <span class="math">x</span> con <span class="math">x-3\ge0</span>.</p></div><figure class="fig fig-flujo" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 800 410" style="min-width:640px" role="img" aria-label="Tres columnas de círculos. A la izquierda las entradas x iguales a 1, 2, 3, 4 y 7; en el centro los valores u igual a x menos 3, que son menos 2, menos 1, 0, 1 y 4; a la derecha las salidas de la raíz cuadrada. Una zona verde marca el dominio de la raíz, u mayor o igual que 0. Las entradas 1 y 2 producen u negativo, que la raíz no recibe, y sus flechas terminan en una cruz. Las entradas 3, 4 y 7 llegan a las salidas 0, 1 y 2. El dominio de la composición es el intervalo de 3 a infinito, cerrado en 3.">
+<defs><marker id="m04-d2-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-tra">f(x) = x − 3 SEGUIDA DE g(u) = √u: QUIÉN SOBREVIVE</text>
+<text x="110" y="54" class="t t-s t-b k-tra" text-anchor="middle">entrada x</text>
+<text x="400" y="54" class="t t-s t-b k-tra" text-anchor="middle">u = f(x)</text>
+<text x="690" y="54" class="t t-s t-b k-tra" text-anchor="middle">y = g(u)</text>
+<rect x="335" y="162" width="130" height="174" rx="14" class="c-enl" style="fill-opacity:.35"/>
+<text x="400" y="362" class="t t-s t-b k-enl" text-anchor="middle">dominio de g: u ≥ 0</text>
+<circle cx="110" cy="74" r="20" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="110" y="79" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="400" cy="74" r="20" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="400" y="79" class="t t-b t-mono" text-anchor="middle">−2</text>
+<path d="M132 74 L378 74" class="ln" marker-end="url(#m04-d2-mut)"/>
+<path d="M422 74 L490 74" class="ln" style="stroke:var(--c-apl);stroke-width:1.4;stroke-dasharray:4 4"/>
+<text x="500" y="79" class="t t-b k-apl" text-anchor="start" style="font-size:22px">×</text>
+<text x="524" y="78" class="t t-s k-apl" text-anchor="start">g no la recibe</text>
+<circle cx="110" cy="130" r="20" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="110" y="135" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="400" cy="130" r="20" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.6"/>
+<text x="400" y="135" class="t t-b t-mono" text-anchor="middle">−1</text>
+<path d="M132 130 L378 130" class="ln" marker-end="url(#m04-d2-mut)"/>
+<path d="M422 130 L490 130" class="ln" style="stroke:var(--c-apl);stroke-width:1.4;stroke-dasharray:4 4"/>
+<text x="500" y="135" class="t t-b k-apl" text-anchor="start" style="font-size:22px">×</text>
+<text x="524" y="134" class="t t-s k-apl" text-anchor="start">g no la recibe</text>
+<circle cx="110" cy="186" r="20" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="110" y="191" class="t t-b t-mono" text-anchor="middle">3</text>
+<circle cx="400" cy="186" r="20" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="400" y="191" class="t t-b t-mono" text-anchor="middle">0</text>
+<path d="M132 186 L378 186" class="ln" marker-end="url(#m04-d2-mut)"/>
+<path d="M422 186 L668 186" class="ln" marker-end="url(#m04-d2-mut)"/>
+<circle cx="690" cy="186" r="20" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="690" y="191" class="t t-b t-mono" text-anchor="middle">0</text>
+<circle cx="110" cy="242" r="20" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="110" y="247" class="t t-b t-mono" text-anchor="middle">4</text>
+<circle cx="400" cy="242" r="20" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="400" y="247" class="t t-b t-mono" text-anchor="middle">1</text>
+<path d="M132 242 L378 242" class="ln" marker-end="url(#m04-d2-mut)"/>
+<path d="M422 242 L668 242" class="ln" marker-end="url(#m04-d2-mut)"/>
+<circle cx="690" cy="242" r="20" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="690" y="247" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="110" cy="298" r="20" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="110" y="303" class="t t-b t-mono" text-anchor="middle">7</text>
+<circle cx="400" cy="298" r="20" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="400" y="303" class="t t-b t-mono" text-anchor="middle">4</text>
+<path d="M132 298 L378 298" class="ln" marker-end="url(#m04-d2-mut)"/>
+<path d="M422 298 L668 298" class="ln" marker-end="url(#m04-d2-mut)"/>
+<circle cx="690" cy="298" r="20" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="690" y="303" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="400" y="394" class="t t-s t-mono k-enl" text-anchor="middle">Sobreviven los x con x − 3 ≥ 0: el dominio de g ∘ f es [3, ∞).</text>
+</svg></div><figcaption><b>Quién sobrevive a la cadena.</b> Cinco entradas pasan por <span class="math">f(x)=x-3</span> y llegan a la raíz cuadrada. La zona verde es el dominio de <span class="math">g</span>, <span class="math">u\ge0</span>. Las entradas 1 y 2 producen números negativos y sus flechas terminan en una cruz; las otras tres llegan a la salida.</figcaption></figure><div class="prose"><p>Un caso que conviene tener presente: el logaritmo natural <span class="math">\ln</span> (la tecla <code>ln</code> de la calculadora) solo acepta números positivos, vale <span class="math">0</span> en <span class="math">x=1</span> y es negativo entre <span class="math">0</span> y <span class="math">1</span>. Las propiedades de <span class="math">\ln</span> y de la exponencial <span class="math">e^x</span> se desarrollan en el <a href="08-exponencial-y-logaritmo.html">capítulo 8</a>; aquí basta con esas tres.</p></div><div class="enunciado enunciado-ejemplo" id="c04-ej-dominio"><p class="enunciado-t"><b>Ejemplo 4.4</b> <span class="nombre">(la raíz y el logaritmo, en los dos órdenes)</span></p><p>Para <span class="math">\sqrt{\ln x}</span> se aplica primero <span class="math">\ln</span> y luego la raíz: <span class="math">\ln x</span> existe si <span class="math">x&gt;0</span> y la raíz lo acepta si <span class="math">\ln x\ge0</span>, es decir, si <span class="math">x\ge1</span>. El dominio es <span class="math">[1,\infty)</span>. Para <span class="math">\ln\sqrt{x}</span> se aplica primero la raíz y luego <span class="math">\ln</span>: <span class="math">\sqrt{x}</span> existe si <span class="math">x\ge0</span> y <span class="math">\ln</span> lo acepta si <span class="math">\sqrt{x}&gt;0</span>, es decir, si <span class="math">x&gt;0</span>. El dominio es <span class="math">(0,\infty)</span>.</p></div><figure class="fig fig-comparacion" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 800 330" style="min-width:640px" role="img" aria-label="Dos ejes a la izquierda y a la derecha, de menos 1 a 5. A la izquierda, la raíz de ln x: primero el dominio de ln, el intervalo abierto desde 0; después se exige que ln x sea mayor o igual que 0 y queda el intervalo cerrado desde 1 hasta infinito. A la derecha, ln de la raíz de x: primero el dominio de la raíz, el intervalo cerrado desde 0; después se exige que la raíz sea mayor que 0 y queda el intervalo abierto desde 0 hasta infinito.">
+<defs><marker id="m04-d3-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m04-d3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-tra">LAS MISMAS DOS MÁQUINAS, EN LOS DOS ÓRDENES: √ Y ln</text>
+<text x="20" y="48" class="t t-b t-mono k-tra">√(ln x) = (√ ∘ ln)(x)</text>
+<text x="20" y="68" class="t t-s t-m">1. dom ln: ln x existe si x > 0</text>
+<path d="M34 96 L398 96" class="ln apagado"/>
+<path d="M90 96 L381.2 96" class="ln" style="stroke:var(--accent);stroke-width:6"/>
+<path d="M381.2 96 L412 96" class="ln" style="stroke:var(--accent);stroke-width:6" marker-end="url(#m04-d3-acc)"/>
+<circle cx="90" cy="96" r="6" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<text x="20" y="130" class="t t-s t-m">2. además √(ln x) pide ln x ≥ 0, o sea x ≥ 1</text>
+<path d="M34 158 L398 158" class="ln apagado"/>
+<path d="M146 158 L381.2 158" class="ln" style="stroke:var(--c-apl);stroke-width:6"/>
+<path d="M381.2 158 L412 158" class="ln" style="stroke:var(--c-apl);stroke-width:6" marker-end="url(#m04-d3-apl)"/>
+<circle cx="146" cy="158" r="6" style="fill:var(--c-apl)"/>
+<path d="M34 202 L34 208" class="ln"/>
+<text x="34" y="222" class="t t-s t-mono" text-anchor="middle">−1</text>
+<path d="M90 202 L90 208" class="ln"/>
+<text x="90" y="222" class="t t-s t-mono" text-anchor="middle">0</text>
+<path d="M146 202 L146 208" class="ln"/>
+<text x="146" y="222" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M202 202 L202 208" class="ln"/>
+<text x="202" y="222" class="t t-s t-mono" text-anchor="middle">2</text>
+<path d="M258 202 L258 208" class="ln"/>
+<text x="258" y="222" class="t t-s t-mono" text-anchor="middle">3</text>
+<path d="M314 202 L314 208" class="ln"/>
+<text x="314" y="222" class="t t-s t-mono" text-anchor="middle">4</text>
+<path d="M370 202 L370 208" class="ln"/>
+<text x="370" y="222" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="20" y="248" class="t t-s t-mono t-b k-apl">dominio: [1, ∞)</text>
+<text x="420" y="48" class="t t-b t-mono k-tra">ln(√x) = (ln ∘ √)(x)</text>
+<text x="420" y="68" class="t t-s t-m">1. dom √: √x existe si x ≥ 0</text>
+<path d="M434 96 L798 96" class="ln apagado"/>
+<path d="M490 96 L781.2 96" class="ln" style="stroke:var(--accent);stroke-width:6"/>
+<path d="M781.2 96 L812 96" class="ln" style="stroke:var(--accent);stroke-width:6" marker-end="url(#m04-d3-acc)"/>
+<circle cx="490" cy="96" r="6" style="fill:var(--accent)"/>
+<text x="420" y="130" class="t t-s t-m">2. además ln(√x) pide √x > 0, o sea x > 0</text>
+<path d="M434 158 L798 158" class="ln apagado"/>
+<path d="M490 158 L781.2 158" class="ln" style="stroke:var(--c-apl);stroke-width:6"/>
+<path d="M781.2 158 L812 158" class="ln" style="stroke:var(--c-apl);stroke-width:6" marker-end="url(#m04-d3-apl)"/>
+<circle cx="490" cy="158" r="6" style="fill:var(--card);stroke:var(--c-apl);stroke-width:2.2"/>
+<path d="M434 202 L434 208" class="ln"/>
+<text x="434" y="222" class="t t-s t-mono" text-anchor="middle">−1</text>
+<path d="M490 202 L490 208" class="ln"/>
+<text x="490" y="222" class="t t-s t-mono" text-anchor="middle">0</text>
+<path d="M546 202 L546 208" class="ln"/>
+<text x="546" y="222" class="t t-s t-mono" text-anchor="middle">1</text>
+<path d="M602 202 L602 208" class="ln"/>
+<text x="602" y="222" class="t t-s t-mono" text-anchor="middle">2</text>
+<path d="M658 202 L658 208" class="ln"/>
+<text x="658" y="222" class="t t-s t-mono" text-anchor="middle">3</text>
+<path d="M714 202 L714 208" class="ln"/>
+<text x="714" y="222" class="t t-s t-mono" text-anchor="middle">4</text>
+<path d="M770 202 L770 208" class="ln"/>
+<text x="770" y="222" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="420" y="248" class="t t-s t-mono t-b k-apl">dominio: (0, ∞)</text>
+<text x="400" y="318" class="t t-s t-m" text-anchor="middle">El orden cambia el dominio: de las dos, solo la segunda acepta x entre 0 y 1.</text>
+</svg></div><figcaption><b>Las mismas dos máquinas, dos dominios.</b> A la izquierda, <span class="math">\sqrt{\ln x}</span>: la primera etapa deja <span class="math">(0,\infty)</span> y la segunda exige <span class="math">\ln x\ge0</span>, lo que deja <span class="math">[1,\infty)</span>. A la derecha, <span class="math">\ln\sqrt{x}</span>: la primera deja <span class="math">[0,\infty)</span> y la segunda exige <span class="math">\sqrt{x}&gt;0</span>, lo que deja <span class="math">(0,\infty)</span>.</figcaption></figure><div class="prose"><p>El <b>rango</b> de la composición también sale de la cadena, etapa por etapa. Para <span class="math">e^{-x^2}</span>: <span class="math">u=x^2</span> recorre <span class="math">[0,\infty)</span>, <span class="math">v=-u</span> recorre <span class="math">(-\infty,0]</span> y <span class="math">e^v</span> recorre <span class="math">(0,1]</span>, porque <span class="math">e^0=1</span> y <span class="math">e^v</span> se acerca a <span class="math">0</span> sin llegar cuando <span class="math">v</span> es muy negativo. El rango es <span class="math">(0,1]</span>. En general, <span class="math">\operatorname{rango}(g\circ f)</span> es lo que <span class="math">g</span> hace con el rango de <span class="math">f</span> (el <a href="02-dominio-rango-y-formulas.html">capítulo 2</a> enseña a hallar rangos).</p><p>Hay una trampa frecuente: simplificar una fórmula compuesta puede cambiar su dominio. Se cumple <span class="math">(\sqrt{x})^2=x</span>, pero solo para <span class="math">x\ge0</span>, mientras que la función <span class="math">x</span> acepta todos los reales. Y <span class="math">\sqrt{x^2}</span> no es <span class="math">x</span> sino <span class="math">\lvert x\rvert</span>. Por eso el dominio se calcula <b>antes</b> de simplificar, sobre la fórmula tal como llegó (el dominio natural se explica en el <a href="02-dominio-rango-y-formulas.html">capítulo 2</a>).</p></div><div class="lab" id="04-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El dominio de una composición: encadena √ y log en los dos órdenes y mira qué parte del eje x sobrevive a cada etapa</h3></div><p class="hint">Elige la máquina que va primero y la que va después (están <span class="math">\sqrt{x}</span>, <span class="math">\ln x</span>, <span class="math">1/x</span> y <span class="math">x^2-4</span>) y usa «Cambiar el orden» para intercambiarlas. Tres franjas sobre el eje muestran todos los <span class="math">x</span>, los que sobreviven a la primera máquina y los que sobreviven a las dos. Arrastra la línea naranja para ver dónde se pierde un <span class="math">x</span> concreto.</p><div class="opciones">
+  <label>Se aplica primero (f)
+    <select id="c4c-f"></select></label>
+  <label>Se aplica después (g)
+    <select id="c4c-g"></select></label>
+</div>
+<div class="btns"><button type="button" id="c4c-swap" class="primary">Cambiar el orden</button></div>
+<div class="ctls">
+  <label class="ctl">Un x para seguir <output id="c4c-x-o"></output>
+    <input id="c4c-x" type="range" min="-400" max="600" step="1" value="50"></label>
+</div>
+<canvas id="c4c-cv" role="img" aria-label="Tres franjas sobre el eje x de menos 4 a 6: arriba todos los x; en medio los x donde f tiene valor; abajo los x donde la composición g después de f tiene valor. Una línea vertical naranja marca el x elegido"></canvas>
+<p class="hint">Arrastra la línea naranja sobre las franjas, o usa el deslizador. La franja de abajo es el dominio de la composición: lo que sobrevive a las dos etapas.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>x que sobreviven a la primera máquina</span><span><i style="background:var(--c-apl)"></i>x que sobreviven a las dos: el dominio de g ∘ f</span><span><i style="background:var(--muted)"></i>x que se pierden</span><span><i style="background:var(--warm)"></i>el x que sigues</span></div>
+<div class="readout texto" id="c4c-out" aria-live="polite"></div></div></section>
+<section><h2>Descomponer: ver a sen(bx + c), e^(−x²) o |f(x)| como composiciones</h2><div class="prose"><p>Componer sirve para armar; descomponer sirve para entender. Delante de una fórmula complicada la pregunta útil es la de una calculadora: <b>¿qué le hago primero a <span class="math">x</span>?</b> La respuesta, paso a paso, es la cadena.</p></div><figure class="fig fig-esquema" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 800 360" style="min-width:700px" role="img" aria-label="Tres filas que descomponen una fórmula en una cadena de máquinas simples. Primera fila, e elevado a menos x al cuadrado: elevar x al cuadrado, cambiar de signo y aplicar la exponencial. Segunda fila, seno de 3x más 1: multiplicar por 3, sumar 1 y aplicar el seno. Tercera fila, valor absoluto de x al cuadrado menos 4: elevar al cuadrado, restar 4 y tomar valor absoluto. En cada fila, las dos primeras máquinas actúan dentro y la tercera, en rosa, es la función de afuera.">
+<defs><marker id="m04-d4-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-tra">TRES FÓRMULAS, DESCOMPUESTAS DE ADENTRO HACIA AFUERA</text>
+<text x="20" y="66" class="t t-b t-mono k-tra">e^(−x²)</text>
+<circle cx="190" cy="90" r="18" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="190" y="95" class="t t-b t-mono" text-anchor="middle">x</text>
+<path d="M214 90 L236 90" class="ln" marker-end="url(#m04-d4-mut)"/>
+<rect x="238" y="66" width="150" height="48" rx="10" class="c-tra"/>
+<text x="313" y="86" class="t t-s" text-anchor="middle">elevar al cuadrado</text>
+<text x="313" y="104" class="t t-s t-mono t-b" text-anchor="middle">u = x²</text>
+<path d="M394 90 L416 90" class="ln" marker-end="url(#m04-d4-mut)"/>
+<rect x="418" y="66" width="150" height="48" rx="10" class="c-tra"/>
+<text x="493" y="86" class="t t-s" text-anchor="middle">cambiar de signo</text>
+<text x="493" y="104" class="t t-s t-mono t-b" text-anchor="middle">v = −u</text>
+<path d="M574 90 L596 90" class="ln" marker-end="url(#m04-d4-mut)"/>
+<rect x="598" y="66" width="150" height="48" rx="10" class="c-apl"/>
+<text x="673" y="86" class="t t-s" text-anchor="middle">aplicar eˣ</text>
+<text x="673" y="104" class="t t-s t-mono t-b" text-anchor="middle">y = eᵛ</text>
+<text x="20" y="166" class="t t-b t-mono k-tra">sen(3x + 1)</text>
+<circle cx="190" cy="190" r="18" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="190" y="195" class="t t-b t-mono" text-anchor="middle">x</text>
+<path d="M214 190 L236 190" class="ln" marker-end="url(#m04-d4-mut)"/>
+<rect x="238" y="166" width="150" height="48" rx="10" class="c-tra"/>
+<text x="313" y="186" class="t t-s" text-anchor="middle">multiplicar por 3</text>
+<text x="313" y="204" class="t t-s t-mono t-b" text-anchor="middle">u = 3x</text>
+<path d="M394 190 L416 190" class="ln" marker-end="url(#m04-d4-mut)"/>
+<rect x="418" y="166" width="150" height="48" rx="10" class="c-tra"/>
+<text x="493" y="186" class="t t-s" text-anchor="middle">sumar 1</text>
+<text x="493" y="204" class="t t-s t-mono t-b" text-anchor="middle">v = u + 1</text>
+<path d="M574 190 L596 190" class="ln" marker-end="url(#m04-d4-mut)"/>
+<rect x="598" y="166" width="150" height="48" rx="10" class="c-apl"/>
+<text x="673" y="186" class="t t-s" text-anchor="middle">aplicar sen</text>
+<text x="673" y="204" class="t t-s t-mono t-b" text-anchor="middle">y = sen v</text>
+<text x="20" y="266" class="t t-b t-mono k-tra">|x² − 4|</text>
+<circle cx="190" cy="290" r="18" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="190" y="295" class="t t-b t-mono" text-anchor="middle">x</text>
+<path d="M214 290 L236 290" class="ln" marker-end="url(#m04-d4-mut)"/>
+<rect x="238" y="266" width="150" height="48" rx="10" class="c-tra"/>
+<text x="313" y="286" class="t t-s" text-anchor="middle">elevar al cuadrado</text>
+<text x="313" y="304" class="t t-s t-mono t-b" text-anchor="middle">u = x²</text>
+<path d="M394 290 L416 290" class="ln" marker-end="url(#m04-d4-mut)"/>
+<rect x="418" y="266" width="150" height="48" rx="10" class="c-tra"/>
+<text x="493" y="286" class="t t-s" text-anchor="middle">restar 4</text>
+<text x="493" y="304" class="t t-s t-mono t-b" text-anchor="middle">v = u − 4</text>
+<path d="M574 290 L596 290" class="ln" marker-end="url(#m04-d4-mut)"/>
+<rect x="598" y="266" width="150" height="48" rx="10" class="c-apl"/>
+<text x="673" y="286" class="t t-s" text-anchor="middle">valor absoluto</text>
+<text x="673" y="304" class="t t-s t-mono t-b" text-anchor="middle">y = |v|</text>
+<text x="238" y="344" class="t t-s k-tra">dentro (azul): lo que le pasa a x primero</text>
+<text x="540" y="344" class="t t-s k-apl">fuera (rosa): la última máquina</text>
+</svg></div><figcaption><b>Tres fórmulas descompuestas.</b> Cada fila lleva a <span class="math">x</span> por tres máquinas. Las dos primeras actúan sobre <span class="math">x</span> (en azul, «dentro»); la última, en rosa, es la función de afuera: <span class="math">e^{(\cdot)}</span>, <span class="math">\operatorname{sen}</span> o <span class="math">\lvert\cdot\rvert</span>.</figcaption></figure><div class="prose"><p>Así, <span class="math">e^{-x^2}</span> es la composición de elevar al cuadrado, cambiar de signo y aplicar <span class="math">e^x</span>; <span class="math">\operatorname{sen}(3x+1)</span> multiplica por 3, suma 1 y aplica el seno (con ángulos en radianes); y <span class="math">\lvert x^2-4\rvert</span> eleva, resta 4 y toma valor absoluto. En cada caso, la función de afuera es una del catálogo y lo de adentro es más simple que la fórmula entera.</p><p>Esto explica el <a href="03-transformaciones-de-graficas.html">capítulo 3</a>. La familia <span class="math">a\,f\bigl(b(x-c)\bigr)+d</span> es una composición con dos máquinas lineales: una <b>dentro</b> de <span class="math">f</span>, <span class="math">x\mapsto b(x-c)</span>, y otra <b>fuera</b>, <span class="math">t\mapsto at+d</span>. Lo que se hace fuera mueve la gráfica en vertical; lo que se hace dentro, en horizontal y al revés. Y <span class="math">\lvert f(x)\rvert</span> es simplemente <span class="math">\lvert\cdot\rvert\circ f</span>: la máquina de valor absoluto puesta fuera de <span class="math">f</span>, que dobla hacia arriba lo que estaba debajo del eje.</p></div><div class="enunciado enunciado-ejemplo" id="c04-ej-campana"><p class="enunciado-t"><b>Ejemplo 4.5</b> <span class="nombre">(dibujar <span class="math">e^{-x^2}</span> desde sus piezas)</span></p><p>La cadena <span class="math">x\to x^2\to-x^2\to e^{(\cdot)}</span> da la gráfica sin tabla. En <span class="math">x=0</span> el interior vale <span class="math">0</span> y <span class="math">e^0=1</span>: es el valor más alto, porque <span class="math">-x^2\le0</span> y <span class="math">e^v\le1</span> para <span class="math">v\le0</span>. Como <span class="math">x^2</span> no distingue <span class="math">x</span> de <span class="math">-x</span>, la gráfica es simétrica respecto del eje vertical. Al alejarse de <span class="math">0</span>, <span class="math">-x^2</span> se hace muy negativo y <span class="math">e^{-x^2}</span> se acerca a <span class="math">0</span> por arriba, sin tocarlo. El resultado es la campana de la estadística, y se ha dibujado solo razonando sobre la cadena.</p></div><div class="enunciado enunciado-observacion" id="c04-obs-no-unica"><p class="enunciado-t"><b>Observación 4.6</b> <span class="nombre">(la descomposición no es única)</span></p><p><span class="math">e^{-x^2}</span> también es <span class="math">e^{u}</span> aplicada a <span class="math">u=-x^2</span> en un solo paso, y <span class="math">\sqrt{x^2+1}</span> puede verse como <span class="math">\sqrt{\cdot}\circ(x^2+1)</span> o con tres máquinas. Se descompone hasta que cada pieza sea una función conocida del catálogo; más allá no hace falta.</p></div><div class="lab" id="04-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Descompón la fórmula: aparece e^(−x²) o sen(3x + 1) y arrastra las piezas en orden hasta reconstruirla</h3></div><p class="hint">Elige una fórmula y arrastra las piezas, una por una, a las casillas en el orden en que actúan sobre <span class="math">x</span>. Cada pieza correcta se queda y la gráfica azul pasa a ser la de la cadena armada hasta ahí; la gris es la meta. Sobran dos piezas que no pertenecen a la fórmula, y el botón de pista dice cuál sigue.</p><style>
+[id="04-lab-4"] .c4d-formula{font:600 1.5rem var(--f-mono);text-align:center;background:var(--paper);border-radius:10px;padding:10px 12px}
+[id="04-lab-4"] .c4d-fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px}
+[id="04-lab-4"] .c4d-x{font-family:var(--f-mono);font-weight:700;border:1.5px solid var(--c-tra);background:var(--c-tra-s);border-radius:999px;padding:6px 14px}
+[id="04-lab-4"] .c4d-flecha{color:var(--muted)}
+[id="04-lab-4"] .c4d-slot{min-width:8.5em;min-height:2.6em;border:2px dashed var(--line);border-radius:10px;background:var(--card);padding:4px 10px;font:inherit;color:var(--muted);display:grid;align-content:center;text-align:center;cursor:pointer}
+[id="04-lab-4"] .c4d-slot.c4d-lleno{border-style:solid;border-color:var(--good);background:var(--good-soft);color:var(--ink);cursor:default}
+[id="04-lab-4"] .c4d-slot.c4d-sig{border-color:var(--accent);color:var(--ink)}
+[id="04-lab-4"] .c4d-slot small{font-family:var(--f-mono);color:var(--accent)}
+[id="04-lab-4"] .c4d-pool{display:flex;flex-wrap:wrap;gap:8px;min-height:2.8em}
+[id="04-lab-4"] .c4d-chip{font:600 .88rem var(--f-display);border:1.5px solid var(--c-apl);background:var(--c-apl-s);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:grab;touch-action:none;user-select:none}
+[id="04-lab-4"] .c4d-chip.c4d-sel{outline:3px solid var(--warm);outline-offset:1px}
+[id="04-lab-4"] .c4d-chip.c4d-usada{opacity:.3;pointer-events:none}
+[id="04-lab-4"] .c4d-fantasma{position:fixed;z-index:50;pointer-events:none;opacity:.9}
+</style>
+<div class="opciones">
+  <label>La fórmula que hay que reconstruir
+    <select id="c4d-f"></select></label>
+</div>
+<div class="c4d-formula" id="c4d-formula"></div>
+<div class="c4d-fila" id="c4d-fila"></div>
+<p class="hint">Arrastra cada pieza a la casilla que sigue, empezando por la que actúa primero sobre x (o toca la pieza y luego la casilla). Sobran dos piezas que no pertenecen a esta fórmula.</p>
+<div class="c4d-pool" id="c4d-pool"></div>
+<div class="btns"><button type="button" id="c4d-pista">Una pista</button><button type="button" id="c4d-reset">Empezar de nuevo</button></div>
+<canvas id="c4d-cv" role="img" aria-label="Gráfica de la fórmula que se reconstruye: en guiones grises la fórmula completa y en azul lo que llevan armado las casillas, que se va transformando con cada pieza correcta"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>lo que llevas armado</span><span><i style="background:var(--muted)"></i>la fórmula completa (la meta)</span></div>
+<div class="readout texto" id="c4d-out" aria-live="polite"></div></div></section>
+<section><h2>Funciones monótonas</h2><div class="prose"><p>Para invertir una función hay que saber si, a cada salida, le corresponde una sola entrada. La propiedad más cómoda para saberlo es que la función sea siempre «para arriba» o siempre «para abajo».</p></div><div class="enunciado enunciado-definicion" id="c04-monotona"><p class="enunciado-t"><b>Definición 4.7</b> <span class="nombre">(creciente, decreciente, monótona)</span></p><p>Sea <span class="math">f</span> una función y <span class="math">I</span> un intervalo contenido en su dominio. Se dice que <span class="math">f</span> es:</p><ul><li><b>creciente</b> (<i>increasing</i>) en <span class="math">I</span> si <span class="math">x_1&lt;x_2</span> implica <span class="math">f(x_1)\le f(x_2)</span>, y <b>estrictamente creciente</b> (<i>strictly increasing</i>) si implica <span class="math">f(x_1)&lt;f(x_2)</span>;</li><li><b>decreciente</b> (<i>decreasing</i>) en <span class="math">I</span> si <span class="math">x_1&lt;x_2</span> implica <span class="math">f(x_1)\ge f(x_2)</span>, y <b>estrictamente decreciente</b> si implica <span class="math">f(x_1)&gt;f(x_2)</span>;</li><li><b>monótona</b> (<i>monotone</i>) en <span class="math">I</span> si es creciente o decreciente.</li></ul></div><div class="prose"><p>La condición se exige para <b>todas</b> las parejas de <span class="math">I</span>, no solo para algunas. Ejemplos: <span class="math">x^3</span> es estrictamente creciente en <span class="math">\mathbb{R}</span>; <span class="math">x^2</span> es estrictamente decreciente en <span class="math">(-\infty,0]</span> y estrictamente creciente en <span class="math">[0,\infty)</span>, y por eso no es monótona en <span class="math">\mathbb{R}</span>; una tarifa con un tramo plano (una <b>meseta</b>, <i>plateau</i>) es creciente pero no estrictamente. Un <b>contraejemplo</b> (<i>counterexample</i>, un caso que muestra que una afirmación general es falsa) útil es <span class="math">1/x</span>: baja en <span class="math">(-\infty,0)</span> y baja en <span class="math">(0,\infty)</span>, pero no es decreciente en la unión, porque cualquier <span class="math">x_1&lt;0&lt;x_2</span> da <span class="math">f(x_1)&lt;0&lt;f(x_2)</span>.</p></div><figure class="fig fig-comparacion" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 800 300" style="min-width:700px" role="img" aria-label="Cuatro gráficas pequeñas, cada una con dos puntos x uno menor que x dos marcados. Primera, x al cubo: estrictamente creciente, f de x uno es menor que f de x dos. Segunda, 1 sobre x para x positivo: estrictamente decreciente, f de x uno es mayor. Tercera, una función con una meseta horizontal: creciente pero no estrictamente, f de x uno es igual a f de x dos. Cuarta, x al cuadrado en un intervalo que contiene al cero: no es monótona, baja y luego sube.">
+<text x="20" y="26" class="t t-xs t-b k-tra">CUATRO COMPORTAMIENTOS ENTRE DOS PUNTOS x₁ &lt; x₂</text>
+<rect x="14" y="44" width="182" height="218" rx="10" class="caja"/>
+<text x="105" y="62" class="t t-s t-b" text-anchor="middle">estrictamente creciente</text>
+<path d="M24 142 L186 142" class="ln" style="stroke-width:1.1"/>
+<path d="M105 76 L105 208" class="ln" style="stroke-width:1.1"/>
+<path d="M24 202.4 L25.0 200.2 L26.0 198.0 L27.0 195.9 L28.0 193.8 L29.1 191.8 L30.1 189.8 L31.1 187.9 L32.1 186.0 L33.1 184.2 L34.1 182.5 L35.1 180.8 L36.2 179.1 L37.2 177.5 L38.2 175.9 L39.2 174.4 L40.2 172.9 L41.2 171.5 L42.2 170.1 L43.2 168.8 L44.2 167.5 L45.3 166.2 L46.3 165.0 L47.3 163.9 L48.3 162.7 L49.3 161.6 L50.3 160.6 L51.3 159.6 L52.3 158.6 L53.4 157.7 L54.4 156.8 L55.4 155.9 L56.4 155.1 L57.4 154.3 L58.4 153.5 L59.4 152.8 L60.5 152.1 L61.5 151.4 L62.5 150.7 L63.5 150.1 L64.5 149.6 L65.5 149.0 L66.5 148.5 L67.5 148.0 L68.6 147.5 L69.6 147.1 L70.6 146.6 L71.6 146.2 L72.6 145.9 L73.6 145.5 L74.6 145.2 L75.6 144.9 L76.7 144.6 L77.7 144.3 L78.7 144.1 L79.7 143.8 L80.7 143.6 L81.7 143.4 L82.7 143.3 L83.7 143.1 L84.8 142.9 L85.8 142.8 L86.8 142.7 L87.8 142.6 L88.8 142.5 L89.8 142.4 L90.8 142.3 L91.8 142.3 L92.8 142.2 L93.9 142.2 L94.9 142.1 L95.9 142.1 L96.9 142.1 L97.9 142.0 L98.9 142.0 L99.9 142.0 L100.9 142.0 L102.0 142.0 L103.0 142.0 L104.0 142.0 L105 142 L106.0 142.0 L107.0 142.0 L108.0 142.0 L109.0 142.0 L110.1 142.0 L111.1 142.0 L112.1 142.0 L113.1 141.9 L114.1 141.9 L115.1 141.9 L116.1 141.8 L117.2 141.8 L118.2 141.7 L119.2 141.7 L120.2 141.6 L121.2 141.5 L122.2 141.4 L123.2 141.3 L124.2 141.2 L125.2 141.1 L126.3 140.9 L127.3 140.7 L128.3 140.6 L129.3 140.4 L130.3 140.2 L131.3 139.9 L132.3 139.7 L133.4 139.4 L134.4 139.1 L135.4 138.8 L136.4 138.5 L137.4 138.1 L138.4 137.8 L139.4 137.4 L140.4 136.9 L141.5 136.5 L142.5 136.0 L143.5 135.5 L144.5 135.0 L145.5 134.4 L146.5 133.9 L147.5 133.3 L148.5 132.6 L149.6 131.9 L150.6 131.2 L151.6 130.5 L152.6 129.7 L153.6 128.9 L154.6 128.1 L155.6 127.2 L156.6 126.3 L157.7 125.4 L158.7 124.4 L159.7 123.4 L160.7 122.4 L161.7 121.3 L162.7 120.1 L163.7 119.0 L164.7 117.8 L165.7 116.5 L166.8 115.2 L167.8 113.9 L168.8 112.5 L169.8 111.1 L170.8 109.6 L171.8 108.1 L172.8 106.5 L173.8 104.9 L174.9 103.2 L175.9 101.5 L176.9 99.8 L177.9 98.0 L178.9 96.1 L179.9 94.2 L180.9 92.2 L181.9 90.2 L183.0 88.1 L184.0 86.0 L185.0 83.8 L186 81.6" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M48.9 142 L48.9 162.0" class="ln" style="stroke:var(--warm);stroke-width:1.1;stroke-dasharray:3 3"/>
+<path d="M48.9 162.0 L24 162.0" class="ln" style="stroke:var(--warm);stroke-width:1.1;stroke-dasharray:3 3"/>
+<circle cx="48.9" cy="162.0" r="5" style="fill:var(--warm)"/>
+<text x="44.9" y="155" class="t t-s t-mono t-b" text-anchor="middle">x₁</text>
+<path d="M148.6 142 L148.6 132.6" class="ln" style="stroke:var(--warm);stroke-width:1.1;stroke-dasharray:3 3"/>
+<path d="M148.6 132.6 L24 132.6" class="ln" style="stroke:var(--warm);stroke-width:1.1;stroke-dasharray:3 3"/>
+<circle cx="148.6" cy="132.6" r="5" style="fill:var(--warm)"/>
+<text x="152.6" y="155" class="t t-s t-mono t-b" text-anchor="middle">x₂</text>
+<text x="105" y="248" class="t t-s t-mono k-enl" text-anchor="middle">f(x₁) &lt; f(x₂)</text>
+<rect x="209" y="44" width="182" height="218" rx="10" class="caja"/>
+<text x="300" y="62" class="t t-s t-b" text-anchor="middle">estrictamente decreciente</text>
+<path d="M219 208 L381 208" class="ln" style="stroke-width:1.1"/>
+<path d="M219 85.8 L220.0 92.7 L221.0 99.0 L222.0 104.5 L223.1 109.6 L224.1 114.1 L225.1 118.3 L226.1 122.1 L227.1 125.6 L228.1 128.8 L229.1 131.8 L230.1 134.6 L231.2 137.1 L232.2 139.5 L233.2 141.8 L234.2 143.9 L235.2 145.9 L236.2 147.7 L237.2 149.5 L238.2 151.1 L239.2 152.7 L240.3 154.1 L241.3 155.5 L242.3 156.9 L243.3 158.1 L244.3 159.3 L245.3 160.5 L246.3 161.5 L247.3 162.6 L248.4 163.6 L249.4 164.5 L250.4 165.5 L251.4 166.3 L252.4 167.2 L253.4 168.0 L254.4 168.8 L255.4 169.5 L256.5 170.2 L257.5 170.9 L258.5 171.6 L259.5 172.2 L260.5 172.8 L261.5 173.4 L262.5 174.0 L263.6 174.6 L264.6 175.1 L265.6 175.7 L266.6 176.2 L267.6 176.7 L268.6 177.1 L269.6 177.6 L270.6 178.1 L271.6 178.5 L272.7 178.9 L273.7 179.3 L274.7 179.7 L275.7 180.1 L276.7 180.5 L277.7 180.9 L278.7 181.2 L279.8 181.6 L280.8 181.9 L281.8 182.2 L282.8 182.6 L283.8 182.9 L284.8 183.2 L285.8 183.5 L286.8 183.8 L287.9 184.1 L288.9 184.4 L289.9 184.6 L290.9 184.9 L291.9 185.2 L292.9 185.4 L293.9 185.7 L294.9 185.9 L295.9 186.1 L297.0 186.4 L298.0 186.6 L299.0 186.8 L300 187.0 L301.0 187.3 L302.0 187.5 L303.0 187.7 L304.1 187.9 L305.1 188.1 L306.1 188.3 L307.1 188.5 L308.1 188.7 L309.1 188.8 L310.1 189.0 L311.1 189.2 L312.1 189.4 L313.2 189.5 L314.2 189.7 L315.2 189.9 L316.2 190.0 L317.2 190.2 L318.2 190.3 L319.2 190.5 L320.2 190.6 L321.3 190.8 L322.3 190.9 L323.3 191.1 L324.3 191.2 L325.3 191.4 L326.3 191.5 L327.3 191.6 L328.4 191.8 L329.4 191.9 L330.4 192.0 L331.4 192.1 L332.4 192.3 L333.4 192.4 L334.4 192.5 L335.4 192.6 L336.4 192.7 L337.5 192.9 L338.5 193.0 L339.5 193.1 L340.5 193.2 L341.5 193.3 L342.5 193.4 L343.5 193.5 L344.5 193.6 L345.6 193.7 L346.6 193.8 L347.6 193.9 L348.6 194.0 L349.6 194.1 L350.6 194.2 L351.6 194.3 L352.6 194.4 L353.7 194.5 L354.7 194.6 L355.7 194.7 L356.7 194.7 L357.7 194.8 L358.7 194.9 L359.7 195.0 L360.8 195.1 L361.8 195.2 L362.8 195.2 L363.8 195.3 L364.8 195.4 L365.8 195.5 L366.8 195.6 L367.8 195.6 L368.9 195.7 L369.9 195.8 L370.9 195.9 L371.9 195.9 L372.9 196.0 L373.9 196.1 L374.9 196.1 L375.9 196.2 L376.9 196.3 L378.0 196.3 L379.0 196.4 L380.0 196.5 L381 196.5" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M235.8 208 L235.8 146.9" class="ln" style="stroke:var(--warm);stroke-width:1.1;stroke-dasharray:3 3"/>
+<path d="M235.8 146.9 L219 146.9" class="ln" style="stroke:var(--warm);stroke-width:1.1;stroke-dasharray:3 3"/>
+<circle cx="235.8" cy="146.9" r="5" style="fill:var(--warm)"/>
+<text x="231.8" y="221" class="t t-s t-mono t-b" text-anchor="middle">x₁</text>
+<path d="M325.1 208 L325.1 191.3" class="ln" style="stroke:var(--warm);stroke-width:1.1;stroke-dasharray:3 3"/>
+<path d="M325.1 191.3 L219 191.3" class="ln" style="stroke:var(--warm);stroke-width:1.1;stroke-dasharray:3 3"/>
+<circle cx="325.1" cy="191.3" r="5" style="fill:var(--warm)"/>
+<text x="329.1" y="221" class="t t-s t-mono t-b" text-anchor="middle">x₂</text>
+<text x="300" y="248" class="t t-s t-mono k-enl" text-anchor="middle">f(x₁) > f(x₂)</text>
+<rect x="404" y="44" width="182" height="218" rx="10" class="caja"/>
+<text x="495" y="62" class="t t-s t-b" text-anchor="middle">creciente, no estricta</text>
+<path d="M414 146.4 L576 146.4" class="ln" style="stroke-width:1.1"/>
+<path d="M468 76 L468 208" class="ln" style="stroke-width:1.1"/>
+<path d="M414 199.2 L415.0 198.2 L416.0 197.2 L417.0 196.2 L418.1 195.2 L419.1 194.2 L420.1 193.3 L421.1 192.3 L422.1 191.3 L423.1 190.3 L424.1 189.3 L425.1 188.3 L426.1 187.3 L427.2 186.3 L428.2 185.3 L429.2 184.4 L430.2 183.4 L431.2 182.4 L432.2 181.4 L433.2 180.4 L434.2 179.4 L435.3 178.4 L436.3 177.4 L437.3 176.4 L438.3 175.4 L439.3 174.5 L440.3 173.5 L441.3 172.5 L442.4 171.5 L443.4 170.5 L444.4 169.5 L445.4 168.5 L446.4 167.5 L447.4 166.5 L448.4 165.5 L449.4 164.6 L450.4 163.6 L451.5 162.6 L452.5 161.6 L453.5 160.6 L454.5 159.6 L455.5 158.6 L456.5 157.6 L457.5 156.6 L458.6 155.6 L459.6 154.7 L460.6 153.7 L461.6 152.7 L462.6 151.7 L463.6 150.7 L464.6 149.7 L465.6 148.7 L466.6 147.7 L467.7 146.7 L468.7 145.7 L469.7 144.8 L470.7 143.8 L471.7 142.8 L472.7 141.8 L473.7 140.8 L474.8 139.8 L475.8 138.8 L476.8 137.8 L477.8 136.8 L478.8 135.8 L479.8 134.9 L480.8 133.9 L481.8 132.9 L482.9 131.9 L483.9 130.9 L484.9 129.9 L485.9 128.9 L486.9 127.9 L487.9 126.9 L488.9 125.9 L489.9 125.0 L490.9 124.4 L492.0 124.4 L493.0 124.4 L494.0 124.4 L495 124.4 L496.0 124.4 L497.0 124.4 L498.0 124.4 L499.1 124.4 L500.1 124.4 L501.1 124.4 L502.1 124.4 L503.1 124.4 L504.1 124.4 L505.1 124.4 L506.1 124.4 L507.1 124.4 L508.2 124.4 L509.2 124.4 L510.2 124.4 L511.2 124.4 L512.2 124.4 L513.2 124.4 L514.2 124.4 L515.2 124.4 L516.3 124.4 L517.3 124.4 L518.3 124.4 L519.3 124.4 L520.3 124.4 L521.3 124.4 L522.3 124.4 L523.4 124.4 L524.4 124.4 L525.4 124.4 L526.4 124.4 L527.4 124.4 L528.4 124.4 L529.4 124.4 L530.4 124.4 L531.5 124.0 L532.5 123.0 L533.5 122.0 L534.5 121.0 L535.5 120 L536.5 119.0 L537.5 118.0 L538.5 117.0 L539.6 116.0 L540.6 115.1 L541.6 114.1 L542.6 113.1 L543.6 112.1 L544.6 111.1 L545.6 110.1 L546.6 109.1 L547.6 108.1 L548.7 107.1 L549.7 106.1 L550.7 105.2 L551.7 104.2 L552.7 103.2 L553.7 102.2 L554.7 101.2 L555.8 100.2 L556.8 99.2 L557.8 98.2 L558.8 97.2 L559.8 96.2 L560.8 95.2 L561.8 94.3 L562.8 93.3 L563.9 92.3 L564.9 91.3 L565.9 90.3 L566.9 89.3 L567.9 88.3 L568.9 87.3 L569.9 86.3 L570.9 85.4 L572.0 84.4 L573.0 83.4 L574.0 82.4 L575.0 81.4 L576 80.4" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M499.5 146.4 L499.5 124.4" class="ln" style="stroke:var(--warm);stroke-width:1.1;stroke-dasharray:3 3"/>
+<path d="M499.5 124.4 L414 124.4" class="ln" style="stroke:var(--warm);stroke-width:1.1;stroke-dasharray:3 3"/>
+<circle cx="499.5" cy="124.4" r="5" style="fill:var(--warm)"/>
+<text x="495.5" y="159.4" class="t t-s t-mono t-b" text-anchor="middle">x₁</text>
+<path d="M522 146.4 L522 124.4" class="ln" style="stroke:var(--warm);stroke-width:1.1;stroke-dasharray:3 3"/>
+<path d="M522 124.4 L414 124.4" class="ln" style="stroke:var(--warm);stroke-width:1.1;stroke-dasharray:3 3"/>
+<circle cx="522" cy="124.4" r="5" style="fill:var(--warm)"/>
+<text x="526" y="159.4" class="t t-s t-mono t-b" text-anchor="middle">x₂</text>
+<text x="495" y="248" class="t t-s t-mono k-oper" text-anchor="middle">f(x₁) = f(x₂)</text>
+<rect x="599" y="44" width="182" height="218" rx="10" class="caja"/>
+<text x="690" y="62" class="t t-s t-b" text-anchor="middle">no es monótona</text>
+<path d="M609 194.3 L771 194.3" class="ln" style="stroke-width:1.1"/>
+<path d="M690 76 L690 208" class="ln" style="stroke-width:1.1"/>
+<path d="M609 91.9 L610.0 94.5 L611.0 97.0 L612.0 99.5 L613.0 101.9 L614.1 104.3 L615.1 106.7 L616.1 109.1 L617.1 111.4 L618.1 113.7 L619.1 115.9 L620.1 118.2 L621.1 120.4 L622.2 122.5 L623.2 124.6 L624.2 126.7 L625.2 128.8 L626.2 130.8 L627.2 132.8 L628.2 134.8 L629.2 136.7 L630.3 138.6 L631.3 140.5 L632.3 142.4 L633.3 144.2 L634.3 145.9 L635.3 147.7 L636.3 149.4 L637.4 151.1 L638.4 152.7 L639.4 154.3 L640.4 155.9 L641.4 157.5 L642.4 159.0 L643.4 160.5 L644.4 161.9 L645.5 163.4 L646.5 164.8 L647.5 166.1 L648.5 167.4 L649.5 168.7 L650.5 170.0 L651.5 171.2 L652.5 172.4 L653.5 173.6 L654.6 174.7 L655.6 175.8 L656.6 176.9 L657.6 178.0 L658.6 179.0 L659.6 179.9 L660.6 180.9 L661.6 181.8 L662.7 182.7 L663.7 183.5 L664.7 184.3 L665.7 185.1 L666.7 185.9 L667.7 186.6 L668.7 187.3 L669.8 187.9 L670.8 188.6 L671.8 189.2 L672.8 189.7 L673.8 190.2 L674.8 190.7 L675.8 191.2 L676.8 191.6 L677.9 192.0 L678.9 192.4 L679.9 192.7 L680.9 193.0 L681.9 193.3 L682.9 193.6 L683.9 193.8 L684.9 193.9 L686.0 194.1 L687.0 194.2 L688.0 194.3 L689.0 194.3 L690 194.3 L691.0 194.3 L692.0 194.3 L693.0 194.2 L694.0 194.1 L695.1 193.9 L696.1 193.8 L697.1 193.6 L698.1 193.3 L699.1 193.0 L700.1 192.7 L701.1 192.4 L702.1 192.0 L703.2 191.6 L704.2 191.2 L705.2 190.7 L706.2 190.2 L707.2 189.7 L708.2 189.2 L709.2 188.6 L710.2 187.9 L711.3 187.3 L712.3 186.6 L713.3 185.9 L714.3 185.1 L715.3 184.3 L716.3 183.5 L717.3 182.7 L718.4 181.8 L719.4 180.9 L720.4 179.9 L721.4 179.0 L722.4 178.0 L723.4 176.9 L724.4 175.8 L725.4 174.7 L726.5 173.6 L727.5 172.4 L728.5 171.2 L729.5 170.0 L730.5 168.7 L731.5 167.4 L732.5 166.1 L733.5 164.8 L734.5 163.4 L735.6 161.9 L736.6 160.5 L737.6 159.0 L738.6 157.5 L739.6 155.9 L740.6 154.3 L741.6 152.7 L742.6 151.1 L743.7 149.4 L744.7 147.7 L745.7 145.9 L746.7 144.2 L747.7 142.4 L748.7 140.5 L749.7 138.6 L750.8 136.7 L751.8 134.8 L752.8 132.8 L753.8 130.8 L754.8 128.8 L755.8 126.7 L756.8 124.6 L757.8 122.5 L758.9 120.4 L759.9 118.2 L760.9 115.9 L761.9 113.7 L762.9 111.4 L763.9 109.1 L764.9 106.7 L765.9 104.3 L767.0 101.9 L768.0 99.5 L769.0 97.0 L770.0 94.5 L771 91.9" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M636 194.3 L636 148.8" class="ln" style="stroke:var(--warm);stroke-width:1.1;stroke-dasharray:3 3"/>
+<path d="M636 148.8 L609 148.8" class="ln" style="stroke:var(--warm);stroke-width:1.1;stroke-dasharray:3 3"/>
+<circle cx="636" cy="148.8" r="5" style="fill:var(--warm)"/>
+<text x="632" y="207.3" class="t t-s t-mono t-b" text-anchor="middle">x₁</text>
+<path d="M733.2 194.3 L733.2 165.2" class="ln" style="stroke:var(--warm);stroke-width:1.1;stroke-dasharray:3 3"/>
+<path d="M733.2 165.2 L609 165.2" class="ln" style="stroke:var(--warm);stroke-width:1.1;stroke-dasharray:3 3"/>
+<circle cx="733.2" cy="165.2" r="5" style="fill:var(--warm)"/>
+<text x="737.2" y="207.3" class="t t-s t-mono t-b" text-anchor="middle">x₂</text>
+<text x="690" y="248" class="t t-s t-mono k-apl" text-anchor="middle">baja y luego sube</text>
+<text x="400" y="286" class="t t-s t-m" text-anchor="middle">Una función es monótona en un intervalo cuando el comportamiento es el mismo para todas las parejas x₁ &lt; x₂ de ese intervalo.</text>
+</svg></div><figcaption><b>Cuatro comportamientos de una función entre dos puntos <span class="math">x_1&lt;x_2</span>.</b> De izquierda a derecha: <span class="math">x^3</span> (estrictamente creciente), <span class="math">1/x</span> para <span class="math">x&gt;0</span> (estrictamente decreciente), una función con meseta (creciente, no estricta) y <span class="math">x^2</span> cerca del cero (no monótona: baja y luego sube).</figcaption></figure><div class="prose"><p>Probar que una función es estrictamente monótona es un cálculo con la definición. Por ejemplo, <span class="math">x^3</span>: si <span class="math">x_1&lt;x_2</span>, entonces <span class="math">x_2^3-x_1^3=(x_2-x_1)\bigl(x_1^2+x_1x_2+x_2^2\bigr)</span>, y el segundo factor es <span class="math">(x_1+\tfrac{x_2}{2})^2+\tfrac34x_2^2</span>, que es positivo porque <span class="math">x_1</span> y <span class="math">x_2</span> no pueden ser ambos cero. En <a href="https://aaramirez.github.io/mate-calculo/temario.html" target="_blank" rel="noopener">Cálculo en una variable</a> la derivada hará esto mucho más corto; aquí basta la definición.</p></div><div class="enunciado enunciado-proposicion" id="c04-comp-monotona"><p class="enunciado-t"><b>Proposición 4.8</b> <span class="nombre">(composición de monótonas)</span></p><p>Si <span class="math">f</span> es monótona en <span class="math">I</span>, <span class="math">g</span> es monótona en un intervalo que contiene a <span class="math">f(I)</span> y las dos son estrictas, entonces <span class="math">g\circ f</span> es estrictamente creciente si <span class="math">f</span> y <span class="math">g</span> tienen el mismo sentido, y estrictamente decreciente si tienen sentidos contrarios.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-comp-monotona">Proposición 4.8</a></summary><p>Sea <span class="math">x_1&lt;x_2</span> en <span class="math">I</span>. Si <span class="math">f</span> es creciente, <span class="math">f(x_1)&lt;f(x_2)</span>; si es decreciente, <span class="math">f(x_1)&gt;f(x_2)</span>. Aplicar <span class="math">g</span> conserva la desigualdad si <span class="math">g</span> es creciente y la invierte si es decreciente. Se invierte una vez por cada «decreciente» entre las dos: ninguna o dos veces dejan el sentido creciente, una vez lo vuelve decreciente. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Un uso inmediato: en <span class="math">[0,\infty)</span>, <span class="math">x^2</span> crece, <span class="math">-u</span> decrece y <span class="math">e^u</span> crece; hay un solo cambio de sentido, así que <span class="math">e^{-x^2}</span> es estrictamente decreciente en <span class="math">[0,\infty)</span>. Sin graficar nada.</p></div><div class="lab" id="04-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Monótona? Arrastra dos puntos x₁ &lt; x₂ sobre la gráfica y mira si f(x₁) &lt; f(x₂) se sostiene en todo el intervalo</h3></div><p class="hint">Elige una función y un intervalo y arrastra los dos puntos. La cuerda que los une es verde si <span class="math">f(x_1)&lt;f(x_2)</span> y rosa si no. La lectura clasifica a <span class="math">f</span> en el intervalo, y los botones prueban 2 000 parejas al azar buscando una que rompa «creciente» o «decreciente»: un solo par basta para romperla. Prueba <span class="math">x^3-3x</span> en <span class="math">[-3,3]</span> y en <span class="math">[1,3]</span>, y <span class="math">1/x</span> en <span class="math">[-3,3]</span>.</p><div class="opciones">
+  <label>Función f
+    <select id="c4e-f">
+      <option value="cub">x³</option>
+      <option value="cua">x²</option>
+      <option value="cubm" selected>x³ − 3x</option>
+      <option value="abs">|x|</option>
+      <option value="inv">1/x</option>
+      <option value="dec">−2x + 3</option>
+      <option value="mes">meseta (a trozos)</option>
+    </select></label>
+  <label>Intervalo I
+    <select id="c4e-i">
+      <option value="-3,3" selected>[−3, 3]</option>
+      <option value="0,3">[0, 3]</option>
+      <option value="-3,0">[−3, 0]</option>
+      <option value="1,3">[1, 3]</option>
+      <option value="-1,1">[−1, 1]</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Primer punto x₁ <output id="c4e-a-o"></output>
+    <input id="c4e-a" type="range" min="-300" max="300" step="5" value="-200"></label>
+  <label class="ctl">Segundo punto x₂ <output id="c4e-b-o"></output>
+    <input id="c4e-b" type="range" min="-300" max="300" step="5" value="200"></label>
+</div>
+<div class="btns"><button type="button" id="c4e-bc" class="primary">Buscar un par que rompa «creciente»</button><button type="button" id="c4e-bd">Buscar un par que rompa «decreciente»</button></div>
+<canvas id="c4e-cv" role="img" aria-label="Gráfica de f con el intervalo I sombreado, dos puntos naranjas x uno y x dos arrastrables sobre la curva y la cuerda que los une; la cuerda es verde si f de x uno es menor que f de x dos y rosa si es mayor"></canvas>
+<p class="hint">Arrastra los dos puntos naranjas sobre la curva (siempre dentro del intervalo sombreado, con x₁ a la izquierda de x₂). Los botones prueban 2 000 parejas al azar y, si hallan una que rompe la propiedad, la ponen en el tablero.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>f</span><span><i style="background:var(--warm)"></i>x₁ y x₂</span><span><i style="background:var(--good)"></i>la cuerda cuando f(x₁) &lt; f(x₂)</span><span><i style="background:var(--c-apl)"></i>cuando f(x₁) ≥ f(x₂)</span></div>
+<div class="readout texto" id="c4e-out" aria-live="polite"></div></div></section>
+<section><h2>La inversa de una función real: inyectividad en un intervalo</h2><div class="prose"><p>Si cada salida de <span class="math">f</span> viene de una sola entrada, se puede «correr la máquina al revés»: dado <span class="math">y</span>, encontrar el <span class="math">x</span> que lo produjo. Eso es lo que significa que <span class="math">f</span> sea <b>inyectiva</b> (<i>injective</i>), y en el <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/07-funciones-como-conjuntos.html" target="_blank" rel="noopener">capítulo de Lógica y conjuntos</a> está definido para cualquier función, con la inversa como conjunto de pares. Para una función real hay una prueba visual: la <b>prueba de la recta horizontal</b> (<i>horizontal line test</i>). Es inyectiva si ninguna recta horizontal corta su gráfica más de una vez, como la recta vertical decide si una curva es una función.</p></div><figure class="fig fig-comparacion" id="04-diagrama-6"><div class="lienzo"><svg viewBox="0 0 800 326" style="min-width:700px" role="img" aria-label="Tres gráficas de la parábola y igual a x al cuadrado con la recta horizontal y igual a 2. En la primera, toda la parábola: la recta la corta en dos puntos, así que la función no es inyectiva. En la segunda, solo la rama de x mayor o igual que 0 en trazo continuo: un solo corte, es inyectiva. En la tercera, solo la rama de x menor o igual que 0: un solo corte, también inyectiva. La parte descartada se ve apagada y punteada.">
+<text x="20" y="26" class="t t-xs t-b k-tra">LA PRUEBA DE LA RECTA HORIZONTAL: ¿CUÁNTAS VECES CORTA?</text>
+<rect x="14" y="44" width="252" height="268" rx="10" class="caja"/>
+<text x="140" y="64" class="t t-s t-b" text-anchor="middle">f(x) = x² en todo ℝ</text>
+<path d="M26 252.8 L254 252.8" class="ln" style="stroke-width:1.1"/>
+<path d="M140 78 L140 268" class="ln" style="stroke-width:1.1"/>
+<path d="M30.3 82.4 L31.7 86.8 L33.1 91.2 L34.5 95.4 L36.0 99.7 L37.4 103.8 L38.8 107.9 L40.2 112.0 L41.7 116.0 L43.1 119.9 L44.5 123.8 L46.0 127.6 L47.4 131.4 L48.8 135.1 L50.2 138.7 L51.7 142.3 L53.1 145.9 L54.5 149.3 L55.9 152.8 L57.3 156.1 L58.8 159.4 L60.2 162.7 L61.6 165.9 L63.1 169.0 L64.5 172.1 L65.9 175.1 L67.3 178.1 L68.8 181.0 L70.2 183.8 L71.6 186.6 L73.0 189.3 L74.4 192.0 L75.9 194.6 L77.3 197.2 L78.7 199.7 L80.2 202.1 L81.6 204.5 L83 206.8 L84.4 209.1 L85.8 211.3 L87.3 213.5 L88.7 215.6 L90.1 217.6 L91.5 219.6 L93.0 221.5 L94.4 223.4 L95.8 225.2 L97.2 226.9 L98.7 228.6 L100.1 230.3 L101.5 231.9 L103.0 233.4 L104.4 234.8 L105.8 236.2 L107.2 237.6 L108.6 238.9 L110.1 240.1 L111.5 241.3 L112.9 242.4 L114.4 243.5 L115.8 244.5 L117.2 245.4 L118.6 246.3 L120.0 247.2 L121.5 247.9 L122.9 248.7 L124.3 249.3 L125.8 249.9 L127.2 250.5 L128.6 251.0 L130.0 251.4 L131.4 251.8 L132.9 252.1 L134.3 252.3 L135.7 252.5 L137.2 252.7 L138.6 252.8 L140 252.8 L141.4 252.8 L142.8 252.7 L144.3 252.5 L145.7 252.3 L147.1 252.1 L148.6 251.8 L150.0 251.4 L151.4 251.0 L152.8 250.5 L154.3 249.9 L155.7 249.3 L157.1 248.7 L158.5 247.9 L159.9 247.2 L161.4 246.3 L162.8 245.4 L164.2 244.5 L165.7 243.5 L167.1 242.4 L168.5 241.3 L169.9 240.1 L171.3 238.9 L172.8 237.6 L174.2 236.2 L175.6 234.8 L177.0 233.4 L178.5 231.9 L179.9 230.3 L181.3 228.6 L182.8 226.9 L184.2 225.2 L185.6 223.4 L187.0 221.5 L188.5 219.6 L189.9 217.6 L191.3 215.6 L192.7 213.5 L194.1 211.3 L195.6 209.1 L197 206.8 L198.4 204.5 L199.9 202.1 L201.3 199.7 L202.7 197.2 L204.1 194.6 L205.6 192.0 L207.0 189.3 L208.4 186.6 L209.8 183.8 L211.2 181.0 L212.7 178.1 L214.1 175.1 L215.5 172.1 L216.9 169.0 L218.4 165.9 L219.8 162.7 L221.2 159.4 L222.7 156.1 L224.1 152.8 L225.5 149.3 L226.9 145.9 L228.3 142.3 L229.8 138.7 L231.2 135.1 L232.6 131.4 L234.1 127.6 L235.5 123.8 L236.9 119.9 L238.3 116.0 L239.7 112.0 L241.2 107.9 L242.6 103.8 L244.0 99.7 L245.5 95.4 L246.9 91.2 L248.3 86.8 L249.7 82.4" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M26 176.8 L254 176.8" class="ln" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4;fill:none"/>
+<text x="30" y="191.8" class="t t-s t-mono t-m" text-anchor="start">y = 2</text>
+<circle cx="66.7" cy="176.8" r="6" style="fill:var(--warm)"/>
+<circle cx="213.3" cy="176.8" r="6" style="fill:var(--warm)"/>
+<text x="140" y="296" class="t t-s t-mono k-apl" text-anchor="middle">dos cortes: no es inyectiva</text>
+<rect x="276" y="44" width="252" height="268" rx="10" class="caja"/>
+<text x="402" y="64" class="t t-s t-b" text-anchor="middle">restringida a [0, ∞)</text>
+<path d="M288 252.8 L516 252.8" class="ln" style="stroke-width:1.1"/>
+<path d="M402 78 L402 268" class="ln" style="stroke-width:1.1"/>
+<path d="M292.3 82.4 L293.7 86.8 L295.1 91.2 L296.6 95.4 L298.0 99.7 L299.4 103.8 L300.8 107.9 L302.2 112.0 L303.7 116.0 L305.1 119.9 L306.5 123.8 L307.9 127.6 L309.4 131.4 L310.8 135.1 L312.2 138.7 L313.6 142.3 L315.1 145.9 L316.5 149.3 L317.9 152.8 L319.4 156.1 L320.8 159.4 L322.2 162.7 L323.6 165.9 L325.1 169.0 L326.5 172.1 L327.9 175.1 L329.3 178.1 L330.8 181.0 L332.2 183.8 L333.6 186.6 L335.0 189.3 L336.4 192.0 L337.9 194.6 L339.3 197.2 L340.7 199.7 L342.1 202.1 L343.6 204.5 L345 206.8 L346.4 209.1 L347.9 211.3 L349.3 213.5 L350.7 215.6 L352.1 217.6 L353.6 219.6 L355.0 221.5 L356.4 223.4 L357.8 225.2 L359.2 226.9 L360.7 228.6 L362.1 230.3 L363.5 231.9 L364.9 233.4 L366.4 234.8 L367.8 236.2 L369.2 237.6 L370.6 238.9 L372.1 240.1 L373.5 241.3 L374.9 242.4 L376.4 243.5 L377.8 244.5 L379.2 245.4 L380.6 246.3 L382.1 247.2 L383.5 247.9 L384.9 248.7 L386.3 249.3 L387.8 249.9 L389.2 250.5 L390.6 251.0 L392.0 251.4 L393.4 251.8 L394.9 252.1 L396.3 252.3 L397.7 252.5 L399.1 252.7 L400.6 252.8 L402 252.8 L403.4 252.8 L404.9 252.7 L406.3 252.5 L407.7 252.3 L409.1 252.1 L410.6 251.8 L412.0 251.4 L413.4 251.0 L414.8 250.5 L416.2 249.9 L417.7 249.3 L419.1 248.7 L420.5 247.9 L421.9 247.2 L423.4 246.3 L424.8 245.4 L426.2 244.5 L427.6 243.5 L429.1 242.4 L430.5 241.3 L431.9 240.1 L433.4 238.9 L434.8 237.6 L436.2 236.2 L437.6 234.8 L439.0 233.4 L440.5 231.9 L441.9 230.3 L443.3 228.6 L444.8 226.9 L446.2 225.2 L447.6 223.4 L449.0 221.5 L450.5 219.6 L451.9 217.6 L453.3 215.6 L454.7 213.5 L456.1 211.3 L457.6 209.1 L459 206.8 L460.4 204.5 L461.9 202.1 L463.3 199.7 L464.7 197.2 L466.1 194.6 L467.6 192.0 L469.0 189.3 L470.4 186.6 L471.8 183.8 L473.2 181.0 L474.7 178.1 L476.1 175.1 L477.5 172.1 L478.9 169.0 L480.4 165.9 L481.8 162.7 L483.2 159.4 L484.6 156.1 L486.1 152.8 L487.5 149.3 L488.9 145.9 L490.4 142.3 L491.8 138.7 L493.2 135.1 L494.6 131.4 L496.1 127.6 L497.5 123.8 L498.9 119.9 L500.3 116.0 L501.8 112.0 L503.2 107.9 L504.6 103.8 L506.0 99.7 L507.5 95.4 L508.9 91.2 L510.3 86.8 L511.7 82.4" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none;opacity:.45;stroke-dasharray:5 4"/>
+<path d="M402 252.8 L402.7 252.8 L403.4 252.8 L404.1 252.7 L404.9 252.7 L405.6 252.6 L406.3 252.5 L407.0 252.4 L407.7 252.3 L408.4 252.2 L409.1 252.1 L409.8 251.9 L410.6 251.8 L411.3 251.6 L412.0 251.4 L412.7 251.2 L413.4 251.0 L414.1 250.7 L414.8 250.5 L415.5 250.2 L416.2 249.9 L417.0 249.6 L417.7 249.3 L418.4 249.0 L419.1 248.7 L419.8 248.3 L420.5 247.9 L421.2 247.6 L422.0 247.2 L422.7 246.8 L423.4 246.3 L424.1 245.9 L424.8 245.4 L425.5 245.0 L426.2 244.5 L426.9 244.0 L427.6 243.5 L428.4 243.0 L429.1 242.4 L429.8 241.9 L430.5 241.3 L431.2 240.7 L431.9 240.1 L432.6 239.5 L433.4 238.9 L434.1 238.3 L434.8 237.6 L435.5 236.9 L436.2 236.2 L436.9 235.6 L437.6 234.8 L438.3 234.1 L439.0 233.4 L439.8 232.6 L440.5 231.9 L441.2 231.1 L441.9 230.3 L442.6 229.5 L443.3 228.6 L444.0 227.8 L444.8 226.9 L445.5 226.1 L446.2 225.2 L446.9 224.3 L447.6 223.4 L448.3 222.4 L449.0 221.5 L449.7 220.5 L450.5 219.6 L451.2 218.6 L451.9 217.6 L452.6 216.6 L453.3 215.6 L454.0 214.5 L454.7 213.5 L455.4 212.4 L456.1 211.3 L456.9 210.2 L457.6 209.1 L458.3 208.0 L459 206.8 L459.7 205.7 L460.4 204.5 L461.1 203.3 L461.9 202.1 L462.6 200.9 L463.3 199.7 L464.0 198.4 L464.7 197.2 L465.4 195.9 L466.1 194.6 L466.8 193.3 L467.5 192.0 L468.3 190.7 L469.0 189.3 L469.7 188.0 L470.4 186.6 L471.1 185.2 L471.8 183.8 L472.5 182.4 L473.2 181.0 L474.0 179.5 L474.7 178.1 L475.4 176.6 L476.1 175.1 L476.8 173.6 L477.5 172.1 L478.2 170.5 L479.0 169.0 L479.7 167.4 L480.4 165.9 L481.1 164.3 L481.8 162.7 L482.5 161.1 L483.2 159.4 L483.9 157.8 L484.6 156.1 L485.4 154.5 L486.1 152.8 L486.8 151.1 L487.5 149.3 L488.2 147.6 L488.9 145.9 L489.6 144.1 L490.4 142.3 L491.1 140.5 L491.8 138.7 L492.5 136.9 L493.2 135.1 L493.9 133.2 L494.6 131.4 L495.3 129.5 L496.1 127.6 L496.8 125.7 L497.5 123.8 L498.2 121.9 L498.9 119.9 L499.6 118.0 L500.3 116.0 L501.0 114.0 L501.8 112.0 L502.5 110.0 L503.2 107.9 L503.9 105.9 L504.6 103.8 L505.3 101.7 L506.0 99.7 L506.7 97.6 L507.5 95.4 L508.2 93.3 L508.9 91.2 L509.6 89.0 L510.3 86.8 L511.0 84.6 L511.7 82.4 L512.4 80.2" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M288 176.8 L516 176.8" class="ln" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4;fill:none"/>
+<text x="292" y="191.8" class="t t-s t-mono t-m" text-anchor="start">y = 2</text>
+<circle cx="475.3" cy="176.8" r="6" style="fill:var(--warm)"/>
+<text x="402" y="296" class="t t-s t-mono k-enl" text-anchor="middle">un corte: inyectiva</text>
+<rect x="538" y="44" width="252" height="268" rx="10" class="caja"/>
+<text x="664" y="64" class="t t-s t-b" text-anchor="middle">restringida a (−∞, 0]</text>
+<path d="M550 252.8 L778 252.8" class="ln" style="stroke-width:1.1"/>
+<path d="M664 78 L664 268" class="ln" style="stroke-width:1.1"/>
+<path d="M554.3 82.4 L555.7 86.8 L557.1 91.2 L558.5 95.4 L560.0 99.7 L561.4 103.8 L562.8 107.9 L564.2 112.0 L565.7 116.0 L567.1 119.9 L568.5 123.8 L570.0 127.6 L571.4 131.4 L572.8 135.1 L574.2 138.7 L575.6 142.3 L577.1 145.9 L578.5 149.3 L579.9 152.8 L581.4 156.1 L582.8 159.4 L584.2 162.7 L585.6 165.9 L587.0 169.0 L588.5 172.1 L589.9 175.1 L591.3 178.1 L592.8 181.0 L594.2 183.8 L595.6 186.6 L597.0 189.3 L598.5 192.0 L599.9 194.6 L601.3 197.2 L602.7 199.7 L604.1 202.1 L605.6 204.5 L607 206.8 L608.4 209.1 L609.9 211.3 L611.3 213.5 L612.7 215.6 L614.1 217.6 L615.5 219.6 L617.0 221.5 L618.4 223.4 L619.8 225.2 L621.2 226.9 L622.7 228.6 L624.1 230.3 L625.5 231.9 L627.0 233.4 L628.4 234.8 L629.8 236.2 L631.2 237.6 L632.6 238.9 L634.1 240.1 L635.5 241.3 L636.9 242.4 L638.4 243.5 L639.8 244.5 L641.2 245.4 L642.6 246.3 L644.0 247.2 L645.5 247.9 L646.9 248.7 L648.3 249.3 L649.8 249.9 L651.2 250.5 L652.6 251.0 L654.0 251.4 L655.5 251.8 L656.9 252.1 L658.3 252.3 L659.7 252.5 L661.1 252.7 L662.6 252.8 L664 252.8 L665.4 252.8 L666.9 252.7 L668.3 252.5 L669.7 252.3 L671.1 252.1 L672.5 251.8 L674.0 251.4 L675.4 251.0 L676.8 250.5 L678.2 249.9 L679.7 249.3 L681.1 248.7 L682.5 247.9 L684.0 247.2 L685.4 246.3 L686.8 245.4 L688.2 244.5 L689.6 243.5 L691.1 242.4 L692.5 241.3 L693.9 240.1 L695.4 238.9 L696.8 237.6 L698.2 236.2 L699.6 234.8 L701.0 233.4 L702.5 231.9 L703.9 230.3 L705.3 228.6 L706.8 226.9 L708.2 225.2 L709.6 223.4 L711.0 221.5 L712.5 219.6 L713.9 217.6 L715.3 215.6 L716.7 213.5 L718.1 211.3 L719.6 209.1 L721 206.8 L722.4 204.5 L723.9 202.1 L725.3 199.7 L726.7 197.2 L728.1 194.6 L729.5 192.0 L731.0 189.3 L732.4 186.6 L733.8 183.8 L735.2 181.0 L736.7 178.1 L738.1 175.1 L739.5 172.1 L741.0 169.0 L742.4 165.9 L743.8 162.7 L745.2 159.4 L746.6 156.1 L748.1 152.8 L749.5 149.3 L750.9 145.9 L752.4 142.3 L753.8 138.7 L755.2 135.1 L756.6 131.4 L758.0 127.6 L759.5 123.8 L760.9 119.9 L762.3 116.0 L763.8 112.0 L765.2 107.9 L766.6 103.8 L768.0 99.7 L769.5 95.4 L770.9 91.2 L772.3 86.8 L773.7 82.4" class="ln" style="stroke:var(--muted);stroke-width:1.4;fill:none;opacity:.45;stroke-dasharray:5 4"/>
+<path d="M553.6 80.2 L554.3 82.4 L555.0 84.6 L555.7 86.8 L556.4 89.0 L557.1 91.2 L557.8 93.3 L558.5 95.4 L559.3 97.6 L560.0 99.7 L560.7 101.7 L561.4 103.8 L562.1 105.9 L562.8 107.9 L563.5 110.0 L564.2 112.0 L565.0 114.0 L565.7 116.0 L566.4 118.0 L567.1 119.9 L567.8 121.9 L568.5 123.8 L569.2 125.7 L570.0 127.6 L570.7 129.5 L571.4 131.4 L572.1 133.2 L572.8 135.1 L573.5 136.9 L574.2 138.7 L574.9 140.5 L575.6 142.3 L576.4 144.1 L577.1 145.9 L577.8 147.6 L578.5 149.3 L579.2 151.1 L579.9 152.8 L580.6 154.5 L581.4 156.1 L582.1 157.8 L582.8 159.4 L583.5 161.1 L584.2 162.7 L584.9 164.3 L585.6 165.9 L586.3 167.4 L587.0 169.0 L587.8 170.5 L588.5 172.1 L589.2 173.6 L589.9 175.1 L590.6 176.6 L591.3 178.1 L592.0 179.5 L592.8 181.0 L593.5 182.4 L594.2 183.8 L594.9 185.2 L595.6 186.6 L596.3 188.0 L597.0 189.3 L597.7 190.7 L598.5 192.0 L599.2 193.3 L599.9 194.6 L600.6 195.9 L601.3 197.2 L602.0 198.4 L602.7 199.7 L603.4 200.9 L604.1 202.1 L604.9 203.3 L605.6 204.5 L606.3 205.7 L607 206.8 L607.7 208.0 L608.4 209.1 L609.1 210.2 L609.9 211.3 L610.6 212.4 L611.3 213.5 L612.0 214.5 L612.7 215.6 L613.4 216.6 L614.1 217.6 L614.8 218.6 L615.5 219.6 L616.3 220.5 L617.0 221.5 L617.7 222.4 L618.4 223.4 L619.1 224.3 L619.8 225.2 L620.5 226.1 L621.2 226.9 L622.0 227.8 L622.7 228.6 L623.4 229.5 L624.1 230.3 L624.8 231.1 L625.5 231.9 L626.2 232.6 L627.0 233.4 L627.7 234.1 L628.4 234.8 L629.1 235.6 L629.8 236.2 L630.5 236.9 L631.2 237.6 L631.9 238.3 L632.6 238.9 L633.4 239.5 L634.1 240.1 L634.8 240.7 L635.5 241.3 L636.2 241.9 L636.9 242.4 L637.6 243.0 L638.4 243.5 L639.1 244.0 L639.8 244.5 L640.5 245.0 L641.2 245.4 L641.9 245.9 L642.6 246.3 L643.3 246.8 L644.0 247.2 L644.8 247.6 L645.5 247.9 L646.2 248.3 L646.9 248.7 L647.6 249.0 L648.3 249.3 L649.0 249.6 L649.8 249.9 L650.5 250.2 L651.2 250.5 L651.9 250.7 L652.6 251.0 L653.3 251.2 L654.0 251.4 L654.7 251.6 L655.5 251.8 L656.2 251.9 L656.9 252.1 L657.6 252.2 L658.3 252.3 L659.0 252.4 L659.7 252.5 L660.4 252.6 L661.1 252.7 L661.9 252.7 L662.6 252.8 L663.3 252.8 L664 252.8" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M550 176.8 L778 176.8" class="ln" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4;fill:none"/>
+<text x="554" y="191.8" class="t t-s t-mono t-m" text-anchor="start">y = 2</text>
+<circle cx="590.7" cy="176.8" r="6" style="fill:var(--warm)"/>
+<text x="664" y="296" class="t t-s t-mono k-enl" text-anchor="middle">un corte: inyectiva</text>
+</svg></div><figcaption><b>La prueba de la recta horizontal con <span class="math">x^2</span>.</b> En todo <span class="math">\mathbb{R}</span>, la recta <span class="math">y=2</span> corta la parábola en dos puntos: no es inyectiva. Si se restringe a <span class="math">[0,\infty)</span> o a <span class="math">(-\infty,0]</span>, la recta corta una sola vez.</figcaption></figure><div class="prose"><p>La monótona estricta da la propiedad por una vía corta.</p></div><div class="enunciado enunciado-teorema" id="c04-monotona-inyectiva"><p class="enunciado-t"><b>Teorema 4.9</b> <span class="nombre">(estrictamente monótona implica inyectiva)</span></p><p>Si <span class="math">f</span> es estrictamente monótona en un intervalo <span class="math">I</span>, entonces <span class="math">f</span> es inyectiva en <span class="math">I</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-monotona-inyectiva">Teorema 4.9</a></summary><p>Sean <span class="math">x_1\ne x_2</span> en <span class="math">I</span>; se puede suponer <span class="math">x_1&lt;x_2</span>. Si <span class="math">f</span> es estrictamente creciente, <span class="math">f(x_1)&lt;f(x_2)</span>; si es estrictamente decreciente, <span class="math">f(x_1)&gt;f(x_2)</span>. En ambos casos <span class="math">f(x_1)\ne f(x_2)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El recíproco es falso en general: <span class="math">1/x</span> es inyectiva en <span class="math">\mathbb{R}\setminus\{0\}</span> y no es monótona en ese conjunto, que no es un intervalo (en cada intervalo donde está definida sí lo es, pero la unión no). Para funciones continuas en un intervalo sí es verdadero, por el teorema del valor intermedio de <a href="https://aaramirez.github.io/mate-calculo/temario.html" target="_blank" rel="noopener">Cálculo en una variable</a>. Por eso, para buscar un intervalo donde invertir, se busca donde la gráfica sea monótona: entre dos cambios de sentido.</p></div><div class="enunciado enunciado-definicion" id="c04-inversa"><p class="enunciado-t"><b>Definición 4.10</b> <span class="nombre">(función inversa)</span></p><p>Sea <span class="math">f</span> inyectiva en <span class="math">I</span>. Su <b>inversa</b> (<i>inverse function</i>) <span class="math">f^{-1}</span> tiene como dominio el rango de <span class="math">f</span> en <span class="math">I</span>, y a cada <span class="math">y</span> le asigna el único <span class="math">x\in I</span> con <span class="math">f(x)=y</span>. Así,</p><div class="math-display">f^{-1}\bigl(f(x)\bigr)=x\ \text{ para } x\in I,\qquad f\bigl(f^{-1}(y)\bigr)=y\ \text{ para } y\in f(I).</div></div><div class="prose"><p>Cuidado con la notación: <span class="math">f^{-1}</span> <b>no</b> es <span class="math">1/f</span>. Si <span class="math">f(x)=2x+1</span>, <span class="math">f^{-1}(x)=(x-1)/2</span> mientras <span class="math">1/f(x)=1/(2x+1)</span>. Y que una función sea inyectiva depende del intervalo: <span class="math">x^2</span> no lo es en <span class="math">\mathbb{R}</span>, pero restringida a <span class="math">[0,\infty)</span> tiene como inversa a <span class="math">\sqrt{x}</span> (el <a href="05-potencias-y-raices.html">capítulo 5</a> lo retoma) y restringida a <span class="math">(-\infty,0]</span> tiene como inversa a <span class="math">-\sqrt{x}</span>. La restricción elige la <b>rama</b> (<i>branch</i>) de la inversa. Para calcularla se despeja.</p></div><figure class="fig fig-flujo" id="04-diagrama-7"><div class="lienzo"><svg viewBox="0 0 800 290" style="min-width:700px" role="img" aria-label="Una receta de cuatro cajas con un mismo ejemplo, f de x igual a x más 1 sobre x menos 2. Paso 1: escribir y igual a f de x. Paso 2: despejar x, con y por x menos 2 igual a x más 1, luego x por y menos 1 igual a 2y más 1, luego x igual a 2y más 1 sobre y menos 1. Paso 3: cambiar los nombres y escribir f a la menos uno de x igual a 2x más 1 sobre x menos 1. Paso 4: revisar que el dominio de f es todos los reales menos 2, su rango todos los reales menos 1, y comprobar que f de 0 es menos un medio y f a la menos uno de menos un medio es 0. Debajo, una nota: el dominio de la inversa es el rango de f y viceversa.">
+<defs><marker id="m04-d7-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-tra">CÓMO CALCULAR f⁻¹: DESPEJAR x Y REVISAR LOS CONJUNTOS</text>
+<rect x="20" y="50" width="165" height="150" rx="12" class="c-tra"/>
+<text x="102" y="76" class="t t-s t-b" text-anchor="middle">1. Escribe y = f(x)</text>
+<text x="102" y="108" class="t t-s t-mono" text-anchor="middle">y = (x + 1)/(x − 2)</text>
+<path d="M188 125 L212 125" class="ln" marker-end="url(#m04-d7-mut)"/>
+<rect x="215" y="50" width="165" height="150" rx="12" class="c-tra"/>
+<text x="297" y="76" class="t t-s t-b" text-anchor="middle">2. Despeja x</text>
+<text x="297" y="108" class="t t-s t-mono" text-anchor="middle">y(x − 2) = x + 1</text>
+<text x="297" y="132" class="t t-s t-mono" text-anchor="middle">x(y − 1) = 2y + 1</text>
+<text x="297" y="156" class="t t-s t-mono" text-anchor="middle">x = (2y + 1)/(y − 1)</text>
+<path d="M383 125 L407 125" class="ln" marker-end="url(#m04-d7-mut)"/>
+<rect x="410" y="50" width="165" height="150" rx="12" class="c-apl"/>
+<text x="492" y="76" class="t t-s t-b" text-anchor="middle">3. Cambia los nombres</text>
+<text x="492" y="108" class="t t-s t-mono" text-anchor="middle">f⁻¹(x) =</text>
+<text x="492" y="132" class="t t-s t-mono" text-anchor="middle">(2x + 1)/(x − 1)</text>
+<path d="M578 125 L602 125" class="ln" marker-end="url(#m04-d7-mut)"/>
+<rect x="605" y="50" width="165" height="150" rx="12" class="c-enl"/>
+<text x="687" y="76" class="t t-s t-b" text-anchor="middle">4. Revisa y comprueba</text>
+<text x="687" y="108" class="t t-s t-mono" text-anchor="middle">dom f = ℝ∖{2}</text>
+<text x="687" y="132" class="t t-s t-mono" text-anchor="middle">rango f = ℝ∖{1}</text>
+<text x="687" y="156" class="t t-s t-mono" text-anchor="middle">f(0) = −1/2</text>
+<text x="687" y="180" class="t t-s t-mono" text-anchor="middle">f⁻¹(−1/2) = 0</text>
+<rect x="20" y="218" width="760" height="54" rx="10" class="caja"/>
+<text x="400" y="242" class="t t-s" text-anchor="middle">El dominio de f⁻¹ es el rango de f: por eso el 1 queda fuera de f⁻¹ (en el paso 2 se dividió entre y − 1).</text>
+<text x="400" y="260" class="t t-s" text-anchor="middle">Y el rango de f⁻¹ es el dominio de f: nunca devuelve 2.</text>
+</svg></div><figcaption><b>Receta para calcular <span class="math">f^{-1}</span>.</b> Cuatro pasos sobre <span class="math">f(x)=\frac{x+1}{x-2}</span>: escribir <span class="math">y=f(x)</span>, despejar <span class="math">x</span>, cambiar los nombres y revisar dominio, rango y una comprobación numérica.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c04-ej-inversa"><p class="enunciado-t"><b>Ejemplo 4.11</b> <span class="nombre">(invertir una parábola en la rama correcta)</span></p><p>Sea <span class="math">f(x)=x^2-4x</span> en <span class="math">I=[2,\infty)</span>. Completando el cuadrado, <span class="math">y=(x-2)^2-4</span>, y como <span class="math">x\ge2</span> se tiene <span class="math">x-2=\sqrt{y+4}</span>, de donde <span class="math">f^{-1}(y)=2+\sqrt{y+4}</span>. El rango de <span class="math">f</span> en <span class="math">I</span> es <span class="math">[-4,\infty)</span>, que es el dominio de <span class="math">f^{-1}</span>. En la rama <span class="math">(-\infty,2]</span> la inversa sería <span class="math">2-\sqrt{y+4}</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c04-ej-ramas"><p class="enunciado-t"><b>Ejemplo 4.12</b> <span class="nombre">(una función, varias inversas)</span></p><p>La gráfica de <span class="math">f(x)=x^3-3x</span> sube hasta <span class="math">x=-1</span> (donde vale <span class="math">2</span>), baja hasta <span class="math">x=1</span> (donde vale <span class="math">-2</span>) y vuelve a subir. Es estrictamente monótona en tres intervalos, <span class="math">(-\infty,-1]</span>, <span class="math">[-1,1]</span> y <span class="math">[1,\infty)</span>, y en cada uno tiene su propia inversa. La del tramo central tiene dominio <span class="math">[-2,2]</span>, el rango de <span class="math">f</span> ahí. Para <span class="math">y</span> fuera de <span class="math">[-2,2]</span> la ecuación <span class="math">f(x)=y</span> tiene una sola solución real; para <span class="math">y</span> en <span class="math">(-2,2)</span>, tres, una por rama; y para <span class="math">y=\pm2</span>, dos (una de ellas doble). En el laboratorio de la sección siguiente, <span class="math">x^3-3x</span> es inyectiva en <span class="math">[-1,1]</span> y no lo es en <span class="math">[-2,2]</span>.</p></div><div class="prose"><p>Cuando se encadenan funciones, se deshacen en orden contrario, como los calcetines y los zapatos: se ponen calcetín y zapato, y se quitan zapato y calcetín.</p></div><div class="enunciado enunciado-proposicion" id="c04-inversa-comp"><p class="enunciado-t"><b>Proposición 4.13</b> <span class="nombre">(inversa de una composición)</span></p><p>Si <span class="math">f</span> y <span class="math">g</span> son invertibles, entonces <span class="math">(g\circ f)^{-1}=f^{-1}\circ g^{-1}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-inversa-comp">Proposición 4.13</a></summary><p>Se calcula <span class="math">(f^{-1}\circ g^{-1})\bigl((g\circ f)(x)\bigr)=f^{-1}\bigl(g^{-1}(g(f(x)))\bigr)=f^{-1}\bigl(f(x)\bigr)=x</span>, y de modo análogo <span class="math">(g\circ f)\bigl((f^{-1}\circ g^{-1})(y)\bigr)=y</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-8"><div class="lienzo"><svg viewBox="0 0 800 316" style="min-width:640px" role="img" aria-label="Dos filas de máquinas. Arriba, de ida: entra 5, la máquina f multiplica por 2 y sale 10, la máquina g suma 3 y sale 13. Abajo, de vuelta, de derecha a izquierda: entra 13, la máquina inversa de g resta 3 y sale 10, la inversa de f divide entre 2 y sale 5. La inversa de la composición es la composición de las inversas en orden contrario, como quitarse el zapato antes que el calcetín.">
+<defs><marker id="m04-d8-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-tra">LA INVERSA DE UNA COMPOSICIÓN SE DESHACE EN ORDEN CONTRARIO</text>
+<text x="20" y="62" class="t t-b t-mono k-tra">Ida: g ∘ f</text>
+<circle cx="60" cy="106" r="22" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="60" y="111" class="t t-b t-mono" text-anchor="middle">5</text>
+<path d="M84 106 L150 106" class="ln" marker-end="url(#m04-d8-mut)"/>
+<rect x="152" y="80" width="150" height="52" rx="10" class="c-tra"/>
+<text x="227" y="102" class="t t-s t-b" text-anchor="middle">f: multiplicar por 2</text>
+<text x="227" y="120" class="t t-s t-mono" text-anchor="middle">u = 2x</text>
+<path d="M304 106 L372 106" class="ln" marker-end="url(#m04-d8-mut)"/>
+<circle cx="400" cy="106" r="26" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="400" y="111" class="t t-b t-mono" text-anchor="middle">10</text>
+<path d="M428 106 L496 106" class="ln" marker-end="url(#m04-d8-mut)"/>
+<rect x="498" y="80" width="150" height="52" rx="10" class="c-apl"/>
+<text x="573" y="102" class="t t-s t-b" text-anchor="middle">g: sumar 3</text>
+<text x="573" y="120" class="t t-s t-mono" text-anchor="middle">y = u + 3</text>
+<path d="M650 106 L710 106" class="ln" marker-end="url(#m04-d8-mut)"/>
+<circle cx="738" cy="106" r="26" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="738" y="111" class="t t-b t-mono" text-anchor="middle">13</text>
+<text x="20" y="190" class="t t-b t-mono k-apl">Vuelta: (g ∘ f)⁻¹ = f⁻¹ ∘ g⁻¹</text>
+<circle cx="738" cy="234" r="26" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="738" y="239" class="t t-b t-mono" text-anchor="middle">13</text>
+<path d="M710 234 L650 234" class="ln" marker-end="url(#m04-d8-mut)"/>
+<rect x="498" y="208" width="150" height="52" rx="10" class="c-apl"/>
+<text x="573" y="230" class="t t-s t-b" text-anchor="middle">inv. de g: restar 3</text>
+<text x="573" y="248" class="t t-s t-mono" text-anchor="middle">u = y − 3</text>
+<path d="M496 234 L428 234" class="ln" marker-end="url(#m04-d8-mut)"/>
+<circle cx="400" cy="234" r="26" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="400" y="239" class="t t-b t-mono" text-anchor="middle">10</text>
+<path d="M372 234 L304 234" class="ln" marker-end="url(#m04-d8-mut)"/>
+<rect x="152" y="208" width="150" height="52" rx="10" class="c-tra"/>
+<text x="227" y="230" class="t t-s t-b" text-anchor="middle">inv. de f: dividir entre 2</text>
+<text x="227" y="248" class="t t-s t-mono" text-anchor="middle">x = u/2</text>
+<path d="M150 234 L84 234" class="ln" marker-end="url(#m04-d8-mut)"/>
+<circle cx="60" cy="234" r="22" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6"/>
+<text x="60" y="239" class="t t-b t-mono" text-anchor="middle">5</text>
+<text x="400" y="300" class="t t-s t-m" text-anchor="middle">Como con los calcetines y los zapatos: se ponen calcetín y zapato; se quitan zapato y calcetín.</text>
+</svg></div><figcaption><b>Ida y vuelta.</b> Arriba, <span class="math">f</span> multiplica por 2 y <span class="math">g</span> suma 3: de 5 a 10 y a 13. Abajo, la vuelta usa primero la inversa de <span class="math">g</span> (resta 3) y después la de <span class="math">f</span> (divide entre 2): de 13 a 10 y a 5.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Componer, hallar dominios y despejar inversas con SymPy</h3></div><p>Vas a componer funciones con <code>subs</code>, calcular el dominio de composiciones y pedirle a SymPy la inversa con <code>solve</code>, y a ver qué hace cuando la función no es inyectiva. Necesitas Python 3.10 o más reciente. Las prácticas de Python del curso usan una misma carpeta, <code>funciones</code>: si ya la tienes, solo activa su entorno.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/funciones</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>composicion.py</code> dentro de <code>funciones</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Composición, dominio e inversa con SymPy.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python composicion.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy import Eq, S, Symbol, exp, log, solve, sqrt, symbols</span>
+<span class="ln">from sympy.calculus.util import continuous_domain</span>
+<span class="ln"></span>
+<span class="ln">x, y = symbols("x y", real=True)</span>
+<span class="ln"></span>
+<span class="ln"># 1. Componer es sustituir: g(f(x)) es g.subs(x, f)</span>
+<span class="ln">f = 2 * x + 1</span>
+<span class="ln">g = x**2</span>
+<span class="ln">print("g(f(x)) =", g.subs(x, f))</span>
+<span class="ln">print("f(g(x)) =", f.subs(x, g))</span>
+<span class="ln">print("g(f(1)) =", g.subs(x, f).subs(x, 1), "  f(g(1)) =", f.subs(x, g).subs(x, 1))</span>
+<span class="ln"></span>
+<span class="ln"># 2. El dominio de una composición depende del orden</span>
+<span class="ln">print("dominio de sqrt(ln x):", continuous_domain(sqrt(log(x)), x, S.Reals))</span>
+<span class="ln">print("dominio de ln(sqrt x):", continuous_domain(log(sqrt(x)), x, S.Reals))</span>
+<span class="ln">print("dominio de exp(-x^2): ", continuous_domain(exp(-(x**2)), x, S.Reals))</span>
+<span class="ln"></span>
+<span class="ln"># 3. La inversa se despeja con solve(Eq(y, f), x)</span>
+<span class="ln">print("inversa de 2x+1:        ", solve(Eq(y, 2 * x + 1), x))</span>
+<span class="ln">print("inversa de (x+1)/(x-2): ", solve(Eq(y, (x + 1) / (x - 2)), x))</span>
+<span class="ln"></span>
+<span class="ln"># 4. Si f no es inyectiva, solve devuelve varias ramas; restringir x a x &gt; 0 deja una</span>
+<span class="ln">yp = Symbol("y", positive=True)</span>
+<span class="ln">xp = Symbol("x", positive=True)</span>
+<span class="ln">print("inversa de x^2:         ", solve(Eq(yp, x**2), x))</span>
+<span class="ln">print("inversa de x^2, x &gt; 0:  ", solve(Eq(yp, xp**2), xp))</span>
+<span class="ln">print("x^3 - 3x = 0 en:        ", solve(Eq(0, x**3 - 3 * x), x), "(tres entradas, una salida)")</span>
+<span class="ln"></span>
+<span class="ln"># 5. La inversa deshace a f: f_inv(f(x)) = x</span>
+<span class="ln">inv_lin = solve(Eq(y, 2 * x + 1), x)[0]</span>
+<span class="ln">print("f_inv(f(x)) =", inv_lin.subs(y, 2 * x + 1).simplify())</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 35 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python composicion.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 composicion.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">g(f(x)) = (2*x + 1)**2</span>
+<span class="ln">f(g(x)) = 2*x**2 + 1</span>
+<span class="ln">g(f(1)) = 9   f(g(1)) = 3</span>
+<span class="ln">dominio de sqrt(ln x): Interval(1, oo)</span>
+<span class="ln">dominio de ln(sqrt x): Interval.open(0, oo)</span>
+<span class="ln">dominio de exp(-x^2):  Reals</span>
+<span class="ln">inversa de 2x+1:         [y/2 - 1/2]</span>
+<span class="ln">inversa de (x+1)/(x-2):  [(2*y + 1)/(y - 1)]</span>
+<span class="ln">inversa de x^2:          [-sqrt(y), sqrt(y)]</span>
+<span class="ln">inversa de x^2, x &gt; 0:   [sqrt(y)]</span>
+<span class="ln">x^3 - 3x = 0 en:         [0, -sqrt(3), sqrt(3)] (tres entradas, una salida)</span>
+<span class="ln">f_inv(f(x)) = x</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el orden de la composición cambia la fórmula y el valor (9 frente a 3), y también el dominio: <span class="math">\sqrt{\ln x}</span> empieza en 1 y <span class="math">\ln\sqrt{x}</span> en 0, sin incluirlo, tal como en el ejemplo del texto. <code>solve</code> despeja las dos inversas lineal y racional de una vez. Con <span class="math">x^2</span> devuelve dos ramas, <span class="math">\pm\sqrt{y}</span>, y deja una sola cuando se le dice que <span class="math">x&gt;0</span>: restringir el dominio es escoger una rama. La ecuación <span class="math">x^3-3x=0</span> tiene tres soluciones, una por cada vez que la recta horizontal <span class="math">y=0</span> corta la gráfica: ahí la función no es inyectiva.</p></div></section>
+<section><h2>La gráfica de la inversa es la reflexión en y = x</h2><div class="prose"><p>Si el punto <span class="math">(a,b)</span> está en la gráfica de <span class="math">f</span>, entonces <span class="math">f(a)=b</span> y por tanto <span class="math">f^{-1}(b)=a</span>: el punto <span class="math">(b,a)</span> está en la gráfica de <span class="math">f^{-1}</span>. Intercambiar las coordenadas es reflejar el punto en la recta <span class="math">y=x</span>.</p></div><div class="enunciado enunciado-teorema" id="c04-reflejo"><p class="enunciado-t"><b>Teorema 4.14</b> <span class="nombre">(la inversa es el reflejo)</span></p><p>La gráfica de <span class="math">f^{-1}</span> es la reflexión de la gráfica de <span class="math">f</span> en la recta <span class="math">y=x</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-reflejo">Teorema 4.14</a></summary><p>Se tiene <span class="math">(a,b)</span> en la gráfica de <span class="math">f</span> si y solo si <span class="math">b=f(a)</span>, y esto equivale a <span class="math">a=f^{-1}(b)</span>, es decir, a que <span class="math">(b,a)</span> esté en la gráfica de <span class="math">f^{-1}</span>. Falta ver que <span class="math">(b,a)</span> es el reflejo de <span class="math">(a,b)</span> en <span class="math">y=x</span>: el punto medio <span class="math">\bigl(\tfrac{a+b}2,\tfrac{a+b}2\bigr)</span> está en la recta y el segmento tiene dirección <span class="math">(b-a,\,a-b)</span>, perpendicular a <span class="math">(1,1)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-9"><div class="lienzo"><svg viewBox="0 0 800 392" style="min-width:680px" role="img" aria-label="A la izquierda, un plano con la rama de x mayor o igual que 0 de la parábola y igual a x al cuadrado, en azul, la raíz cuadrada en rosa y la recta punteada y igual a x. Los puntos 2 coma 4 de la parábola y 4 coma 2 de la raíz están unidos por una flecha punteada perpendicular a la recta: son reflejos. A la derecha, dos recuadros: cada par a coma b pasa a b coma a y los puntos de la recta no se mueven; el dominio de f es el rango de la inversa y el rango de f es el dominio de la inversa.">
+<defs><marker id="m04-d9-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-tra">LA GRÁFICA DE LA INVERSA ES EL REFLEJO EN y = x</text>
+<path d="M40 341 L370 341" class="ln" style="stroke-width:1.1"/>
+<path d="M73 44 L73 374" class="ln" style="stroke-width:1.1"/>
+<path d="M128 338 L128 344" class="ln"/>
+<text x="128" y="357" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M70 286 L76 286" class="ln"/>
+<text x="65" y="290" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<path d="M183 338 L183 344" class="ln"/>
+<text x="183" y="357" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M70 231 L76 231" class="ln"/>
+<text x="65" y="235" class="t t-s t-mono t-m" text-anchor="end">2</text>
+<path d="M238 338 L238 344" class="ln"/>
+<text x="238" y="357" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M70 176 L76 176" class="ln"/>
+<text x="65" y="180" class="t t-s t-mono t-m" text-anchor="end">3</text>
+<path d="M293 338 L293 344" class="ln"/>
+<text x="293" y="357" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M70 121 L76 121" class="ln"/>
+<text x="65" y="125" class="t t-s t-mono t-m" text-anchor="end">4</text>
+<path d="M348 338 L348 344" class="ln"/>
+<text x="348" y="357" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M70 66 L76 66" class="ln"/>
+<text x="65" y="70" class="t t-s t-mono t-m" text-anchor="end">5</text>
+<path d="M51 363 L364.5 49.5" class="ln" style="stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4;fill:none"/>
+<text x="356" y="76" class="t t-s t-mono t-m">y = x</text>
+<path d="M73 341 L73.8 341.0 L74.6 341.0 L75.4 340.9 L76.2 340.8 L77.0 340.7 L77.7 340.6 L78.5 340.4 L79.3 340.3 L80.1 340.1 L80.9 339.9 L81.7 339.6 L82.5 339.4 L83.3 339.1 L84.1 338.8 L84.9 338.4 L85.7 338.1 L86.4 337.7 L87.2 337.3 L88.0 336.9 L88.8 336.5 L89.6 336.0 L90.4 335.5 L91.2 335.0 L92.0 334.5 L92.8 333.9 L93.6 333.3 L94.3 332.7 L95.1 332.1 L95.9 331.4 L96.7 330.8 L97.5 330.1 L98.3 329.4 L99.1 328.6 L99.9 327.9 L100.7 327.1 L101.5 326.3 L102.3 325.4 L103.0 324.6 L103.8 323.7 L104.6 322.8 L105.4 321.9 L106.2 321.0 L107.0 320.0 L107.8 319.0 L108.6 318.0 L109.4 317.0 L110.2 315.9 L111.0 314.8 L111.7 313.7 L112.5 312.6 L113.3 311.4 L114.1 310.3 L114.9 309.1 L115.7 307.9 L116.5 306.6 L117.3 305.4 L118.1 304.1 L118.9 302.8 L119.6 301.4 L120.4 300.1 L121.2 298.7 L122.0 297.3 L122.8 295.9 L123.6 294.4 L124.4 293.0 L125.2 291.5 L126.0 290.0 L126.8 288.4 L127.6 286.9 L128.3 285.3 L129.1 283.7 L129.9 282.1 L130.7 280.4 L131.5 278.8 L132.3 277.1 L133.1 275.4 L133.9 273.6 L134.7 271.9 L135.5 270.1 L136.2 268.3 L137.0 266.4 L137.8 264.6 L138.6 262.7 L139.4 260.8 L140.2 258.9 L141.0 256.9 L141.8 255.0 L142.6 253.0 L143.4 251.0 L144.2 248.9 L144.9 246.9 L145.7 244.8 L146.5 242.7 L147.3 240.6 L148.1 238.4 L148.9 236.3 L149.7 234.1 L150.5 231.8 L151.3 229.6 L152.1 227.3 L152.9 225.1 L153.6 222.8 L154.4 220.4 L155.2 218.1 L156.0 215.7 L156.8 213.3 L157.6 210.9 L158.4 208.4 L159.2 206.0 L160.0 203.5 L160.8 201.0 L161.6 198.4 L162.3 195.9 L163.1 193.3 L163.9 190.7 L164.7 188.1 L165.5 185.4 L166.3 182.8 L167.1 180.1 L167.9 177.3 L168.7 174.6 L169.5 171.8 L170.2 169.1 L171.0 166.2 L171.8 163.4 L172.6 160.6 L173.4 157.7 L174.2 154.8 L175.0 151.9 L175.8 148.9 L176.6 146.0 L177.4 143.0 L178.2 140.0 L178.9 136.9 L179.7 133.9 L180.5 130.8 L181.3 127.7 L182.1 124.6 L182.9 121.4 L183.7 118.2 L184.5 115.0 L185.3 111.8 L186.1 108.6 L186.8 105.3 L187.6 102.0 L188.4 98.7 L189.2 95.4 L190.0 92.1 L190.8 88.7 L191.6 85.3 L192.4 81.9 L193.2 78.4 L194.0 75.0 L194.8 71.5 L195.5 68.0 L196.3 64.4 L197.1 60.9 L197.9 57.3 L198.7 53.7 L199.5 50.1" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M73 341 L74.9 330.9 L76.7 326.7 L78.6 323.5 L80.4 320.8 L82.3 318.4 L84.1 316.2 L86.0 314.3 L87.8 312.4 L89.7 310.7 L91.6 309.0 L93.4 307.5 L95.3 306.0 L97.1 304.6 L99.0 303.2 L100.8 301.9 L102.7 300.6 L104.6 299.3 L106.4 298.1 L108.3 297.0 L110.1 295.8 L112.0 294.7 L113.8 293.6 L115.7 292.5 L117.6 291.5 L119.4 290.5 L121.3 289.5 L123.1 288.5 L125.0 287.5 L126.8 286.6 L128.7 285.7 L130.5 284.7 L132.4 283.8 L134.3 283.0 L136.1 282.1 L138.0 281.2 L139.8 280.4 L141.7 279.5 L143.5 278.7 L145.4 277.9 L147.2 277.1 L149.1 276.3 L151.0 275.5 L152.8 274.7 L154.7 274.0 L156.5 273.2 L158.4 272.5 L160.2 271.7 L162.1 271.0 L164.0 270.3 L165.8 269.6 L167.7 268.8 L169.5 268.1 L171.4 267.4 L173.2 266.8 L175.1 266.1 L177.0 265.4 L178.8 264.7 L180.7 264.0 L182.5 263.4 L184.4 262.7 L186.2 262.1 L188.1 261.4 L189.9 260.8 L191.8 260.2 L193.7 259.5 L195.5 258.9 L197.4 258.3 L199.2 257.7 L201.1 257.1 L202.9 256.5 L204.8 255.9 L206.7 255.3 L208.5 254.7 L210.4 254.1 L212.2 253.5 L214.1 252.9 L215.9 252.3 L217.8 251.8 L219.6 251.2 L221.5 250.6 L223.4 250.1 L225.2 249.5 L227.1 248.9 L228.9 248.4 L230.8 247.8 L232.6 247.3 L234.5 246.8 L236.4 246.2 L238.2 245.7 L240.1 245.1 L241.9 244.6 L243.8 244.1 L245.6 243.6 L247.5 243.0 L249.3 242.5 L251.2 242 L253.1 241.5 L254.9 241.0 L256.8 240.5 L258.6 240.0 L260.5 239.5 L262.3 239.0 L264.2 238.5 L266.1 238.0 L267.9 237.5 L269.8 237.0 L271.6 236.5 L273.5 236.0 L275.3 235.5 L277.2 235.0 L279.0 234.5 L280.9 234.1 L282.8 233.6 L284.6 233.1 L286.5 232.6 L288.3 232.2 L290.2 231.7 L292.0 231.2 L293.9 230.8 L295.8 230.3 L297.6 229.9 L299.5 229.4 L301.3 228.9 L303.2 228.5 L305.0 228.0 L306.9 227.6 L308.7 227.1 L310.6 226.7 L312.5 226.2 L314.3 225.8 L316.2 225.4 L318.0 224.9 L319.9 224.5 L321.7 224.0 L323.6 223.6 L325.5 223.2 L327.3 222.7 L329.2 222.3 L331.0 221.9 L332.9 221.4 L334.7 221.0 L336.6 220.6 L338.4 220.2 L340.3 219.8 L342.2 219.3 L344.0 218.9 L345.9 218.5 L347.7 218.1 L349.6 217.7 L351.4 217.2 L353.3 216.8 L355.2 216.4 L357.0 216.0 L358.9 215.6 L360.7 215.2 L362.6 214.8 L364.4 214.4 L366.3 214.0 L368.1 213.6 L370 213.2" class="ln" style="stroke:var(--c-apl);stroke-width:2.6;fill:none"/>
+<text x="202.8" y="68" class="t t-s t-b k-tra">f(x) = x², x ≥ 0</text>
+<text x="304" y="194.8" class="t t-s t-b k-apl">f⁻¹(x) = √x</text>
+<path d="M183 121 L293 231" class="ln" style="stroke:var(--warm);stroke-width:1.4;stroke-dasharray:3 3" marker-end="url(#m04-d9-warm)"/>
+<circle cx="183" cy="121" r="6" style="fill:var(--warm)"/>
+<circle cx="293" cy="231" r="6" style="fill:var(--warm)"/>
+<text x="192" y="115" class="t t-s t-mono t-b" text-anchor="start">(2, 4)</text>
+<text x="302" y="245" class="t t-s t-mono t-b" text-anchor="start">(4, 2)</text>
+<rect x="430" y="52" width="350" height="150" rx="10" class="caja"/>
+<text x="605" y="76" class="t t-b" text-anchor="middle">Cada par (a, b) se vuelve (b, a)</text>
+<text x="450" y="106" class="t t-mono">(0, 0) → (0, 0)</text>
+<text x="450" y="130" class="t t-mono">(1, 1) → (1, 1)</text>
+<text x="450" y="154" class="t t-mono">(2, 4) → (4, 2)</text>
+<text x="450" y="178" class="t t-mono">(3, 9) → (9, 3)</text>
+<text x="620" y="106" class="t t-s t-m">los puntos sobre</text>
+<text x="620" y="122" class="t t-s t-m">y = x no se mueven</text>
+<rect x="430" y="218" width="350" height="156" rx="10" class="caja"/>
+<text x="605" y="242" class="t t-b" text-anchor="middle">Dominio y rango se intercambian</text>
+<text x="450" y="272" class="t t-mono k-tra">dom f = [0, ∞)</text>
+<text x="620" y="272" class="t t-mono k-tra">rango f = [0, ∞)</text>
+<text x="450" y="304" class="t t-mono k-apl">dom f⁻¹ = rango f</text>
+<text x="620" y="304" class="t t-mono k-apl">rango f⁻¹ = dom f</text>
+<text x="450" y="340" class="t t-s t-m">Aquí coinciden porque ambos son [0, ∞);</text>
+<text x="450" y="358" class="t t-s t-m">en general no lo hacen (ver el ejemplo del texto).</text>
+</svg></div><figcaption><b>El espejo <span class="math">y=x</span>.</b> La rama <span class="math">x\ge0</span> de <span class="math">x^2</span> (azul) y su inversa <span class="math">\sqrt{x}</span> (rosa) son reflejos una de otra; el punto <span class="math">(2,4)</span> pasa a <span class="math">(4,2)</span>. A la derecha, lo que se intercambia: las coordenadas de cada punto, y el dominio con el rango.</figcaption></figure><div class="prose"><p>De este espejo salen varias consecuencias gratis. El dominio de <span class="math">f^{-1}</span> es el rango de <span class="math">f</span> y el rango de <span class="math">f^{-1}</span> es el dominio de <span class="math">f</span>: si <span class="math">f(x)=\sqrt{x-2}+1</span> tiene dominio <span class="math">[2,\infty)</span> y rango <span class="math">[1,\infty)</span>, su inversa <span class="math">f^{-1}(x)=(x-1)^2+2</span> vive en <span class="math">[1,\infty)</span> y devuelve valores en <span class="math">[2,\infty)</span>. Los puntos que están sobre <span class="math">y=x</span> no se mueven. Y el espejo conserva el sentido de la monotonía.</p></div><div class="enunciado enunciado-corolario" id="c04-cor-inversa-monotona"><p class="enunciado-t"><b>Corolario 4.15</b> <span class="nombre">(la inversa conserva la monotonía)</span></p><p>Si <span class="math">f</span> es estrictamente creciente en <span class="math">I</span>, <span class="math">f^{-1}</span> es estrictamente creciente en <span class="math">f(I)</span>. Lo mismo vale con «decreciente».</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-cor-inversa-monotona">Corolario 4.15</a></summary><p>Sean <span class="math">y_1&lt;y_2</span> en <span class="math">f(I)</span>, con <span class="math">y_i=f(x_i)</span>. Si fuera <span class="math">x_1\ge x_2</span>, al ser <span class="math">f</span> creciente se tendría <span class="math">y_1\ge y_2</span>, contra lo supuesto. Luego <span class="math">x_1&lt;x_2</span>, es decir, <span class="math">f^{-1}(y_1)&lt;f^{-1}(y_2)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La pareja que más se usará es <span class="math">e^x</span> y <span class="math">\ln x</span>: son inversas, <span class="math">\ln(e^x)=x</span> para todo <span class="math">x</span> y <span class="math">e^{\ln x}=x</span> para <span class="math">x&gt;0</span>, y por eso la gráfica de <span class="math">\ln</span> es la de <span class="math">e^x</span> reflejada. El dominio de <span class="math">\ln</span>, <span class="math">(0,\infty)</span>, es el rango de <span class="math">e^x</span>. Todo eso se estudia en el <a href="08-exponencial-y-logaritmo.html">capítulo 8</a>, y en los capítulos <a href="09-trigonometricas.html">9</a> y <a href="10-trigonometricas-inversas.html">10</a> se repite la misma idea con el seno y el arcoseno, que es una inversa de una rama del seno.</p></div><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El espejo y = x: dibuja una función, restríngela hasta que sea inyectiva y mira aparecer su inversa</h3></div><p class="hint">Elige una función, y mueve los extremos <span class="math">a</span> y <span class="math">b</span> del intervalo. Si hay una recta horizontal que corta dos veces, el laboratorio la dibuja y el reflejo queda punteado: no es una función. Acorta el intervalo hasta que no haya cambio de sentido y el reflejo se vuelve la curva rosa de <span class="math">f^{-1}</span>. El punto naranja y su reflejo muestran el intercambio de coordenadas.</p><div class="opciones">
+  <label>Función f
+    <select id="c4b-f">
+      <option value="cua" selected>x²</option>
+      <option value="cubm">x³ − 3x</option>
+      <option value="abs">|x|</option>
+      <option value="cub">x³</option>
+      <option value="lin">2x + 1</option>
+      <option value="inv">1/x</option>
+      <option value="raiz">√x</option>
+      <option value="exp">eˣ</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Extremo izquierdo a <output id="c4b-a-o"></output>
+    <input id="c4b-a" type="range" min="-40" max="39" step="1" value="-30"></label>
+  <label class="ctl">Extremo derecho b <output id="c4b-b-o"></output>
+    <input id="c4b-b" type="range" min="-39" max="40" step="1" value="30"></label>
+  <label class="ctl">Punto sobre la gráfica, en x = <output id="c4b-p-o"></output>
+    <input id="c4b-p" type="range" min="-40" max="40" step="1" value="15"></label>
+</div>
+<canvas id="c4b-cv" role="img" aria-label="Plano con la recta y igual a x en guiones, la gráfica de f restringida al intervalo de a a b en azul y, reflejada en esa recta, la curva de la inversa en rosa; si f no es inyectiva en el intervalo, el reflejo se dibuja punteado y una recta horizontal naranja marca dos puntos con el mismo valor"></canvas>
+<p class="hint">Arrastra los extremos azules a y b sobre el eje horizontal (o usa los deslizadores) y el punto naranja sobre la curva. El reflejo en la recta y = x aparece rosa cuando es una función y punteado cuando no lo es.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>f en [a, b]</span><span><i style="background:var(--c-apl)"></i>su reflejo: la inversa</span><span><i style="background:var(--muted)"></i>la recta y = x</span><span><i style="background:var(--warm)"></i>el punto y su reflejo</span></div>
+<div class="readout texto" id="c4b-out" aria-live="polite"></div></div></section>
+<section><h2>La inversa como conjunto de pares está en Lógica y conjuntos</h2><div class="prose"><p>Este capítulo trabaja con la gráfica y la fórmula. La versión de conjuntos, donde la inversa es el conjunto de pares con las coordenadas intercambiadas, la inyectividad vale para cualquier conjunto y no solo para los reales, y se distingue la inversa por la izquierda de la inversa por la derecha, está en el <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/07-funciones-como-conjuntos.html" target="_blank" rel="noopener">capítulo 7 de Lógica y conjuntos</a>. Allí se demuestra que una función tiene inversa si y solo si es biyectiva; en la práctica real, eso se traduce en restringir el dominio a un intervalo donde sea inyectiva y tomar como codominio su rango.</p></div><div class="ml"><b>En la práctica</b><p><b>Cadenas que se invierten.</b> Una conversión de unidades es una composición: de grados Celsius a Fahrenheit con <span class="math">F=\tfrac95C+32</span>, y de vuelta con <span class="math">C=\tfrac59(F-32)</span>, que es su inversa. Los lenguajes de programación tienen la composición en forma de «tuberías» (<i>pipelines</i>): un dato entra a una función, su salida entra a otra, y así. Cifrar y descifrar es una pareja función-inversa, y se deshace en orden contrario. Una red neuronal es una composición de capas, cada una una función simple; que el cálculo de una composición se haga capa por capa es lo que permite entrenarla, con la regla de la cadena de <a href="https://aaramirez.github.io/mate-calculo/temario.html" target="_blank" rel="noopener">Cálculo en una variable</a>. Y las escalas logarítmicas, como los decibeles, funcionan porque <span class="math">\log_{10}</span> y <span class="math">10^x</span> se deshacen entre sí.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c04-ejr-1"><p class="enunciado-t"><b>Ejercicio 4.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Sean <span class="math">f(x)=3x-2</span> y <span class="math">g(x)=x^2</span>. Halla <span class="math">g\circ f</span> y <span class="math">f\circ g</span>, y calcula ambas en <span class="math">x=2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Sustituye la fórmula de <span class="math">f</span> en el lugar de <span class="math">x</span> de <span class="math">g</span>, y al revés.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(g\circ f)(x)=(3x-2)^2</span> y <span class="math">(f\circ g)(x)=3x^2-2</span>. En <span class="math">x=2</span>: <span class="math">(g\circ f)(2)=16</span> y <span class="math">(f\circ g)(2)=10</span>.</p></details><div class="ejercicio" id="c04-ejr-2"><p class="enunciado-t"><b>Ejercicio 4.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Halla el dominio de <span class="math">h(x)=\ln(4-x^2)</span> y el de <span class="math">k(x)=\sqrt{1/(x-3)}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para <span class="math">h</span>, lo que entra a <span class="math">\ln</span> debe ser positivo. Para <span class="math">k</span>, lo que entra a la raíz debe ser mayor o igual que 0, y además <span class="math">x\ne3</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">h</span>: <span class="math">4-x^2&gt;0</span> si <span class="math">-2&lt;x&lt;2</span>; dominio <span class="math">(-2,2)</span>. <span class="math">k</span>: <span class="math">1/(x-3)\ge0</span> exige <span class="math">x-3&gt;0</span> (no puede ser <span class="math">0</span> porque no se divide entre 0); dominio <span class="math">(3,\infty)</span>.</p></details><div class="ejercicio" id="c04-ejr-3"><p class="enunciado-t"><b>Ejercicio 4.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Descompón en máquinas simples: <span class="math">\sqrt{1-x^2}</span>, <span class="math">\ln(1+x^2)</span> y <span class="math">(\operatorname{sen}x)^2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Pregúntate qué le haces primero a <span class="math">x</span> y escribe cada resultado intermedio.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\sqrt{1-x^2}</span>: <span class="math">x\to x^2\to1-x^2\to\sqrt{\cdot}</span>. <span class="math">\ln(1+x^2)</span>: <span class="math">x\to x^2\to1+x^2\to\ln</span>. <span class="math">(\operatorname{sen}x)^2</span>: <span class="math">x\to\operatorname{sen}x\to(\cdot)^2</span>.</p></details><div class="ejercicio" id="c04-ejr-4"><p class="enunciado-t"><b>Ejercicio 4.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula la inversa de <span class="math">f(x)=\dfrac{2x-1}{x+3}</span> y da el dominio y el rango de <span class="math">f</span> y de <span class="math">f^{-1}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Escribe <span class="math">y(x+3)=2x-1</span> y junta los términos con <span class="math">x</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">xy+3y=2x-1</span> da <span class="math">x(y-2)=-1-3y</span>, así que <span class="math">f^{-1}(y)=\dfrac{3y+1}{2-y}</span>. <span class="math">f</span> tiene dominio <span class="math">\mathbb{R}\setminus\{-3\}</span> y rango <span class="math">\mathbb{R}\setminus\{2\}</span>; <span class="math">f^{-1}</span>, al revés: dominio <span class="math">\mathbb{R}\setminus\{2\}</span> y rango <span class="math">\mathbb{R}\setminus\{-3\}</span>.</p></details><div class="ejercicio" id="c04-ejr-5"><p class="enunciado-t"><b>Ejercicio 4.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>La función <span class="math">f(x)=x^2-6x+5</span> no es inyectiva en <span class="math">\mathbb{R}</span>. Elige un intervalo que contenga a <span class="math">x=5</span> donde sí lo sea y calcula su inversa.</p></div><details class="pista"><summary>Pista</summary><p>Completa el cuadrado para ver dónde está el vértice.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">f(x)=(x-3)^2-4</span>, con vértice en <span class="math">x=3</span>. En <span class="math">[3,\infty)</span> es estrictamente creciente, así que es inyectiva. Despejando, <span class="math">x=3+\sqrt{y+4}</span>: <span class="math">f^{-1}(x)=3+\sqrt{x+4}</span>, con dominio <span class="math">[-4,\infty)</span>.</p></details><div class="ejercicio" id="c04-ejr-6"><p class="enunciado-t"><b>Ejercicio 4.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usa la <a class="ref" href="#c04-comp-monotona">Proposición 4.8</a> para decidir dónde crece y dónde decrece <span class="math">h(x)=e^{-x^2}</span>, sin dibujarla. Después compáralo con la gráfica.</p></div><details class="pista"><summary>Pista</summary><p>En <span class="math">(-\infty,0]</span>, <span class="math">x^2</span> decrece. Cuenta cuántas máquinas decrecientes hay en la cadena.</p></details><details class="solucion"><summary>Solución</summary><p>En <span class="math">[0,\infty)</span>: <span class="math">x^2</span> crece, <span class="math">-u</span> decrece, <span class="math">e^u</span> crece; un solo cambio, así que <span class="math">h</span> decrece. En <span class="math">(-\infty,0]</span>: <span class="math">x^2</span> decrece, <span class="math">-u</span> decrece, <span class="math">e^u</span> crece; dos cambios, así que <span class="math">h</span> crece. La campana sube hasta <span class="math">x=0</span> y baja después.</p></details><div class="ejercicio" id="c04-ejr-7"><p class="enunciado-t"><b>Ejercicio 4.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">f</span> es estrictamente decreciente en <span class="math">I</span>, entonces <span class="math">f^{-1}</span> es estrictamente decreciente en <span class="math">f(I)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Sigue la demostración del corolario del texto, cambiando el sentido de las desigualdades.</p></details><details class="solucion"><summary>Solución</summary><p>Sean <span class="math">y_1&lt;y_2</span> en <span class="math">f(I)</span>, con <span class="math">y_i=f(x_i)</span>. Si fuera <span class="math">x_1\le x_2</span>, por ser <span class="math">f</span> decreciente se tendría <span class="math">y_1\ge y_2</span>, contra lo supuesto. Luego <span class="math">x_1&gt;x_2</span>, es decir, <span class="math">f^{-1}(y_1)&gt;f^{-1}(y_2)</span>.</p></details><div class="ejercicio" id="c04-ejr-8"><p class="enunciado-t"><b>Ejercicio 4.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Halla todas las rectas <span class="math">y=mx+n</span> que son su propia inversa (<span class="math">f^{-1}=f</span>) y explica qué dice la gráfica.</p></div><details class="pista"><summary>Pista</summary><p>La inversa de <span class="math">mx+n</span> es <span class="math">(x-n)/m</span> (con <span class="math">m\ne0</span>). Iguala sus coeficientes con los de <span class="math">mx+n</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Hace falta <span class="math">\tfrac1m=m</span> y <span class="math">-\tfrac nm=n</span>. De la primera, <span class="math">m=\pm1</span>. Con <span class="math">m=1</span>, <span class="math">-n=n</span> da <span class="math">n=0</span>: la recta <span class="math">y=x</span>. Con <span class="math">m=-1</span>, <span class="math">n=n</span> se cumple siempre: todas las rectas <span class="math">y=-x+n</span>. Geométricamente, una gráfica es su propio reflejo en <span class="math">y=x</span> si es simétrica respecto de esa recta, y las rectas de pendiente <span class="math">-1</span> son perpendiculares a ella.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi descomposición</h3></div><div class="code-copia"><pre><code>Te paso tres fórmulas y mi descomposición de cada una en máquinas simples, de adentro hacia afuera. No me des la respuesta: dime en cuál me equivoqué de orden, en cuál usé una pieza que no es del catálogo básico y en cuál el dominio de la composición cambia si simplifico antes.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Invertir sin trampa</h3></div><div class="code-copia"><pre><code>Dame cinco funciones reales, mezclando las inyectivas y las que no lo son. Yo te digo en cuáles hay inversa y, si no la hay, en qué intervalo la restringiría. Después corrige mis respuestas con la prueba de la recta horizontal y pídeme comprobar $f^{-1}(f(x))=x$ en una de ellas.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Componer es conectar máquinas: <span class="math">(g\circ f)(x)=g(f(x))</span>, con <span class="math">f</span> primero. Funciona en los <span class="math">x</span> que <span class="math">f</span> acepta cuyo resultado <span class="math">g</span> también acepta, y no es conmutativa. Descomponer una fórmula es descubrir esa cadena, y de ella se deduce todo: el dominio, la monotonía y, en el capítulo 3, la gráfica. Una función estrictamente monótona en un intervalo es inyectiva, y por eso tiene inversa allí; la gráfica de la inversa es el reflejo de la de <span class="math">f</span> en la recta <span class="math">y=x</span>, con el dominio y el rango intercambiados.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué significa <span class="math">g\circ f</span> y cuál de las dos máquinas actúa primero?</summary><p><span class="math">(g\circ f)(x)=g(f(x))</span>: actúa primero <span class="math">f</span>, y <span class="math">g</span> recibe su salida.</p></details><details><summary>¿Cuál es el dominio de <span class="math">\sqrt{x-3}</span> visto como composición?</summary><p>Los <span class="math">x</span> con <span class="math">f(x)=x-3\ge0</span>, es decir, <span class="math">[3,\infty)</span>.</p></details><details><summary>¿Es <span class="math">f^{-1}</span> lo mismo que <span class="math">1/f</span>?</summary><p>No. <span class="math">f^{-1}</span> deshace a <span class="math">f</span>; <span class="math">1/f</span> es el inverso multiplicativo del número <span class="math">f(x)</span>.</p></details><details><summary>¿Por qué <span class="math">x^2</span> no tiene inversa en <span class="math">\mathbb{R}</span> pero sí en <span class="math">[0,\infty)</span>?</summary><p>En <span class="math">\mathbb{R}</span> la recta <span class="math">y=4</span> la corta en <span class="math">x=\pm2</span>: dos entradas para una salida. En <span class="math">[0,\infty)</span> es estrictamente creciente, y por tanto inyectiva.</p></details><details><summary>Si <span class="math">(3,7)</span> está en la gráfica de <span class="math">f</span>, ¿qué punto está en la de <span class="math">f^{-1}</span>?</summary><p>El <span class="math">(7,3)</span>.</p></details><details><summary>¿Cuál es la inversa de <span class="math">g\circ f</span>?</summary><p><span class="math">f^{-1}\circ g^{-1}</span>: se deshace en orden contrario.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué dice el teorema de la función inversa del cálculo y qué condición sobre la derivada garantiza que una función tiene inversa cerca de un punto?<small>Pista: busca «inverse function theorem one variable».</small></li><li>¿Qué es la función <span class="math">W</span> de Lambert y por qué la inversa de <span class="math">x\,e^x</span> no se puede escribir con las funciones del catálogo?<small>Pista: busca «Lambert W function».</small></li><li>¿Por qué el cifrado ROT13 es una involución, es decir, una función que es su propia inversa?<small>Pista: busca «ROT13 involution».</small></li><li>¿Cómo se calcula la derivada de una composición y qué relación tiene con el entrenamiento de las redes neuronales?<small>Pista: busca «chain rule backpropagation».</small></li><li>¿Cómo se demuestra que una función continua e inyectiva en un intervalo es estrictamente monótona?<small>Pista: busca «continuous injective function interval strictly monotone proof».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Function_composition" target="_blank" rel="noopener">Function composition <small>la composición, sus propiedades y su notación en distintos campos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Inverse_function" target="_blank" rel="noopener">Inverse function <small>la inversa, la prueba de la recta horizontal y las inversas de funciones no inyectivas, en inglés</small></a><a class="vid" href="https://tutorial.math.lamar.edu/Classes/Alg/InverseFunctions.aspx" target="_blank" rel="noopener">Funciones inversas, de Paul's Online Notes <small>una introducción con ejemplos para despejar inversas, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/solvers/solvers.html" target="_blank" rel="noopener">Resolución de ecuaciones con SymPy <small>la documentación de <code>solve</code> que usa la práctica, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/calculus/index.html" target="_blank" rel="noopener">Dominio y continuidad con SymPy <small>la documentación de <code>continuous_domain</code>, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot,ring}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const num=n=>{const r=Math.round(n*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const par=a=>/^[\w²³.,]+$/.test(a)?a:'('+a+')';
+  const atom=a=>/^[\w²³.,]+$/.test(a);
+  const FN={
+    lin:{n:'2x + 1',f:x=>2*x+1,t:a=>'2'+par(a)+'+1',d:'siempre funciona'},
+    men:{n:'x − 3',f:x=>x-3,t:a=>par(a)+'−3',d:'siempre funciona'},
+    cua:{n:'x²',f:x=>x*x,t:a=>par(a)+'²',d:'siempre funciona'},
+    abs:{n:'|x|',f:Math.abs,t:a=>'|'+a+'|',d:'siempre funciona'},
+    raiz:{n:'√x',f:x=>x<0?NaN:Math.sqrt(x),t:a=>'√'+par(a),d:'pide x ≥ 0'},
+    inv:{n:'1/x',f:x=>x===0?NaN:1/x,t:a=>'1/'+par(a),d:'pide x ≠ 0'},
+    ln:{n:'ln x',f:x=>x<=0?NaN:Math.log(x),t:a=>atom(a)?'ln '+a:'ln'+par(a),d:'pide x > 0'}
+  };
+  const orden=['men','lin','cua','abs','raiz','inv','ln'];
+  const fill=(id,sel,ninguna)=>{const s=$(id);s.innerHTML=(ninguna?'<option value="">ninguna</option>':'')+orden.map(k=>'<option value="'+k+'"'+(k===sel?' selected':'')+'>'+FN[k].n+'</option>').join('');};
+  fill('#c4a-f','men');fill('#c4a-g','raiz');fill('#c4a-h','',true);
+  const cadena=()=>['#c4a-f','#c4a-g','#c4a-h'].map(i=>$(i).value).filter(Boolean).map(k=>FN[k]);
+  const X=()=>+$('#c4a-x').value/100;
+  const compon=(x,ms)=>{let v=x;for(const m of ms){v=m.f(v);if(!Number.isFinite(v))return NaN;}return v;};
+  let Fr=null;
+  const dibujar=canvasWidget($('#c4a-cv'),Lab.wide,(ctx,w,h)=>{
+    const ms=cadena();
+    const F=frame(ctx,w,h,{x0:-6,x1:6,y0:-4,y1:4,etiqueta:coma});Fr=F;
+    curve(ctx,F,ms[0].f,tok('--muted'),1.8,[6,5]);
+    curve(ctx,F,x=>compon(x,ms),tok('--accent'),2.5);
+    const x=X(),y=compon(x,ms);
+    if(Number.isFinite(y)){
+      ctx.save();ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.2;ctx.setLineDash([4,4]);
+      ctx.beginPath();ctx.moveTo(F.X(x),F.Y(0));ctx.lineTo(F.X(x),F.Y(y));ctx.lineTo(F.X(0),F.Y(y));ctx.stroke();ctx.restore();
+      dot(ctx,F.X(x),F.Y(y),tok('--warm'),7);
+    }else{
+      ring(ctx,F.X(x),F.Y(0),tok('--warm'),tok('--card'));
+    }
+  });
+  function leer(){
+    const ms=cadena(),x=X();
+    $('#c4a-x-o').textContent=num(x);
+    const caja=$('#c4a-cadena');caja.innerHTML='';
+    const v=(t,c)=>{const e=document.createElement('span');e.className='c4a-v '+(c||'');e.textContent=t;caja.appendChild(e);};
+    const fl=()=>{const e=document.createElement('span');e.className='c4a-a';e.textContent='→';caja.appendChild(e);};
+    v('x = '+num(x));
+    let val=x,fallo=-1,motivo='';
+    const nombres=['f','g','h'];
+    ms.forEach((m,i)=>{
+      fl();
+      const e=document.createElement('span');e.className='c4a-m'+(fallo>=0?' c4a-sin':'');e.innerHTML='<b>'+nombres[i]+'</b>'+m.n;caja.appendChild(e);fl();
+      if(fallo>=0){v('—','c4a-sin');return;}
+      const r=m.f(val);
+      if(!Number.isFinite(r)){fallo=i;motivo=nombres[i]+' = '+m.n+' '+m.d+' y recibe '+num(val);v('sin valor','c4a-mal');}
+      else{val=r;v(num(r),i===ms.length-1?'c4a-fin':'');}
+    });
+    let f='x';ms.forEach(m=>{f=m.t(f);});
+    const y=compon(x,ms);
+    let s='<span class="big">'+(Number.isFinite(y)?'La cadena convierte x = '+num(x)+' en '+num(y)+'.':'La cadena no tiene valor en x = '+num(x)+'.')+'</span>';
+    s+='<span>Fórmula de la composición: <b>'+f+'</b>.</span>';
+    if(fallo>=0)s+='<span class="warn">Se corta en la máquina '+nombres[fallo]+': '+motivo+'. Ese x no está en el dominio de la composición.</span>';
+    else s+='<span class="ok">Todas las máquinas recibieron un número que aceptan: x está en el dominio de la composición.</span>';
+    if(ms.length>1)s+='<span>Prueba a intercambiar f y g: casi siempre la gráfica cambia, y a veces también el dominio.</span>';
+    $('#c4a-out').innerHTML=s;
+    dibujar();
+  }
+  ['#c4a-f','#c4a-g','#c4a-h'].forEach(i=>$(i).addEventListener('change',leer));
+  $('#c4a-x').addEventListener('input',leer);
+  let arr=false;
+  const mover=ev=>{if(!Fr)return;const r=$('#c4a-cv').getBoundingClientRect();let x=Fr.IX(ev.clientX-r.left);x=Math.max(-4,Math.min(4,x));$('#c4a-x').value=Math.round(x*100);leer();};
+  const cv=$('#c4a-cv');cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{arr=true;cv.setPointerCapture(ev.pointerId);mover(ev);});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  cv.addEventListener('pointerup',()=>{arr=false;});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const FN={
+    ln:{n:'ln x',f:x=>x<=0?NaN:Math.log(x),dom:'x > 0'},
+    raiz:{n:'√x',f:x=>x<0?NaN:Math.sqrt(x),dom:'x ≥ 0'},
+    inv:{n:'1/x',f:x=>x===0?NaN:1/x,dom:'x ≠ 0'},
+    cua4:{n:'x² − 4',f:x=>x*x-4,dom:'todo x'}
+  };
+  const ord=['ln','raiz','inv','cua4'];
+  const llenar=(id,sel)=>{$(id).innerHTML=ord.map(k=>'<option value="'+k+'"'+(k===sel?' selected':'')+'>'+FN[k].n+'</option>').join('');};
+  llenar('#c4c-f','ln');llenar('#c4c-g','raiz');
+  const X0=-4,X1=6;
+  const f=()=>FN[$('#c4c-f').value],g=()=>FN[$('#c4c-g').value];
+  const ok=v=>Number.isFinite(v);
+  const num=n=>{const r=Math.round(n*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const p1=x=>ok(f().f(x)), p2=x=>{const u=f().f(x);return ok(u)&&ok(g().f(u));};
+  // intervalos donde pred es cierta, con extremos refinados por bisección
+  function intervalos(pred){
+    const N=2000,res=[];let ini=null;
+    const afina=(a,b)=>{let ta=pred(a);for(let i=0;i<50;i++){const m=(a+b)/2;if(pred(m)===ta)a=m;else b=m;}return (a+b)/2;};
+    for(let i=0;i<=N;i++){
+      const x=X0+(X1-X0)*i/N,v=pred(x);
+      if(v&&ini===null){ini=i===0?{x:X0,borde:true}:{x:afina(X0+(X1-X0)*(i-1)/N,x),borde:false};}
+      if((!v||i===N)&&ini!==null){
+        const fin=v?{x:X1,borde:true}:{x:afina(x,X0+(X1-X0)*(i-1)/N),borde:false};
+        res.push([ini,fin]);ini=null;
+      }
+    }
+    return res;
+  }
+  function texto(pred){
+    const r=intervalos(pred);if(!r.length)return '∅ (ningún x)';
+    const redo=x=>Math.round(x*1000)/1000;
+    const enteros=r.every(([a,b])=>(a.borde||Number.isInteger(redo(a.x)))&&(b.borde||Number.isInteger(redo(b.x))));
+    const sep=enteros?', ':'; ';
+    return r.map(([a,b])=>{
+      const ia=a.borde?'(−∞':( pred(redo(a.x))?'['+num(redo(a.x)):'('+num(redo(a.x)));
+      const ib=b.borde?'∞)':( pred(redo(b.x))?num(redo(b.x))+']':num(redo(b.x))+')');
+      return ia+sep+ib;
+    }).join(' ∪ ');
+  }
+  let Fx=null;
+  const dibujar=canvasWidget($('#c4c-cv'),w=>w<520?.7:.4,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const pl=16,pr=16,W=w-pl-pr,X=x=>pl+(x-X0)/(X1-X0)*W;Fx={X,IX:px=>X0+(px-pl)/W*(X1-X0),pl,W};
+    const filas=[['x',()=>true],['f(x) tiene valor',p1],['(g ∘ f)(x) tiene valor',p2]];
+    const rowH=h/3.4;
+    ctx.font='12px '+tok('--f-mono');ctx.textBaseline='middle';
+    filas.forEach(([et,pred],k)=>{
+      const y=rowH*(k+.9);
+      ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.fillText(et,pl,y-rowH*.42);
+      ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(pl,y);ctx.lineTo(w-pr,y);ctx.stroke();
+      // tramo que sobrevive, píxel a píxel
+      ctx.strokeStyle=tok(k===2?'--c-apl':'--accent');ctx.lineWidth=7;ctx.lineCap='butt';
+      for(let px=0;px<W;px++){const x=X0+(px+.5)/W*(X1-X0);if(pred(x)){ctx.beginPath();ctx.moveTo(pl+px,y);ctx.lineTo(pl+px+1.2,y);ctx.stroke();}}
+    });
+    // marcas del eje
+    ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.font='11px '+tok('--f-mono');
+    const yb=rowH*2.9+30;
+    for(let v=X0;v<=X1;v++){ctx.fillText(String(v).replace('-','−'),X(v),yb+6);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(v),yb-12);ctx.lineTo(X(v),yb-6);ctx.stroke();}
+    // línea del x elegido
+    const x=+$('#c4c-x').value/100;
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(X(x),rowH*.15);ctx.lineTo(X(x),yb-14);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=tok('--warm');ctx.beginPath();ctx.arc(X(x),rowH*.15,6,0,7);ctx.fill();
+  });
+  function leer(){
+    const x=+$('#c4c-x').value/100;$('#c4c-x-o').textContent=num(x);
+    const F=f(),G=g(),u=F.f(x);
+    let s='<span class="big">(g ∘ f)(x) = '+G.n.replace('x','('+F.n+')')+' · dominio: '+texto(p2)+'</span>';
+    s+='<span>Etapa 1: f = '+F.n+' tiene valor si '+F.dom+', es decir, en '+texto(p1)+'.</span>';
+    s+='<span>Etapa 2: de esos, sobreviven los x donde f(x) está en el dominio de g = '+G.n+' ('+G.dom+').</span>';
+    if(!ok(u))s+='<span class="warn">x = '+num(x)+': f(x) no existe ('+F.n+' pide '+F.dom+'). Se pierde en la etapa 1.</span>';
+    else if(!ok(G.f(u)))s+='<span class="warn">x = '+num(x)+': f(x) = '+num(u)+', pero g = '+G.n+' pide '+G.dom+'. Se pierde en la etapa 2.</span>';
+    else s+='<span class="ok">x = '+num(x)+': f(x) = '+num(u)+' y g('+num(u)+') = '+num(G.f(u))+'. Sobrevive a las dos etapas.</span>';
+    $('#c4c-out').innerHTML=s;dibujar();
+  }
+  $('#c4c-f').addEventListener('change',leer);$('#c4c-g').addEventListener('change',leer);$('#c4c-x').addEventListener('input',leer);
+  $('#c4c-swap').addEventListener('click',()=>{const a=$('#c4c-f').value;$('#c4c-f').value=$('#c4c-g').value;$('#c4c-g').value=a;leer();});
+  let arr=false;const cv=$('#c4c-cv');cv.style.touchAction='none';
+  const mover=ev=>{if(!Fx)return;const r=cv.getBoundingClientRect();let x=Fx.IX(ev.clientX-r.left);x=Math.max(X0,Math.min(X1,x));$('#c4c-x').value=Math.round(x*100);leer();};
+  cv.addEventListener('pointerdown',ev=>{arr=true;cv.setPointerCapture(ev.pointerId);mover(ev);});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  cv.addEventListener('pointerup',()=>{arr=false;});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const par=a=>/^[\w²³.,]+$/.test(a)?a:'('+a+')';
+  const P={
+    cua:{t:'elevar al cuadrado',f:u=>u*u,s:a=>par(a)+'²'},
+    neg:{t:'cambiar de signo',f:u=>-u,s:a=>'−'+par(a)},
+    exp:{t:'aplicar eˣ',f:Math.exp,s:a=>'e^('+a+')'},
+    por3:{t:'multiplicar por 3',f:u=>3*u,s:a=>'3'+par(a)},
+    mas1:{t:'sumar 1',f:u=>u+1,s:a=>a+' + 1'},
+    sen:{t:'aplicar sen',f:Math.sin,s:a=>'sen('+a+')'},
+    men4:{t:'restar 4',f:u=>u-4,s:a=>a+' − 4'},
+    abs:{t:'valor absoluto',f:Math.abs,s:a=>'|'+a+'|'},
+    inv:{t:'tomar 1/u',f:u=>u===0?NaN:1/u,s:a=>'1/'+par(a)},
+    raiz:{t:'raíz cuadrada',f:u=>u<0?NaN:Math.sqrt(u),s:a=>'√'+par(a)},
+    mas2:{t:'sumar 2',f:u=>u+2,s:a=>a+' + 2'},
+    mitad:{t:'dividir entre 2',f:u=>u/2,s:a=>par(a)+'/2'}
+  };
+  const FORM={
+    gauss:{h:'e<sup>−x²</sup>',o:'e^(−x²)',pasos:['cua','neg','exp'],extra:['raiz','mas2'],x:[-3,3],y:[-1,2]},
+    sen:{h:'sen(3x + 1)',pasos:['por3','mas1','sen'],extra:['abs','mitad'],x:[-3,3],y:[-2,2]},
+    abs:{h:'|x² − 4|',pasos:['cua','men4','abs'],extra:['neg','inv'],x:[-4,4],y:[-1,8]},
+    rac:{h:'1/(x² + 1)',pasos:['cua','mas1','inv'],extra:['neg','exp'],x:[-4,4],y:[-1,2]},
+    raiz:{h:'√(x² + 2)',pasos:['cua','mas2','raiz'],extra:['mas1','abs'],x:[-4,4],y:[-1,5]}
+  };
+  Object.keys(FORM).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=FORM[k].o||FORM[k].h;$('#c4d-f').appendChild(o);});
+  let k='gauss',puestos=[],sel=null,fallos=0;
+  const pasosOk=()=>FORM[k].pasos;
+  const compon=(x,n)=>{let v=x;for(let i=0;i<n;i++){v=P[pasosOk()[i]].f(v);if(!Number.isFinite(v))return NaN;}return v;};
+  // orden fijo de las piezas en la bandeja (mezcladas siempre igual)
+  const bandeja=()=>{const L=[...pasosOk(),...FORM[k].extra];return [3,0,4,2,1].map(i=>L[i]);};
+  function armar(){
+    puestos=[];sel=null;fallos=0;
+    $('#c4d-formula').innerHTML='f(x) = '+FORM[k].h;
+    const fila=$('#c4d-fila');fila.innerHTML='<span class="c4d-x">x</span>';
+    pasosOk().forEach((_,i)=>{
+      fila.insertAdjacentHTML('beforeend','<span class="c4d-flecha">→</span>');
+      const b=document.createElement('button');b.type='button';b.className='c4d-slot';b.dataset.slot=i;b.textContent='paso '+(i+1);
+      b.addEventListener('click',()=>colocar(i));fila.appendChild(b);
+    });
+    const pool=$('#c4d-pool');pool.innerHTML='';
+    bandeja().forEach(id=>{
+      const c=document.createElement('button');c.type='button';c.className='c4d-chip';c.dataset.id=id;c.textContent=P[id].t;
+      c.addEventListener('pointerdown',ev=>arrastrar(ev,c));
+      c.addEventListener('click',ev=>{if(ev.detail===0)elegir(c);});
+      pool.appendChild(c);
+    });
+    refrescar('Elige una pieza y colócala en el paso 1: es la que actúa primero sobre x.');
+  }
+  function elegir(c){sel=(sel===c)?null:c;document.querySelectorAll('#c4d-pool .c4d-chip').forEach(e=>e.classList.toggle('c4d-sel',e===sel));}
+  function colocar(i,chip){
+    const c=chip||sel;if(!c)return refrescar('Primero elige una pieza.');
+    const sig=puestos.length;
+    if(i!==sig)return refrescar('Va en orden: ahora toca el paso '+(sig+1)+'. Lo que se aplica primero queda más adentro.');
+    const id=c.dataset.id;
+    if(id!==pasosOk()[i]){fallos++;sel=null;document.querySelectorAll('#c4d-pool .c4d-chip').forEach(e=>e.classList.remove('c4d-sel'));
+      return refrescar('«'+P[id].t+'» no es el paso '+(i+1)+' de esta fórmula'+(i===0?': lo primero que le pasa a x es otra cosa.':'.')+' Prueba otra pieza (fallos: '+fallos+').');}
+    puestos.push(id);c.classList.add('c4d-usada');c.classList.remove('c4d-sel');sel=null;
+    refrescar(puestos.length===3?'':'Bien: el paso '+(i+1)+' es «'+P[id].t+'». Sigue con el paso '+(i+2)+'.');
+  }
+  function arrastrar(ev,c){
+    if(c.classList.contains('c4d-usada'))return;
+    ev.preventDefault();
+    const x0=ev.clientX,y0=ev.clientY;let g=null,mov=false;
+    const fin=e=>{
+      window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',fin);
+      if(g)g.remove();
+      if(!mov){elegir(c);return;}
+      const el=document.elementFromPoint(e.clientX,e.clientY),sl=el&&el.closest('[data-slot]');
+      if(sl)colocar(+sl.dataset.slot,c);
+    };
+    const mv=e=>{
+      if(!mov&&Math.hypot(e.clientX-x0,e.clientY-y0)>6){mov=true;g=c.cloneNode(true);g.classList.add('c4d-fantasma');document.body.appendChild(g);}
+      if(g){g.style.left=(e.clientX-30)+'px';g.style.top=(e.clientY-18)+'px';}
+    };
+    window.addEventListener('pointermove',mv);window.addEventListener('pointerup',fin);
+  }
+  function refrescar(msg){
+    document.querySelectorAll('#c4d-fila .c4d-slot').forEach((b,i)=>{
+      const lleno=i<puestos.length;b.classList.toggle('c4d-lleno',lleno);b.classList.toggle('c4d-sig',i===puestos.length);
+      b.innerHTML=lleno?'<b>'+P[puestos[i]].t+'</b><small>'+exprs()[i]+'</small>':'paso '+(i+1);
+    });
+    dibujar();leer(msg);
+  }
+  const exprs=()=>{let a='x';return puestos.map(id=>{a=P[id].s(a);return a;});};
+  function leer(msg){
+    let s='';
+    if(msg)s+='<span>'+msg+'</span>';
+    if(puestos.length){const e=exprs();s+='<span class="big">Llevas: '+e[e.length-1]+'</span>';}
+    if(puestos.length===3){
+      const nom=puestos.map(id=>P[id].t);
+      s+='<span class="ok">¡Armada! '+FORM[k].h.replace(/<sup>(.*?)<\/sup>/,'^($1)')+' es una composición de tres máquinas: primero «'+nom[0]+'», después «'+nom[1]+'» y al final «'+nom[2]+'». La última es la función de afuera.</span>';
+      s+='<span>Fallos al armarla: '+fallos+'.</span>';
+    }
+    $('#c4d-out').innerHTML=s;
+  }
+  const dibujar=canvasWidget($('#c4d-cv'),Lab.wide,(ctx,w,h)=>{
+    if(!puestos)return;
+    const d=FORM[k];
+    const F=frame(ctx,w,h,{x0:d.x[0],x1:d.x[1],y0:d.y[0],y1:d.y[1],sy:d.y[1]-d.y[0]>5?1:.5,etiqueta:coma});
+    curve(ctx,F,x=>compon(x,3),tok('--muted'),1.8,[6,5]);
+    const n=puestos.length;
+    if(n>0)curve(ctx,F,x=>compon(x,n),tok('--accent'),2.5);
+  });
+  $('#c4d-f').addEventListener('change',()=>{k=$('#c4d-f').value;armar();});
+  $('#c4d-reset').addEventListener('click',armar);
+  $('#c4d-pista').addEventListener('click',()=>{
+    if(puestos.length===3)return;
+    const i=puestos.length;fallos++;
+    refrescar('Pista: el paso '+(i+1)+' es «'+P[pasosOk()[i]].t+'»'+(i===0?', lo primero que le pasa a x.':'.'));
+  });
+  armar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const num=n=>{const r=Math.round(n*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const FN={
+    cub:{n:'x³',f:x=>x*x*x},
+    cua:{n:'x²',f:x=>x*x},
+    cubm:{n:'x³ − 3x',f:x=>x*x*x-3*x},
+    abs:{n:'|x|',f:Math.abs},
+    inv:{n:'1/x',f:x=>x===0?NaN:1/x},
+    dec:{n:'−2x + 3',f:x=>-2*x+3},
+    mes:{n:'meseta',f:x=>x<0?x:(x<=2?0:x-2)}
+  };
+  const D=()=>FN[$('#c4e-f').value];
+  const I=()=>$('#c4e-i').value.split(',').map(Number);
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const salva=x=>{const v=Math.abs(x)<0.02&&$('#c4e-f').value==='inv'?(x<0?-0.02:0.02):x;return v;};
+  let Fr=null;
+  function puntos(){
+    const [a,b]=I();let x1=clamp(+$('#c4e-a').value/100,a,b),x2=clamp(+$('#c4e-b').value/100,a,b);
+    if(x2-x1<0.1){if(x1+0.1<=b)x2=x1+0.1;else{x2=b;x1=b-0.1;}}
+    return [salva(x1),salva(x2)];
+  }
+  // clasificación de f en I a partir de una muestra fina
+  function clasifica(){
+    const d=D(),[a,b]=I(),N=1200;let cr=true,crs=true,de=true,des=true,n=0,prev=NaN;
+    for(let i=0;i<=N;i++){
+      const y=d.f(a+(b-a)*i/N);if(!Number.isFinite(y))continue;
+      if(Number.isFinite(prev)){n++;if(y<prev-1e-12)cr=false;if(y<=prev+1e-12)crs=false;if(y>prev+1e-12)de=false;if(y>=prev-1e-12)des=false;}
+      prev=y;
+    }
+    return {cr,crs,de,des};
+  }
+  const dibujar=canvasWidget($('#c4e-cv'),Lab.wide,(ctx,w,h)=>{
+    const d=D(),[a,b]=I();
+    const F=frame(ctx,w,h,{x0:-4,x1:4,y0:-4,y1:4,etiqueta:coma});Fr=F;
+    const [r,g,bl]=hexRgb(tok('--accent'));
+    ctx.fillStyle='rgba('+r+','+g+','+bl+',.10)';ctx.fillRect(F.X(a),F.p.t,F.X(b)-F.X(a),F.ph);
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=1;ctx.setLineDash([3,4]);[a,b].forEach(v=>{ctx.beginPath();ctx.moveTo(F.X(v),F.p.t);ctx.lineTo(F.X(v),F.p.t+F.ph);ctx.stroke();});ctx.setLineDash([]);
+    curve(ctx,F,d.f,tok('--accent'),2.5);
+    const [x1,x2]=puntos(),y1=d.f(x1),y2=d.f(x2);
+    if(Number.isFinite(y1)&&Number.isFinite(y2)){
+      ctx.strokeStyle=tok(y1<y2?'--good':'--c-apl');ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(F.X(x1),F.Y(y1));ctx.lineTo(F.X(x2),F.Y(y2));ctx.stroke();
+      ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.2;ctx.setLineDash([4,4]);
+      [[x1,y1],[x2,y2]].forEach(([x,y])=>{ctx.beginPath();ctx.moveTo(F.X(x),F.Y(0));ctx.lineTo(F.X(x),F.Y(y));ctx.lineTo(F.X(0),F.Y(y));ctx.stroke();});ctx.setLineDash([]);
+      dot(ctx,F.X(x1),F.Y(y1),tok('--warm'),7);dot(ctx,F.X(x2),F.Y(y2),tok('--warm'),7);
+      ctx.font='600 13px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='center';ctx.textBaseline='bottom';
+      ctx.fillText('x₁',F.X(x1),F.Y(0)>F.p.t+F.ph-18?F.Y(0)-4:F.Y(0)+16);ctx.fillText('x₂',F.X(x2),F.Y(0)>F.p.t+F.ph-18?F.Y(0)-4:F.Y(0)+16);
+    }
+  });
+  const sincro=()=>{const [x1,x2]=puntos();$('#c4e-a').value=Math.round(x1*100);$('#c4e-b').value=Math.round(x2*100);};
+  function leer(){
+    const d=D(),[a,b]=I();sincro();const [x1,x2]=puntos(),y1=d.f(x1),y2=d.f(x2);
+    $('#c4e-a-o').textContent=num(x1);$('#c4e-b-o').textContent=num(x2);
+    const c=clasifica();
+    let s='<span class="big">x₁ = '+num(x1)+' &lt; x₂ = '+num(x2)+': f(x₁) = '+num(y1)+' y f(x₂) = '+num(y2)+' → '+(y1<y2?'f(x₁) &lt; f(x₂)':(y1===y2?'f(x₁) = f(x₂)':'f(x₁) &gt; f(x₂)'))+'</span>';
+    const iv='['+num(a)+', '+num(b)+']';
+    let v;
+    if(c.crs)v='<span class="ok">En '+iv+', f es estrictamente creciente: f(x₁) &lt; f(x₂) para todo par con x₁ &lt; x₂.</span>';
+    else if(c.des)v='<span class="ok">En '+iv+', f es estrictamente decreciente: f(x₁) &gt; f(x₂) para todo par con x₁ &lt; x₂.</span>';
+    else if(c.cr)v='<span class="warn">En '+iv+', f es creciente pero no estrictamente: tiene un tramo plano, y ahí f(x₁) = f(x₂).</span>';
+    else if(c.de)v='<span class="warn">En '+iv+', f es decreciente pero no estrictamente: tiene un tramo plano.</span>';
+    else v='<span class="warn">En '+iv+', f no es monótona: hay parejas donde sube y parejas donde baja.</span>';
+    s+=v;
+    if(c.crs||c.des)s+='<span>Por ser estrictamente monótona en '+iv+', es inyectiva ahí y tiene inversa en ese intervalo.</span>';
+    if($('#c4e-f').value==='inv'&&a<0&&b>0)s+='<span>1/x baja en ('+num(a)+', 0) y baja en (0, '+num(b)+'), pero la pareja x₁ &lt; 0 &lt; x₂ da f(x₁) &lt; f(x₂): por eso no es decreciente en todo el intervalo (el 0 no está en el dominio).</span>';
+    $('#c4e-out').innerHTML=s;dibujar();
+  }
+  // generador pseudoaleatorio con semilla: el resultado de los botones es siempre el mismo
+  const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  function buscar(rompe,nombre){
+    const d=D(),[a,b]=I(),R=rng(2024);let hallado=null;
+    for(let i=0;i<2000&&!hallado;i++){
+      let p=a+(b-a)*R(),q=a+(b-a)*R();if(p>q)[p,q]=[q,p];if(q-p<0.1)continue;
+      p=Math.round(p*20)/20;q=Math.round(q*20)/20;if(q-p<0.1)continue;
+      const y1=d.f(p),y2=d.f(q);if(!Number.isFinite(y1)||!Number.isFinite(y2))continue;
+      if(rompe(y1,y2))hallado=[p,q];
+    }
+    if(hallado){$('#c4e-a').value=Math.round(hallado[0]*100);$('#c4e-b').value=Math.round(hallado[1]*100);leer();
+      $('#c4e-out').insertAdjacentHTML('afterbegin','<span class="warn">Un solo par basta para romper «'+nombre+'»: está en el tablero.</span>');}
+    else{leer();$('#c4e-out').insertAdjacentHTML('afterbegin','<span class="ok">Ninguna de 2 000 parejas rompe «'+nombre+'» en este intervalo. No es una demostración, pero es una buena señal.</span>');}
+  }
+  $('#c4e-bc').addEventListener('click',()=>buscar((y1,y2)=>y1>=y2,'creciente'));
+  $('#c4e-bd').addEventListener('click',()=>buscar((y1,y2)=>y1<=y2,'decreciente'));
+  $('#c4e-f').addEventListener('change',leer);$('#c4e-i').addEventListener('change',leer);
+  $('#c4e-a').addEventListener('input',()=>{if(+$('#c4e-a').value>=+$('#c4e-b').value-10)$('#c4e-b').value=+$('#c4e-a').value+10;leer();});
+  $('#c4e-b').addEventListener('input',()=>{if(+$('#c4e-b').value<=+$('#c4e-a').value+10)$('#c4e-a').value=+$('#c4e-b').value-10;leer();});
+  let arr=null;const cv=$('#c4e-cv');cv.style.touchAction='none';
+  const pos=ev=>{const r=cv.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top];};
+  const elegir=ev=>{
+    if(!Fr)return null;const [mx,my]=pos(ev),d=D(),[x1,x2]=puntos();let best=null,bd=36;
+    [['a',x1],['b',x2]].forEach(([k,x])=>{const y=d.f(x);if(!Number.isFinite(y))return;const dd=Math.hypot(mx-Fr.X(x),my-Fr.Y(y));if(dd<bd){bd=dd;best=k;}});
+    if(!best){const xm=Fr.IX(mx);best=Math.abs(xm-x1)<Math.abs(xm-x2)?'a':'b';}
+    return best;};
+  const mover=ev=>{
+    if(!arr||!Fr)return;const [mx]=pos(ev);const [a,b]=I();const x=clamp(Math.round(Fr.IX(mx)*20)/20,a,b);
+    const [x1,x2]=puntos();
+    if(arr==='a'){$('#c4e-a').value=Math.round(Math.min(x,x2-0.1)*100);}
+    else{$('#c4e-b').value=Math.round(Math.max(x,x1+0.1)*100);}
+    leer();};
+  cv.addEventListener('pointerdown',ev=>{arr=elegir(ev);cv.setPointerCapture(ev.pointerId);mover(ev);});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  cv.addEventListener('pointerup',()=>{arr=null;});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,seg,dot,ring}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const num=n=>{const r=Math.round(n*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  // tp: los puntos donde la función cambia de sentido (la función es monótona entre ellos)
+  const FN={
+    cua:{n:'x²',f:x=>x*x,tp:[0],inv:'√x o −√x'},
+    cubm:{n:'x³ − 3x',f:x=>x*x*x-3*x,tp:[-1,1],inv:''},
+    abs:{n:'|x|',f:Math.abs,tp:[0],inv:'x o −x'},
+    cub:{n:'x³',f:x=>x*x*x,tp:[],inv:'∛x'},
+    lin:{n:'2x + 1',f:x=>2*x+1,tp:[],inv:'(x − 1)/2'},
+    inv:{n:'1/x',f:x=>x===0?NaN:1/x,tp:[],inv:'1/x'},
+    raiz:{n:'√x',f:x=>x<0?NaN:Math.sqrt(x),tp:[],inv:'x²'},
+    exp:{n:'eˣ',f:Math.exp,tp:[],inv:'ln x'}
+  };
+  const D=()=>FN[$('#c4b-f').value];
+  const A=()=>+$('#c4b-a').value/10, B=()=>+$('#c4b-b').value/10, P=()=>+$('#c4b-p').value/10;
+  const lim=()=>{const d=$('#c4b-f').value;let a=A(),b=B();if(d==='raiz')a=Math.max(a,0);return [a,b];};
+  const biseca=(g,lo,hi)=>{// g(lo) y g(hi) con signos opuestos
+    let glo=g(lo);for(let i=0;i<60;i++){const m=(lo+hi)/2,gm=g(m);if((gm<0)===(glo<0)){lo=m;glo=gm;}else hi=m;}return (lo+hi)/2;};
+  // devuelve null si es inyectiva en [a,b], o los dos x con el mismo valor
+  function testigo(d,a,b){
+    const tps=d.tp.filter(t=>t>a+1e-9&&t<b-1e-9);
+    if(!tps.length)return null;
+    const t=tps[0],e=tps[1]!==undefined?tps[1]:b,ft=d.f(t);
+    const s=Math.sign(d.f(a)-ft)||1;
+    const dist=Math.min(Math.abs(d.f(a)-ft),Math.abs(d.f(e)-ft))*0.6,y0=ft+s*dist;
+    const x1=biseca(x=>d.f(x)-y0,a,t),x2=biseca(x=>d.f(x)-y0,t,e);
+    return {x1,x2,y:y0};
+  }
+  let Fr=null;
+  const dibujar=canvasWidget($('#c4b-cv'),w=>w<520?1.0:.75,(ctx,w,h)=>{
+    const d=D(),[a,b]=lim(),W=testigo(d,a,b);
+    const F=frame(ctx,w,h,{x0:-5,x1:5,sx:1,sy:1,equal:true,etiqueta:coma});Fr=F;
+    // la recta y = x
+    F.clip();ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(F.X(-10),F.Y(-10));ctx.lineTo(F.X(10),F.Y(10));ctx.stroke();ctx.restore();
+    // f completa, tenue
+    curve(ctx,F,d.f,tok('--muted'),1.2,[2,4]);
+    // reflejo: puntos (f(x), x) con x en [a,b]
+    const refl=(color,lw,dash)=>{
+      F.clip();ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();let pen=false;const N=500,span=F.y1-F.y0;
+      for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=d.f(x);if(!isFinite(y)||Math.abs(y)>60||Math.abs(x)>60){pen=false;continue;}const px=F.X(y),py=F.Y(x);pen?ctx.lineTo(px,py):ctx.moveTo(px,py);pen=true;}
+      ctx.stroke();ctx.restore();};
+    if(W)refl(tok('--c-apl'),2,[3,5]);else refl(tok('--c-apl'),2.5);
+    seg(ctx,F,d.f,a,b,tok('--accent'),2.5);
+    // extremos
+    [a,b].forEach(v=>{const y=d.f(v);ctx.fillStyle=tok('--accent');ctx.beginPath();ctx.arc(F.X(v),F.Y(0),6,0,7);ctx.fill();});
+    // recta horizontal del testigo
+    if(W){
+      ctx.save();ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(F.X(F.x0),F.Y(W.y));ctx.lineTo(F.X(F.x1),F.Y(W.y));ctx.stroke();ctx.restore();
+      dot(ctx,F.X(W.x1),F.Y(W.y),tok('--warm'),6);dot(ctx,F.X(W.x2),F.Y(W.y),tok('--warm'),6);
+    }
+    // punto móvil
+    let p=Math.max(a,Math.min(b,P()));if($('#c4b-f').value==='inv'&&Math.abs(p)<0.05)p=0.1;
+    const fp=d.f(p);
+    if(Number.isFinite(fp)){
+      dot(ctx,F.X(p),F.Y(fp),tok('--warm'),7);
+      if(W)ring(ctx,F.X(fp),F.Y(p),tok('--warm'),tok('--card'));else dot(ctx,F.X(fp),F.Y(p),tok('--warm'),7);
+    }
+  });
+  function leer(){
+    let a=A(),b=B();
+    if(b-a<0.5){if(document.activeElement===$('#c4b-a')){a=b-0.5;$('#c4b-a').value=Math.round(a*10);}else{b=a+0.5;$('#c4b-b').value=Math.round(b*10);}}
+    const d=D(),[la,lb]=lim(),W=testigo(d,la,lb);
+    $('#c4b-a-o').textContent=num(a);$('#c4b-b-o').textContent=num(b);$('#c4b-p-o').textContent=num(P());
+    const p=Math.max(la,Math.min(lb,P())),fp=d.f(p);
+    let s='<span class="big">f(x) = '+d.n+' en ['+num(a)+(Number.isInteger(a)&&Number.isInteger(b)?', ':'; ')+num(b)+']'+(la!==a?' (solo vale desde 0)':'')+'</span>';
+    if(W){
+      s+='<span class="warn">No es inyectiva en este intervalo: f('+num(W.x1)+') = f('+num(W.x2)+') = '+num(W.y)+'. La recta horizontal y = '+num(W.y)+' corta dos veces, y el reflejo (punteado) no es una gráfica de función: a la entrada '+num(W.y)+' le tocarían dos salidas.</span>';
+      s+='<span>Acorta el intervalo para que no contenga el punto donde la curva cambia de sentido ('+d.tp.filter(t=>t>la&&t<lb).map(num).join(' y ')+') y mira aparecer la inversa.</span>';
+    }else{
+      s+='<span class="ok">Es inyectiva en este intervalo: toda recta horizontal la corta a lo sumo una vez. El reflejo rosa es la gráfica de f⁻¹.</span>';
+      if(d.inv)s+='<span>Aquí f⁻¹(x) = '+d.inv+'. Dominio de f⁻¹ = rango de f en el intervalo.</span>';
+      else s+='<span>Aquí f⁻¹ existe, pero no tiene una fórmula sencilla: la gráfica sí la ves.</span>';
+    }
+    if(Number.isFinite(fp))s+='<span>El punto (' +num(p)+'; '+num(fp)+') de f tiene como reflejo el punto ('+num(fp)+'; '+num(p)+'): se intercambian las coordenadas.</span>';
+    $('#c4b-out').innerHTML=s;
+    dibujar();
+  }
+  ['#c4b-a','#c4b-b','#c4b-p'].forEach(i=>$(i).addEventListener('input',leer));
+  $('#c4b-f').addEventListener('change',()=>{
+    const k=$('#c4b-f').value;
+    if(k==='raiz'){$('#c4b-a').value=0;$('#c4b-b').value=40;}
+    else if(k==='exp'){$('#c4b-a').value=-30;$('#c4b-b').value=20;}
+    else{$('#c4b-a').value=-30;$('#c4b-b').value=30;}
+    leer();
+  });
+  // arrastrar: el extremo más cercano al eje horizontal, o el punto móvil
+  let arr=null;
+  const cv=$('#c4b-cv');cv.style.touchAction='none';
+  const pos=ev=>{const r=cv.getBoundingClientRect();return [ev.clientX-r.left,ev.clientY-r.top];};
+  const elegir=ev=>{
+    if(!Fr)return null;const [mx,my]=pos(ev),d=D(),[a,b]=lim();
+    const cand=[['a',Fr.X(a),Fr.Y(0)],['b',Fr.X(b),Fr.Y(0)]];
+    let p=Math.max(a,Math.min(b,P()));const fp=d.f(p);if(Number.isFinite(fp))cand.push(['p',Fr.X(p),Fr.Y(fp)]);
+    let best=null,bd=28;cand.forEach(([k,x,y])=>{const dd=Math.hypot(mx-x,my-y);if(dd<bd){bd=dd;best=k;}});return best;};
+  const mover=ev=>{
+    if(!arr||!Fr)return;const [mx]=pos(ev);let x=Fr.IX(mx);x=Math.round(Math.max(-4,Math.min(4,x))*10);
+    if(arr==='a'){$('#c4b-a').value=Math.min(x,B()*10-5);}
+    else if(arr==='b'){$('#c4b-b').value=Math.max(x,A()*10+5);}
+    else $('#c4b-p').value=x;
+    leer();};
+  cv.addEventListener('pointerdown',ev=>{arr=elegir(ev);if(arr){cv.setPointerCapture(ev.pointerId);mover(ev);}});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  cv.addEventListener('pointerup',()=>{arr=null;});
+  leer();
+})();
+</script>
+</body>
+</html>
