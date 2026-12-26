@@ -111,7 +111,7 @@ Probar que una función es estrictamente monótona es un cálculo con la definic
 
 **Proposición 4.8** (composición de monótonas). Si $f$ es monótona en $I$, $g$ es monótona en un intervalo que contiene a $f(I)$ y las dos son estrictas, entonces $g\circ f$ es estrictamente creciente si $f$ y $g$ tienen el mismo sentido, y estrictamente decreciente si tienen sentidos contrarios.
 
-**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-comp-monotona).** Sea $x_1<x_2$ en $I$. Si $f$ es creciente, $f(x_1)<f(x_2)$; si es decreciente, $f(x_1)>f(x_2)$. Aplicar $g$ conserva la desigualdad si $g$ es creciente y la invierte si es decreciente. Se invierte una vez por cada «decreciente» entre las dos: ninguna o dos veces dejan el sentido creciente, una vez lo vuelve decreciente. $\blacksquare$
+**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-comp-monotona).** Sea $x_1<x_2$ en $I$. Si $f$ es creciente, $f(x_1)<f(x_2)$; si es decreciente, $f(x_1)>f(x_2)$. Aplicar $g$ conserva la desigualdad si $g$ es creciente y la invierte si es decreciente. Se invierte una vez por cada «decreciente» entre las dos: ninguna o dos veces dejan el sentido creciente, una vez lo vuelve decreciente.
 
 ∎
 
@@ -135,7 +135,7 @@ La monótona estricta da la propiedad por una vía corta.
 
 **Teorema 4.9** (estrictamente monótona implica inyectiva). Si $f$ es estrictamente monótona en un intervalo $I$, entonces $f$ es inyectiva en $I$.
 
-**Demostración · [Teorema 4.9](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-monotona-inyectiva).** Sean $x_1\ne x_2$ en $I$; se puede suponer $x_1<x_2$. Si $f$ es estrictamente creciente, $f(x_1)<f(x_2)$; si es estrictamente decreciente, $f(x_1)>f(x_2)$. En ambos casos $f(x_1)\ne f(x_2)$. $\blacksquare$
+**Demostración · [Teorema 4.9](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-monotona-inyectiva).** Sean $x_1\ne x_2$ en $I$; se puede suponer $x_1<x_2$. Si $f$ es estrictamente creciente, $f(x_1)<f(x_2)$; si es estrictamente decreciente, $f(x_1)>f(x_2)$. En ambos casos $f(x_1)\ne f(x_2)$.
 
 ∎
 
@@ -159,7 +159,7 @@ Cuando se encadenan funciones, se deshacen en orden contrario, como los calcetin
 
 **Proposición 4.13** (inversa de una composición). Si $f$ y $g$ son invertibles, entonces $(g\circ f)^{-1}=f^{-1}\circ g^{-1}$.
 
-**Demostración · [Proposición 4.13](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-inversa-comp).** Se calcula $(f^{-1}\circ g^{-1})\bigl((g\circ f)(x)\bigr)=f^{-1}\bigl(g^{-1}(g(f(x)))\bigr)=f^{-1}\bigl(f(x)\bigr)=x$, y de modo análogo $(g\circ f)\bigl((f^{-1}\circ g^{-1})(y)\bigr)=y$. $\blacksquare$
+**Demostración · [Proposición 4.13](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-inversa-comp).** Se calcula $(f^{-1}\circ g^{-1})\bigl((g\circ f)(x)\bigr)=f^{-1}\bigl(g^{-1}(g(f(x)))\bigr)=f^{-1}\bigl(f(x)\bigr)=x$, y de modo análogo $(g\circ f)\bigl((f^{-1}\circ g^{-1})(y)\bigr)=y$.
 
 ∎
 
@@ -260,7 +260,7 @@ Si el punto $(a,b)$ está en la gráfica de $f$, entonces $f(a)=b$ y por tanto $
 
 **Teorema 4.14** (la inversa es el reflejo). La gráfica de $f^{-1}$ es la reflexión de la gráfica de $f$ en la recta $y=x$.
 
-**Demostración · [Teorema 4.14](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-reflejo).** Se tiene $(a,b)$ en la gráfica de $f$ si y solo si $b=f(a)$, y esto equivale a $a=f^{-1}(b)$, es decir, a que $(b,a)$ esté en la gráfica de $f^{-1}$. Falta ver que $(b,a)$ es el reflejo de $(a,b)$ en $y=x$: el punto medio $\bigl(\tfrac{a+b}2,\tfrac{a+b}2\bigr)$ está en la recta y el segmento tiene dirección $(b-a,\,a-b)$, perpendicular a $(1,1)$. $\blacksquare$
+**Demostración · [Teorema 4.14](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-reflejo).** Se tiene $(a,b)$ en la gráfica de $f$ si y solo si $b=f(a)$, y esto equivale a $a=f^{-1}(b)$, es decir, a que $(b,a)$ esté en la gráfica de $f^{-1}$. Falta ver que $(b,a)$ es el reflejo de $(a,b)$ en $y=x$: el punto medio $\bigl(\tfrac{a+b}2,\tfrac{a+b}2\bigr)$ está en la recta y el segmento tiene dirección $(b-a,\,a-b)$, perpendicular a $(1,1)$.
 
 ∎
 
@@ -270,7 +270,7 @@ De este espejo salen varias consecuencias gratis. El dominio de $f^{-1}$ es el r
 
 **Corolario 4.15** (la inversa conserva la monotonía). Si $f$ es estrictamente creciente en $I$, $f^{-1}$ es estrictamente creciente en $f(I)$. Lo mismo vale con «decreciente».
 
-**Demostración · [Corolario 4.15](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-cor-inversa-monotona).** Sean $y_1<y_2$ en $f(I)$, con $y_i=f(x_i)$. Si fuera $x_1\ge x_2$, al ser $f$ creciente se tendría $y_1\ge y_2$, contra lo supuesto. Luego $x_1<x_2$, es decir, $f^{-1}(y_1)<f^{-1}(y_2)$. $\blacksquare$
+**Demostración · [Corolario 4.15](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-cor-inversa-monotona).** Sean $y_1<y_2$ en $f(I)$, con $y_i=f(x_i)$. Si fuera $x_1\ge x_2$, al ser $f$ creciente se tendría $y_1\ge y_2$, contra lo supuesto. Luego $x_1<x_2$, es decir, $f^{-1}(y_1)<f^{-1}(y_2)$.
 
 ∎
 

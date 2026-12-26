@@ -43,7 +43,7 @@ La vista de la derecha es la más útil. La gráfica de $f$ es el conjunto de pu
 
 **Proposición 11.3** (solución y cruce). Los $x$ que resuelven $f(x)=g(x)$ son exactamente las abscisas (la coordenada $x$) de los puntos donde las gráficas de $f$ y $g$ se cortan. El valor común $y_0$ es la ordenada del punto.
 
-**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-interseccion).** Si $f(x_0)=g(x_0)=y_0$, entonces $(x_0,y_0)$ pertenece a las dos gráficas. Al revés, si $(x_0,y_0)$ pertenece a las dos, $y_0=f(x_0)$ y $y_0=g(x_0)$, luego $f(x_0)=g(x_0)$. $\blacksquare$
+**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-interseccion).** Si $f(x_0)=g(x_0)=y_0$, entonces $(x_0,y_0)$ pertenece a las dos gráficas. Al revés, si $(x_0,y_0)$ pertenece a las dos, $y_0=f(x_0)$ y $y_0=g(x_0)$, luego $f(x_0)=g(x_0)$.
 
 ∎
 
@@ -75,7 +75,7 @@ Hay un hecho que hace de esto un método: una función cuya gráfica no se rompe
 
 **Proposición 11.5** (un solo signo entre ceros). Sea $h$ una función continua en un intervalo $I$ que no tiene ceros en $I$. Entonces $h$ es positiva en todo $I$ o negativa en todo $I$.
 
-**Demostración · [Proposición 11.5](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-signo-region).** Si hubiera $a,b\in I$ con $h(a)>0>h(b)$, el **teorema del valor intermedio** (*intermediate value theorem*), que se usa aquí sin demostrar y es de [Cálculo en una variable](https://aaramirez.github.io/mate-calculo/temario.html), daría un punto entre $a$ y $b$ con $h=0$. $\blacksquare$
+**Demostración · [Proposición 11.5](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-signo-region).** Si hubiera $a,b\in I$ con $h(a)>0>h(b)$, el **teorema del valor intermedio** (*intermediate value theorem*), que se usa aquí sin demostrar y es de [Cálculo en una variable](https://aaramirez.github.io/mate-calculo/temario.html), daría un punto entre $a$ y $b$ con $h=0$.
 
 ∎
 
@@ -112,7 +112,7 @@ Hay ecuaciones a las que ningún despeje llega. $x=\cos x$ mezcla el $x$ de afue
 
 La idea de la demostración: los valores del coseno están entre $-1$ y $1$, así que el cruce solo puede estar en $[-1,1]$; y en $[0,1]$ la recta sube mientras el coseno baja, de modo que se cruzan una sola vez.
 
-**Demostración · [Proposición 11.8](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-cos).** Como $|\cos x|\le1$, una solución cumple $|x|\le1$. Si $x\in[-1,0]$, entonces $\cos x>0\ge x$ (porque $1<\pi/2$, el coseno es positivo en $[-1,1]$): no hay soluciones. En $[0,1]$ sea $h(x)=x-\cos x$. Como $x$ crece y $\cos x$ decrece en $[0,1]$, $h$ es estrictamente creciente, de modo que es inyectiva ([Teorema 4.9](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-monotona-inyectiva)) y tiene a lo sumo un cero. Además $h(0)=-1<0$ y $h(1)=1-\cos1>0$, y el teorema del valor intermedio da un cero en $(0,1)$. $\blacksquare$
+**Demostración · [Proposición 11.8](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-cos).** Como $|\cos x|\le1$, una solución cumple $|x|\le1$. Si $x\in[-1,0]$, entonces $\cos x>0\ge x$ (porque $1<\pi/2$, el coseno es positivo en $[-1,1]$): no hay soluciones. En $[0,1]$ sea $h(x)=x-\cos x$. Como $x$ crece y $\cos x$ decrece en $[0,1]$, $h$ es estrictamente creciente, de modo que es inyectiva ([Teorema 4.9](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-monotona-inyectiva)) y tiene a lo sumo un cero. Además $h(0)=-1<0$ y $h(1)=1-\cos1>0$, y el teorema del valor intermedio da un cero en $(0,1)$.
 
 ∎
 
@@ -136,7 +136,7 @@ El acercamiento se hace con los ojos. La **bisección** (*bisection*) lo hace co
 
 **Teorema 11.9** (bisección). Sea $h$ continua en $[a,b]$ con $h(a)\,h(b)<0$. Entonces $h$ tiene un cero en $(a,b)$. Se parte el intervalo por su punto medio $m$: si $h(m)=0$ se terminó; si no, se elige la mitad $[a,m]$ o $[m,b]$ en cuyos extremos $h$ tiene signos opuestos, y se repite. Después de $n$ pasos, hay un cero en un intervalo de ancho $\dfrac{b-a}{2^n}$.
 
-**Demostración · [Teorema 11.9](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-biseccion).** La existencia del cero es el teorema del valor intermedio, de [Cálculo en una variable](https://aaramirez.github.io/mate-calculo/temario.html). Cada elección conserva la propiedad «signos opuestos en los extremos», así que el cero sigue dentro, y cada paso divide el ancho entre 2: tras $n$ pasos mide $(b-a)/2^n$. $\blacksquare$
+**Demostración · [Teorema 11.9](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-biseccion).** La existencia del cero es el teorema del valor intermedio, de [Cálculo en una variable](https://aaramirez.github.io/mate-calculo/temario.html). Cada elección conserva la propiedad «signos opuestos en los extremos», así que el cero sigue dentro, y cada paso divide el ancho entre 2: tras $n$ pasos mide $(b-a)/2^n$.
 
 ∎
 
@@ -281,7 +281,7 @@ En ese caso no se pierde nada al sustituir, pero hay que comprobar cada valor de
 
 **Proposición 11.12** (a lo sumo cuatro cruces). Un círculo $(x-p)^2+(y-q)^2=r^2$ y una parábola $y=ax^2+k$, con $a\ne0$, se cortan en a lo sumo $4$ puntos.
 
-**Demostración · [Proposición 11.12](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-cuatro).** Al sustituir $y=ax^2+k$ en el círculo queda $(x-p)^2+(ax^2+k-q)^2-r^2=0$, un polinomio de grado $4$ en $x$, que tiene a lo sumo $4$ raíces ([Corolario 6.6](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-cota)). Cada raíz $x$ da un solo punto, porque $y=ax^2+k$ queda determinado. $\blacksquare$
+**Demostración · [Proposición 11.12](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-cuatro).** Al sustituir $y=ax^2+k$ en el círculo queda $(x-p)^2+(ax^2+k-q)^2-r^2=0$, un polinomio de grado $4$ en $x$, que tiene a lo sumo $4$ raíces ([Corolario 6.6](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-cota)). Cada raíz $x$ da un solo punto, porque $y=ax^2+k$ queda determinado.
 
 ∎
 

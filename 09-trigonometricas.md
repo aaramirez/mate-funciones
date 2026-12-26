@@ -76,7 +76,7 @@ Las simetrías del círculo dan las propiedades básicas, y cada una se ve como 
 
 La idea de la demostración: cada igualdad dice que cierta simetría del círculo, que conserva las longitudes de arco, lleva $P(\theta)$ a otro punto $P(\cdot)$.
 
-**Demostración · [Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades).** (1) Dar una vuelta de más devuelve al mismo punto. (2) El espejo en el eje $x$ fija $(1,0)$ y cambia el sentido de giro: lleva $P(\theta)$ a $P(-\theta)$, y cambia el signo de la $y$. (3) El giro de media vuelta lleva $P(\theta)$ al punto opuesto $P(\theta+\pi)=(-\cos\theta,-\operatorname{sen}\theta)$. El espejo en el eje $y$ lleva $(1,0)$ a $(-1,0)=P(\pi)$ y $P(\theta)$ al punto que está a distancia $\theta$ de $P(\pi)$ en sentido contrario, que es $P(\pi-\theta)=(-\cos\theta,\operatorname{sen}\theta)$. (4) El espejo en la recta $y=x$ intercambia las coordenadas, lleva $(1,0)$ a $(0,1)=P(\pi/2)$ y $P(\theta)$ a $P(\pi/2-\theta)$; por eso $\cos(\pi/2-\theta)=\operatorname{sen}\theta$ y $\operatorname{sen}(\pi/2-\theta)=\cos\theta$. $\blacksquare$
+**Demostración · [Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades).** (1) Dar una vuelta de más devuelve al mismo punto. (2) El espejo en el eje $x$ fija $(1,0)$ y cambia el sentido de giro: lleva $P(\theta)$ a $P(-\theta)$, y cambia el signo de la $y$. (3) El giro de media vuelta lleva $P(\theta)$ al punto opuesto $P(\theta+\pi)=(-\cos\theta,-\operatorname{sen}\theta)$. El espejo en el eje $y$ lleva $(1,0)$ a $(-1,0)=P(\pi)$ y $P(\theta)$ al punto que está a distancia $\theta$ de $P(\pi)$ en sentido contrario, que es $P(\pi-\theta)=(-\cos\theta,\operatorname{sen}\theta)$. (4) El espejo en la recta $y=x$ intercambia las coordenadas, lleva $(1,0)$ a $(0,1)=P(\pi/2)$ y $P(\theta)$ a $P(\pi/2-\theta)$; por eso $\cos(\pi/2-\theta)=\operatorname{sen}\theta$ y $\operatorname{sen}(\pi/2-\theta)=\cos\theta$.
 
 ∎
 
@@ -112,7 +112,7 @@ $$
 
 La idea de la demostración: las dos escuadras, con hipotenusa 1.
 
-**Demostración · [Proposición 9.6](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-notables).** Los valores en $0$ y $\pi/2$ ya se vieron. Para $\pi/4$: $P(\pi/4)$ queda en la recta $y=x$ (es su propio espejo, por el punto 4 de [Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades)), así que $\cos=\operatorname{sen}=\ell$ con $2\ell^2=1$ y $\ell=\sqrt2/2$. Para $\pi/3$: el triángulo con vértices en el origen, en $(1,0)$ y en $P(\pi/3)$ tiene dos lados iguales a 1 y un ángulo de $\pi/3$ entre ellos, así que sus tres ángulos valen $\pi/3$ y es equilátero. La altura desde $P(\pi/3)$ cae en el punto medio del lado de $(0,0)$ a $(1,0)$, luego $\cos(\pi/3)=\tfrac12$ y, por Pitágoras, $\operatorname{sen}(\pi/3)=\sqrt{1-\tfrac14}=\tfrac{\sqrt3}2$. Para $\pi/6$ se usa el complemento: $\operatorname{sen}(\pi/6)=\cos(\pi/3)=\tfrac12$ y $\cos(\pi/6)=\operatorname{sen}(\pi/3)$. $\blacksquare$
+**Demostración · [Proposición 9.6](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-notables).** Los valores en $0$ y $\pi/2$ ya se vieron. Para $\pi/4$: $P(\pi/4)$ queda en la recta $y=x$ (es su propio espejo, por el punto 4 de [Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades)), así que $\cos=\operatorname{sen}=\ell$ con $2\ell^2=1$ y $\ell=\sqrt2/2$. Para $\pi/3$: el triángulo con vértices en el origen, en $(1,0)$ y en $P(\pi/3)$ tiene dos lados iguales a 1 y un ángulo de $\pi/3$ entre ellos, así que sus tres ángulos valen $\pi/3$ y es equilátero. La altura desde $P(\pi/3)$ cae en el punto medio del lado de $(0,0)$ a $(1,0)$, luego $\cos(\pi/3)=\tfrac12$ y, por Pitágoras, $\operatorname{sen}(\pi/3)=\sqrt{1-\tfrac14}=\tfrac{\sqrt3}2$. Para $\pi/6$ se usa el complemento: $\operatorname{sen}(\pi/6)=\cos(\pi/3)=\tfrac12$ y $\cos(\pi/6)=\operatorname{sen}(\pi/3)$.
 
 ∎
 
@@ -151,7 +151,7 @@ Ejemplo: $\tan(\pi/4)=1$, porque seno y coseno valen lo mismo, y $\tan(\pi/3)=\s
 
 **Proposición 9.9** (la tangente como altura sobre x = 1). Si $\cos\theta\ne0$, la recta que pasa por el origen y por $P(\theta)$ corta a la recta $x=1$ en el punto $(1,\tan\theta)$. Por lo tanto $\tan\theta$ es la **pendiente** de esa recta.
 
-**Demostración · [Proposición 9.9](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-tan-sombra).** Los puntos de la recta son $t\,(\cos\theta,\operatorname{sen}\theta)$. La coordenada $x$ vale 1 cuando $t=1/\cos\theta$, y allí la $y$ vale $\operatorname{sen}\theta/\cos\theta$. $\blacksquare$
+**Demostración · [Proposición 9.9](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-tan-sombra).** Los puntos de la recta son $t\,(\cos\theta,\operatorname{sen}\theta)$. La coordenada $x$ vale 1 cuando $t=1/\cos\theta$, y allí la $y$ vale $\operatorname{sen}\theta/\cos\theta$.
 
 ∎
 
@@ -185,7 +185,7 @@ $$
 
 (Es la **identidad pitagórica**, *Pythagorean identity*; aquí $\operatorname{sen}^2\theta$ es $(\operatorname{sen}\theta)^2$.) Dividiendo entre $\cos^2\theta$ y entre $\operatorname{sen}^2\theta$, donde existan, $1+\tan^2\theta=\sec^2\theta$ y $1+\cot^2\theta=\csc^2\theta$.
 
-**Demostración · [Teorema 9.10](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-pitagorica).** $P(\theta)=(\cos\theta,\operatorname{sen}\theta)$ está en el círculo $x^2+y^2=1$. Dividiendo la igualdad entre $\cos^2\theta$ (si $\cos\theta\ne0$) queda $\tan^2\theta+1=\sec^2\theta$, y entre $\operatorname{sen}^2\theta$ (si $\operatorname{sen}\theta\ne0$), $1+\cot^2\theta=\csc^2\theta$. $\blacksquare$
+**Demostración · [Teorema 9.10](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-pitagorica).** $P(\theta)=(\cos\theta,\operatorname{sen}\theta)$ está en el círculo $x^2+y^2=1$. Dividiendo la igualdad entre $\cos^2\theta$ (si $\cos\theta\ne0$) queda $\tan^2\theta+1=\sec^2\theta$, y entre $\operatorname{sen}^2\theta$ (si $\operatorname{sen}\theta\ne0$), $1+\cot^2\theta=\csc^2\theta$.
 
 ∎
 
@@ -202,7 +202,7 @@ $$
 
 La idea de la demostración: la distancia entre dos puntos del círculo no cambia si se gira todo el círculo, y se puede calcular de dos maneras.
 
-**Demostración · [Teorema 9.11](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-suma).** Sean $A=P(\alpha)$ y $B=P(\beta)$. Su distancia al cuadrado, con las coordenadas, es $(\cos\alpha-\cos\beta)^2+(\operatorname{sen}\alpha-\operatorname{sen}\beta)^2$, que por la [Teorema 9.10](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-pitagorica) vale $2-2(\cos\alpha\cos\beta+\operatorname{sen}\alpha\operatorname{sen}\beta)$. Por otra parte, un giro de ángulo $-\beta$ alrededor del origen lleva $B$ a $(1,0)$ y $A$ a $P(\alpha-\beta)$, sin cambiar la distancia, que ahora es $(\cos(\alpha-\beta)-1)^2+\operatorname{sen}^2(\alpha-\beta)=2-2\cos(\alpha-\beta)$. Igualando, $\cos(\alpha-\beta)=\cos\alpha\cos\beta+\operatorname{sen}\alpha\operatorname{sen}\beta$. Cambiando $\beta$ por $-\beta$ (coseno par, seno impar) sale el coseno de la suma. Para el seno, por el complemento: $\operatorname{sen}(\alpha+\beta)=\cos\big((\tfrac\pi2-\alpha)-\beta\big)=\cos(\tfrac\pi2-\alpha)\cos\beta+\operatorname{sen}(\tfrac\pi2-\alpha)\operatorname{sen}\beta=\operatorname{sen}\alpha\cos\beta+\cos\alpha\operatorname{sen}\beta$, y cambiando $\beta$ por $-\beta$ sale la resta. $\blacksquare$
+**Demostración · [Teorema 9.11](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-suma).** Sean $A=P(\alpha)$ y $B=P(\beta)$. Su distancia al cuadrado, con las coordenadas, es $(\cos\alpha-\cos\beta)^2+(\operatorname{sen}\alpha-\operatorname{sen}\beta)^2$, que por la [Teorema 9.10](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-pitagorica) vale $2-2(\cos\alpha\cos\beta+\operatorname{sen}\alpha\operatorname{sen}\beta)$. Por otra parte, un giro de ángulo $-\beta$ alrededor del origen lleva $B$ a $(1,0)$ y $A$ a $P(\alpha-\beta)$, sin cambiar la distancia, que ahora es $(\cos(\alpha-\beta)-1)^2+\operatorname{sen}^2(\alpha-\beta)=2-2\cos(\alpha-\beta)$. Igualando, $\cos(\alpha-\beta)=\cos\alpha\cos\beta+\operatorname{sen}\alpha\operatorname{sen}\beta$. Cambiando $\beta$ por $-\beta$ (coseno par, seno impar) sale el coseno de la suma. Para el seno, por el complemento: $\operatorname{sen}(\alpha+\beta)=\cos\big((\tfrac\pi2-\alpha)-\beta\big)=\cos(\tfrac\pi2-\alpha)\cos\beta+\operatorname{sen}(\tfrac\pi2-\alpha)\operatorname{sen}\beta=\operatorname{sen}\alpha\cos\beta+\cos\alpha\operatorname{sen}\beta$, y cambiando $\beta$ por $-\beta$ sale la resta.
 
 ∎
 
@@ -229,7 +229,7 @@ $$
 
 Despejando salen las del **ángulo mitad** (*half-angle formulas*): $\operatorname{sen}^2\theta=\tfrac{1-\cos2\theta}2$ y $\cos^2\theta=\tfrac{1+\cos2\theta}2$.
 
-**Demostración · [Corolario 9.12](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-doble).** Con $\alpha=\beta=\theta$ en [Teorema 9.11](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-suma). Las otras dos formas del coseno salen de reemplazar $\operatorname{sen}^2\theta=1-\cos^2\theta$ o $\cos^2\theta=1-\operatorname{sen}^2\theta$ con la [Teorema 9.10](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-pitagorica). $\blacksquare$
+**Demostración · [Corolario 9.12](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-doble).** Con $\alpha=\beta=\theta$ en [Teorema 9.11](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-suma). Las otras dos formas del coseno salen de reemplazar $\operatorname{sen}^2\theta=1-\cos^2\theta$ o $\cos^2\theta=1-\operatorname{sen}^2\theta$ con la [Teorema 9.10](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-pitagorica).
 
 ∎
 
@@ -251,7 +251,7 @@ Ahora las ondas. La gráfica de $\operatorname{sen}x$ es el molde, y el [capítu
 2. El periodo fundamental es $T=2\pi/b$, y la **frecuencia** (*frequency*), el número de ciclos por unidad de $x$, es $1/T=b/(2\pi)$. El número $b$ es la **frecuencia angular** (*angular frequency*).
 3. El corrimiento horizontal es $-c/b$; el número $c$ es la **fase** (*phase*), en radianes. Con $c>0$ la onda se adelanta (corre a la izquierda).
 
-**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-sinusoide).** (1) $\operatorname{sen}$ toma todos los valores de $[-1,1]$, y multiplicar por $a$ y sumar $d$ los lleva a $[d-|a|,d+|a|]$. (3) Es el [Proposición 3.13](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-punto-familia) con corrimiento $-c/b$. (2) $g(x+T)=g(x)$ para todo $x$ equivale a $\operatorname{sen}(u+bT)=\operatorname{sen}u$ para todo $u$. Con $u=\pi/2$ esto da $\cos(bT)=1$, así que $bT=2\pi k$ con $k$ entero; el menor $T>0$ es $2\pi/b$ (con $k=1$), y ese $T$ sirve para todo $u$ por el punto 1 de [Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades). $\blacksquare$
+**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-sinusoide).** (1) $\operatorname{sen}$ toma todos los valores de $[-1,1]$, y multiplicar por $a$ y sumar $d$ los lleva a $[d-|a|,d+|a|]$. (3) Es el [Proposición 3.13](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-punto-familia) con corrimiento $-c/b$. (2) $g(x+T)=g(x)$ para todo $x$ equivale a $\operatorname{sen}(u+bT)=\operatorname{sen}u$ para todo $u$. Con $u=\pi/2$ esto da $\cos(bT)=1$, así que $bT=2\pi k$ con $k$ entero; el menor $T>0$ es $2\pi/b$ (con $k=1$), y ese $T$ sirve para todo $u$ por el punto 1 de [Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades).
 
 ∎
 
@@ -371,7 +371,7 @@ figura guardada en batido.png
 
 ## Las series de Fourier están en Ecuaciones en derivadas parciales
 
-La suma de ondas es más poderosa de lo que parece: casi cualquier señal periódica, hasta una onda cuadrada con esquinas, se puede escribir como una suma de sinusoides de frecuencias $b$, $2b$, $3b$, … con amplitudes bien elegidas, por ejemplo $\tfrac4\pi\big(\operatorname{sen}x+\tfrac13\operatorname{sen}3x+\tfrac15\operatorname{sen}5x+\cdots\big)$ para la cuadrada de altura $\pm1$. Esa **serie de Fourier** (*Fourier series*) es el puente entre las sinusoides de este capítulo y el análisis de señales; no se desarrolla aquí: está en [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/temario.html). Lo que sí queda de este capítulo es lo necesario para entenderla: cada sinusoide es una amplitud, una frecuencia y una fase.
+La suma de ondas es más poderosa de lo que parece: casi cualquier señal periódica, hasta una onda cuadrada con esquinas, se puede escribir como una suma de sinusoides de frecuencias $b$, $2b$, $3b$, … con amplitudes bien elegidas, por ejemplo $\tfrac4\pi\big(\operatorname{sen}x+\tfrac13\operatorname{sen}3x+\tfrac15\operatorname{sen}5x+\cdots\big)$ para la cuadrada de altura $\pm1$. Esa **serie de Fourier** (*Fourier series*) es el puente entre las sinusoides de este capítulo y el análisis de señales; no se desarrolla aquí: está en [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/04-series-de-fourier.html). Lo que sí queda de este capítulo es lo necesario para entenderla: cada sinusoide es una amplitud, una frecuencia y una fase.
 
 Las inversas de estas funciones, $\operatorname{arcsen}$, $\arccos$ y $\arctan$, y las ecuaciones trigonométricas se ven en el [capítulo 10](https://aaramirez.github.io/mate-funciones/10-trigonometricas-inversas.html): ahí se explica por qué hay que restringir el dominio para poder invertir.
 

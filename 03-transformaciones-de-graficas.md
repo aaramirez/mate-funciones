@@ -29,7 +29,7 @@ Empieza por lo más simple, mover. Hay dos lugares donde se puede sumar un núme
 
 La idea de la demostración: un punto está en la gráfica de $g$ exactamente cuando el punto desplazado en sentido contrario está en la de $f$.
 
-**Demostración · [Proposición 3.2](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-traslacion).** Un par $(u,v)$ está en la gráfica de $g$ si y solo si $u-c\in A$ y $v=f(u-c)+d$. Con $x=u-c$ y $y=v-d$, eso dice que $x\in A$ y $y=f(x)$, es decir, que $(x,y)=(u-c,\,v-d)$ está en la gráfica de $f$. Por lo tanto $(x,y)$ está en la gráfica de $f$ si y solo si $(x+c,\,y+d)$ está en la de $g$. $\blacksquare$
+**Demostración · [Proposición 3.2](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-traslacion).** Un par $(u,v)$ está en la gráfica de $g$ si y solo si $u-c\in A$ y $v=f(u-c)+d$. Con $x=u-c$ y $y=v-d$, eso dice que $x\in A$ y $y=f(x)$, es decir, que $(x,y)=(u-c,\,v-d)$ está en la gráfica de $f$. Por lo tanto $(x,y)$ está en la gráfica de $f$ si y solo si $(x+c,\,y+d)$ está en la de $g$.
 
 ∎
 
@@ -50,7 +50,7 @@ Estirar una gráfica es como tirar de una banda elástica clavada en un punto. S
 1. La gráfica de $a\,f(x)$ se obtiene multiplicando por $a$ todas las alturas de la de $f$: el punto $(x,y)$ pasa a $(x,\,ay)$. Los ceros no se mueven. Si $|a|>1$ se **dilata** (*stretch*) en vertical; si $0<|a|<1$ se **contrae** (*compress*).
 2. La gráfica de $f(bx)$ se obtiene dividiendo entre $b$ todas las distancias al eje $y$: el punto $(x,y)$ pasa a $(x/b,\,y)$. Las alturas no cambian. Si $|b|>1$ la gráfica se comprime; si $0<|b|<1$ se estira.
 
-**Demostración · [Proposición 3.4](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-dilatacion).** (1) Es inmediata: $(x,y)$ está en la gráfica de $f$ si y solo si $(x,ay)$ está en la de $a\,f$. (2) Un par $(u,v)$ está en la gráfica de $g(x)=f(bx)$ si y solo si $bu\in A$ y $v=f(bu)$, es decir, si y solo si $(bu,v)$ está en la gráfica de $f$. Con $x=bu$ queda $u=x/b$. $\blacksquare$
+**Demostración · [Proposición 3.4](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-dilatacion).** (1) Es inmediata: $(x,y)$ está en la gráfica de $f$ si y solo si $(x,ay)$ está en la de $a\,f$. (2) Un par $(u,v)$ está en la gráfica de $g(x)=f(bx)$ si y solo si $bu\in A$ y $v=f(bu)$, es decir, si y solo si $(bu,v)$ está en la gráfica de $f$. Con $x=bu$ queda $u=x/b$.
 
 ∎
 
@@ -107,7 +107,7 @@ $$
 
 La idea de la demostración: reflejar $f$ y promediar da la parte que no cambia; reflejar y restar da la parte que cambia de signo.
 
-**Demostración · [Teorema 3.9](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-descomposicion).** Con las fórmulas de arriba, $p(-x)=\frac{f(-x)+f(x)}2=p(x)$ y $i(-x)=\frac{f(-x)-f(x)}2=-i(x)$, y $p+i=f$. Para la unicidad, si $f=p'+i'$ con $p'$ par e $i'$ impar, entonces $f(-x)=p'(x)-i'(x)$. Sumando y restando esta igualdad con $f(x)=p'(x)+i'(x)$ salen $p'=p$ e $i'=i$. $\blacksquare$
+**Demostración · [Teorema 3.9](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-descomposicion).** Con las fórmulas de arriba, $p(-x)=\frac{f(-x)+f(x)}2=p(x)$ y $i(-x)=\frac{f(-x)-f(x)}2=-i(x)$, y $p+i=f$. Para la unicidad, si $f=p'+i'$ con $p'$ par e $i'$ impar, entonces $f(-x)=p'(x)-i'(x)$. Sumando y restando esta igualdad con $f(x)=p'(x)+i'(x)$ salen $p'=p$ e $i'=i$.
 
 ∎
 
@@ -170,7 +170,7 @@ $$
 
 de la gráfica de $g$, y todos los puntos de $g$ se obtienen así.
 
-**Demostración · [Proposición 3.13](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-punto-familia).** Un par $(u,v)$ está en la gráfica de $g$ si y solo si $b(u-c)\in A$ y $v=a\,f(b(u-c))+d$. Con $x=b(u-c)$ y $y=(v-d)/a$ eso dice que $(x,y)$ está en la gráfica de $f$. Despejando, $u=x/b+c$ y $v=ay+d$. $\blacksquare$
+**Demostración · [Proposición 3.13](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-punto-familia).** Un par $(u,v)$ está en la gráfica de $g$ si y solo si $b(u-c)\in A$ y $v=a\,f(b(u-c))+d$. Con $x=b(u-c)$ y $y=(v-d)/a$ eso dice que $(x,y)$ está en la gráfica de $f$. Despejando, $u=x/b+c$ y $v=ay+d$.
 
 ∎
 

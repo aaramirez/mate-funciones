@@ -77,7 +77,7 @@ No toda curva dibujada en el plano es la gráfica de una función. Piensa en un 
 
 La idea de esta **prueba de la recta vertical** (*vertical line test*): «un solo valor de $y$ por cada $x$» es lo mismo que «un solo corte por cada vertical».
 
-**Demostración · [Teorema 1.3](https://aaramirez.github.io/mate-funciones/01-plano-y-graficas.html#c01-recta-vertical).** Si $C=\operatorname{Gr}(f)$ y $x=a$ corta a $C$ en $(a,y)$, entonces $a\in A$ e $y=f(a)$; hay un único candidato. Recíprocamente, si cada vertical corta a lo sumo una vez, sea $A$ el conjunto de las $a$ donde corta, y sea $f(a)$ la altura del único punto de corte. Entonces $f\colon A\to\mathbb{R}$ es una función y $\operatorname{Gr}(f)=C$. $\blacksquare$
+**Demostración · [Teorema 1.3](https://aaramirez.github.io/mate-funciones/01-plano-y-graficas.html#c01-recta-vertical).** Si $C=\operatorname{Gr}(f)$ y $x=a$ corta a $C$ en $(a,y)$, entonces $a\in A$ e $y=f(a)$; hay un único candidato. Recíprocamente, si cada vertical corta a lo sumo una vez, sea $A$ el conjunto de las $a$ donde corta, y sea $f(a)$ la altura del único punto de corte. Entonces $f\colon A\to\mathbb{R}$ es una función y $\operatorname{Gr}(f)=C$.
 
 ∎
 

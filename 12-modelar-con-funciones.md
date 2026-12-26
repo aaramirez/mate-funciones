@@ -51,7 +51,7 @@ Cada familia deja una huella distinta en una tabla de valores con $x$ equiespaci
 
 **Proposición 12.5** (la huella de cada familia). Sean $x_i=x_0+ih$ equiespaciados y $y_i=f(x_i)$. Escribimos $\Delta y_i=y_{i+1}-y_i$ y $\Delta^2y_i=\Delta y_{i+1}-\Delta y_i$. **(a)** Si $f(x)=mx+n$, entonces $\Delta y_i=mh$ para todo $i$. **(b)** Si $f(x)=ax^2+bx+c$, entonces $\Delta^2y_i=2ah^2$ para todo $i$. **(c)** Si $f(x)=C\,b^x$, entonces $y_{i+1}/y_i=b^h$ para todo $i$. **(d)** Si $f(x)=C\,x^p$ y los $x_i=x_0r^i$, con $x_0>0$ y $r>0$, se **multiplican** por $r$ en cada paso, entonces $y_{i+1}/y_i=r^p$ para todo $i$.
 
-**Demostración · [Proposición 12.5](https://aaramirez.github.io/mate-funciones/12-modelar-con-funciones.html#c12-huella).** Idea: una familia es una ley de crecimiento, y cada fila de diferencias o cocientes la deja al descubierto. (a) $m(x+h)+n-(mx+n)=mh$. (b) $\Delta y_i=a(2x_ih+h^2)+bh$, y restar dos de estas da $2ah^2$. (c) $Cb^{x+h}/(Cb^{x})=b^{h}$: $C$ se cancela y queda un cociente de potencias de la misma base (como en la proposición [Proposición 8.7](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-exp-forma)). (d) $C(x_0r^{i+1})^p/\bigl(C(x_0r^i)^p\bigr)=r^p$, y la cuenta tiene sentido porque $x_0>0$. $\blacksquare$
+**Demostración · [Proposición 12.5](https://aaramirez.github.io/mate-funciones/12-modelar-con-funciones.html#c12-huella).** Idea: una familia es una ley de crecimiento, y cada fila de diferencias o cocientes la deja al descubierto. (a) $m(x+h)+n-(mx+n)=mh$. (b) $\Delta y_i=a(2x_ih+h^2)+bh$, y restar dos de estas da $2ah^2$. (c) $Cb^{x+h}/(Cb^{x})=b^{h}$: $C$ se cancela y queda un cociente de potencias de la misma base (como en la proposición [Proposición 8.7](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-exp-forma)). (d) $C(x_0r^{i+1})^p/\bigl(C(x_0r^i)^p\bigr)=r^p$, y la cuenta tiene sentido porque $x_0>0$.
 
 ∎
 
@@ -89,7 +89,7 @@ Una recta es la única curva que el ojo juzga bien: se ve si los puntos caen sob
 
 **Proposición 12.7** (la potencia es una recta en log-log). Si $y=C\,x^p$ con $C>0$ y $x>0$, entonces $\ln y=\ln C+p\,\ln x$: en los ejes $(\ln x,\ln y)$ es una **recta** de pendiente $p$ y ordenada $\ln C$. Lo mismo vale con $\log_{10}$.
 
-**Demostración · [Proposición 12.7](https://aaramirez.github.io/mate-funciones/12-modelar-con-funciones.html#c12-loglog).** Se toma logaritmo de los dos lados y se usa el [Teorema 8.10](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-log-prop): $\ln(Cx^p)=\ln C+p\ln x$. $\blacksquare$
+**Demostración · [Proposición 12.7](https://aaramirez.github.io/mate-funciones/12-modelar-con-funciones.html#c12-loglog).** Se toma logaritmo de los dos lados y se usa el [Teorema 8.10](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-log-prop): $\ln(Cx^p)=\ln C+p\ln x$.
 
 ∎
 
@@ -239,7 +239,7 @@ La **NOAA** (*National Oceanic and Atmospheric Administration*, Administración 
 
 *Diagrama: **Una sinusoide sobre la marea.** Las 24 alturas horarias, la línea media $d=1{,}63$ (rayas), la amplitud $a=1{,}04$ (naranja) y el periodo de unas $12{,}4$ h entre dos máximos (verde).* ([ver el diagrama](https://aaramirez.github.io/mate-funciones/12-modelar-con-funciones.html#12-diagrama-8))
 
-El modelo es muy bueno pero no perfecto: la marea real combina otras ondas (la del Sol, la de la órbita elíptica de la Luna) con otros periodos, y por eso los dos máximos del día no tienen la misma altura ($2{,}60$ y $2{,}74$). Cada onda extra es otra sinusoide, y la suma de sinusoides es la idea de las series de Fourier, de [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/temario.html). Lo mismo con una temperatura: el ejemplo del [capítulo 9](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html) modela un día de verano con $22+6\operatorname{sen}\bigl(\tfrac{\pi t}{12}-\tfrac{3\pi}4\bigr)$; en el año completo la misma forma, con periodo $365$ días, describe las estaciones, y la suma de ambas, el día y el año.
+El modelo es muy bueno pero no perfecto: la marea real combina otras ondas (la del Sol, la de la órbita elíptica de la Luna) con otros periodos, y por eso los dos máximos del día no tienen la misma altura ($2{,}60$ y $2{,}74$). Cada onda extra es otra sinusoide, y la suma de sinusoides es la idea de las series de Fourier, de [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/04-series-de-fourier.html). Lo mismo con una temperatura: el ejemplo del [capítulo 9](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html) modela un día de verano con $22+6\operatorname{sen}\bigl(\tfrac{\pi t}{12}-\tfrac{3\pi}4\bigr)$; en el año completo la misma forma, con periodo $365$ días, describe las estaciones, y la suma de ambas, el día y el año.
 
 Una advertencia que se repite: ajustar una sinusoide **supone** que hay un periodo. Con un solo ciclo de datos es imposible distinguir una oscilación de una subida seguida de una bajada. Y como en las otras familias, el modelo vale dentro del rango en que se probó.
 

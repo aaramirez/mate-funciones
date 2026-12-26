@@ -31,13 +31,13 @@ La idea para un exponente irracional es la de una regla con marcas muy finas: $2
 
 **Lema 8.1** (la raíz de b se pega a 1). Si $b>1$ y $n$ es un natural, entonces $b^{1/n}-1\le\dfrac{b-1}{n}$.
 
-**Demostración · [Lema 8.1](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-brecha).** Sea $d=b^{1/n}-1>0$. Como $(1+d)^n\ge1+nd$ (el **binomio de Newton**, *binomial theorem*, con todos los términos positivos), $b\ge1+nd$, de donde $d\le(b-1)/n$. $\blacksquare$
+**Demostración · [Lema 8.1](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-brecha).** Sea $d=b^{1/n}-1>0$. Como $(1+d)^n\ge1+nd$ (el **binomio de Newton**, *binomial theorem*, con todos los términos positivos), $b\ge1+nd$, de donde $d\le(b-1)/n$.
 
 ∎
 
 **Proposición 8.2** (los racionales encierran el valor). Sea $b>1$ y $r\le s$ racionales con $s-r\le1/n$. Entonces $b^s-b^r\le b^r\,\dfrac{b-1}{n}$. Así, las cotas $b^r$ y $b^s$ se acercan tanto como se quiera si $r$ y $s$ se acercan.
 
-**Demostración · [Proposición 8.2](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-encierro).** $b^s-b^r=b^r\bigl(b^{s-r}-1\bigr)\le b^r\bigl(b^{1/n}-1\bigr)\le b^r\,\dfrac{b-1}{n}$: primero la monotonía y luego el lema. $\blacksquare$
+**Demostración · [Proposición 8.2](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-encierro).** $b^s-b^r=b^r\bigl(b^{s-r}-1\bigr)\le b^r\bigl(b^{1/n}-1\bigr)\le b^r\,\dfrac{b-1}{n}$: primero la monotonía y luego el lema.
 
 ∎
 
@@ -61,7 +61,7 @@ $$
 b^xb^y=\sup\{\,b^t : t\in T\,\}.
 $$
 
-Falta ver que ese supremo es $b^{x+y}$. Como todo $t\in T$ es un racional $\le x+y$, el supremo es $\le b^{x+y}$. Para la otra desigualdad basta probar que cada $b^t$ con $t$ racional, $t\le x+y$, es $\le\sup\{b^u:u\in T\}$. Dado un natural $n$, sean $r_n=\lfloor2nx\rfloor/2n$ y $s_n=\lfloor2ny\rfloor/2n$: son racionales con $r_n\le x<r_n+\frac1{2n}$ y $s_n\le y<s_n+\frac1{2n}$, y $u_n=r_n+s_n\in T$ cumple $u_n\le x+y<u_n+\frac1n$. Si $t\le u_n$, entonces $b^t\le b^{u_n}$. Si no, $u_n<t\le x+y<u_n+\frac1n$ y la [Proposición 8.2](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-encierro) da $b^t\le b^{u_n}+b^{u_n}\dfrac{b-1}{n}\le\sup b^T+\dfrac{b^N(b-1)}{n}$, donde $N$ es un entero con $x+y<N$ (así $b^{u_n}\le b^N$). En los dos casos $b^t\le\sup b^T+b^N(b-1)/n$ para todo $n$, y al crecer $n$ queda $b^t\le\sup b^T$. Luego $b^{x+y}=\sup\{b^t:t\le x+y\}\le\sup b^T=b^xb^y$, y con la otra desigualdad, $b^{x+y}=b^xb^y$. $\blacksquare$
+Falta ver que ese supremo es $b^{x+y}$. Como todo $t\in T$ es un racional $\le x+y$, el supremo es $\le b^{x+y}$. Para la otra desigualdad basta probar que cada $b^t$ con $t$ racional, $t\le x+y$, es $\le\sup\{b^u:u\in T\}$. Dado un natural $n$, sean $r_n=\lfloor2nx\rfloor/2n$ y $s_n=\lfloor2ny\rfloor/2n$: son racionales con $r_n\le x<r_n+\frac1{2n}$ y $s_n\le y<s_n+\frac1{2n}$, y $u_n=r_n+s_n\in T$ cumple $u_n\le x+y<u_n+\frac1n$. Si $t\le u_n$, entonces $b^t\le b^{u_n}$. Si no, $u_n<t\le x+y<u_n+\frac1n$ y la [Proposición 8.2](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-encierro) da $b^t\le b^{u_n}+b^{u_n}\dfrac{b-1}{n}\le\sup b^T+\dfrac{b^N(b-1)}{n}$, donde $N$ es un entero con $x+y<N$ (así $b^{u_n}\le b^N$). En los dos casos $b^t\le\sup b^T+b^N(b-1)/n$ para todo $n$, y al crecer $n$ queda $b^t\le\sup b^T$. Luego $b^{x+y}=\sup\{b^t:t\le x+y\}\le\sup b^T=b^xb^y$, y con la otra desigualdad, $b^{x+y}=b^xb^y$.
 
 ∎
 
@@ -83,7 +83,7 @@ Una hoja de papel de $0{,}1$ mm doblada por la mitad 42 veces tendría, en teor�
 
 **Proposición 8.7** (la forma de la exponencial). Sea $f(x)=b^x$. Entonces: **(a)** $\operatorname{dom}f=\mathbb{R}$ y su rango es $(0,\infty)$; **(b)** $f(0)=1$ y $f(1)=b$; **(c)** si $b>1$, $f$ es estrictamente creciente, y si $0<b<1$, estrictamente decreciente; **(d)** $f(x+h)/f(x)=b^h$ para todo $x$: la razón entre dos valores separados por $h$ no depende de $x$; **(e)** la gráfica de $(1/b)^x$ es la de $b^x$ reflejada en el eje vertical.
 
-**Demostración · [Proposición 8.7](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-exp-forma).** (a) $b^x\ge b^r>0$ para algún racional $r\le x$. Con $b>1$, la desigualdad de Bernoulli del lema [Lema 8.1](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-brecha) da $b^n\ge1+n(b-1)$, así que $b^n\to\infty$ y $b^{-n}\to0$: la función toma valores tan grandes y tan cercanos a $0$ como se quiera. Que no haya huecos en $(0,\infty)$ lo garantiza el teorema del valor intermedio de [Cálculo en una variable](https://aaramirez.github.io/mate-calculo/temario.html), que se aplica porque la [Proposición 8.2](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-encierro) muestra que $b^x$ varía poco cuando $x$ varía poco. (b) $b^0=1$ y $b^1=b$. (c) es la [Teorema 8.4](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-leyes), y para $b<1$ se usa $b^x=1/(1/b)^x$. (d) es $b^{x+h}=b^xb^h$. (e) $(1/b)^x=b^{-x}$, que es $f(-x)$: la reflexión del [capítulo 3](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html). $\blacksquare$
+**Demostración · [Proposición 8.7](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-exp-forma).** (a) $b^x\ge b^r>0$ para algún racional $r\le x$. Con $b>1$, la desigualdad de Bernoulli del lema [Lema 8.1](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-brecha) da $b^n\ge1+n(b-1)$, así que $b^n\to\infty$ y $b^{-n}\to0$: la función toma valores tan grandes y tan cercanos a $0$ como se quiera. Que no haya huecos en $(0,\infty)$ lo garantiza el teorema del valor intermedio de [Cálculo en una variable](https://aaramirez.github.io/mate-calculo/temario.html), que se aplica porque la [Proposición 8.2](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-encierro) muestra que $b^x$ varía poco cuando $x$ varía poco. (b) $b^0=1$ y $b^1=b$. (c) es la [Teorema 8.4](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-leyes), y para $b<1$ se usa $b^x=1/(1/b)^x$. (d) es $b^{x+h}=b^xb^h$. (e) $(1/b)^x=b^{-x}$, que es $f(-x)$: la reflexión del [capítulo 3](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html).
 
 ∎
 
@@ -125,7 +125,7 @@ Esto es la [Definición 4.10](https://aaramirez.github.io/mate-funciones/04-comp
 
 **Teorema 8.10** (propiedades del logaritmo). Para $x,y>0$ y $r$ real: $\log_b(xy)=\log_bx+\log_by$, $\ \log_b(x/y)=\log_bx-\log_by$, $\ \log_b\bigl(x^r\bigr)=r\log_bx$.
 
-**Demostración · [Teorema 8.10](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-log-prop).** Sean $u=\log_bx$ y $v=\log_by$, o sea $x=b^u$ e $y=b^v$. Entonces $xy=b^{u+v}$, $x/y=b^{u-v}$ y $x^r=b^{ur}$ por las leyes de los exponentes; el logaritmo de cada uno es el exponente. $\blacksquare$
+**Demostración · [Teorema 8.10](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-log-prop).** Sean $u=\log_bx$ y $v=\log_by$, o sea $x=b^u$ e $y=b^v$. Entonces $xy=b^{u+v}$, $x/y=b^{u-v}$ y $x^r=b^{ur}$ por las leyes de los exponentes; el logaritmo de cada uno es el exponente.
 
 ∎
 
@@ -153,7 +153,7 @@ El logaritmo en base 2 cuenta **bits**: el número de cifras binarias de un ente
 
 **Teorema 8.11** (cambio de base). Sean $a,b>0$ distintos de 1 y $x>0$. Entonces $\log_bx=\dfrac{\log_ax}{\log_ab}$. En particular, $\log_bx=\dfrac{\ln x}{\ln b}$.
 
-**Demostración · [Teorema 8.11](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-cambio-base).** Sea $y=\log_bx$, es decir $b^y=x$. Se toma $\log_a$ de los dos lados: $y\log_ab=\log_ax$. $\blacksquare$
+**Demostración · [Teorema 8.11](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-cambio-base).** Sea $y=\log_bx$, es decir $b^y=x$. Se toma $\log_a$ de los dos lados: $y\log_ab=\log_ax$.
 
 ∎
 
@@ -177,7 +177,7 @@ El segundo camino es geométrico: cada $b^x$ pasa por $(0,1)$ pero sube con dist
 
 **Proposición 8.12** (toda exponencial es una e^(kx)). Para $b>0$, $b^x=e^{x\ln b}$. Es decir, $b^x=e^{kx}$ con $k=\ln b$.
 
-**Demostración · [Proposición 8.12](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-base-e).** Como $b=e^{\ln b}$, $b^x=\bigl(e^{\ln b}\bigr)^x=e^{x\ln b}$ por la [Teorema 8.4](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-leyes). $\blacksquare$
+**Demostración · [Proposición 8.12](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-base-e).** Como $b=e^{\ln b}$, $b^x=\bigl(e^{\ln b}\bigr)^x=e^{x\ln b}$ por la [Teorema 8.4](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-leyes).
 
 ∎
 
@@ -195,7 +195,7 @@ Un gráfico **semilogarítmico** (*semilog plot*) deja el eje $x$ lineal y pone 
 
 **Proposición 8.13** (la exponencial es una recta en semilog). Si $y=C\,b^x$ con $C>0$, entonces $\log_{10}y=\log_{10}C+x\log_{10}b$: en escala semilogarítmica es una **recta** de pendiente $\log_{10}b$ y ordenada $\log_{10}C$.
 
-**Demostración · [Proposición 8.13](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-semilog).** Se toma $\log_{10}$ de los dos lados y se aplican las propiedades del [Teorema 8.10](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-log-prop): $\log_{10}(C\,b^x)=\log_{10}C+x\log_{10}b$. $\blacksquare$
+**Demostración · [Proposición 8.13](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-semilog).** Se toma $\log_{10}$ de los dos lados y se aplican las propiedades del [Teorema 8.10](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-log-prop): $\log_{10}(C\,b^x)=\log_{10}C+x\log_{10}b$.
 
 ∎
 

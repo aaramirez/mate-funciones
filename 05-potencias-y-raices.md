@@ -37,7 +37,7 @@ El valor $x^0=1$ no es un capricho: es el único que mantiene la regla $x^{a+b}=
 
 **Proposición 5.4** (la paridad del exponente decide la simetría). Sea $f(x)=x^n$ con $n\in\mathbb{Z}$ (y $x\neq0$ si $n\le0$). Si $n$ es par, $f$ es par: $f(-x)=f(x)$. Si $n$ es impar, $f$ es impar: $f(-x)=-f(x)$.
 
-**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-paridad).** Para $n>0$, $(-x)^n=(-1)^nx^n$, y $(-1)^n$ vale $1$ si $n$ es par y $-1$ si es impar. Para $n<0$, $(-x)^n=1/(-x)^{-n}=1/((-1)^{-n}x^{-n})$, y $(-1)^{-n}=(-1)^n$, así que se obtiene el mismo signo. $\blacksquare$
+**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-paridad).** Para $n>0$, $(-x)^n=(-1)^nx^n$, y $(-1)^n$ vale $1$ si $n$ es par y $-1$ si es impar. Para $n<0$, $(-x)^n=1/(-x)^{-n}=1/((-1)^{-n}x^{-n})$, y $(-1)^{-n}=(-1)^n$, así que se obtiene el mismo signo.
 
 ∎
 
@@ -61,7 +61,7 @@ Una pregunta natural es cuál de $x$, $x^2$ y $x^3$ queda más arriba. Depende d
 
 La idea de la demostración: comparar dos potencias consecutivas es mirar el signo de $x^n(x-1)$.
 
-**Demostración · [Proposición 5.6](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-orden).** $x^2-x=x(x-1)$ y $x^3-x^2=x^2(x-1)$. Para $x>0$ el factor $x$ o $x^2$ es positivo, así que ambas diferencias tienen el signo de $x-1$: negativo si $x<1$ y positivo si $x>1$. $\blacksquare$
+**Demostración · [Proposición 5.6](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-orden).** $x^2-x=x(x-1)$ y $x^3-x^2=x^2(x-1)$. Para $x>0$ el factor $x$ o $x^2$ es positivo, así que ambas diferencias tienen el signo de $x-1$: negativo si $x<1$ y positivo si $x>1$.
 
 ∎
 
@@ -85,7 +85,7 @@ El [capítulo 4](https://aaramirez.github.io/mate-funciones/04-composicion-e-inv
 
 **Proposición 5.7** (las potencias son crecientes). Para $n\ge1$ entero, $x\mapsto x^n$ es estrictamente creciente en $[0,\infty)$. Si además $n$ es impar, lo es en todo $\mathbb{R}$.
 
-**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-creciente).** Si $0\le y<z$, si $y=0$, $y^n=0<z^n$. Si $0<y<z$, multiplicar $n$ veces la desigualdad por números positivos mantiene el sentido estricto y da $y^n<z^n$. Para $n$ impar y $y<z\le0$: entonces $0\le-z<-y$, así que $(-z)^n<(-y)^n$ y, por ser $n$ impar, $-z^n<-y^n$, es decir $y^n<z^n$. Si $y<0<z$, $y^n<0<z^n$. $\blacksquare$
+**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-creciente).** Si $0\le y<z$, si $y=0$, $y^n=0<z^n$. Si $0<y<z$, multiplicar $n$ veces la desigualdad por números positivos mantiene el sentido estricto y da $y^n<z^n$. Para $n$ impar y $y<z\le0$: entonces $0\le-z<-y$, así que $(-z)^n<(-y)^n$ y, por ser $n$ impar, $-z^n<-y^n$, es decir $y^n<z^n$. Si $y<0<z$, $y^n<0<z^n$.
 
 ∎
 
@@ -107,7 +107,7 @@ Un hecho curioso: al subir el índice, las raíces se aplanan hacia $1$.
 
 **Proposición 5.10** (las raíces se acercan a 1). Si $x>1$, entonces $1<\sqrt[n+1]{x}<\sqrt[n]{x}$ para todo $n\ge1$. Si $0<x<1$, las desigualdades se invierten: $\sqrt[n]{x}<\sqrt[n+1]{x}<1$.
 
-**Demostración · [Proposición 5.10](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-aplanar).** Sean $a=\sqrt[n+1]{x}$ y $b=\sqrt[n]{x}$. Elevando a $n(n+1)$: $a^{n(n+1)}=x^n$ y $b^{n(n+1)}=x^{n+1}$. Si $x>1$, $x^n<x^{n+1}$, así que $a^{n(n+1)}<b^{n(n+1)}$ y, por ser creciente la potencia en los positivos, $a<b$. Además $a>1$ porque $a^{n+1}=x>1$. El caso $x<1$ es el mismo con las desigualdades cambiadas. $\blacksquare$
+**Demostración · [Proposición 5.10](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-aplanar).** Sean $a=\sqrt[n+1]{x}$ y $b=\sqrt[n]{x}$. Elevando a $n(n+1)$: $a^{n(n+1)}=x^n$ y $b^{n(n+1)}=x^{n+1}$. Si $x>1$, $x^n<x^{n+1}$, así que $a^{n(n+1)}<b^{n(n+1)}$ y, por ser creciente la potencia en los positivos, $a<b$. Además $a>1$ porque $a^{n+1}=x>1$. El caso $x<1$ es el mismo con las desigualdades cambiadas.
 
 ∎
 
@@ -258,7 +258,7 @@ Cuando se suman varios valores absolutos, cada uno aporta un quiebre en el punto
 
 La idea de la demostración: separar los tres casos según el signo de $x-a$ y de $x-b$, y quitar las barras.
 
-**Demostración · [Teorema 5.16](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-suma-abs).** Si $x\le a\le b$, los dos números $x-a$ y $x-b$ son no positivos, así que $f(x)=(a-x)+(b-x)=a+b-2x$. Si $a\le x\le b$, $x-a\ge0$ y $x-b\le0$, y $f(x)=(x-a)+(b-x)=b-a$. Si $x\ge b\ge a$, los dos son no negativos y $f(x)=2x-a-b$. En los tres tramos, $f(x)\ge b-a$: en el primero, $a+b-2x\ge a+b-2a=b-a$; en el tercero, $2x-a-b\ge2b-a-b=b-a$. $\blacksquare$
+**Demostración · [Teorema 5.16](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-suma-abs).** Si $x\le a\le b$, los dos números $x-a$ y $x-b$ son no positivos, así que $f(x)=(a-x)+(b-x)=a+b-2x$. Si $a\le x\le b$, $x-a\ge0$ y $x-b\le0$, y $f(x)=(x-a)+(b-x)=b-a$. Si $x\ge b\ge a$, los dos son no negativos y $f(x)=2x-a-b$. En los tres tramos, $f(x)\ge b-a$: en el primero, $a+b-2x\ge a+b-2a=b-a$; en el tercero, $2x-a-b\ge2b-a-b=b-a$.
 
 ∎
 
@@ -288,7 +288,7 @@ Que ese entero exista y sea único se demostró en [Sistemas numéricos](https:/
 
 **Proposición 5.20** (la parte fraccionaria se repite cada 1). Para todo $x\in\mathbb{R}$ y todo $k\in\mathbb{Z}$, $\lfloor x+k\rfloor=\lfloor x\rfloor+k$ y $\operatorname{frac}(x+k)=\operatorname{frac}(x)$. Además $x=\lfloor x\rfloor+\operatorname{frac}(x)$ y $0\le\operatorname{frac}(x)<1$.
 
-**Demostración · [Proposición 5.20](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-frac-periodica).** De $\lfloor x\rfloor\le x<\lfloor x\rfloor+1$ se obtiene $\lfloor x\rfloor+k\le x+k<\lfloor x\rfloor+k+1$, y por la unicidad del entero, $\lfloor x+k\rfloor=\lfloor x\rfloor+k$. Entonces $\operatorname{frac}(x+k)=x+k-\lfloor x\rfloor-k=\operatorname{frac}(x)$. Las otras dos afirmaciones son la definición reescrita. $\blacksquare$
+**Demostración · [Proposición 5.20](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-frac-periodica).** De $\lfloor x\rfloor\le x<\lfloor x\rfloor+1$ se obtiene $\lfloor x\rfloor+k\le x+k<\lfloor x\rfloor+k+1$, y por la unicidad del entero, $\lfloor x+k\rfloor=\lfloor x\rfloor+k$. Entonces $\operatorname{frac}(x+k)=x+k-\lfloor x\rfloor-k=\operatorname{frac}(x)$. Las otras dos afirmaciones son la definición reescrita.
 
 ∎
 

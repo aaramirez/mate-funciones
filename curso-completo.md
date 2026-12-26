@@ -404,7 +404,7 @@ No toda curva dibujada en el plano es la gráfica de una función. Piensa en un 
 
 La idea de esta **prueba de la recta vertical** (*vertical line test*): «un solo valor de $y$ por cada $x$» es lo mismo que «un solo corte por cada vertical».
 
-**Demostración · [Teorema 1.3](https://aaramirez.github.io/mate-funciones/01-plano-y-graficas.html#c01-recta-vertical).** Si $C=\operatorname{Gr}(f)$ y $x=a$ corta a $C$ en $(a,y)$, entonces $a\in A$ e $y=f(a)$; hay un único candidato. Recíprocamente, si cada vertical corta a lo sumo una vez, sea $A$ el conjunto de las $a$ donde corta, y sea $f(a)$ la altura del único punto de corte. Entonces $f\colon A\to\mathbb{R}$ es una función y $\operatorname{Gr}(f)=C$. $\blacksquare$
+**Demostración · [Teorema 1.3](https://aaramirez.github.io/mate-funciones/01-plano-y-graficas.html#c01-recta-vertical).** Si $C=\operatorname{Gr}(f)$ y $x=a$ corta a $C$ en $(a,y)$, entonces $a\in A$ e $y=f(a)$; hay un único candidato. Recíprocamente, si cada vertical corta a lo sumo una vez, sea $A$ el conjunto de las $a$ donde corta, y sea $f(a)$ la altura del único punto de corte. Entonces $f\colon A\to\mathbb{R}$ es una función y $\operatorname{Gr}(f)=C$.
 
 ∎
 
@@ -660,7 +660,7 @@ Hay más prohibiciones que aparecen con otras funciones: la tangente no existe d
 
 **Proposición 2.2** (dominio de una suma, un producto y un cociente). Si $f$ y $g$ son funciones, entonces $\operatorname{dom}(f+g)=\operatorname{dom}(f\cdot g)=\operatorname{dom}f\cap\operatorname{dom}g$ y $\operatorname{dom}(f/g)=\operatorname{dom}f\cap\operatorname{dom}g\cap\{x: g(x)\ne 0\}$.
 
-**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-funciones/02-dominio-rango-y-formulas.html#c02-dom-operaciones).** Para sumar, multiplicar o dividir los valores $f(x)$ y $g(x)$ hace falta que los dos existan, así que $x$ tiene que estar en los dos dominios. En el cociente, además, el divisor no puede ser $0$. $\blacksquare$
+**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-funciones/02-dominio-rango-y-formulas.html#c02-dom-operaciones).** Para sumar, multiplicar o dividir los valores $f(x)$ y $g(x)$ hace falta que los dos existan, así que $x$ tiene que estar en los dos dominios. En el cociente, además, el divisor no puede ser $0$.
 
 ∎
 
@@ -694,7 +694,7 @@ El rango de $x^2$ es $[0,\infty)$, no $\mathbb{R}$: ningún cuadrado es negativo
 
 **Proposición 2.5** (criterio de la recta horizontal). Un número $k$ pertenece a $\operatorname{rango}f$ si y solo si la ecuación $f(x)=k$ tiene al menos una solución $x\in\operatorname{dom}f$, es decir, si y solo si la recta horizontal $y=k$ corta la gráfica de $f$.
 
-**Demostración · [Proposición 2.5](https://aaramirez.github.io/mate-funciones/02-dominio-rango-y-formulas.html#c02-recta-horizontal).** Es la definición reescrita: $k=f(x)$ para algún $x$ del dominio quiere decir que $(x,k)$ está en la gráfica, y ese punto está sobre la recta $y=k$. $\blacksquare$
+**Demostración · [Proposición 2.5](https://aaramirez.github.io/mate-funciones/02-dominio-rango-y-formulas.html#c02-recta-horizontal).** Es la definición reescrita: $k=f(x)$ para algún $x$ del dominio quiere decir que $(x,k)$ está en la gráfica, y ese punto está sobre la recta $y=k$.
 
 ∎
 
@@ -840,7 +840,7 @@ Con $f(x)=\sqrt{2x+1}-3$: a $x$ se le hace $\times2$, $+1$, raíz, $-3$. Para de
 
 **Proposición 2.9** (la fórmula inversa y su dominio). Sea $f$ con dominio $A$ y rango $B$. Si para cada $y\in B$ la ecuación $f(x)=y$ tiene **una sola** solución $x=g(y)$ en $A$, entonces la fórmula que se obtiene al despejar, $g\colon B\to A$ (la «fórmula inversa»), cumple $g(f(x))=x$ para $x\in A$ y $f(g(y))=y$ para $y\in B$. El dominio de $g$ es el rango de $f$ y el rango de $g$ es el dominio de $f$.
 
-**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-funciones/02-dominio-rango-y-formulas.html#c02-inversa-formula).** Si $x\in A$ e $y=f(x)\in B$, la única solución de $f(t)=y$ es $x$, luego $g(y)=x$. Y por definición de $g(y)$, $f(g(y))=y$. $\blacksquare$
+**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-funciones/02-dominio-rango-y-formulas.html#c02-inversa-formula).** Si $x\in A$ e $y=f(x)\in B$, la única solución de $f(t)=y$ es $x$, luego $g(y)=x$. Y por definición de $g(y)$, $f(g(y))=y$.
 
 ∎
 
@@ -1085,7 +1085,7 @@ Empieza por lo más simple, mover. Hay dos lugares donde se puede sumar un núme
 
 La idea de la demostración: un punto está en la gráfica de $g$ exactamente cuando el punto desplazado en sentido contrario está en la de $f$.
 
-**Demostración · [Proposición 3.2](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-traslacion).** Un par $(u,v)$ está en la gráfica de $g$ si y solo si $u-c\in A$ y $v=f(u-c)+d$. Con $x=u-c$ y $y=v-d$, eso dice que $x\in A$ y $y=f(x)$, es decir, que $(x,y)=(u-c,\,v-d)$ está en la gráfica de $f$. Por lo tanto $(x,y)$ está en la gráfica de $f$ si y solo si $(x+c,\,y+d)$ está en la de $g$. $\blacksquare$
+**Demostración · [Proposición 3.2](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-traslacion).** Un par $(u,v)$ está en la gráfica de $g$ si y solo si $u-c\in A$ y $v=f(u-c)+d$. Con $x=u-c$ y $y=v-d$, eso dice que $x\in A$ y $y=f(x)$, es decir, que $(x,y)=(u-c,\,v-d)$ está en la gráfica de $f$. Por lo tanto $(x,y)$ está en la gráfica de $f$ si y solo si $(x+c,\,y+d)$ está en la de $g$.
 
 ∎
 
@@ -1106,7 +1106,7 @@ Estirar una gráfica es como tirar de una banda elástica clavada en un punto. S
 1. La gráfica de $a\,f(x)$ se obtiene multiplicando por $a$ todas las alturas de la de $f$: el punto $(x,y)$ pasa a $(x,\,ay)$. Los ceros no se mueven. Si $|a|>1$ se **dilata** (*stretch*) en vertical; si $0<|a|<1$ se **contrae** (*compress*).
 2. La gráfica de $f(bx)$ se obtiene dividiendo entre $b$ todas las distancias al eje $y$: el punto $(x,y)$ pasa a $(x/b,\,y)$. Las alturas no cambian. Si $|b|>1$ la gráfica se comprime; si $0<|b|<1$ se estira.
 
-**Demostración · [Proposición 3.4](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-dilatacion).** (1) Es inmediata: $(x,y)$ está en la gráfica de $f$ si y solo si $(x,ay)$ está en la de $a\,f$. (2) Un par $(u,v)$ está en la gráfica de $g(x)=f(bx)$ si y solo si $bu\in A$ y $v=f(bu)$, es decir, si y solo si $(bu,v)$ está en la gráfica de $f$. Con $x=bu$ queda $u=x/b$. $\blacksquare$
+**Demostración · [Proposición 3.4](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-dilatacion).** (1) Es inmediata: $(x,y)$ está en la gráfica de $f$ si y solo si $(x,ay)$ está en la de $a\,f$. (2) Un par $(u,v)$ está en la gráfica de $g(x)=f(bx)$ si y solo si $bu\in A$ y $v=f(bu)$, es decir, si y solo si $(bu,v)$ está en la gráfica de $f$. Con $x=bu$ queda $u=x/b$.
 
 ∎
 
@@ -1163,7 +1163,7 @@ $$
 
 La idea de la demostración: reflejar $f$ y promediar da la parte que no cambia; reflejar y restar da la parte que cambia de signo.
 
-**Demostración · [Teorema 3.9](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-descomposicion).** Con las fórmulas de arriba, $p(-x)=\frac{f(-x)+f(x)}2=p(x)$ y $i(-x)=\frac{f(-x)-f(x)}2=-i(x)$, y $p+i=f$. Para la unicidad, si $f=p'+i'$ con $p'$ par e $i'$ impar, entonces $f(-x)=p'(x)-i'(x)$. Sumando y restando esta igualdad con $f(x)=p'(x)+i'(x)$ salen $p'=p$ e $i'=i$. $\blacksquare$
+**Demostración · [Teorema 3.9](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-descomposicion).** Con las fórmulas de arriba, $p(-x)=\frac{f(-x)+f(x)}2=p(x)$ y $i(-x)=\frac{f(-x)-f(x)}2=-i(x)$, y $p+i=f$. Para la unicidad, si $f=p'+i'$ con $p'$ par e $i'$ impar, entonces $f(-x)=p'(x)-i'(x)$. Sumando y restando esta igualdad con $f(x)=p'(x)+i'(x)$ salen $p'=p$ e $i'=i$.
 
 ∎
 
@@ -1226,7 +1226,7 @@ $$
 
 de la gráfica de $g$, y todos los puntos de $g$ se obtienen así.
 
-**Demostración · [Proposición 3.13](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-punto-familia).** Un par $(u,v)$ está en la gráfica de $g$ si y solo si $b(u-c)\in A$ y $v=a\,f(b(u-c))+d$. Con $x=b(u-c)$ y $y=(v-d)/a$ eso dice que $(x,y)$ está en la gráfica de $f$. Despejando, $u=x/b+c$ y $v=ay+d$. $\blacksquare$
+**Demostración · [Proposición 3.13](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-punto-familia).** Un par $(u,v)$ está en la gráfica de $g$ si y solo si $b(u-c)\in A$ y $v=a\,f(b(u-c))+d$. Con $x=b(u-c)$ y $y=(v-d)/a$ eso dice que $(x,y)$ está en la gráfica de $f$. Despejando, $u=x/b+c$ y $v=ay+d$.
 
 ∎
 
@@ -1516,7 +1516,7 @@ Probar que una función es estrictamente monótona es un cálculo con la definic
 
 **Proposición 4.8** (composición de monótonas). Si $f$ es monótona en $I$, $g$ es monótona en un intervalo que contiene a $f(I)$ y las dos son estrictas, entonces $g\circ f$ es estrictamente creciente si $f$ y $g$ tienen el mismo sentido, y estrictamente decreciente si tienen sentidos contrarios.
 
-**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-comp-monotona).** Sea $x_1<x_2$ en $I$. Si $f$ es creciente, $f(x_1)<f(x_2)$; si es decreciente, $f(x_1)>f(x_2)$. Aplicar $g$ conserva la desigualdad si $g$ es creciente y la invierte si es decreciente. Se invierte una vez por cada «decreciente» entre las dos: ninguna o dos veces dejan el sentido creciente, una vez lo vuelve decreciente. $\blacksquare$
+**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-comp-monotona).** Sea $x_1<x_2$ en $I$. Si $f$ es creciente, $f(x_1)<f(x_2)$; si es decreciente, $f(x_1)>f(x_2)$. Aplicar $g$ conserva la desigualdad si $g$ es creciente y la invierte si es decreciente. Se invierte una vez por cada «decreciente» entre las dos: ninguna o dos veces dejan el sentido creciente, una vez lo vuelve decreciente.
 
 ∎
 
@@ -1540,7 +1540,7 @@ La monótona estricta da la propiedad por una vía corta.
 
 **Teorema 4.9** (estrictamente monótona implica inyectiva). Si $f$ es estrictamente monótona en un intervalo $I$, entonces $f$ es inyectiva en $I$.
 
-**Demostración · [Teorema 4.9](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-monotona-inyectiva).** Sean $x_1\ne x_2$ en $I$; se puede suponer $x_1<x_2$. Si $f$ es estrictamente creciente, $f(x_1)<f(x_2)$; si es estrictamente decreciente, $f(x_1)>f(x_2)$. En ambos casos $f(x_1)\ne f(x_2)$. $\blacksquare$
+**Demostración · [Teorema 4.9](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-monotona-inyectiva).** Sean $x_1\ne x_2$ en $I$; se puede suponer $x_1<x_2$. Si $f$ es estrictamente creciente, $f(x_1)<f(x_2)$; si es estrictamente decreciente, $f(x_1)>f(x_2)$. En ambos casos $f(x_1)\ne f(x_2)$.
 
 ∎
 
@@ -1564,7 +1564,7 @@ Cuando se encadenan funciones, se deshacen en orden contrario, como los calcetin
 
 **Proposición 4.13** (inversa de una composición). Si $f$ y $g$ son invertibles, entonces $(g\circ f)^{-1}=f^{-1}\circ g^{-1}$.
 
-**Demostración · [Proposición 4.13](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-inversa-comp).** Se calcula $(f^{-1}\circ g^{-1})\bigl((g\circ f)(x)\bigr)=f^{-1}\bigl(g^{-1}(g(f(x)))\bigr)=f^{-1}\bigl(f(x)\bigr)=x$, y de modo análogo $(g\circ f)\bigl((f^{-1}\circ g^{-1})(y)\bigr)=y$. $\blacksquare$
+**Demostración · [Proposición 4.13](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-inversa-comp).** Se calcula $(f^{-1}\circ g^{-1})\bigl((g\circ f)(x)\bigr)=f^{-1}\bigl(g^{-1}(g(f(x)))\bigr)=f^{-1}\bigl(f(x)\bigr)=x$, y de modo análogo $(g\circ f)\bigl((f^{-1}\circ g^{-1})(y)\bigr)=y$.
 
 ∎
 
@@ -1665,7 +1665,7 @@ Si el punto $(a,b)$ está en la gráfica de $f$, entonces $f(a)=b$ y por tanto $
 
 **Teorema 4.14** (la inversa es el reflejo). La gráfica de $f^{-1}$ es la reflexión de la gráfica de $f$ en la recta $y=x$.
 
-**Demostración · [Teorema 4.14](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-reflejo).** Se tiene $(a,b)$ en la gráfica de $f$ si y solo si $b=f(a)$, y esto equivale a $a=f^{-1}(b)$, es decir, a que $(b,a)$ esté en la gráfica de $f^{-1}$. Falta ver que $(b,a)$ es el reflejo de $(a,b)$ en $y=x$: el punto medio $\bigl(\tfrac{a+b}2,\tfrac{a+b}2\bigr)$ está en la recta y el segmento tiene dirección $(b-a,\,a-b)$, perpendicular a $(1,1)$. $\blacksquare$
+**Demostración · [Teorema 4.14](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-reflejo).** Se tiene $(a,b)$ en la gráfica de $f$ si y solo si $b=f(a)$, y esto equivale a $a=f^{-1}(b)$, es decir, a que $(b,a)$ esté en la gráfica de $f^{-1}$. Falta ver que $(b,a)$ es el reflejo de $(a,b)$ en $y=x$: el punto medio $\bigl(\tfrac{a+b}2,\tfrac{a+b}2\bigr)$ está en la recta y el segmento tiene dirección $(b-a,\,a-b)$, perpendicular a $(1,1)$.
 
 ∎
 
@@ -1675,7 +1675,7 @@ De este espejo salen varias consecuencias gratis. El dominio de $f^{-1}$ es el r
 
 **Corolario 4.15** (la inversa conserva la monotonía). Si $f$ es estrictamente creciente en $I$, $f^{-1}$ es estrictamente creciente en $f(I)$. Lo mismo vale con «decreciente».
 
-**Demostración · [Corolario 4.15](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-cor-inversa-monotona).** Sean $y_1<y_2$ en $f(I)$, con $y_i=f(x_i)$. Si fuera $x_1\ge x_2$, al ser $f$ creciente se tendría $y_1\ge y_2$, contra lo supuesto. Luego $x_1<x_2$, es decir, $f^{-1}(y_1)<f^{-1}(y_2)$. $\blacksquare$
+**Demostración · [Corolario 4.15](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-cor-inversa-monotona).** Sean $y_1<y_2$ en $f(I)$, con $y_i=f(x_i)$. Si fuera $x_1\ge x_2$, al ser $f$ creciente se tendría $y_1\ge y_2$, contra lo supuesto. Luego $x_1<x_2$, es decir, $f^{-1}(y_1)<f^{-1}(y_2)$.
 
 ∎
 
@@ -1839,7 +1839,7 @@ El valor $x^0=1$ no es un capricho: es el único que mantiene la regla $x^{a+b}=
 
 **Proposición 5.4** (la paridad del exponente decide la simetría). Sea $f(x)=x^n$ con $n\in\mathbb{Z}$ (y $x\neq0$ si $n\le0$). Si $n$ es par, $f$ es par: $f(-x)=f(x)$. Si $n$ es impar, $f$ es impar: $f(-x)=-f(x)$.
 
-**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-paridad).** Para $n>0$, $(-x)^n=(-1)^nx^n$, y $(-1)^n$ vale $1$ si $n$ es par y $-1$ si es impar. Para $n<0$, $(-x)^n=1/(-x)^{-n}=1/((-1)^{-n}x^{-n})$, y $(-1)^{-n}=(-1)^n$, así que se obtiene el mismo signo. $\blacksquare$
+**Demostración · [Proposición 5.4](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-paridad).** Para $n>0$, $(-x)^n=(-1)^nx^n$, y $(-1)^n$ vale $1$ si $n$ es par y $-1$ si es impar. Para $n<0$, $(-x)^n=1/(-x)^{-n}=1/((-1)^{-n}x^{-n})$, y $(-1)^{-n}=(-1)^n$, así que se obtiene el mismo signo.
 
 ∎
 
@@ -1863,7 +1863,7 @@ Una pregunta natural es cuál de $x$, $x^2$ y $x^3$ queda más arriba. Depende d
 
 La idea de la demostración: comparar dos potencias consecutivas es mirar el signo de $x^n(x-1)$.
 
-**Demostración · [Proposición 5.6](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-orden).** $x^2-x=x(x-1)$ y $x^3-x^2=x^2(x-1)$. Para $x>0$ el factor $x$ o $x^2$ es positivo, así que ambas diferencias tienen el signo de $x-1$: negativo si $x<1$ y positivo si $x>1$. $\blacksquare$
+**Demostración · [Proposición 5.6](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-orden).** $x^2-x=x(x-1)$ y $x^3-x^2=x^2(x-1)$. Para $x>0$ el factor $x$ o $x^2$ es positivo, así que ambas diferencias tienen el signo de $x-1$: negativo si $x<1$ y positivo si $x>1$.
 
 ∎
 
@@ -1887,7 +1887,7 @@ El [capítulo 4](https://aaramirez.github.io/mate-funciones/04-composicion-e-inv
 
 **Proposición 5.7** (las potencias son crecientes). Para $n\ge1$ entero, $x\mapsto x^n$ es estrictamente creciente en $[0,\infty)$. Si además $n$ es impar, lo es en todo $\mathbb{R}$.
 
-**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-creciente).** Si $0\le y<z$, si $y=0$, $y^n=0<z^n$. Si $0<y<z$, multiplicar $n$ veces la desigualdad por números positivos mantiene el sentido estricto y da $y^n<z^n$. Para $n$ impar y $y<z\le0$: entonces $0\le-z<-y$, así que $(-z)^n<(-y)^n$ y, por ser $n$ impar, $-z^n<-y^n$, es decir $y^n<z^n$. Si $y<0<z$, $y^n<0<z^n$. $\blacksquare$
+**Demostración · [Proposición 5.7](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-creciente).** Si $0\le y<z$, si $y=0$, $y^n=0<z^n$. Si $0<y<z$, multiplicar $n$ veces la desigualdad por números positivos mantiene el sentido estricto y da $y^n<z^n$. Para $n$ impar y $y<z\le0$: entonces $0\le-z<-y$, así que $(-z)^n<(-y)^n$ y, por ser $n$ impar, $-z^n<-y^n$, es decir $y^n<z^n$. Si $y<0<z$, $y^n<0<z^n$.
 
 ∎
 
@@ -1909,7 +1909,7 @@ Un hecho curioso: al subir el índice, las raíces se aplanan hacia $1$.
 
 **Proposición 5.10** (las raíces se acercan a 1). Si $x>1$, entonces $1<\sqrt[n+1]{x}<\sqrt[n]{x}$ para todo $n\ge1$. Si $0<x<1$, las desigualdades se invierten: $\sqrt[n]{x}<\sqrt[n+1]{x}<1$.
 
-**Demostración · [Proposición 5.10](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-aplanar).** Sean $a=\sqrt[n+1]{x}$ y $b=\sqrt[n]{x}$. Elevando a $n(n+1)$: $a^{n(n+1)}=x^n$ y $b^{n(n+1)}=x^{n+1}$. Si $x>1$, $x^n<x^{n+1}$, así que $a^{n(n+1)}<b^{n(n+1)}$ y, por ser creciente la potencia en los positivos, $a<b$. Además $a>1$ porque $a^{n+1}=x>1$. El caso $x<1$ es el mismo con las desigualdades cambiadas. $\blacksquare$
+**Demostración · [Proposición 5.10](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-aplanar).** Sean $a=\sqrt[n+1]{x}$ y $b=\sqrt[n]{x}$. Elevando a $n(n+1)$: $a^{n(n+1)}=x^n$ y $b^{n(n+1)}=x^{n+1}$. Si $x>1$, $x^n<x^{n+1}$, así que $a^{n(n+1)}<b^{n(n+1)}$ y, por ser creciente la potencia en los positivos, $a<b$. Además $a>1$ porque $a^{n+1}=x>1$. El caso $x<1$ es el mismo con las desigualdades cambiadas.
 
 ∎
 
@@ -2060,7 +2060,7 @@ Cuando se suman varios valores absolutos, cada uno aporta un quiebre en el punto
 
 La idea de la demostración: separar los tres casos según el signo de $x-a$ y de $x-b$, y quitar las barras.
 
-**Demostración · [Teorema 5.16](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-suma-abs).** Si $x\le a\le b$, los dos números $x-a$ y $x-b$ son no positivos, así que $f(x)=(a-x)+(b-x)=a+b-2x$. Si $a\le x\le b$, $x-a\ge0$ y $x-b\le0$, y $f(x)=(x-a)+(b-x)=b-a$. Si $x\ge b\ge a$, los dos son no negativos y $f(x)=2x-a-b$. En los tres tramos, $f(x)\ge b-a$: en el primero, $a+b-2x\ge a+b-2a=b-a$; en el tercero, $2x-a-b\ge2b-a-b=b-a$. $\blacksquare$
+**Demostración · [Teorema 5.16](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-suma-abs).** Si $x\le a\le b$, los dos números $x-a$ y $x-b$ son no positivos, así que $f(x)=(a-x)+(b-x)=a+b-2x$. Si $a\le x\le b$, $x-a\ge0$ y $x-b\le0$, y $f(x)=(x-a)+(b-x)=b-a$. Si $x\ge b\ge a$, los dos son no negativos y $f(x)=2x-a-b$. En los tres tramos, $f(x)\ge b-a$: en el primero, $a+b-2x\ge a+b-2a=b-a$; en el tercero, $2x-a-b\ge2b-a-b=b-a$.
 
 ∎
 
@@ -2090,7 +2090,7 @@ Que ese entero exista y sea único se demostró en [Sistemas numéricos](https:/
 
 **Proposición 5.20** (la parte fraccionaria se repite cada 1). Para todo $x\in\mathbb{R}$ y todo $k\in\mathbb{Z}$, $\lfloor x+k\rfloor=\lfloor x\rfloor+k$ y $\operatorname{frac}(x+k)=\operatorname{frac}(x)$. Además $x=\lfloor x\rfloor+\operatorname{frac}(x)$ y $0\le\operatorname{frac}(x)<1$.
 
-**Demostración · [Proposición 5.20](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-frac-periodica).** De $\lfloor x\rfloor\le x<\lfloor x\rfloor+1$ se obtiene $\lfloor x\rfloor+k\le x+k<\lfloor x\rfloor+k+1$, y por la unicidad del entero, $\lfloor x+k\rfloor=\lfloor x\rfloor+k$. Entonces $\operatorname{frac}(x+k)=x+k-\lfloor x\rfloor-k=\operatorname{frac}(x)$. Las otras dos afirmaciones son la definición reescrita. $\blacksquare$
+**Demostración · [Proposición 5.20](https://aaramirez.github.io/mate-funciones/05-potencias-y-raices.html#c05-frac-periodica).** De $\lfloor x\rfloor\le x<\lfloor x\rfloor+1$ se obtiene $\lfloor x\rfloor+k\le x+k<\lfloor x\rfloor+k+1$, y por la unicidad del entero, $\lfloor x+k\rfloor=\lfloor x\rfloor+k$. Entonces $\operatorname{frac}(x+k)=x+k-\lfloor x\rfloor-k=\operatorname{frac}(x)$. Las otras dos afirmaciones son la definición reescrita.
 
 ∎
 
@@ -2266,7 +2266,7 @@ Los grados bajos tienen nombre: constante (0), lineal (1), cuadrática (2), cúb
 
 **Proposición 6.2** (grado de una suma y de un producto). Si $p$ y $q$ son polinomios no nulos, $\operatorname{gr}(pq)=\operatorname{gr}p+\operatorname{gr}q$, y $\operatorname{gr}(p+q)\le\max\{\operatorname{gr}p,\operatorname{gr}q\}$.
 
-**Demostración · [Proposición 6.2](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-grado).** Si $p$ tiene grado $n$ y coeficiente principal $a_n$, y $q$ tiene grado $m$ y coeficiente principal $b_m$, el término de mayor grado de $pq$ sale de multiplicar los dos términos principales: $a_nb_mx^{n+m}$, y $a_nb_m\ne0$ porque en $\mathbb{R}$ un producto de números no nulos no es nulo. En la suma, ningún término supera el grado máximo; el grado puede bajar si los términos principales se cancelan, como en $(x^3+x)+(-x^3+2)=x+2$. $\blacksquare$
+**Demostración · [Proposición 6.2](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-grado).** Si $p$ tiene grado $n$ y coeficiente principal $a_n$, y $q$ tiene grado $m$ y coeficiente principal $b_m$, el término de mayor grado de $pq$ sale de multiplicar los dos términos principales: $a_nb_mx^{n+m}$, y $a_nb_m\ne0$ porque en $\mathbb{R}$ un producto de números no nulos no es nulo. En la suma, ningún término supera el grado máximo; el grado puede bajar si los términos principales se cancelan, como en $(x^3+x)+(-x^3+2)=x+2$.
 
 ∎
 
@@ -2304,7 +2304,7 @@ Es decir, el resto de dividir $p$ entre $x-a$ es el valor $p(a)$.
 
 La idea de la demostración: $p(x)-p(a)$ es una suma de diferencias $a_k(x^k-a^k)$, y cada una tiene a $x-a$ como factor.
 
-**Demostración · [Teorema 6.4](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-resto).** $p(x)-p(a)=\sum_{k=1}^{n}a_k\,(x^k-a^k)$, porque el término constante se cancela. Por la [(6.2)](https://aaramirez.github.io/mate-funciones/06-polinomios.html#eq:c06-diferencia), cada sumando es $(x-a)$ por un polinomio de grado $k-1$. Sacando $(x-a)$ como factor común queda $p(x)-p(a)=(x-a)\,q(x)$, y $q$ tiene grado $n-1$ con coeficiente principal $a_n$. $\blacksquare$
+**Demostración · [Teorema 6.4](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-resto).** $p(x)-p(a)=\sum_{k=1}^{n}a_k\,(x^k-a^k)$, porque el término constante se cancela. Por la [(6.2)](https://aaramirez.github.io/mate-funciones/06-polinomios.html#eq:c06-diferencia), cada sumando es $(x-a)$ por un polinomio de grado $k-1$. Sacando $(x-a)$ como factor común queda $p(x)-p(a)=(x-a)\,q(x)$, y $q$ tiene grado $n-1$ con coeficiente principal $a_n$.
 
 ∎
 
@@ -2312,7 +2312,7 @@ La idea de la demostración: $p(x)-p(a)$ es una suma de diferencias $a_k(x^k-a^k
 
 **Teorema 6.5** (teorema del factor). $a$ es raíz de $p$ si y solo si $x-a$ es un factor de $p$, es decir, si $p(x)=(x-a)q(x)$ para algún polinomio $q$.
 
-**Demostración · [Teorema 6.5](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-factor).** Por el [Teorema 6.4](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-resto), $p(x)=(x-a)q(x)+p(a)$. Si $p(a)=0$, queda $p(x)=(x-a)q(x)$. Recíprocamente, si $p(x)=(x-a)q(x)$, al evaluar en $a$ se obtiene $p(a)=0\cdot q(a)=0$. $\blacksquare$
+**Demostración · [Teorema 6.5](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-factor).** Por el [Teorema 6.4](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-resto), $p(x)=(x-a)q(x)+p(a)$. Si $p(a)=0$, queda $p(x)=(x-a)q(x)$. Recíprocamente, si $p(x)=(x-a)q(x)$, al evaluar en $a$ se obtiene $p(a)=0\cdot q(a)=0$.
 
 ∎
 
@@ -2320,7 +2320,7 @@ Ejemplo de uso del teorema del resto: el resto de dividir $x^{100}-1$ entre $x-1
 
 **Corolario 6.6** (un polinomio de grado n tiene a lo sumo n raíces). Un polinomio no nulo de grado $n$ tiene como máximo $n$ raíces reales distintas.
 
-**Demostración · [Corolario 6.6](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-cota).** Por inducción en $n$. Un polinomio de grado 0 es una constante no nula y no tiene raíces. Si $p$ tiene grado $n\ge1$ y no tiene raíces, ya está. Si tiene una, $a$, el [Teorema 6.5](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-factor) da $p(x)=(x-a)q(x)$ con $q$ de grado $n-1$. Otra raíz $b\ne a$ de $p$ cumple $(b-a)q(b)=0$ con $b-a\ne0$, así que $q(b)=0$: las demás raíces son raíces de $q$, que por hipótesis son a lo sumo $n-1$. En total, a lo sumo $n$. $\blacksquare$
+**Demostración · [Corolario 6.6](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-cota).** Por inducción en $n$. Un polinomio de grado 0 es una constante no nula y no tiene raíces. Si $p$ tiene grado $n\ge1$ y no tiene raíces, ya está. Si tiene una, $a$, el [Teorema 6.5](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-factor) da $p(x)=(x-a)q(x)$ con $q$ de grado $n-1$. Otra raíz $b\ne a$ de $p$ cumple $(b-a)q(b)=0$ con $b-a\ne0$, así que $q(b)=0$: las demás raíces son raíces de $q$, que por hipótesis son a lo sumo $n-1$. En total, a lo sumo $n$.
 
 ∎
 
@@ -2342,7 +2342,7 @@ La idea de la demostración: se va quitando el término principal de $p$ con un 
 
 **Demostración · [Teorema 6.7](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-division).** *Existencia*, por inducción en $\operatorname{gr}p$. Si $p=0$ o $\operatorname{gr}p<\operatorname{gr}d$, sirven $q=0$ y $r=p$. Si no, sean $a_nx^n$ y $b_mx^m$ los términos principales de $p$ y $d$, con $n\ge m$. El polinomio $p_1=p-\frac{a_n}{b_m}x^{n-m}d$ tiene el término $x^n$ cancelado, así que es cero o de grado menor que $n$. Por hipótesis $p_1=dq_1+r$ con $r$ como se pide, y entonces $p=d\left(q_1+\frac{a_n}{b_m}x^{n-m}\right)+r$.
 
-*Unicidad.* Si $dq+r=dq'+r'$, entonces $d\,(q-q')=r'-r$. Si $q\ne q'$, el lado izquierdo tiene grado al menos $\operatorname{gr}d$ por la [Proposición 6.2](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-grado), y el derecho, menor que $\operatorname{gr}d$: imposible. Luego $q=q'$ y por tanto $r=r'$. $\blacksquare$
+*Unicidad.* Si $dq+r=dq'+r'$, entonces $d\,(q-q')=r'-r$. Si $q\ne q'$, el lado izquierdo tiene grado al menos $\operatorname{gr}d$ por la [Proposición 6.2](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-grado), y el derecho, menor que $\operatorname{gr}d$: imposible. Luego $q=q'$ y por tanto $r=r'$.
 
 ∎
 
@@ -2388,7 +2388,7 @@ $$
 a_nu^n+a_{n-1}u^{n-1}v+\cdots+a_1uv^{n-1}+a_0v^n=0 .
 $$
 
-Todos los términos salvo el último tienen a $u$ como factor, así que $u$ divide a $a_0v^n$. Como $u$ y $v$ no tienen factores comunes, $u$ divide a $a_0$. Del mismo modo, todos los términos salvo el primero tienen a $v$, y $v$ divide a $a_n$. $\blacksquare$
+Todos los términos salvo el último tienen a $u$ como factor, así que $u$ divide a $a_0v^n$. Como $u$ y $v$ no tienen factores comunes, $u$ divide a $a_0$. Del mismo modo, todos los términos salvo el primero tienen a $v$, y $v$ divide a $a_n$.
 
 ∎
 
@@ -2406,7 +2406,7 @@ Falta un caso: $x^2+1$ no tiene raíces reales, y $x^2-2x+5$ tampoco. Los númer
 
 **Proposición 6.12** (raíces complejas conjugadas). Si $p$ tiene coeficientes **reales** y $z\in\mathbb{C}$ es raíz de $p$, entonces el conjugado $\bar z$ también lo es.
 
-**Demostración · [Proposición 6.12](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-conjugadas).** El conjugado respeta sumas y productos: $\overline{u+v}=\bar u+\bar v$ y $\overline{uv}=\bar u\,\bar v$. Como los $a_k$ son reales, $\overline{a_k}=a_k$, y entonces $\overline{p(z)}=\sum\overline{a_kz^k}=\sum a_k\bar z^k=p(\bar z)$. Si $p(z)=0$, $p(\bar z)=\overline{p(z)}=\bar 0=0$. $\blacksquare$
+**Demostración · [Proposición 6.12](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-conjugadas).** El conjugado respeta sumas y productos: $\overline{u+v}=\bar u+\bar v$ y $\overline{uv}=\bar u\,\bar v$. Como los $a_k$ son reales, $\overline{a_k}=a_k$, y entonces $\overline{p(z)}=\sum\overline{a_kz^k}=\sum a_k\bar z^k=p(\bar z)$. Si $p(z)=0$, $p(\bar z)=\overline{p(z)}=\bar 0=0$.
 
 ∎
 
@@ -2434,7 +2434,7 @@ La gráfica lo delata. Cerca de $a$, el factor $q(x)$ casi no cambia y conserva 
 
 **Proposición 6.14** (cruza o rebota). Sea $a$ una raíz de multiplicidad $m$ de $p$. Si $m$ es impar, $p$ cambia de signo en $a$ (la gráfica cruza el eje); si $m$ es par, $p$ conserva su signo (la gráfica toca el eje y rebota).
 
-**Demostración · [Proposición 6.14](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-cruza).** Se escribe $p(x)=(x-a)^m q(x)$ con $q(a)\ne0$. Como $q$ tiene finitas raíces, hay un intervalo $(a-\delta,a+\delta)$ donde $q$ no se anula, y como un polinomio no cambia de signo sin pasar por cero (el teorema del valor intermedio, que se usa aquí sin demostrar y que es de [Cálculo en una variable](https://aaramirez.github.io/mate-calculo/temario.html)), $q$ tiene un solo signo en ese intervalo. El factor $(x-a)^m$ cambia de signo al pasar por $a$ si $m$ es impar y no cambia si es par. $\blacksquare$
+**Demostración · [Proposición 6.14](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-cruza).** Se escribe $p(x)=(x-a)^m q(x)$ con $q(a)\ne0$. Como $q$ tiene finitas raíces, hay un intervalo $(a-\delta,a+\delta)$ donde $q$ no se anula, y como un polinomio no cambia de signo sin pasar por cero (el teorema del valor intermedio, que se usa aquí sin demostrar y que es de [Cálculo en una variable](https://aaramirez.github.io/mate-calculo/temario.html)), $q$ tiene un solo signo en ese intervalo. El factor $(x-a)^m$ cambia de signo al pasar por $a$ si $m$ es impar y no cambia si es par.
 
 ∎
 
@@ -2470,7 +2470,7 @@ $$
 |s(x)|\le M\left(\frac1{|x|}+\cdots+\frac1{|x|^n}\right)\le\frac{nM}{|x|}.
 $$
 
-Con $R=\max\{1,2nM\}$, para $|x|>R$ queda $|s(x)|<\tfrac12$, así que $1+s(x)$ está entre $\tfrac12$ y $\tfrac32$ y es positivo. $\blacksquare$
+Con $R=\max\{1,2nM\}$, para $|x|>R$ queda $|s(x)|<\tfrac12$, así que $1+s(x)$ está entre $\tfrac12$ y $\tfrac32$ y es positivo.
 
 ∎
 
@@ -2745,7 +2745,7 @@ Ejemplos: $C(x)$ del párrafo anterior, $\dfrac{x^2+1}{x-1}$, $\dfrac1{x^2}$ y t
 
 **Proposición 7.2** (las racionales se pueden sumar, multiplicar y dividir). La suma, la diferencia y el producto de dos funciones racionales son racionales, y también el cociente si el divisor no es la función cero.
 
-**Demostración · [Proposición 7.2](https://aaramirez.github.io/mate-funciones/07-funciones-racionales.html#c07-cerrada).** Con $\frac pq$ y $\frac uv$: $\frac pq\pm\frac uv=\frac{pv\pm uq}{qv}$, $\frac pq\cdot\frac uv=\frac{pu}{qv}$ y $\frac pq\Big/\frac uv=\frac{pv}{qu}$. En cada caso numerador y denominador son polinomios, porque los polinomios se suman y se multiplican, y los denominadores no son cero. $\blacksquare$
+**Demostración · [Proposición 7.2](https://aaramirez.github.io/mate-funciones/07-funciones-racionales.html#c07-cerrada).** Con $\frac pq$ y $\frac uv$: $\frac pq\pm\frac uv=\frac{pv\pm uq}{qv}$, $\frac pq\cdot\frac uv=\frac{pu}{qv}$ y $\frac pq\Big/\frac uv=\frac{pv}{qu}$. En cada caso numerador y denominador son polinomios, porque los polinomios se suman y se multiplican, y los denominadores no son cero.
 
 ∎
 
@@ -2767,7 +2767,7 @@ Para dibujar hace falta el signo. Como $r=\dfrac{pq}{q^2}$ y $q^2>0$ donde $r$ e
 
 **Proposición 7.4** (signo de una racional). Sea $r=p/q$ en forma reducida. Entre dos ceros o polos consecutivos, $r$ tiene un solo signo. Al pasar por un cero o un polo de multiplicidad impar el signo cambia, y si la multiplicidad es par, se conserva.
 
-**Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-funciones/07-funciones-racionales.html#c07-signo).** Los ceros y los polos de $r$ son las raíces reales de $pq$, y como $p$ y $q$ no comparten raíces, la multiplicidad de cada una en $pq$ es la que tiene en $p$ o en $q$. $r$ y $pq$ tienen el mismo signo, así que se aplica a $pq$ la [Proposición 6.14](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-cruza) y el teorema del valor intermedio que usó el capítulo 6. $\blacksquare$
+**Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-funciones/07-funciones-racionales.html#c07-signo).** Los ceros y los polos de $r$ son las raíces reales de $pq$, y como $p$ y $q$ no comparten raíces, la multiplicidad de cada una en $pq$ es la que tiene en $p$ o en $q$. $r$ y $pq$ tienen el mismo signo, así que se aplica a $pq$ la [Proposición 6.14](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-cruza) y el teorema del valor intermedio que usó el capítulo 6.
 
 ∎
 
@@ -2799,7 +2799,7 @@ Ejemplo: $x=1$ para $\frac1{x-1}$. Contraejemplo: $x=0$ para $\frac{x^2}{x}$, qu
 
 La idea de la demostración: el denominador $(x-a)^m$ se hace diminuto y el resto de la fracción casi no se mueve.
 
-**Demostración · [Proposición 7.7](https://aaramirez.github.io/mate-funciones/07-funciones-racionales.html#c07-polo).** Se escribe $q(x)=(x-a)^mq_1(x)$ con $q_1(a)\ne0$ y $r(x)=\dfrac{s(x)}{(x-a)^m}$, con $s=p/q_1$. Como $p(a)\ne0$ (forma reducida), $s(a)\ne0$. Cerca de $a$ el cociente $s$ varía poco, así que hay un $\delta>0$ con $\tfrac12|s(a)|\le|s(x)|\le\tfrac32|s(a)|$ y el signo de $s(a)$ para $|x-a|<\delta$ (es la continuidad de $s$, que se usa sin demostrar y es de Cálculo). Entonces $|r(x)|\ge\dfrac{|s(a)|}{2\,|x-a|^m}$, que supera cualquier número al acercar $x$ a $a$. El signo de $(x-a)^m$ cambia al cruzar $a$ si $m$ es impar y no si es par, y de ahí sale la regla de los lados. Fuera de los polos, $q(b)\ne0$ y $r$ varía poco cerca de $b$: no se dispara. $\blacksquare$
+**Demostración · [Proposición 7.7](https://aaramirez.github.io/mate-funciones/07-funciones-racionales.html#c07-polo).** Se escribe $q(x)=(x-a)^mq_1(x)$ con $q_1(a)\ne0$ y $r(x)=\dfrac{s(x)}{(x-a)^m}$, con $s=p/q_1$. Como $p(a)\ne0$ (forma reducida), $s(a)\ne0$. Cerca de $a$ el cociente $s$ varía poco, así que hay un $\delta>0$ con $\tfrac12|s(a)|\le|s(x)|\le\tfrac32|s(a)|$ y el signo de $s(a)$ para $|x-a|<\delta$ (es la continuidad de $s$, que se usa sin demostrar y es de Cálculo). Entonces $|r(x)|\ge\dfrac{|s(a)|}{2\,|x-a|^m}$, que supera cualquier número al acercar $x$ a $a$. El signo de $(x-a)^m$ cambia al cruzar $a$ si $m$ es impar y no si es par, y de ahí sale la regla de los lados. Fuera de los polos, $q(b)\ne0$ y $r$ varía poco cerca de $b$: no se dispara.
 
 ∎
 
@@ -2840,7 +2840,7 @@ $$
 \left|\frac{\rho(x)}{q(x)}\right|\le\frac{3|\rho_k|}{|b_m|}\,|x|^{k-m}\le\frac{3|\rho_k|}{|b_m|\,|x|},
 $$
 
-que es menor que $\varepsilon$ si $|x|>\max\{R_1,\ 3|\rho_k|/(|b_m|\varepsilon)\}$. Los casos salen de comparar grados: si $n<m$, la división da $c=0$ y $\rho=p$; si $n\ge m$, $\operatorname{gr}c=n-m$: el término principal de $qc$ es $b_m c_{n-m}x^{n}$ y debe igualar a $a_nx^n$, porque $\operatorname{gr}\rho<m\le n$. Así $c_{n-m}=a_n/b_m$, que para $n=m$ es la constante $a_n/b_m$. $\blacksquare$
+que es menor que $\varepsilon$ si $|x|>\max\{R_1,\ 3|\rho_k|/(|b_m|\varepsilon)\}$. Los casos salen de comparar grados: si $n<m$, la división da $c=0$ y $\rho=p$; si $n\ge m$, $\operatorname{gr}c=n-m$: el término principal de $qc$ es $b_m c_{n-m}x^{n}$ y debe igualar a $a_nx^n$, porque $\operatorname{gr}\rho<m\le n$. Así $c_{n-m}=a_n/b_m$, que para $n=m$ es la constante $a_n/b_m$.
 
 ∎
 
@@ -2999,7 +2999,7 @@ $$
 
 Su gráfica es la de $1/x$ estirada y trasladada. Si $\alpha\delta-\beta\gamma=0$ la fracción es una constante con un hueco.
 
-**Demostración · [Proposición 7.12](https://aaramirez.github.io/mate-funciones/07-funciones-racionales.html#c07-hiperbola).** Dividir $\alpha x+\beta$ entre $\gamma x+\delta$ da cociente $\alpha/\gamma$ y resto $\beta-\frac{\alpha\delta}{\gamma}$, así que la fracción es $\frac\alpha\gamma+\dfrac{\beta-\alpha\delta/\gamma}{\gamma x+\delta}$. Se saca $\gamma$ del denominador: $\gamma x+\delta=\gamma(x-h)$, y el numerador queda $\frac{\beta\gamma-\alpha\delta}{\gamma}$, por lo que el segundo sumando es $\dfrac{a}{x-h}$. Si $\alpha\delta=\beta\gamma$, el numerador es proporcional al denominador y la fracción es constante. $\blacksquare$
+**Demostración · [Proposición 7.12](https://aaramirez.github.io/mate-funciones/07-funciones-racionales.html#c07-hiperbola).** Dividir $\alpha x+\beta$ entre $\gamma x+\delta$ da cociente $\alpha/\gamma$ y resto $\beta-\frac{\alpha\delta}{\gamma}$, así que la fracción es $\frac\alpha\gamma+\dfrac{\beta-\alpha\delta/\gamma}{\gamma x+\delta}$. Se saca $\gamma$ del denominador: $\gamma x+\delta=\gamma(x-h)$, y el numerador queda $\frac{\beta\gamma-\alpha\delta}{\gamma}$, por lo que el segundo sumando es $\dfrac{a}{x-h}$. Si $\alpha\delta=\beta\gamma$, el numerador es proporcional al denominador y la fracción es constante.
 
 ∎
 
@@ -3169,13 +3169,13 @@ La idea para un exponente irracional es la de una regla con marcas muy finas: $2
 
 **Lema 8.1** (la raíz de b se pega a 1). Si $b>1$ y $n$ es un natural, entonces $b^{1/n}-1\le\dfrac{b-1}{n}$.
 
-**Demostración · [Lema 8.1](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-brecha).** Sea $d=b^{1/n}-1>0$. Como $(1+d)^n\ge1+nd$ (el **binomio de Newton**, *binomial theorem*, con todos los términos positivos), $b\ge1+nd$, de donde $d\le(b-1)/n$. $\blacksquare$
+**Demostración · [Lema 8.1](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-brecha).** Sea $d=b^{1/n}-1>0$. Como $(1+d)^n\ge1+nd$ (el **binomio de Newton**, *binomial theorem*, con todos los términos positivos), $b\ge1+nd$, de donde $d\le(b-1)/n$.
 
 ∎
 
 **Proposición 8.2** (los racionales encierran el valor). Sea $b>1$ y $r\le s$ racionales con $s-r\le1/n$. Entonces $b^s-b^r\le b^r\,\dfrac{b-1}{n}$. Así, las cotas $b^r$ y $b^s$ se acercan tanto como se quiera si $r$ y $s$ se acercan.
 
-**Demostración · [Proposición 8.2](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-encierro).** $b^s-b^r=b^r\bigl(b^{s-r}-1\bigr)\le b^r\bigl(b^{1/n}-1\bigr)\le b^r\,\dfrac{b-1}{n}$: primero la monotonía y luego el lema. $\blacksquare$
+**Demostración · [Proposición 8.2](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-encierro).** $b^s-b^r=b^r\bigl(b^{s-r}-1\bigr)\le b^r\bigl(b^{1/n}-1\bigr)\le b^r\,\dfrac{b-1}{n}$: primero la monotonía y luego el lema.
 
 ∎
 
@@ -3199,7 +3199,7 @@ $$
 b^xb^y=\sup\{\,b^t : t\in T\,\}.
 $$
 
-Falta ver que ese supremo es $b^{x+y}$. Como todo $t\in T$ es un racional $\le x+y$, el supremo es $\le b^{x+y}$. Para la otra desigualdad basta probar que cada $b^t$ con $t$ racional, $t\le x+y$, es $\le\sup\{b^u:u\in T\}$. Dado un natural $n$, sean $r_n=\lfloor2nx\rfloor/2n$ y $s_n=\lfloor2ny\rfloor/2n$: son racionales con $r_n\le x<r_n+\frac1{2n}$ y $s_n\le y<s_n+\frac1{2n}$, y $u_n=r_n+s_n\in T$ cumple $u_n\le x+y<u_n+\frac1n$. Si $t\le u_n$, entonces $b^t\le b^{u_n}$. Si no, $u_n<t\le x+y<u_n+\frac1n$ y la [Proposición 8.2](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-encierro) da $b^t\le b^{u_n}+b^{u_n}\dfrac{b-1}{n}\le\sup b^T+\dfrac{b^N(b-1)}{n}$, donde $N$ es un entero con $x+y<N$ (así $b^{u_n}\le b^N$). En los dos casos $b^t\le\sup b^T+b^N(b-1)/n$ para todo $n$, y al crecer $n$ queda $b^t\le\sup b^T$. Luego $b^{x+y}=\sup\{b^t:t\le x+y\}\le\sup b^T=b^xb^y$, y con la otra desigualdad, $b^{x+y}=b^xb^y$. $\blacksquare$
+Falta ver que ese supremo es $b^{x+y}$. Como todo $t\in T$ es un racional $\le x+y$, el supremo es $\le b^{x+y}$. Para la otra desigualdad basta probar que cada $b^t$ con $t$ racional, $t\le x+y$, es $\le\sup\{b^u:u\in T\}$. Dado un natural $n$, sean $r_n=\lfloor2nx\rfloor/2n$ y $s_n=\lfloor2ny\rfloor/2n$: son racionales con $r_n\le x<r_n+\frac1{2n}$ y $s_n\le y<s_n+\frac1{2n}$, y $u_n=r_n+s_n\in T$ cumple $u_n\le x+y<u_n+\frac1n$. Si $t\le u_n$, entonces $b^t\le b^{u_n}$. Si no, $u_n<t\le x+y<u_n+\frac1n$ y la [Proposición 8.2](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-encierro) da $b^t\le b^{u_n}+b^{u_n}\dfrac{b-1}{n}\le\sup b^T+\dfrac{b^N(b-1)}{n}$, donde $N$ es un entero con $x+y<N$ (así $b^{u_n}\le b^N$). En los dos casos $b^t\le\sup b^T+b^N(b-1)/n$ para todo $n$, y al crecer $n$ queda $b^t\le\sup b^T$. Luego $b^{x+y}=\sup\{b^t:t\le x+y\}\le\sup b^T=b^xb^y$, y con la otra desigualdad, $b^{x+y}=b^xb^y$.
 
 ∎
 
@@ -3221,7 +3221,7 @@ Una hoja de papel de $0{,}1$ mm doblada por la mitad 42 veces tendría, en teor�
 
 **Proposición 8.7** (la forma de la exponencial). Sea $f(x)=b^x$. Entonces: **(a)** $\operatorname{dom}f=\mathbb{R}$ y su rango es $(0,\infty)$; **(b)** $f(0)=1$ y $f(1)=b$; **(c)** si $b>1$, $f$ es estrictamente creciente, y si $0<b<1$, estrictamente decreciente; **(d)** $f(x+h)/f(x)=b^h$ para todo $x$: la razón entre dos valores separados por $h$ no depende de $x$; **(e)** la gráfica de $(1/b)^x$ es la de $b^x$ reflejada en el eje vertical.
 
-**Demostración · [Proposición 8.7](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-exp-forma).** (a) $b^x\ge b^r>0$ para algún racional $r\le x$. Con $b>1$, la desigualdad de Bernoulli del lema [Lema 8.1](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-brecha) da $b^n\ge1+n(b-1)$, así que $b^n\to\infty$ y $b^{-n}\to0$: la función toma valores tan grandes y tan cercanos a $0$ como se quiera. Que no haya huecos en $(0,\infty)$ lo garantiza el teorema del valor intermedio de [Cálculo en una variable](https://aaramirez.github.io/mate-calculo/temario.html), que se aplica porque la [Proposición 8.2](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-encierro) muestra que $b^x$ varía poco cuando $x$ varía poco. (b) $b^0=1$ y $b^1=b$. (c) es la [Teorema 8.4](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-leyes), y para $b<1$ se usa $b^x=1/(1/b)^x$. (d) es $b^{x+h}=b^xb^h$. (e) $(1/b)^x=b^{-x}$, que es $f(-x)$: la reflexión del [capítulo 3](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html). $\blacksquare$
+**Demostración · [Proposición 8.7](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-exp-forma).** (a) $b^x\ge b^r>0$ para algún racional $r\le x$. Con $b>1$, la desigualdad de Bernoulli del lema [Lema 8.1](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-brecha) da $b^n\ge1+n(b-1)$, así que $b^n\to\infty$ y $b^{-n}\to0$: la función toma valores tan grandes y tan cercanos a $0$ como se quiera. Que no haya huecos en $(0,\infty)$ lo garantiza el teorema del valor intermedio de [Cálculo en una variable](https://aaramirez.github.io/mate-calculo/temario.html), que se aplica porque la [Proposición 8.2](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-encierro) muestra que $b^x$ varía poco cuando $x$ varía poco. (b) $b^0=1$ y $b^1=b$. (c) es la [Teorema 8.4](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-leyes), y para $b<1$ se usa $b^x=1/(1/b)^x$. (d) es $b^{x+h}=b^xb^h$. (e) $(1/b)^x=b^{-x}$, que es $f(-x)$: la reflexión del [capítulo 3](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html).
 
 ∎
 
@@ -3263,7 +3263,7 @@ Esto es la [Definición 4.10](https://aaramirez.github.io/mate-funciones/04-comp
 
 **Teorema 8.10** (propiedades del logaritmo). Para $x,y>0$ y $r$ real: $\log_b(xy)=\log_bx+\log_by$, $\ \log_b(x/y)=\log_bx-\log_by$, $\ \log_b\bigl(x^r\bigr)=r\log_bx$.
 
-**Demostración · [Teorema 8.10](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-log-prop).** Sean $u=\log_bx$ y $v=\log_by$, o sea $x=b^u$ e $y=b^v$. Entonces $xy=b^{u+v}$, $x/y=b^{u-v}$ y $x^r=b^{ur}$ por las leyes de los exponentes; el logaritmo de cada uno es el exponente. $\blacksquare$
+**Demostración · [Teorema 8.10](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-log-prop).** Sean $u=\log_bx$ y $v=\log_by$, o sea $x=b^u$ e $y=b^v$. Entonces $xy=b^{u+v}$, $x/y=b^{u-v}$ y $x^r=b^{ur}$ por las leyes de los exponentes; el logaritmo de cada uno es el exponente.
 
 ∎
 
@@ -3291,7 +3291,7 @@ El logaritmo en base 2 cuenta **bits**: el número de cifras binarias de un ente
 
 **Teorema 8.11** (cambio de base). Sean $a,b>0$ distintos de 1 y $x>0$. Entonces $\log_bx=\dfrac{\log_ax}{\log_ab}$. En particular, $\log_bx=\dfrac{\ln x}{\ln b}$.
 
-**Demostración · [Teorema 8.11](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-cambio-base).** Sea $y=\log_bx$, es decir $b^y=x$. Se toma $\log_a$ de los dos lados: $y\log_ab=\log_ax$. $\blacksquare$
+**Demostración · [Teorema 8.11](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-cambio-base).** Sea $y=\log_bx$, es decir $b^y=x$. Se toma $\log_a$ de los dos lados: $y\log_ab=\log_ax$.
 
 ∎
 
@@ -3315,7 +3315,7 @@ El segundo camino es geométrico: cada $b^x$ pasa por $(0,1)$ pero sube con dist
 
 **Proposición 8.12** (toda exponencial es una e^(kx)). Para $b>0$, $b^x=e^{x\ln b}$. Es decir, $b^x=e^{kx}$ con $k=\ln b$.
 
-**Demostración · [Proposición 8.12](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-base-e).** Como $b=e^{\ln b}$, $b^x=\bigl(e^{\ln b}\bigr)^x=e^{x\ln b}$ por la [Teorema 8.4](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-leyes). $\blacksquare$
+**Demostración · [Proposición 8.12](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-base-e).** Como $b=e^{\ln b}$, $b^x=\bigl(e^{\ln b}\bigr)^x=e^{x\ln b}$ por la [Teorema 8.4](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-leyes).
 
 ∎
 
@@ -3333,7 +3333,7 @@ Un gráfico **semilogarítmico** (*semilog plot*) deja el eje $x$ lineal y pone 
 
 **Proposición 8.13** (la exponencial es una recta en semilog). Si $y=C\,b^x$ con $C>0$, entonces $\log_{10}y=\log_{10}C+x\log_{10}b$: en escala semilogarítmica es una **recta** de pendiente $\log_{10}b$ y ordenada $\log_{10}C$.
 
-**Demostración · [Proposición 8.13](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-semilog).** Se toma $\log_{10}$ de los dos lados y se aplican las propiedades del [Teorema 8.10](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-log-prop): $\log_{10}(C\,b^x)=\log_{10}C+x\log_{10}b$. $\blacksquare$
+**Demostración · [Proposición 8.13](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-semilog).** Se toma $\log_{10}$ de los dos lados y se aplican las propiedades del [Teorema 8.10](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-log-prop): $\log_{10}(C\,b^x)=\log_{10}C+x\log_{10}b$.
 
 ∎
 
@@ -3647,7 +3647,7 @@ Las simetrías del círculo dan las propiedades básicas, y cada una se ve como 
 
 La idea de la demostración: cada igualdad dice que cierta simetría del círculo, que conserva las longitudes de arco, lleva $P(\theta)$ a otro punto $P(\cdot)$.
 
-**Demostración · [Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades).** (1) Dar una vuelta de más devuelve al mismo punto. (2) El espejo en el eje $x$ fija $(1,0)$ y cambia el sentido de giro: lleva $P(\theta)$ a $P(-\theta)$, y cambia el signo de la $y$. (3) El giro de media vuelta lleva $P(\theta)$ al punto opuesto $P(\theta+\pi)=(-\cos\theta,-\operatorname{sen}\theta)$. El espejo en el eje $y$ lleva $(1,0)$ a $(-1,0)=P(\pi)$ y $P(\theta)$ al punto que está a distancia $\theta$ de $P(\pi)$ en sentido contrario, que es $P(\pi-\theta)=(-\cos\theta,\operatorname{sen}\theta)$. (4) El espejo en la recta $y=x$ intercambia las coordenadas, lleva $(1,0)$ a $(0,1)=P(\pi/2)$ y $P(\theta)$ a $P(\pi/2-\theta)$; por eso $\cos(\pi/2-\theta)=\operatorname{sen}\theta$ y $\operatorname{sen}(\pi/2-\theta)=\cos\theta$. $\blacksquare$
+**Demostración · [Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades).** (1) Dar una vuelta de más devuelve al mismo punto. (2) El espejo en el eje $x$ fija $(1,0)$ y cambia el sentido de giro: lleva $P(\theta)$ a $P(-\theta)$, y cambia el signo de la $y$. (3) El giro de media vuelta lleva $P(\theta)$ al punto opuesto $P(\theta+\pi)=(-\cos\theta,-\operatorname{sen}\theta)$. El espejo en el eje $y$ lleva $(1,0)$ a $(-1,0)=P(\pi)$ y $P(\theta)$ al punto que está a distancia $\theta$ de $P(\pi)$ en sentido contrario, que es $P(\pi-\theta)=(-\cos\theta,\operatorname{sen}\theta)$. (4) El espejo en la recta $y=x$ intercambia las coordenadas, lleva $(1,0)$ a $(0,1)=P(\pi/2)$ y $P(\theta)$ a $P(\pi/2-\theta)$; por eso $\cos(\pi/2-\theta)=\operatorname{sen}\theta$ y $\operatorname{sen}(\pi/2-\theta)=\cos\theta$.
 
 ∎
 
@@ -3683,7 +3683,7 @@ $$
 
 La idea de la demostración: las dos escuadras, con hipotenusa 1.
 
-**Demostración · [Proposición 9.6](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-notables).** Los valores en $0$ y $\pi/2$ ya se vieron. Para $\pi/4$: $P(\pi/4)$ queda en la recta $y=x$ (es su propio espejo, por el punto 4 de [Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades)), así que $\cos=\operatorname{sen}=\ell$ con $2\ell^2=1$ y $\ell=\sqrt2/2$. Para $\pi/3$: el triángulo con vértices en el origen, en $(1,0)$ y en $P(\pi/3)$ tiene dos lados iguales a 1 y un ángulo de $\pi/3$ entre ellos, así que sus tres ángulos valen $\pi/3$ y es equilátero. La altura desde $P(\pi/3)$ cae en el punto medio del lado de $(0,0)$ a $(1,0)$, luego $\cos(\pi/3)=\tfrac12$ y, por Pitágoras, $\operatorname{sen}(\pi/3)=\sqrt{1-\tfrac14}=\tfrac{\sqrt3}2$. Para $\pi/6$ se usa el complemento: $\operatorname{sen}(\pi/6)=\cos(\pi/3)=\tfrac12$ y $\cos(\pi/6)=\operatorname{sen}(\pi/3)$. $\blacksquare$
+**Demostración · [Proposición 9.6](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-notables).** Los valores en $0$ y $\pi/2$ ya se vieron. Para $\pi/4$: $P(\pi/4)$ queda en la recta $y=x$ (es su propio espejo, por el punto 4 de [Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades)), así que $\cos=\operatorname{sen}=\ell$ con $2\ell^2=1$ y $\ell=\sqrt2/2$. Para $\pi/3$: el triángulo con vértices en el origen, en $(1,0)$ y en $P(\pi/3)$ tiene dos lados iguales a 1 y un ángulo de $\pi/3$ entre ellos, así que sus tres ángulos valen $\pi/3$ y es equilátero. La altura desde $P(\pi/3)$ cae en el punto medio del lado de $(0,0)$ a $(1,0)$, luego $\cos(\pi/3)=\tfrac12$ y, por Pitágoras, $\operatorname{sen}(\pi/3)=\sqrt{1-\tfrac14}=\tfrac{\sqrt3}2$. Para $\pi/6$ se usa el complemento: $\operatorname{sen}(\pi/6)=\cos(\pi/3)=\tfrac12$ y $\cos(\pi/6)=\operatorname{sen}(\pi/3)$.
 
 ∎
 
@@ -3722,7 +3722,7 @@ Ejemplo: $\tan(\pi/4)=1$, porque seno y coseno valen lo mismo, y $\tan(\pi/3)=\s
 
 **Proposición 9.9** (la tangente como altura sobre x = 1). Si $\cos\theta\ne0$, la recta que pasa por el origen y por $P(\theta)$ corta a la recta $x=1$ en el punto $(1,\tan\theta)$. Por lo tanto $\tan\theta$ es la **pendiente** de esa recta.
 
-**Demostración · [Proposición 9.9](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-tan-sombra).** Los puntos de la recta son $t\,(\cos\theta,\operatorname{sen}\theta)$. La coordenada $x$ vale 1 cuando $t=1/\cos\theta$, y allí la $y$ vale $\operatorname{sen}\theta/\cos\theta$. $\blacksquare$
+**Demostración · [Proposición 9.9](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-tan-sombra).** Los puntos de la recta son $t\,(\cos\theta,\operatorname{sen}\theta)$. La coordenada $x$ vale 1 cuando $t=1/\cos\theta$, y allí la $y$ vale $\operatorname{sen}\theta/\cos\theta$.
 
 ∎
 
@@ -3756,7 +3756,7 @@ $$
 
 (Es la **identidad pitagórica**, *Pythagorean identity*; aquí $\operatorname{sen}^2\theta$ es $(\operatorname{sen}\theta)^2$.) Dividiendo entre $\cos^2\theta$ y entre $\operatorname{sen}^2\theta$, donde existan, $1+\tan^2\theta=\sec^2\theta$ y $1+\cot^2\theta=\csc^2\theta$.
 
-**Demostración · [Teorema 9.10](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-pitagorica).** $P(\theta)=(\cos\theta,\operatorname{sen}\theta)$ está en el círculo $x^2+y^2=1$. Dividiendo la igualdad entre $\cos^2\theta$ (si $\cos\theta\ne0$) queda $\tan^2\theta+1=\sec^2\theta$, y entre $\operatorname{sen}^2\theta$ (si $\operatorname{sen}\theta\ne0$), $1+\cot^2\theta=\csc^2\theta$. $\blacksquare$
+**Demostración · [Teorema 9.10](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-pitagorica).** $P(\theta)=(\cos\theta,\operatorname{sen}\theta)$ está en el círculo $x^2+y^2=1$. Dividiendo la igualdad entre $\cos^2\theta$ (si $\cos\theta\ne0$) queda $\tan^2\theta+1=\sec^2\theta$, y entre $\operatorname{sen}^2\theta$ (si $\operatorname{sen}\theta\ne0$), $1+\cot^2\theta=\csc^2\theta$.
 
 ∎
 
@@ -3773,7 +3773,7 @@ $$
 
 La idea de la demostración: la distancia entre dos puntos del círculo no cambia si se gira todo el círculo, y se puede calcular de dos maneras.
 
-**Demostración · [Teorema 9.11](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-suma).** Sean $A=P(\alpha)$ y $B=P(\beta)$. Su distancia al cuadrado, con las coordenadas, es $(\cos\alpha-\cos\beta)^2+(\operatorname{sen}\alpha-\operatorname{sen}\beta)^2$, que por la [Teorema 9.10](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-pitagorica) vale $2-2(\cos\alpha\cos\beta+\operatorname{sen}\alpha\operatorname{sen}\beta)$. Por otra parte, un giro de ángulo $-\beta$ alrededor del origen lleva $B$ a $(1,0)$ y $A$ a $P(\alpha-\beta)$, sin cambiar la distancia, que ahora es $(\cos(\alpha-\beta)-1)^2+\operatorname{sen}^2(\alpha-\beta)=2-2\cos(\alpha-\beta)$. Igualando, $\cos(\alpha-\beta)=\cos\alpha\cos\beta+\operatorname{sen}\alpha\operatorname{sen}\beta$. Cambiando $\beta$ por $-\beta$ (coseno par, seno impar) sale el coseno de la suma. Para el seno, por el complemento: $\operatorname{sen}(\alpha+\beta)=\cos\big((\tfrac\pi2-\alpha)-\beta\big)=\cos(\tfrac\pi2-\alpha)\cos\beta+\operatorname{sen}(\tfrac\pi2-\alpha)\operatorname{sen}\beta=\operatorname{sen}\alpha\cos\beta+\cos\alpha\operatorname{sen}\beta$, y cambiando $\beta$ por $-\beta$ sale la resta. $\blacksquare$
+**Demostración · [Teorema 9.11](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-suma).** Sean $A=P(\alpha)$ y $B=P(\beta)$. Su distancia al cuadrado, con las coordenadas, es $(\cos\alpha-\cos\beta)^2+(\operatorname{sen}\alpha-\operatorname{sen}\beta)^2$, que por la [Teorema 9.10](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-pitagorica) vale $2-2(\cos\alpha\cos\beta+\operatorname{sen}\alpha\operatorname{sen}\beta)$. Por otra parte, un giro de ángulo $-\beta$ alrededor del origen lleva $B$ a $(1,0)$ y $A$ a $P(\alpha-\beta)$, sin cambiar la distancia, que ahora es $(\cos(\alpha-\beta)-1)^2+\operatorname{sen}^2(\alpha-\beta)=2-2\cos(\alpha-\beta)$. Igualando, $\cos(\alpha-\beta)=\cos\alpha\cos\beta+\operatorname{sen}\alpha\operatorname{sen}\beta$. Cambiando $\beta$ por $-\beta$ (coseno par, seno impar) sale el coseno de la suma. Para el seno, por el complemento: $\operatorname{sen}(\alpha+\beta)=\cos\big((\tfrac\pi2-\alpha)-\beta\big)=\cos(\tfrac\pi2-\alpha)\cos\beta+\operatorname{sen}(\tfrac\pi2-\alpha)\operatorname{sen}\beta=\operatorname{sen}\alpha\cos\beta+\cos\alpha\operatorname{sen}\beta$, y cambiando $\beta$ por $-\beta$ sale la resta.
 
 ∎
 
@@ -3800,7 +3800,7 @@ $$
 
 Despejando salen las del **ángulo mitad** (*half-angle formulas*): $\operatorname{sen}^2\theta=\tfrac{1-\cos2\theta}2$ y $\cos^2\theta=\tfrac{1+\cos2\theta}2$.
 
-**Demostración · [Corolario 9.12](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-doble).** Con $\alpha=\beta=\theta$ en [Teorema 9.11](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-suma). Las otras dos formas del coseno salen de reemplazar $\operatorname{sen}^2\theta=1-\cos^2\theta$ o $\cos^2\theta=1-\operatorname{sen}^2\theta$ con la [Teorema 9.10](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-pitagorica). $\blacksquare$
+**Demostración · [Corolario 9.12](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-doble).** Con $\alpha=\beta=\theta$ en [Teorema 9.11](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-suma). Las otras dos formas del coseno salen de reemplazar $\operatorname{sen}^2\theta=1-\cos^2\theta$ o $\cos^2\theta=1-\operatorname{sen}^2\theta$ con la [Teorema 9.10](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-pitagorica).
 
 ∎
 
@@ -3822,7 +3822,7 @@ Ahora las ondas. La gráfica de $\operatorname{sen}x$ es el molde, y el [capítu
 2. El periodo fundamental es $T=2\pi/b$, y la **frecuencia** (*frequency*), el número de ciclos por unidad de $x$, es $1/T=b/(2\pi)$. El número $b$ es la **frecuencia angular** (*angular frequency*).
 3. El corrimiento horizontal es $-c/b$; el número $c$ es la **fase** (*phase*), en radianes. Con $c>0$ la onda se adelanta (corre a la izquierda).
 
-**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-sinusoide).** (1) $\operatorname{sen}$ toma todos los valores de $[-1,1]$, y multiplicar por $a$ y sumar $d$ los lleva a $[d-|a|,d+|a|]$. (3) Es el [Proposición 3.13](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-punto-familia) con corrimiento $-c/b$. (2) $g(x+T)=g(x)$ para todo $x$ equivale a $\operatorname{sen}(u+bT)=\operatorname{sen}u$ para todo $u$. Con $u=\pi/2$ esto da $\cos(bT)=1$, así que $bT=2\pi k$ con $k$ entero; el menor $T>0$ es $2\pi/b$ (con $k=1$), y ese $T$ sirve para todo $u$ por el punto 1 de [Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades). $\blacksquare$
+**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-sinusoide).** (1) $\operatorname{sen}$ toma todos los valores de $[-1,1]$, y multiplicar por $a$ y sumar $d$ los lleva a $[d-|a|,d+|a|]$. (3) Es el [Proposición 3.13](https://aaramirez.github.io/mate-funciones/03-transformaciones-de-graficas.html#c03-punto-familia) con corrimiento $-c/b$. (2) $g(x+T)=g(x)$ para todo $x$ equivale a $\operatorname{sen}(u+bT)=\operatorname{sen}u$ para todo $u$. Con $u=\pi/2$ esto da $\cos(bT)=1$, así que $bT=2\pi k$ con $k$ entero; el menor $T>0$ es $2\pi/b$ (con $k=1$), y ese $T$ sirve para todo $u$ por el punto 1 de [Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades).
 
 ∎
 
@@ -3942,7 +3942,7 @@ figura guardada en batido.png
 
 ## Las series de Fourier están en Ecuaciones en derivadas parciales
 
-La suma de ondas es más poderosa de lo que parece: casi cualquier señal periódica, hasta una onda cuadrada con esquinas, se puede escribir como una suma de sinusoides de frecuencias $b$, $2b$, $3b$, … con amplitudes bien elegidas, por ejemplo $\tfrac4\pi\big(\operatorname{sen}x+\tfrac13\operatorname{sen}3x+\tfrac15\operatorname{sen}5x+\cdots\big)$ para la cuadrada de altura $\pm1$. Esa **serie de Fourier** (*Fourier series*) es el puente entre las sinusoides de este capítulo y el análisis de señales; no se desarrolla aquí: está en [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/temario.html). Lo que sí queda de este capítulo es lo necesario para entenderla: cada sinusoide es una amplitud, una frecuencia y una fase.
+La suma de ondas es más poderosa de lo que parece: casi cualquier señal periódica, hasta una onda cuadrada con esquinas, se puede escribir como una suma de sinusoides de frecuencias $b$, $2b$, $3b$, … con amplitudes bien elegidas, por ejemplo $\tfrac4\pi\big(\operatorname{sen}x+\tfrac13\operatorname{sen}3x+\tfrac15\operatorname{sen}5x+\cdots\big)$ para la cuadrada de altura $\pm1$. Esa **serie de Fourier** (*Fourier series*) es el puente entre las sinusoides de este capítulo y el análisis de señales; no se desarrolla aquí: está en [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/04-series-de-fourier.html). Lo que sí queda de este capítulo es lo necesario para entenderla: cada sinusoide es una amplitud, una frecuencia y una fase.
 
 Las inversas de estas funciones, $\operatorname{arcsen}$, $\arccos$ y $\arctan$, y las ecuaciones trigonométricas se ven en el [capítulo 10](https://aaramirez.github.io/mate-funciones/10-trigonometricas-inversas.html): ahí se explica por qué hay que restringir el dominio para poder invertir.
 
@@ -4078,7 +4078,7 @@ Pregunta: ¿qué ángulo tiene seno $\tfrac12$? La calculadora dice $\pi/6$ (30�
 
 La idea de la demostración: la gráfica es simétrica respecto de la vertical que pasa por cada cima o valle, y entre dos de ellos solo sube o solo baja.
 
-**Demostración · [Proposición 10.1](https://aaramirez.github.io/mate-funciones/10-trigonometricas-inversas.html#c10-no-inyectiva).** Si $c=\pi/2+k\pi$ está en el interior de $I$, hay un $h>0$ pequeño con $c\pm h\in I$, y $\operatorname{sen}(c-h)=\operatorname{sen}(c+h)$: para $k=0$ es $\operatorname{sen}(\pi/2-h)=\cos h=\operatorname{sen}(\pi/2+h)$, por el complemento de [Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades); para otros $k$ se suman vueltas ($2\pi$) o medias vueltas, que cambian los dos lados por igual. Luego $I$ no es inyectivo. Si no hay ningún $c$ en su interior, $I$ cabe en un tramo $[-\pi/2+k\pi,\ \pi/2+k\pi]$, donde el punto $P(\theta)$ del [Definición 9.3](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-circulo) sube sin dar la vuelta (o baja, si $k$ es impar): el seno es estrictamente monótono (se ve en el círculo; la prueba formal es de [Cálculo](https://aaramirez.github.io/mate-calculo/temario.html)) y, por [Teorema 4.9](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-monotona-inyectiva), inyectivo. $\blacksquare$
+**Demostración · [Proposición 10.1](https://aaramirez.github.io/mate-funciones/10-trigonometricas-inversas.html#c10-no-inyectiva).** Si $c=\pi/2+k\pi$ está en el interior de $I$, hay un $h>0$ pequeño con $c\pm h\in I$, y $\operatorname{sen}(c-h)=\operatorname{sen}(c+h)$: para $k=0$ es $\operatorname{sen}(\pi/2-h)=\cos h=\operatorname{sen}(\pi/2+h)$, por el complemento de [Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades); para otros $k$ se suman vueltas ($2\pi$) o medias vueltas, que cambian los dos lados por igual. Luego $I$ no es inyectivo. Si no hay ningún $c$ en su interior, $I$ cabe en un tramo $[-\pi/2+k\pi,\ \pi/2+k\pi]$, donde el punto $P(\theta)$ del [Definición 9.3](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-circulo) sube sin dar la vuelta (o baja, si $k$ es impar): el seno es estrictamente monótono (se ve en el círculo; la prueba formal es de [Cálculo](https://aaramirez.github.io/mate-calculo/temario.html)) y, por [Teorema 4.9](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-monotona-inyectiva), inyectivo.
 
 ∎
 
@@ -4133,7 +4133,7 @@ De los reflejos y de lo ya sabido salen las propiedades que más se usan.
 3. $\operatorname{arcsen}x+\arccos x=\dfrac\pi2$ para $x\in[-1,1]$.
 4. La gráfica de $\arctan$ se acerca a $y=\pi/2$ cuando $x$ crece y a $y=-\pi/2$ cuando decrece, sin tocarlas: sus asíntotas son los reflejos de las de $\tan$ (una observación apoyada en la tabla del capítulo 9; la prueba con límites es de Cálculo).
 
-**Demostración · [Proposición 10.4](https://aaramirez.github.io/mate-funciones/10-trigonometricas-inversas.html#c10-propiedades).** (1) La inversa de una función creciente es creciente ([Corolario 4.15](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-cor-inversa-monotona)) y lo mismo vale para una decreciente. Si $\operatorname{sen}\theta=x$, entonces $\operatorname{sen}(-\theta)=-x$ y $-\theta$ sigue en el tramo, luego $\operatorname{arcsen}(-x)=-\operatorname{arcsen}x$; igual para $\arctan$. (2) Si $\theta=\arccos x\in[0,\pi]$, entonces $\pi-\theta\in[0,\pi]$ y $\cos(\pi-\theta)=-\cos\theta=-x$. (3) Con $\theta=\operatorname{arcsen}x\in[-\pi/2,\pi/2]$, el ángulo $\pi/2-\theta$ está en $[0,\pi]$ y $\cos(\pi/2-\theta)=\operatorname{sen}\theta=x$ por el complemento; por la unicidad, $\arccos x=\pi/2-\theta$. (4) No es una demostración formal, sino una observación. La tabla del capítulo 9 muestra que $\tan(\pi/2-0{,}1)\approx9{,}97$, $\tan(\pi/2-0{,}01)\approx100$ y $\tan(\pi/2-0{,}001)\approx1\,000$: para que $\tan$ valga más y más hay que acercarse a $\pi/2$ sin llegar ([Definición 9.8](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-tangente)). La inversa intercambia los papeles, así que $\arctan x$ se acerca a $\pi/2$ cuando $x$ crece, y lo mismo en $-\pi/2$ por ser impar. La prueba precisa usa límites. $\blacksquare$
+**Demostración · [Proposición 10.4](https://aaramirez.github.io/mate-funciones/10-trigonometricas-inversas.html#c10-propiedades).** (1) La inversa de una función creciente es creciente ([Corolario 4.15](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-cor-inversa-monotona)) y lo mismo vale para una decreciente. Si $\operatorname{sen}\theta=x$, entonces $\operatorname{sen}(-\theta)=-x$ y $-\theta$ sigue en el tramo, luego $\operatorname{arcsen}(-x)=-\operatorname{arcsen}x$; igual para $\arctan$. (2) Si $\theta=\arccos x\in[0,\pi]$, entonces $\pi-\theta\in[0,\pi]$ y $\cos(\pi-\theta)=-\cos\theta=-x$. (3) Con $\theta=\operatorname{arcsen}x\in[-\pi/2,\pi/2]$, el ángulo $\pi/2-\theta$ está en $[0,\pi]$ y $\cos(\pi/2-\theta)=\operatorname{sen}\theta=x$ por el complemento; por la unicidad, $\arccos x=\pi/2-\theta$. (4) No es una demostración formal, sino una observación. La tabla del capítulo 9 muestra que $\tan(\pi/2-0{,}1)\approx9{,}97$, $\tan(\pi/2-0{,}01)\approx100$ y $\tan(\pi/2-0{,}001)\approx1\,000$: para que $\tan$ valga más y más hay que acercarse a $\pi/2$ sin llegar ([Definición 9.8](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-tangente)). La inversa intercambia los papeles, así que $\arctan x$ se acerca a $\pi/2$ cuando $x$ crece, y lo mismo en $-\pi/2$ por ser impar. La prueba precisa usa límites.
 
 ∎
 
@@ -4159,7 +4159,7 @@ Hay dos maneras de componer una función con su inversa, y no son equivalentes. 
 2. $\operatorname{arcsen}(\operatorname{sen}\theta)=\theta$ **solo** si $\theta\in[-\pi/2,\pi/2]$; $\arccos(\cos\theta)=\theta$ solo si $\theta\in[0,\pi]$; $\arctan(\tan\theta)=\theta$ solo si $\theta\in(-\pi/2,\pi/2)$.
 3. Para cualquier $\theta$, con el entero $k$ adecuado: $\operatorname{arcsen}(\operatorname{sen}\theta)=\theta-2\pi k$ si $\theta\in[-\tfrac\pi2+2\pi k,\ \tfrac\pi2+2\pi k]$, y $=(2k+1)\pi-\theta$ si $\theta\in[\tfrac\pi2+2\pi k,\ \tfrac{3\pi}2+2\pi k]$.
 
-**Demostración · [Teorema 10.5](https://aaramirez.github.io/mate-funciones/10-trigonometricas-inversas.html#c10-composiciones).** (1) Es $f(f^{-1}(y))=y$ de [Definición 4.10](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-inversa), válida en el dominio de la inversa. (2) Es $f^{-1}(f(x))=x$, válida para $x$ en el tramo donde se restringió. Y si $\theta$ está fuera del tramo no puede valer $\theta$, porque $\operatorname{arcsen}$ siempre devuelve un valor del tramo (igual con $\arccos$ y $\arctan$). (3) En el primer caso, $\theta-2\pi k$ está en $[-\pi/2,\pi/2]$ y tiene el mismo seno que $\theta$ (vueltas); por la unicidad de $\operatorname{arcsen}$ es el valor. En el segundo, $u=(2k+1)\pi-\theta$ cumple $u\in[-\pi/2,\pi/2]$ y $\operatorname{sen}u=\operatorname{sen}(\pi-\theta)=\operatorname{sen}\theta$ por [Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades). $\blacksquare$
+**Demostración · [Teorema 10.5](https://aaramirez.github.io/mate-funciones/10-trigonometricas-inversas.html#c10-composiciones).** (1) Es $f(f^{-1}(y))=y$ de [Definición 4.10](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-inversa), válida en el dominio de la inversa. (2) Es $f^{-1}(f(x))=x$, válida para $x$ en el tramo donde se restringió. Y si $\theta$ está fuera del tramo no puede valer $\theta$, porque $\operatorname{arcsen}$ siempre devuelve un valor del tramo (igual con $\arccos$ y $\arctan$). (3) En el primer caso, $\theta-2\pi k$ está en $[-\pi/2,\pi/2]$ y tiene el mismo seno que $\theta$ (vueltas); por la unicidad de $\operatorname{arcsen}$ es el valor. En el segundo, $u=(2k+1)\pi-\theta$ cumple $u\in[-\pi/2,\pi/2]$ y $\operatorname{sen}u=\operatorname{sen}(\pi-\theta)=\operatorname{sen}\theta$ por [Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades).
 
 ∎
 
@@ -4181,7 +4181,7 @@ Componer una función trigonométrica con la inversa de otra da resultados algeb
 
 **Proposición 10.7** (seno de un arco coseno y compañía). Para $x\in[-1,1]$: $\operatorname{sen}(\arccos x)=\sqrt{1-x^2}$ y $\cos(\operatorname{arcsen}x)=\sqrt{1-x^2}$. Para todo real $x$: $\cos(\arctan x)=\dfrac1{\sqrt{1+x^2}}$ y $\operatorname{sen}(\arctan x)=\dfrac x{\sqrt{1+x^2}}$.
 
-**Demostración · [Proposición 10.7](https://aaramirez.github.io/mate-funciones/10-trigonometricas-inversas.html#c10-algebraicas).** Si $\theta=\arccos x\in[0,\pi]$, $\operatorname{sen}\theta\ge0$ y $\operatorname{sen}^2\theta=1-x^2$ por [Teorema 9.10](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-pitagorica), luego $\operatorname{sen}\theta=\sqrt{1-x^2}$. Igual con $\theta=\operatorname{arcsen}x\in[-\pi/2,\pi/2]$, donde $\cos\theta\ge0$. Para $\theta=\arctan x\in(-\pi/2,\pi/2)$, $\cos\theta>0$ y $\sec^2\theta=1+\tan^2\theta=1+x^2$; despejando, $\cos\theta=1/\sqrt{1+x^2}$ y $\operatorname{sen}\theta=\tan\theta\cos\theta$. $\blacksquare$
+**Demostración · [Proposición 10.7](https://aaramirez.github.io/mate-funciones/10-trigonometricas-inversas.html#c10-algebraicas).** Si $\theta=\arccos x\in[0,\pi]$, $\operatorname{sen}\theta\ge0$ y $\operatorname{sen}^2\theta=1-x^2$ por [Teorema 9.10](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-pitagorica), luego $\operatorname{sen}\theta=\sqrt{1-x^2}$. Igual con $\theta=\operatorname{arcsen}x\in[-\pi/2,\pi/2]$, donde $\cos\theta\ge0$. Para $\theta=\arctan x\in(-\pi/2,\pi/2)$, $\cos\theta>0$ y $\sec^2\theta=1+\tan^2\theta=1+x^2$; despejando, $\cos\theta=1/\sqrt{1+x^2}$ y $\operatorname{sen}\theta=\tan\theta\cos\theta$.
 
 ∎
 
@@ -4213,7 +4213,7 @@ $$
 
 La idea de la demostración: dos ángulos tienen el mismo seno cuando sus puntos del círculo están a la misma altura, y eso solo pasa de dos maneras.
 
-**Demostración · [Teorema 10.8](https://aaramirez.github.io/mate-funciones/10-trigonometricas-inversas.html#c10-general).** Dos arcos llegan al mismo punto del círculo solo si difieren en un número entero de vueltas, $2\pi n$ ([Definición 9.14](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-periodica)). (1) $\operatorname{sen}x=\operatorname{sen}\alpha$ significa que $P(x)$ y $P(\alpha)$ tienen la misma altura, así que $P(x)=P(\alpha)$ o $P(x)$ es el espejo de $P(\alpha)$ en el eje $y$, que es $P(\pi-\alpha)$ ([Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades)). (2) Con el coseno, la misma coordenada $x$: $P(x)=P(\beta)$ o el espejo en el eje $x$, $P(-\beta)$. (3) $\tan x=\tan\gamma$ significa que $P(x)$ y $P(\gamma)$ están en la misma recta por el origen, es decir, $P(x)=P(\gamma)$ o $P(x)=-P(\gamma)=P(\gamma+\pi)$; las dos cosas se resumen en $x=\gamma+\pi n$. $\blacksquare$
+**Demostración · [Teorema 10.8](https://aaramirez.github.io/mate-funciones/10-trigonometricas-inversas.html#c10-general).** Dos arcos llegan al mismo punto del círculo solo si difieren en un número entero de vueltas, $2\pi n$ ([Definición 9.14](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-periodica)). (1) $\operatorname{sen}x=\operatorname{sen}\alpha$ significa que $P(x)$ y $P(\alpha)$ tienen la misma altura, así que $P(x)=P(\alpha)$ o $P(x)$ es el espejo de $P(\alpha)$ en el eje $y$, que es $P(\pi-\alpha)$ ([Proposición 9.5](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html#c09-propiedades)). (2) Con el coseno, la misma coordenada $x$: $P(x)=P(\beta)$ o el espejo en el eje $x$, $P(-\beta)$. (3) $\tan x=\tan\gamma$ significa que $P(x)$ y $P(\gamma)$ están en la misma recta por el origen, es decir, $P(x)=P(\gamma)$ o $P(x)=-P(\gamma)=P(\gamma+\pi)$; las dos cosas se resumen en $x=\gamma+\pi n$.
 
 ∎
 
@@ -4257,7 +4257,7 @@ La unicidad viene de que $P(\theta)$ da la vuelta una sola vez cuando $\theta$ r
 
 **Proposición 10.11** (atan2 con arctan). Si $x>0$, $\operatorname{atan2}(y,x)=\arctan(y/x)$. Si $x<0$ y $y\ge0$, es $\arctan(y/x)+\pi$; si $x<0$ y $y<0$, es $\arctan(y/x)-\pi$. Si $x=0$, vale $\pi/2$ para $y>0$ y $-\pi/2$ para $y<0$.
 
-**Demostración · [Proposición 10.11](https://aaramirez.github.io/mate-funciones/10-trigonometricas-inversas.html#c10-atan2-formula).** Si $x\ne0$, $\tan\theta=y/x$ para $\theta=\operatorname{atan2}(y,x)$, así que $\theta$ y $\arctan(y/x)$ difieren en un múltiplo de $\pi$ ([Teorema 10.8](https://aaramirez.github.io/mate-funciones/10-trigonometricas-inversas.html#c10-general), punto 3). Con $x>0$, $\cos\theta>0$, y entonces $\theta\in(-\pi/2,\pi/2)$ y coincide con $\arctan$. Con $x<0$ el punto queda a la izquierda: $\theta$ está en $(\pi/2,\pi]$ si $y\ge0$ y en $(-\pi,-\pi/2)$ si $y<0$, y hay que sumar o restar $\pi$ al valor de $\arctan$, que está en $(-\pi/2,\pi/2)$, para llegar ahí. Con $x=0$ el punto está sobre el eje $y$. $\blacksquare$
+**Demostración · [Proposición 10.11](https://aaramirez.github.io/mate-funciones/10-trigonometricas-inversas.html#c10-atan2-formula).** Si $x\ne0$, $\tan\theta=y/x$ para $\theta=\operatorname{atan2}(y,x)$, así que $\theta$ y $\arctan(y/x)$ difieren en un múltiplo de $\pi$ ([Teorema 10.8](https://aaramirez.github.io/mate-funciones/10-trigonometricas-inversas.html#c10-general), punto 3). Con $x>0$, $\cos\theta>0$, y entonces $\theta\in(-\pi/2,\pi/2)$ y coincide con $\arctan$. Con $x<0$ el punto queda a la izquierda: $\theta$ está en $(\pi/2,\pi]$ si $y\ge0$ y en $(-\pi,-\pi/2)$ si $y<0$, y hay que sumar o restar $\pi$ al valor de $\arctan$, que está en $(-\pi/2,\pi/2)$, para llegar ahí. Con $x=0$ el punto está sobre el eje $y$.
 
 ∎
 
@@ -4524,7 +4524,7 @@ La vista de la derecha es la más útil. La gráfica de $f$ es el conjunto de pu
 
 **Proposición 11.3** (solución y cruce). Los $x$ que resuelven $f(x)=g(x)$ son exactamente las abscisas (la coordenada $x$) de los puntos donde las gráficas de $f$ y $g$ se cortan. El valor común $y_0$ es la ordenada del punto.
 
-**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-interseccion).** Si $f(x_0)=g(x_0)=y_0$, entonces $(x_0,y_0)$ pertenece a las dos gráficas. Al revés, si $(x_0,y_0)$ pertenece a las dos, $y_0=f(x_0)$ y $y_0=g(x_0)$, luego $f(x_0)=g(x_0)$. $\blacksquare$
+**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-interseccion).** Si $f(x_0)=g(x_0)=y_0$, entonces $(x_0,y_0)$ pertenece a las dos gráficas. Al revés, si $(x_0,y_0)$ pertenece a las dos, $y_0=f(x_0)$ y $y_0=g(x_0)$, luego $f(x_0)=g(x_0)$.
 
 ∎
 
@@ -4556,7 +4556,7 @@ Hay un hecho que hace de esto un método: una función cuya gráfica no se rompe
 
 **Proposición 11.5** (un solo signo entre ceros). Sea $h$ una función continua en un intervalo $I$ que no tiene ceros en $I$. Entonces $h$ es positiva en todo $I$ o negativa en todo $I$.
 
-**Demostración · [Proposición 11.5](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-signo-region).** Si hubiera $a,b\in I$ con $h(a)>0>h(b)$, el **teorema del valor intermedio** (*intermediate value theorem*), que se usa aquí sin demostrar y es de [Cálculo en una variable](https://aaramirez.github.io/mate-calculo/temario.html), daría un punto entre $a$ y $b$ con $h=0$. $\blacksquare$
+**Demostración · [Proposición 11.5](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-signo-region).** Si hubiera $a,b\in I$ con $h(a)>0>h(b)$, el **teorema del valor intermedio** (*intermediate value theorem*), que se usa aquí sin demostrar y es de [Cálculo en una variable](https://aaramirez.github.io/mate-calculo/temario.html), daría un punto entre $a$ y $b$ con $h=0$.
 
 ∎
 
@@ -4593,7 +4593,7 @@ Hay ecuaciones a las que ningún despeje llega. $x=\cos x$ mezcla el $x$ de afue
 
 La idea de la demostración: los valores del coseno están entre $-1$ y $1$, así que el cruce solo puede estar en $[-1,1]$; y en $[0,1]$ la recta sube mientras el coseno baja, de modo que se cruzan una sola vez.
 
-**Demostración · [Proposición 11.8](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-cos).** Como $|\cos x|\le1$, una solución cumple $|x|\le1$. Si $x\in[-1,0]$, entonces $\cos x>0\ge x$ (porque $1<\pi/2$, el coseno es positivo en $[-1,1]$): no hay soluciones. En $[0,1]$ sea $h(x)=x-\cos x$. Como $x$ crece y $\cos x$ decrece en $[0,1]$, $h$ es estrictamente creciente, de modo que es inyectiva ([Teorema 4.9](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-monotona-inyectiva)) y tiene a lo sumo un cero. Además $h(0)=-1<0$ y $h(1)=1-\cos1>0$, y el teorema del valor intermedio da un cero en $(0,1)$. $\blacksquare$
+**Demostración · [Proposición 11.8](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-cos).** Como $|\cos x|\le1$, una solución cumple $|x|\le1$. Si $x\in[-1,0]$, entonces $\cos x>0\ge x$ (porque $1<\pi/2$, el coseno es positivo en $[-1,1]$): no hay soluciones. En $[0,1]$ sea $h(x)=x-\cos x$. Como $x$ crece y $\cos x$ decrece en $[0,1]$, $h$ es estrictamente creciente, de modo que es inyectiva ([Teorema 4.9](https://aaramirez.github.io/mate-funciones/04-composicion-e-inversa.html#c04-monotona-inyectiva)) y tiene a lo sumo un cero. Además $h(0)=-1<0$ y $h(1)=1-\cos1>0$, y el teorema del valor intermedio da un cero en $(0,1)$.
 
 ∎
 
@@ -4617,7 +4617,7 @@ El acercamiento se hace con los ojos. La **bisección** (*bisection*) lo hace co
 
 **Teorema 11.9** (bisección). Sea $h$ continua en $[a,b]$ con $h(a)\,h(b)<0$. Entonces $h$ tiene un cero en $(a,b)$. Se parte el intervalo por su punto medio $m$: si $h(m)=0$ se terminó; si no, se elige la mitad $[a,m]$ o $[m,b]$ en cuyos extremos $h$ tiene signos opuestos, y se repite. Después de $n$ pasos, hay un cero en un intervalo de ancho $\dfrac{b-a}{2^n}$.
 
-**Demostración · [Teorema 11.9](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-biseccion).** La existencia del cero es el teorema del valor intermedio, de [Cálculo en una variable](https://aaramirez.github.io/mate-calculo/temario.html). Cada elección conserva la propiedad «signos opuestos en los extremos», así que el cero sigue dentro, y cada paso divide el ancho entre 2: tras $n$ pasos mide $(b-a)/2^n$. $\blacksquare$
+**Demostración · [Teorema 11.9](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-biseccion).** La existencia del cero es el teorema del valor intermedio, de [Cálculo en una variable](https://aaramirez.github.io/mate-calculo/temario.html). Cada elección conserva la propiedad «signos opuestos en los extremos», así que el cero sigue dentro, y cada paso divide el ancho entre 2: tras $n$ pasos mide $(b-a)/2^n$.
 
 ∎
 
@@ -4762,7 +4762,7 @@ En ese caso no se pierde nada al sustituir, pero hay que comprobar cada valor de
 
 **Proposición 11.12** (a lo sumo cuatro cruces). Un círculo $(x-p)^2+(y-q)^2=r^2$ y una parábola $y=ax^2+k$, con $a\ne0$, se cortan en a lo sumo $4$ puntos.
 
-**Demostración · [Proposición 11.12](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-cuatro).** Al sustituir $y=ax^2+k$ en el círculo queda $(x-p)^2+(ax^2+k-q)^2-r^2=0$, un polinomio de grado $4$ en $x$, que tiene a lo sumo $4$ raíces ([Corolario 6.6](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-cota)). Cada raíz $x$ da un solo punto, porque $y=ax^2+k$ queda determinado. $\blacksquare$
+**Demostración · [Proposición 11.12](https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html#c11-cuatro).** Al sustituir $y=ax^2+k$ en el círculo queda $(x-p)^2+(ax^2+k-q)^2-r^2=0$, un polinomio de grado $4$ en $x$, que tiene a lo sumo $4$ raíces ([Corolario 6.6](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-cota)). Cada raíz $x$ da un solo punto, porque $y=ax^2+k$ queda determinado.
 
 ∎
 
@@ -4942,7 +4942,7 @@ Cada familia deja una huella distinta en una tabla de valores con $x$ equiespaci
 
 **Proposición 12.5** (la huella de cada familia). Sean $x_i=x_0+ih$ equiespaciados y $y_i=f(x_i)$. Escribimos $\Delta y_i=y_{i+1}-y_i$ y $\Delta^2y_i=\Delta y_{i+1}-\Delta y_i$. **(a)** Si $f(x)=mx+n$, entonces $\Delta y_i=mh$ para todo $i$. **(b)** Si $f(x)=ax^2+bx+c$, entonces $\Delta^2y_i=2ah^2$ para todo $i$. **(c)** Si $f(x)=C\,b^x$, entonces $y_{i+1}/y_i=b^h$ para todo $i$. **(d)** Si $f(x)=C\,x^p$ y los $x_i=x_0r^i$, con $x_0>0$ y $r>0$, se **multiplican** por $r$ en cada paso, entonces $y_{i+1}/y_i=r^p$ para todo $i$.
 
-**Demostración · [Proposición 12.5](https://aaramirez.github.io/mate-funciones/12-modelar-con-funciones.html#c12-huella).** Idea: una familia es una ley de crecimiento, y cada fila de diferencias o cocientes la deja al descubierto. (a) $m(x+h)+n-(mx+n)=mh$. (b) $\Delta y_i=a(2x_ih+h^2)+bh$, y restar dos de estas da $2ah^2$. (c) $Cb^{x+h}/(Cb^{x})=b^{h}$: $C$ se cancela y queda un cociente de potencias de la misma base (como en la proposición [Proposición 8.7](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-exp-forma)). (d) $C(x_0r^{i+1})^p/\bigl(C(x_0r^i)^p\bigr)=r^p$, y la cuenta tiene sentido porque $x_0>0$. $\blacksquare$
+**Demostración · [Proposición 12.5](https://aaramirez.github.io/mate-funciones/12-modelar-con-funciones.html#c12-huella).** Idea: una familia es una ley de crecimiento, y cada fila de diferencias o cocientes la deja al descubierto. (a) $m(x+h)+n-(mx+n)=mh$. (b) $\Delta y_i=a(2x_ih+h^2)+bh$, y restar dos de estas da $2ah^2$. (c) $Cb^{x+h}/(Cb^{x})=b^{h}$: $C$ se cancela y queda un cociente de potencias de la misma base (como en la proposición [Proposición 8.7](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-exp-forma)). (d) $C(x_0r^{i+1})^p/\bigl(C(x_0r^i)^p\bigr)=r^p$, y la cuenta tiene sentido porque $x_0>0$.
 
 ∎
 
@@ -4980,7 +4980,7 @@ Una recta es la única curva que el ojo juzga bien: se ve si los puntos caen sob
 
 **Proposición 12.7** (la potencia es una recta en log-log). Si $y=C\,x^p$ con $C>0$ y $x>0$, entonces $\ln y=\ln C+p\,\ln x$: en los ejes $(\ln x,\ln y)$ es una **recta** de pendiente $p$ y ordenada $\ln C$. Lo mismo vale con $\log_{10}$.
 
-**Demostración · [Proposición 12.7](https://aaramirez.github.io/mate-funciones/12-modelar-con-funciones.html#c12-loglog).** Se toma logaritmo de los dos lados y se usa el [Teorema 8.10](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-log-prop): $\ln(Cx^p)=\ln C+p\ln x$. $\blacksquare$
+**Demostración · [Proposición 12.7](https://aaramirez.github.io/mate-funciones/12-modelar-con-funciones.html#c12-loglog).** Se toma logaritmo de los dos lados y se usa el [Teorema 8.10](https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html#c08-log-prop): $\ln(Cx^p)=\ln C+p\ln x$.
 
 ∎
 
@@ -5130,7 +5130,7 @@ La **NOAA** (*National Oceanic and Atmospheric Administration*, Administración 
 
 *Diagrama: **Una sinusoide sobre la marea.** Las 24 alturas horarias, la línea media $d=1{,}63$ (rayas), la amplitud $a=1{,}04$ (naranja) y el periodo de unas $12{,}4$ h entre dos máximos (verde).* ([ver el diagrama](https://aaramirez.github.io/mate-funciones/12-modelar-con-funciones.html#12-diagrama-8))
 
-El modelo es muy bueno pero no perfecto: la marea real combina otras ondas (la del Sol, la de la órbita elíptica de la Luna) con otros periodos, y por eso los dos máximos del día no tienen la misma altura ($2{,}60$ y $2{,}74$). Cada onda extra es otra sinusoide, y la suma de sinusoides es la idea de las series de Fourier, de [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/temario.html). Lo mismo con una temperatura: el ejemplo del [capítulo 9](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html) modela un día de verano con $22+6\operatorname{sen}\bigl(\tfrac{\pi t}{12}-\tfrac{3\pi}4\bigr)$; en el año completo la misma forma, con periodo $365$ días, describe las estaciones, y la suma de ambas, el día y el año.
+El modelo es muy bueno pero no perfecto: la marea real combina otras ondas (la del Sol, la de la órbita elíptica de la Luna) con otros periodos, y por eso los dos máximos del día no tienen la misma altura ($2{,}60$ y $2{,}74$). Cada onda extra es otra sinusoide, y la suma de sinusoides es la idea de las series de Fourier, de [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/04-series-de-fourier.html). Lo mismo con una temperatura: el ejemplo del [capítulo 9](https://aaramirez.github.io/mate-funciones/09-trigonometricas.html) modela un día de verano con $22+6\operatorname{sen}\bigl(\tfrac{\pi t}{12}-\tfrac{3\pi}4\bigr)$; en el año completo la misma forma, con periodo $365$ días, describe las estaciones, y la suma de ambas, el día y el año.
 
 Una advertencia que se repite: ajustar una sinusoide **supone** que hay un periodo. Con un solo ciclo de datos es imposible distinguir una oscilación de una subida seguida de una bajada. Y como en las otras familias, el modelo vale dentro del rango en que se probó.
 

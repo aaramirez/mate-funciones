@@ -31,7 +31,7 @@ Ejemplos: $C(x)$ del párrafo anterior, $\dfrac{x^2+1}{x-1}$, $\dfrac1{x^2}$ y t
 
 **Proposición 7.2** (las racionales se pueden sumar, multiplicar y dividir). La suma, la diferencia y el producto de dos funciones racionales son racionales, y también el cociente si el divisor no es la función cero.
 
-**Demostración · [Proposición 7.2](https://aaramirez.github.io/mate-funciones/07-funciones-racionales.html#c07-cerrada).** Con $\frac pq$ y $\frac uv$: $\frac pq\pm\frac uv=\frac{pv\pm uq}{qv}$, $\frac pq\cdot\frac uv=\frac{pu}{qv}$ y $\frac pq\Big/\frac uv=\frac{pv}{qu}$. En cada caso numerador y denominador son polinomios, porque los polinomios se suman y se multiplican, y los denominadores no son cero. $\blacksquare$
+**Demostración · [Proposición 7.2](https://aaramirez.github.io/mate-funciones/07-funciones-racionales.html#c07-cerrada).** Con $\frac pq$ y $\frac uv$: $\frac pq\pm\frac uv=\frac{pv\pm uq}{qv}$, $\frac pq\cdot\frac uv=\frac{pu}{qv}$ y $\frac pq\Big/\frac uv=\frac{pv}{qu}$. En cada caso numerador y denominador son polinomios, porque los polinomios se suman y se multiplican, y los denominadores no son cero.
 
 ∎
 
@@ -53,7 +53,7 @@ Para dibujar hace falta el signo. Como $r=\dfrac{pq}{q^2}$ y $q^2>0$ donde $r$ e
 
 **Proposición 7.4** (signo de una racional). Sea $r=p/q$ en forma reducida. Entre dos ceros o polos consecutivos, $r$ tiene un solo signo. Al pasar por un cero o un polo de multiplicidad impar el signo cambia, y si la multiplicidad es par, se conserva.
 
-**Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-funciones/07-funciones-racionales.html#c07-signo).** Los ceros y los polos de $r$ son las raíces reales de $pq$, y como $p$ y $q$ no comparten raíces, la multiplicidad de cada una en $pq$ es la que tiene en $p$ o en $q$. $r$ y $pq$ tienen el mismo signo, así que se aplica a $pq$ la [Proposición 6.14](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-cruza) y el teorema del valor intermedio que usó el capítulo 6. $\blacksquare$
+**Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-funciones/07-funciones-racionales.html#c07-signo).** Los ceros y los polos de $r$ son las raíces reales de $pq$, y como $p$ y $q$ no comparten raíces, la multiplicidad de cada una en $pq$ es la que tiene en $p$ o en $q$. $r$ y $pq$ tienen el mismo signo, así que se aplica a $pq$ la [Proposición 6.14](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-cruza) y el teorema del valor intermedio que usó el capítulo 6.
 
 ∎
 
@@ -85,7 +85,7 @@ Ejemplo: $x=1$ para $\frac1{x-1}$. Contraejemplo: $x=0$ para $\frac{x^2}{x}$, qu
 
 La idea de la demostración: el denominador $(x-a)^m$ se hace diminuto y el resto de la fracción casi no se mueve.
 
-**Demostración · [Proposición 7.7](https://aaramirez.github.io/mate-funciones/07-funciones-racionales.html#c07-polo).** Se escribe $q(x)=(x-a)^mq_1(x)$ con $q_1(a)\ne0$ y $r(x)=\dfrac{s(x)}{(x-a)^m}$, con $s=p/q_1$. Como $p(a)\ne0$ (forma reducida), $s(a)\ne0$. Cerca de $a$ el cociente $s$ varía poco, así que hay un $\delta>0$ con $\tfrac12|s(a)|\le|s(x)|\le\tfrac32|s(a)|$ y el signo de $s(a)$ para $|x-a|<\delta$ (es la continuidad de $s$, que se usa sin demostrar y es de Cálculo). Entonces $|r(x)|\ge\dfrac{|s(a)|}{2\,|x-a|^m}$, que supera cualquier número al acercar $x$ a $a$. El signo de $(x-a)^m$ cambia al cruzar $a$ si $m$ es impar y no si es par, y de ahí sale la regla de los lados. Fuera de los polos, $q(b)\ne0$ y $r$ varía poco cerca de $b$: no se dispara. $\blacksquare$
+**Demostración · [Proposición 7.7](https://aaramirez.github.io/mate-funciones/07-funciones-racionales.html#c07-polo).** Se escribe $q(x)=(x-a)^mq_1(x)$ con $q_1(a)\ne0$ y $r(x)=\dfrac{s(x)}{(x-a)^m}$, con $s=p/q_1$. Como $p(a)\ne0$ (forma reducida), $s(a)\ne0$. Cerca de $a$ el cociente $s$ varía poco, así que hay un $\delta>0$ con $\tfrac12|s(a)|\le|s(x)|\le\tfrac32|s(a)|$ y el signo de $s(a)$ para $|x-a|<\delta$ (es la continuidad de $s$, que se usa sin demostrar y es de Cálculo). Entonces $|r(x)|\ge\dfrac{|s(a)|}{2\,|x-a|^m}$, que supera cualquier número al acercar $x$ a $a$. El signo de $(x-a)^m$ cambia al cruzar $a$ si $m$ es impar y no si es par, y de ahí sale la regla de los lados. Fuera de los polos, $q(b)\ne0$ y $r$ varía poco cerca de $b$: no se dispara.
 
 ∎
 
@@ -126,7 +126,7 @@ $$
 \left|\frac{\rho(x)}{q(x)}\right|\le\frac{3|\rho_k|}{|b_m|}\,|x|^{k-m}\le\frac{3|\rho_k|}{|b_m|\,|x|},
 $$
 
-que es menor que $\varepsilon$ si $|x|>\max\{R_1,\ 3|\rho_k|/(|b_m|\varepsilon)\}$. Los casos salen de comparar grados: si $n<m$, la división da $c=0$ y $\rho=p$; si $n\ge m$, $\operatorname{gr}c=n-m$: el término principal de $qc$ es $b_m c_{n-m}x^{n}$ y debe igualar a $a_nx^n$, porque $\operatorname{gr}\rho<m\le n$. Así $c_{n-m}=a_n/b_m$, que para $n=m$ es la constante $a_n/b_m$. $\blacksquare$
+que es menor que $\varepsilon$ si $|x|>\max\{R_1,\ 3|\rho_k|/(|b_m|\varepsilon)\}$. Los casos salen de comparar grados: si $n<m$, la división da $c=0$ y $\rho=p$; si $n\ge m$, $\operatorname{gr}c=n-m$: el término principal de $qc$ es $b_m c_{n-m}x^{n}$ y debe igualar a $a_nx^n$, porque $\operatorname{gr}\rho<m\le n$. Así $c_{n-m}=a_n/b_m$, que para $n=m$ es la constante $a_n/b_m$.
 
 ∎
 
@@ -285,7 +285,7 @@ $$
 
 Su gráfica es la de $1/x$ estirada y trasladada. Si $\alpha\delta-\beta\gamma=0$ la fracción es una constante con un hueco.
 
-**Demostración · [Proposición 7.12](https://aaramirez.github.io/mate-funciones/07-funciones-racionales.html#c07-hiperbola).** Dividir $\alpha x+\beta$ entre $\gamma x+\delta$ da cociente $\alpha/\gamma$ y resto $\beta-\frac{\alpha\delta}{\gamma}$, así que la fracción es $\frac\alpha\gamma+\dfrac{\beta-\alpha\delta/\gamma}{\gamma x+\delta}$. Se saca $\gamma$ del denominador: $\gamma x+\delta=\gamma(x-h)$, y el numerador queda $\frac{\beta\gamma-\alpha\delta}{\gamma}$, por lo que el segundo sumando es $\dfrac{a}{x-h}$. Si $\alpha\delta=\beta\gamma$, el numerador es proporcional al denominador y la fracción es constante. $\blacksquare$
+**Demostración · [Proposición 7.12](https://aaramirez.github.io/mate-funciones/07-funciones-racionales.html#c07-hiperbola).** Dividir $\alpha x+\beta$ entre $\gamma x+\delta$ da cociente $\alpha/\gamma$ y resto $\beta-\frac{\alpha\delta}{\gamma}$, así que la fracción es $\frac\alpha\gamma+\dfrac{\beta-\alpha\delta/\gamma}{\gamma x+\delta}$. Se saca $\gamma$ del denominador: $\gamma x+\delta=\gamma(x-h)$, y el numerador queda $\frac{\beta\gamma-\alpha\delta}{\gamma}$, por lo que el segundo sumando es $\dfrac{a}{x-h}$. Si $\alpha\delta=\beta\gamma$, el numerador es proporcional al denominador y la fracción es constante.
 
 ∎
 

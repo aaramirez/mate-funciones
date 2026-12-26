@@ -43,7 +43,7 @@ Hay más prohibiciones que aparecen con otras funciones: la tangente no existe d
 
 **Proposición 2.2** (dominio de una suma, un producto y un cociente). Si $f$ y $g$ son funciones, entonces $\operatorname{dom}(f+g)=\operatorname{dom}(f\cdot g)=\operatorname{dom}f\cap\operatorname{dom}g$ y $\operatorname{dom}(f/g)=\operatorname{dom}f\cap\operatorname{dom}g\cap\{x: g(x)\ne 0\}$.
 
-**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-funciones/02-dominio-rango-y-formulas.html#c02-dom-operaciones).** Para sumar, multiplicar o dividir los valores $f(x)$ y $g(x)$ hace falta que los dos existan, así que $x$ tiene que estar en los dos dominios. En el cociente, además, el divisor no puede ser $0$. $\blacksquare$
+**Demostración · [Proposición 2.2](https://aaramirez.github.io/mate-funciones/02-dominio-rango-y-formulas.html#c02-dom-operaciones).** Para sumar, multiplicar o dividir los valores $f(x)$ y $g(x)$ hace falta que los dos existan, así que $x$ tiene que estar en los dos dominios. En el cociente, además, el divisor no puede ser $0$.
 
 ∎
 
@@ -77,7 +77,7 @@ El rango de $x^2$ es $[0,\infty)$, no $\mathbb{R}$: ningún cuadrado es negativo
 
 **Proposición 2.5** (criterio de la recta horizontal). Un número $k$ pertenece a $\operatorname{rango}f$ si y solo si la ecuación $f(x)=k$ tiene al menos una solución $x\in\operatorname{dom}f$, es decir, si y solo si la recta horizontal $y=k$ corta la gráfica de $f$.
 
-**Demostración · [Proposición 2.5](https://aaramirez.github.io/mate-funciones/02-dominio-rango-y-formulas.html#c02-recta-horizontal).** Es la definición reescrita: $k=f(x)$ para algún $x$ del dominio quiere decir que $(x,k)$ está en la gráfica, y ese punto está sobre la recta $y=k$. $\blacksquare$
+**Demostración · [Proposición 2.5](https://aaramirez.github.io/mate-funciones/02-dominio-rango-y-formulas.html#c02-recta-horizontal).** Es la definición reescrita: $k=f(x)$ para algún $x$ del dominio quiere decir que $(x,k)$ está en la gráfica, y ese punto está sobre la recta $y=k$.
 
 ∎
 
@@ -223,7 +223,7 @@ Con $f(x)=\sqrt{2x+1}-3$: a $x$ se le hace $\times2$, $+1$, raíz, $-3$. Para de
 
 **Proposición 2.9** (la fórmula inversa y su dominio). Sea $f$ con dominio $A$ y rango $B$. Si para cada $y\in B$ la ecuación $f(x)=y$ tiene **una sola** solución $x=g(y)$ en $A$, entonces la fórmula que se obtiene al despejar, $g\colon B\to A$ (la «fórmula inversa»), cumple $g(f(x))=x$ para $x\in A$ y $f(g(y))=y$ para $y\in B$. El dominio de $g$ es el rango de $f$ y el rango de $g$ es el dominio de $f$.
 
-**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-funciones/02-dominio-rango-y-formulas.html#c02-inversa-formula).** Si $x\in A$ e $y=f(x)\in B$, la única solución de $f(t)=y$ es $x$, luego $g(y)=x$. Y por definición de $g(y)$, $f(g(y))=y$. $\blacksquare$
+**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-funciones/02-dominio-rango-y-formulas.html#c02-inversa-formula).** Si $x\in A$ e $y=f(x)\in B$, la única solución de $f(t)=y$ es $x$, luego $g(y)=x$. Y por definición de $g(y)$, $f(g(y))=y$.
 
 ∎
 

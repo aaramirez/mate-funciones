@@ -41,7 +41,7 @@ Los grados bajos tienen nombre: constante (0), lineal (1), cuadrática (2), cúb
 
 **Proposición 6.2** (grado de una suma y de un producto). Si $p$ y $q$ son polinomios no nulos, $\operatorname{gr}(pq)=\operatorname{gr}p+\operatorname{gr}q$, y $\operatorname{gr}(p+q)\le\max\{\operatorname{gr}p,\operatorname{gr}q\}$.
 
-**Demostración · [Proposición 6.2](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-grado).** Si $p$ tiene grado $n$ y coeficiente principal $a_n$, y $q$ tiene grado $m$ y coeficiente principal $b_m$, el término de mayor grado de $pq$ sale de multiplicar los dos términos principales: $a_nb_mx^{n+m}$, y $a_nb_m\ne0$ porque en $\mathbb{R}$ un producto de números no nulos no es nulo. En la suma, ningún término supera el grado máximo; el grado puede bajar si los términos principales se cancelan, como en $(x^3+x)+(-x^3+2)=x+2$. $\blacksquare$
+**Demostración · [Proposición 6.2](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-grado).** Si $p$ tiene grado $n$ y coeficiente principal $a_n$, y $q$ tiene grado $m$ y coeficiente principal $b_m$, el término de mayor grado de $pq$ sale de multiplicar los dos términos principales: $a_nb_mx^{n+m}$, y $a_nb_m\ne0$ porque en $\mathbb{R}$ un producto de números no nulos no es nulo. En la suma, ningún término supera el grado máximo; el grado puede bajar si los términos principales se cancelan, como en $(x^3+x)+(-x^3+2)=x+2$.
 
 ∎
 
@@ -79,7 +79,7 @@ Es decir, el resto de dividir $p$ entre $x-a$ es el valor $p(a)$.
 
 La idea de la demostración: $p(x)-p(a)$ es una suma de diferencias $a_k(x^k-a^k)$, y cada una tiene a $x-a$ como factor.
 
-**Demostración · [Teorema 6.4](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-resto).** $p(x)-p(a)=\sum_{k=1}^{n}a_k\,(x^k-a^k)$, porque el término constante se cancela. Por la [(6.2)](https://aaramirez.github.io/mate-funciones/06-polinomios.html#eq:c06-diferencia), cada sumando es $(x-a)$ por un polinomio de grado $k-1$. Sacando $(x-a)$ como factor común queda $p(x)-p(a)=(x-a)\,q(x)$, y $q$ tiene grado $n-1$ con coeficiente principal $a_n$. $\blacksquare$
+**Demostración · [Teorema 6.4](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-resto).** $p(x)-p(a)=\sum_{k=1}^{n}a_k\,(x^k-a^k)$, porque el término constante se cancela. Por la [(6.2)](https://aaramirez.github.io/mate-funciones/06-polinomios.html#eq:c06-diferencia), cada sumando es $(x-a)$ por un polinomio de grado $k-1$. Sacando $(x-a)$ como factor común queda $p(x)-p(a)=(x-a)\,q(x)$, y $q$ tiene grado $n-1$ con coeficiente principal $a_n$.
 
 ∎
 
@@ -87,7 +87,7 @@ La idea de la demostración: $p(x)-p(a)$ es una suma de diferencias $a_k(x^k-a^k
 
 **Teorema 6.5** (teorema del factor). $a$ es raíz de $p$ si y solo si $x-a$ es un factor de $p$, es decir, si $p(x)=(x-a)q(x)$ para algún polinomio $q$.
 
-**Demostración · [Teorema 6.5](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-factor).** Por el [Teorema 6.4](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-resto), $p(x)=(x-a)q(x)+p(a)$. Si $p(a)=0$, queda $p(x)=(x-a)q(x)$. Recíprocamente, si $p(x)=(x-a)q(x)$, al evaluar en $a$ se obtiene $p(a)=0\cdot q(a)=0$. $\blacksquare$
+**Demostración · [Teorema 6.5](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-factor).** Por el [Teorema 6.4](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-resto), $p(x)=(x-a)q(x)+p(a)$. Si $p(a)=0$, queda $p(x)=(x-a)q(x)$. Recíprocamente, si $p(x)=(x-a)q(x)$, al evaluar en $a$ se obtiene $p(a)=0\cdot q(a)=0$.
 
 ∎
 
@@ -95,7 +95,7 @@ Ejemplo de uso del teorema del resto: el resto de dividir $x^{100}-1$ entre $x-1
 
 **Corolario 6.6** (un polinomio de grado n tiene a lo sumo n raíces). Un polinomio no nulo de grado $n$ tiene como máximo $n$ raíces reales distintas.
 
-**Demostración · [Corolario 6.6](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-cota).** Por inducción en $n$. Un polinomio de grado 0 es una constante no nula y no tiene raíces. Si $p$ tiene grado $n\ge1$ y no tiene raíces, ya está. Si tiene una, $a$, el [Teorema 6.5](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-factor) da $p(x)=(x-a)q(x)$ con $q$ de grado $n-1$. Otra raíz $b\ne a$ de $p$ cumple $(b-a)q(b)=0$ con $b-a\ne0$, así que $q(b)=0$: las demás raíces son raíces de $q$, que por hipótesis son a lo sumo $n-1$. En total, a lo sumo $n$. $\blacksquare$
+**Demostración · [Corolario 6.6](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-cota).** Por inducción en $n$. Un polinomio de grado 0 es una constante no nula y no tiene raíces. Si $p$ tiene grado $n\ge1$ y no tiene raíces, ya está. Si tiene una, $a$, el [Teorema 6.5](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-factor) da $p(x)=(x-a)q(x)$ con $q$ de grado $n-1$. Otra raíz $b\ne a$ de $p$ cumple $(b-a)q(b)=0$ con $b-a\ne0$, así que $q(b)=0$: las demás raíces son raíces de $q$, que por hipótesis son a lo sumo $n-1$. En total, a lo sumo $n$.
 
 ∎
 
@@ -117,7 +117,7 @@ La idea de la demostración: se va quitando el término principal de $p$ con un 
 
 **Demostración · [Teorema 6.7](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-division).** *Existencia*, por inducción en $\operatorname{gr}p$. Si $p=0$ o $\operatorname{gr}p<\operatorname{gr}d$, sirven $q=0$ y $r=p$. Si no, sean $a_nx^n$ y $b_mx^m$ los términos principales de $p$ y $d$, con $n\ge m$. El polinomio $p_1=p-\frac{a_n}{b_m}x^{n-m}d$ tiene el término $x^n$ cancelado, así que es cero o de grado menor que $n$. Por hipótesis $p_1=dq_1+r$ con $r$ como se pide, y entonces $p=d\left(q_1+\frac{a_n}{b_m}x^{n-m}\right)+r$.
 
-*Unicidad.* Si $dq+r=dq'+r'$, entonces $d\,(q-q')=r'-r$. Si $q\ne q'$, el lado izquierdo tiene grado al menos $\operatorname{gr}d$ por la [Proposición 6.2](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-grado), y el derecho, menor que $\operatorname{gr}d$: imposible. Luego $q=q'$ y por tanto $r=r'$. $\blacksquare$
+*Unicidad.* Si $dq+r=dq'+r'$, entonces $d\,(q-q')=r'-r$. Si $q\ne q'$, el lado izquierdo tiene grado al menos $\operatorname{gr}d$ por la [Proposición 6.2](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-grado), y el derecho, menor que $\operatorname{gr}d$: imposible. Luego $q=q'$ y por tanto $r=r'$.
 
 ∎
 
@@ -163,7 +163,7 @@ $$
 a_nu^n+a_{n-1}u^{n-1}v+\cdots+a_1uv^{n-1}+a_0v^n=0 .
 $$
 
-Todos los términos salvo el último tienen a $u$ como factor, así que $u$ divide a $a_0v^n$. Como $u$ y $v$ no tienen factores comunes, $u$ divide a $a_0$. Del mismo modo, todos los términos salvo el primero tienen a $v$, y $v$ divide a $a_n$. $\blacksquare$
+Todos los términos salvo el último tienen a $u$ como factor, así que $u$ divide a $a_0v^n$. Como $u$ y $v$ no tienen factores comunes, $u$ divide a $a_0$. Del mismo modo, todos los términos salvo el primero tienen a $v$, y $v$ divide a $a_n$.
 
 ∎
 
@@ -181,7 +181,7 @@ Falta un caso: $x^2+1$ no tiene raíces reales, y $x^2-2x+5$ tampoco. Los númer
 
 **Proposición 6.12** (raíces complejas conjugadas). Si $p$ tiene coeficientes **reales** y $z\in\mathbb{C}$ es raíz de $p$, entonces el conjugado $\bar z$ también lo es.
 
-**Demostración · [Proposición 6.12](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-conjugadas).** El conjugado respeta sumas y productos: $\overline{u+v}=\bar u+\bar v$ y $\overline{uv}=\bar u\,\bar v$. Como los $a_k$ son reales, $\overline{a_k}=a_k$, y entonces $\overline{p(z)}=\sum\overline{a_kz^k}=\sum a_k\bar z^k=p(\bar z)$. Si $p(z)=0$, $p(\bar z)=\overline{p(z)}=\bar 0=0$. $\blacksquare$
+**Demostración · [Proposición 6.12](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-conjugadas).** El conjugado respeta sumas y productos: $\overline{u+v}=\bar u+\bar v$ y $\overline{uv}=\bar u\,\bar v$. Como los $a_k$ son reales, $\overline{a_k}=a_k$, y entonces $\overline{p(z)}=\sum\overline{a_kz^k}=\sum a_k\bar z^k=p(\bar z)$. Si $p(z)=0$, $p(\bar z)=\overline{p(z)}=\bar 0=0$.
 
 ∎
 
@@ -209,7 +209,7 @@ La gráfica lo delata. Cerca de $a$, el factor $q(x)$ casi no cambia y conserva 
 
 **Proposición 6.14** (cruza o rebota). Sea $a$ una raíz de multiplicidad $m$ de $p$. Si $m$ es impar, $p$ cambia de signo en $a$ (la gráfica cruza el eje); si $m$ es par, $p$ conserva su signo (la gráfica toca el eje y rebota).
 
-**Demostración · [Proposición 6.14](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-cruza).** Se escribe $p(x)=(x-a)^m q(x)$ con $q(a)\ne0$. Como $q$ tiene finitas raíces, hay un intervalo $(a-\delta,a+\delta)$ donde $q$ no se anula, y como un polinomio no cambia de signo sin pasar por cero (el teorema del valor intermedio, que se usa aquí sin demostrar y que es de [Cálculo en una variable](https://aaramirez.github.io/mate-calculo/temario.html)), $q$ tiene un solo signo en ese intervalo. El factor $(x-a)^m$ cambia de signo al pasar por $a$ si $m$ es impar y no cambia si es par. $\blacksquare$
+**Demostración · [Proposición 6.14](https://aaramirez.github.io/mate-funciones/06-polinomios.html#c06-cruza).** Se escribe $p(x)=(x-a)^m q(x)$ con $q(a)\ne0$. Como $q$ tiene finitas raíces, hay un intervalo $(a-\delta,a+\delta)$ donde $q$ no se anula, y como un polinomio no cambia de signo sin pasar por cero (el teorema del valor intermedio, que se usa aquí sin demostrar y que es de [Cálculo en una variable](https://aaramirez.github.io/mate-calculo/temario.html)), $q$ tiene un solo signo en ese intervalo. El factor $(x-a)^m$ cambia de signo al pasar por $a$ si $m$ es impar y no cambia si es par.
 
 ∎
 
@@ -245,7 +245,7 @@ $$
 |s(x)|\le M\left(\frac1{|x|}+\cdots+\frac1{|x|^n}\right)\le\frac{nM}{|x|}.
 $$
 
-Con $R=\max\{1,2nM\}$, para $|x|>R$ queda $|s(x)|<\tfrac12$, así que $1+s(x)$ está entre $\tfrac12$ y $\tfrac32$ y es positivo. $\blacksquare$
+Con $R=\max\{1,2nM\}$, para $|x|>R$ queda $|s(x)|<\tfrac12$, así que $1+s(x)$ está entre $\tfrac12$ y $\tfrac32$ y es positivo.
 
 ∎
 
